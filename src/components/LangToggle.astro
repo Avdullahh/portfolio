@@ -13,13 +13,16 @@ const { locale, path, variant = 'solid' } = Astro.props;
 const target = otherLocale(locale);
 // Labels are written in the language being switched TO.
 const t = useTranslations(locale);
+// The visible text ("EN", "عربي") must be part of the accessible name (WCAG 2.5.3, Label in Name),
+// so voice-control users can say what they see. The separator follows the label's language.
+const accessibleName = `${t('lang.switch.short')}${target === 'ar' ? '،' : ','} ${t('lang.switch.label')}`;
 ---
 <a
   class:list={['lang-toggle', { 'is-island': variant === 'island' }]}
   href={localeUrl(target, path)}
   lang={target}
   hreflang={target}
-  aria-label={t('lang.switch.label')}
+  aria-label={accessibleName}
   data-lang-toggle={target}
 >{t('lang.switch.short')}</a>
 

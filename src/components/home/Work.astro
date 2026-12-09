@@ -92,11 +92,11 @@ const arrow = t('arrow.forward');
       const { title, summary, cover, links, featured } = r.project.data;
       const host = featured && links?.[0] ? new URL(links[0].href).hostname : undefined;
       return (
-        <a class="feat halo" href={r.href} aria-label={r.openLabel} data-showcase-item={r.slug} hidden={!r.isSelected}>
+        <a class="feat halo" href={r.href} aria-description={r.openLabel} data-showcase-item={r.slug} hidden={!r.isSelected}>
           <span class="frame" style={`--w:${cover.src.width};--h:${cover.src.height}`}>
             <span class="shot">
               {host && <span class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">{host}</span></span>}
-              <Image class="sc-img" src={cover.src} alt={cover.alt} widths={[640, 960, 1280]} sizes="(max-width: 1040px) 94vw, 976px" loading={r.isSelected ? 'eager' : 'lazy'} />
+              <Image class="sc-img" src={cover.src} alt={cover.alt} widths={[640, 960, 1280]} sizes="(max-width: 1040px) 94vw, 976px" loading={r.isSelected ? 'eager' : 'lazy'} fetchpriority={r.isSelected ? 'high' : undefined} />
             </span>
           </span>
           <span class="info">
@@ -119,7 +119,7 @@ const arrow = t('arrow.forward');
         <a
           class:list={['row', { on: r.isSelected }]}
           href={r.href}
-          aria-label={r.openLabel}
+          aria-description={r.openLabel}
           data-project-row
           data-slug={r.slug}
           data-section={section}
@@ -373,7 +373,7 @@ const arrow = t('arrow.forward');
         if (num) num.textContent = n;
         r.dataset.kicker = kicker;
         r.classList.toggle('on', on);
-        r.setAttribute('aria-label', fill(template(on ? 'openLabel' : 'showLabel'), { name: r.dataset.name ?? '' }));
+        r.setAttribute('aria-description', fill(template(on ? 'openLabel' : 'showLabel'), { name: r.dataset.name ?? '' }));
         const panelKicker = panels.get(r.dataset.slug ?? '')?.querySelector('[data-kicker]');
         if (panelKicker) panelKicker.textContent = kicker;
       });
