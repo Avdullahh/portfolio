@@ -215,7 +215,9 @@ const items = [
     };
     const part = (name: string) => preview.querySelector<HTMLElement>(`[data-pv="${name}"]`)!;
 
+    let current: HTMLElement | null = null; // the row the preview is showing
     const openPreview = (row: HTMLElement) => {
+      current = row;
       part('kicker').textContent = row.dataset.kicker ?? '';
       part('name').textContent = row.dataset.name ?? '';
       part('line').textContent = row.dataset.line ?? '';
@@ -238,6 +240,7 @@ const items = [
     };
     const closePreview = () => {
       cancelLeave();
+      current = null;
       island.classList.remove('open');
       preview.hidden = true;
       nav.hidden = false;
@@ -260,7 +263,8 @@ const items = [
       }
     });
     document.addEventListener('mouseout', (e) => {
-      if (canHover.matches && rowOf(e.target)) scheduleClose();
+      // Only the row being previewed can dismiss it (a scroll under a still pointer must not close a focus preview)
+      if (canHover.matches && rowOf(e.target) === current) scheduleClose();
     });
     document.addEventListener('focusin', (e) => {
       const row = rowOf(e.target);
@@ -270,7 +274,7 @@ const items = [
       }
     });
     document.addEventListener('focusout', (e) => {
-      if (rowOf(e.target)) scheduleClose();
+      if (rowOf(e.target) === current) scheduleClose();
     });
     island.addEventListener('mouseenter', cancelLeave);
     island.addEventListener('mouseleave', () => {

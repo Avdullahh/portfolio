@@ -121,8 +121,11 @@ const arrow = t('arrow.forward');
         typed.textContent = g.slice(0, n).join('');
         return;
       }
-      while (typed.childElementCount > n) typed.lastElementChild?.remove();
-      for (let i = typed.childElementCount; i < n; i++) {
+      // Keep the matching prefix, drop the rest, then append what is missing
+      let keep = 0;
+      while (keep < Math.min(typed.childElementCount, n) && typed.children[keep]?.textContent === g[keep]) keep++;
+      while (typed.childElementCount > keep) typed.lastElementChild?.remove();
+      for (let i = keep; i < n; i++) {
         const el = document.createElement('span');
         if (animate) el.className = 'ink';
         el.textContent = g[i] ?? '';
