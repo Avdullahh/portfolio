@@ -1,0 +1,192 @@
+---
+/**
+ * The contact form: a static Netlify form, no framework.
+ *
+ * Netlify finds it in the built HTML (data-netlify) and by name. There is a
+ * hidden copy in public/__forms.html as a detection fallback; keep both in sync
+ * (`npm run verify:forms` checks it against the built pages).
+ *
+ * Field `name`s are identical in Arabic and English (name, email, business-type,
+ * package, message) and the package values are English in both, so submissions
+ * are uniform. Each language posts to its own thank-you page.
+ *
+ * Works without JS using native constraint validation. With JS:
+ *  - validation errors appear inline in the page's language (the browser's own
+ *    bubbles follow the browser's language, not the page's), and
+ *  - the package links in the services section pre-select their package.
+ */
+import { useTranslations, type Locale } from '../../i18n/ui';
+import { localeUrl } from '../../i18n/utils';
+import { packages, notSureFormValue } from '../../data/packages';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+// Email addresses read left to right, even on an Arabic page
+const emailDir = locale === 'ar' ? 'ltr' : undefined;
+---
+<form
+  class="cform"
+  name="contact"
+  method="POST"
+  action={localeUrl(locale, '/thanks/')}
+  data-netlify="true"
+  data-netlify-honeypot="bot-field"
+  aria-labelledby="contact-title"
+  data-contact-form
+>
+  <input type="hidden" name="form-name" value="contact" />
+  <!-- Honeypot: invisible and unreachable for people and assistive tech; bots fill it in -->
+  <div class="hp" aria-hidden="true">
+    <label>{t('contact.honeypot')} <input type="text" name="bot-field" tabindex="-1" autocomplete="off" /></label>
+  </div>
+
+  <p class="hint">{t('contact.form.hint')}</p>
+
+  <div class="field">
+    <label for="cf-name" class="cl">{t('contact.name')}</label>
+    <input id="cf-name" type="text" name="name" autocomplete="name" required data-field />
+    <p class="err" id="cf-name-err" hidden>{t('contact.err.name')}</p>
+  </div>
+
+  <div class="field">
+    <label for="cf-email" class="cl">{t('contact.email')}</label>
+    <input id="cf-email" type="email" name="email" autocomplete="email" dir={emailDir} placeholder={t('contact.email.placeholder')} spellcheck="false" required data-field />
+    <p class="err" id="cf-email-err" hidden>{t('contact.err.email')}</p>
+  </div>
+
+  <div class="field">
+    <label for="cf-business" class="cl">{t('contact.business')}</label>
+    <input id="cf-business" type="text" name="business-type" autocomplete="off" placeholder={t('contact.business.placeholder')} required data-field />
+    <p class="err" id="cf-business-err" hidden>{t('contact.err.business')}</p>
+  </div>
+
+  <div class="field">
+    <label for="cf-package" class="cl">{t('contact.package')} <span class="opt">{t('contact.optional')}</span></label>
+    <select id="cf-package" name="package" data-package-select>
+      <option value="" selected>{t('contact.package.none')}</option>
+      {packages.map((p) => <option value={p.formValue}>{p[locale].tier} · {p[locale].name}</option>)}
+      <option value={notSureFormValue}>{t('contact.package.unsure')}</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="cf-message" class="cl">{t('contact.message')}</label>
+    <textarea id="cf-message" name="message" rows="5" minlength="10" placeholder={t('contact.message.placeholder')} required data-field></textarea>
+    <p class="err" id="cf-message-err" hidden>{t('contact.err.message')}</p>
+  </div>
+
+  <button type="submit" class="btn btn-ink">{t('contact.send')} <span aria-hidden="true">{t('arrow.forward')}</span></button>
+</form>
+
+<style>
+  .cform {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    max-width: 560px;
+    padding: 28px;
+    text-align: start;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--inset-rule), var(--shadow-card);
+  }
+  .field { display: flex; flex-direction: column; gap: 8px; }
+  .hint { color: var(--text-muted); font-size: calc(var(--fs-sm) * var(--script-scale)); }
+  .cl {
+    font-family: var(--font-mono);
+    font-size: calc(var(--fs-xs) * var(--script-scale));
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .opt { text-transform: none; letter-spacing: 0; }
+  /* Plex Mono's wide space makes Arabic phrases look gappy; use the body face for Arabic labels */
+  :global(:lang(ar)) .cl { font-family: var(--font-body); }
+
+  input, select, textarea {
+    width: 100%;
+    font: inherit;
+    font-size: calc(var(--fs-base) * var(--script-scale));
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    min-height: 48px;
+    transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
+  }
+  textarea { min-height: 140px; resize: vertical; line-height: 1.5; }
+  ::placeholder { color: var(--color-tobacco); opacity: 1; }
+  /* Keep the global focus outline (oxblood ring) and add the design's border and glow on top */
+  input:focus, select:focus, textarea:focus { border-color: var(--text); box-shadow: 0 0 0 3px var(--glow-oxblood); }
+  [aria-invalid='true'] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .err { margin: 0; color: var(--text-muted); font-size: calc(var(--fs-sm) * var(--script-scale)); font-weight: 600; }
+  .btn { align-self: flex-start; }
+
+  /* Honeypot: visually hidden, not display:none (some bots skip those) */
+  .hp {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+
+  if (form) {
+    /* ---------- Inline errors in the page's language ---------- */
+    const errorOf = (field: Element) => document.getElementById(`${field.id}-err`);
+    const showError = (field: HTMLInputElement | HTMLTextAreaElement) => {
+      const err = errorOf(field);
+      if (!err) return;
+      err.hidden = false;
+      field.setAttribute('aria-invalid', 'true');
+      field.setAttribute('aria-describedby', err.id);
+    };
+    const clearError = (field: HTMLInputElement | HTMLTextAreaElement) => {
+      const err = errorOf(field);
+      if (err) err.hidden = true;
+      field.removeAttribute('aria-invalid');
+      field.removeAttribute('aria-describedby');
+    };
+
+    // `invalid` does not bubble, so listen in the capture phase. Cancelling it replaces the browser's own bubble.
+    let focused = false;
+    form.addEventListener(
+      'invalid',
+      (e) => {
+        const field = e.target as HTMLInputElement | HTMLTextAreaElement;
+        if (!field.matches('[data-field]')) return;
+        e.preventDefault();
+        showError(field);
+        // Invalid events fire in page order within one pass: focus the first one only
+        if (!focused) {
+          focused = true;
+          field.focus();
+          // Not a microtask: those run between the separate invalid events of one pass
+          window.setTimeout(() => (focused = false), 0);
+        }
+      },
+      true,
+    );
+    form.addEventListener('input', (e) => {
+      const field = e.target as HTMLInputElement | HTMLTextAreaElement;
+      if (field.matches('[data-field][aria-invalid]') && field.checkValidity()) clearError(field);
+    });
+
+    /* ---------- The services section's package links pre-select their package ---------- */
+    const select = form.querySelector<HTMLSelectElement>('[data-package-select]');
+    document.querySelectorAll<HTMLAnchorElement>('a[data-package]').forEach((a) => {
+      a.addEventListener('click', () => {
+        const value = a.dataset.package ?? '';
+        if (select && Array.from(select.options).some((o) => o.value === value)) select.value = value;
+      });
+    });
+  }
+</script>

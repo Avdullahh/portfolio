@@ -1,0 +1,38 @@
+<!doctype html>
+<!--
+  Netlify Forms detection fallback. Netlify scans this file at deploy time so the
+  "contact" form is registered even if the real pages are ever rendered without
+  the form in their HTML. It must stay in sync with
+  src/components/home/ContactForm.astro: same form name, attributes, field names
+  and package values. `npm run verify:forms` checks it against the built pages.
+  Plain HTML on purpose: no scripts, hidden, not linked from anywhere.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <title>Form detection (hidden)</title>
+</head>
+<body hidden>
+  <form name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
+    <input type="hidden" name="form-name" value="contact">
+    <p><label>Leave this field empty <input type="text" name="bot-field"></label></p>
+    <p><label>Your name <input type="text" name="name"></label></p>
+    <p><label>Your email <input type="email" name="email"></label></p>
+    <p><label>Type of business <input type="text" name="business-type"></label></p>
+    <p>
+      <label>Package of interest
+        <select name="package">
+          <option value=""></option>
+          <option value="Starter">Starter</option>
+          <option value="Standard">Standard</option>
+          <option value="Store">Store</option>
+          <option value="Not sure">Not sure</option>
+        </select>
+      </label>
+    </p>
+    <p><label>Message <textarea name="message"></textarea></label></p>
+    <button type="submit">Send</button>
+  </form>
+</body>
+</html>

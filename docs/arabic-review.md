@@ -10,3 +10,17 @@ written or adapted by Claude and need a native check.
 | `a11y.skip` | تخطَّ إلى المحتوى | New: screen-reader skip link. |
 | `project.tags.label` | الوسوم | New: screen-reader label for a project's tag list. |
 | `project.links.label` | روابط المشروع | New: screen-reader label for a project's external links. |
+| `services.pick` | اختر باقة {tier} | New: link on each package card (e.g. "اختر باقة أساسية"). Check that "باقة" before the tier names (أساسية، متكاملة، متجر) reads naturally. |
+| `contact.form.hint` | كل الحقول مطلوبة عدا الباقة. | New: note above the form. |
+| `contact.name` | اسمك | New field label. |
+| `contact.business` | نوع النشاط | New field label ("type of business"). Check "نشاط" vs "عمل". |
+| `contact.business.placeholder` | مثال: مقهى، صالون، عيادة | New example text. |
+| `contact.package` | الباقة التي تهمك | New field label ("package of interest"). |
+| `contact.optional` | (اختياري) | New. |
+| `contact.package.none` | اختر باقة | New: first option in the package list. |
+| `contact.package.unsure` | لم أحدد بعد | New: option for "not sure yet"; chosen to be gender-neutral. |
+| `contact.honeypot` | اترك هذا الحقل فارغًا | New: hidden anti-spam field label (never seen by visitors). |
+| `contact.err.name` | أدخل اسمك من فضلك. | New error message. |
+| `contact.err.business` | أخبرني بنوع نشاطك. | New error message. |
+| `contact.direct` | أو راسلني على بريدي مباشرة: | New: shown only once an email is set in `site.ts`. |
+| `thanks.home` | العودة إلى الرئيسية | New: link back from the thank-you page. |
