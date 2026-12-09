@@ -1,0 +1,166 @@
+---
+title: 'Post-quantum key exchange'
+summary: 'A quantum-safe key exchange plan for a government link, backed by my own Python simulation.'
+section: toolkit
+featured: false
+order: 4
+cover:
+  # TODO(owner): replace the shared placeholder with a real image for this project.
+  src: ../../../assets/placeholders/project-cover.svg
+  alt: 'Proposed architecture with HSMs at two data centres'
+tags: ['toolkit', 'cryptography']
+date: 2026-01-01
+# TODO(owner): the design has two header buttons, "Read the report (PDF)" (an uploaded file) and "Code and data" (a link to an in-page "#files" anchor that does not exist).
+# Add them as `links` entries once you have public URLs (labels: "Read the report (PDF)" / "اقرأ التقرير (PDF، بالإنجليزية)" and "Code and data" / "الكود والبيانات").
+kicker: 'TOOLKIT · CRYPTOGRAPHY REPORT'
+tagline: 'for secrets that must stay safe for 50 years.'
+meta:
+  - { label: 'Context', value: 'CI6015 Cryptography and Network Security, Kingston University' }
+  - { label: 'Format', value: 'Policy report and Python simulation' }
+  - { label: 'Standards', value: 'NIST FIPS 203, NIST SP 800-131A, NCSC 2024 PQC guidance' }
+  - { label: 'Year', value: '2026' }
+---
+
+<Section space="tight">
+
+<Cards cols="two">
+
+<Brief
+  label="THE BRIEF"
+  items={[
+    { term: 'Client', value: 'Government Agency X (fictional)' },
+    { term: 'Must hold', value: '50 years of confidentiality, safe against quantum computers' },
+    { term: 'Over', value: 'A 500 km fibre and microwave link with up to 30% packet loss' },
+    { term: 'Budget', value: '£2M for hardware, £150k a year to run' },
+    { term: 'Team', value: '2 senior cryptographers, plus junior engineers' },
+  ]}
+/>
+
+<Recommendation label="MY RECOMMENDATION" title="X25519MLKEM768 hybrid key exchange, on Thales Luna A790 HSMs">
+Hybrid means a classical and a post-quantum key exchange run together, so the link stays safe if either one holds.
+</Recommendation>
+
+</Cards>
+
+</Section>
+
+<Section space="tight">
+
+<Stats>
+<Stat value="4.50" unit="/5" label="Weighted score, first of the three options" />
+<Stat value="£165k" label="Upfront hardware, about 8% of the £2M budget" />
+<Stat value="£96k" label="To run each year, under the £150k cap" />
+<Stat value="300" label="Simulated handshakes over the lossy link" />
+</Stats>
+
+</Section>
+
+<Section title="Three options, scored" lead="Each option scored 0 to 5 against the four limits, weighted equally.">
+
+<Matrix
+  label="Three options scored 0 to 5 against four constraints"
+  cols={[
+    { name: 'Option A', sub: 'Classical only' },
+    { name: 'Option B', sub: 'Post-quantum hybrid', badge: 'pick' },
+    { name: 'Option C', sub: 'Quantum key distribution' },
+  ]}
+  rows={[
+    { label: 'Cost', cells: [
+      { score: '5', tone: 'hi', text: 'Commodity hardware only' },
+      { score: '4', tone: 'hi', text: '£165k upfront, inside the budget' },
+      { score: '1', tone: 'lo', text: 'Near or over the £2M limit' },
+    ] },
+    { label: 'Security', cells: [
+      { score: '0', tone: 'lo', text: 'Broken by Shor’s algorithm' },
+      { score: '5', tone: 'hi', text: 'Safe if either half holds; NCSC-endorsed' },
+      { score: '3', tone: 'mid', text: 'Relay nodes break the end-to-end chain' },
+    ] },
+    { label: 'Scale', cells: [
+      { score: '1', tone: 'lo', text: 'No way to upgrade the algorithm' },
+      { score: '5', tone: 'hi', text: 'New algorithms arrive as firmware' },
+      { score: '2', tone: 'mid', text: '100 dB of signal lost over 500 km' },
+    ] },
+    { label: 'People', cells: [
+      { score: '4', tone: 'hi', text: 'Junior engineers can run it' },
+      { score: '4', tone: 'hi', text: 'Junior engineers run it day to day' },
+      { score: '0', tone: 'lo', text: 'Needs quantum optics specialists' },
+    ] },
+  ]}
+  total={{ label: 'Total', cells: [
+    { value: '2.50', text: 'Ranked 2nd' },
+    { value: '4.50', text: 'Ranked 1st, recommended' },
+    { value: '1.50', text: 'Ranked 3rd' },
+  ] }}
+  legend={[
+    { tone: 'hi', label: '4 to 5, strong fit' },
+    { tone: 'mid', label: '2 to 3, some risk' },
+    { tone: 'lo', label: '0 to 1, fails the limit' },
+  ]}
+/>
+
+</Section>
+
+<Section title="What the simulation showed" lead="I wrote a Python simulation that ran 100 handshakes for each of three classical key exchanges over a model of the agency’s link.">
+
+<Cards cols="two">
+
+<Card variant="roomy" kicker="FINDING 01" title="The network sets the pace, not the maths">
+
+<Bars rows={[
+  { label: 'DH-2048', aria: 'DH-2048: 1.77 ms crypto, 18.38 ms network', segs: [{ w: 8.05, k: 'crypto' }, { w: 83.55, k: 'network' }], value: '20.15 ms average · 91% network' },
+  { label: 'ECDH P-256', aria: 'ECDH P-256: 0.26 ms crypto, 15.9 ms network', segs: [{ w: 1.18, k: 'crypto' }, { w: 72.27, k: 'network' }], value: '16.16 ms average · 98% network' },
+  { label: 'X25519', aria: 'X25519: 0.18 ms crypto, 16.95 ms network', segs: [{ w: 0.82, k: 'crypto' }, { w: 77.05, k: 'network' }], value: '17.13 ms average · 99% network' },
+]} />
+
+<Legend items={[{ tone: 'crypto', label: 'Crypto work' }, { tone: 'network', label: 'Network, with resends' }]} />
+
+</Card>
+
+<Card variant="roomy" kicker="FINDING 02" title="DH-2048 sends 14× the data of X25519">
+
+<Bars rows={[
+  { label: 'DH-2048', aria: 'DH-2048: 2385 bytes', segs: [{ w: 99.38, k: 'total' }], value: '2,385 bytes per handshake' },
+  { label: 'ECDH P-256', aria: 'ECDH P-256: 290 bytes', segs: [{ w: 12.08, k: 'total' }], value: '290 bytes per handshake' },
+  { label: 'X25519', aria: 'X25519: 170 bytes', segs: [{ w: 7.08, k: 'total' }], value: '170 bytes per handshake' },
+]} />
+
+Bigger messages cost more each time a lost packet is resent.
+
+</Card>
+
+</Cards>
+
+<Callout label="SO WHAT">
+The extra 1,184 bytes a post-quantum key adds gets absorbed by the link’s own delay.
+</Callout>
+
+</Section>
+
+<Section title="The design I proposed">
+
+{/* TODO(owner): replace the architecture diagram (two data centres, HSMs, key management servers, dedicated fibre VLAN). The size is a guess; set width/height to the real pixels. */}
+<Split ratio="wide">
+
+<Figure variant="plain" src="placeholders/figure.svg" width={1600} height={1000} alt="Architecture: two data centres, each with a primary and backup Thales Luna A790 HSM, a key management server and the X25519MLKEM768 key exchange, joined by a dedicated fibre VLAN over the 500 km link" />
+
+<Card variant="roomy">
+
+<Checklist>
+
+- Keys travel on a dedicated fibre line, away from the lossy microwave link.
+- A backup HSM at each site takes over on its own, so a small team isn’t on call for failover.
+- New algorithms arrive as firmware, not new hardware.
+
+</Checklist>
+
+<Costs items={[
+  { value: '£165,000', label: 'Upfront, for 4 HSMs, servers, fibre and setup' },
+  { value: '£96,160', label: 'Each year, for support, staff time and audit' },
+  { value: '£645,800', label: 'Total over five years' },
+]} />
+
+</Card>
+
+</Split>
+
+</Section>
