@@ -24,6 +24,9 @@ const en = {
   'lang.switch.short': 'عربي',
   'lang.switch.label': 'التبديل إلى العربية',
   'home.heading': 'Abdullah Alhazmi',
+  'project.back': 'All work',
+  'project.tags.label': 'Tags',
+  'project.links.label': 'Project links',
   'footer.copyright': '© 2026 Abdullah Alhazmi',
   'footer.available': 'Available for new projects',
 } as const;
@@ -42,6 +45,9 @@ const ar: Record<UIKey, string> = {
   'lang.switch.short': 'EN',
   'lang.switch.label': 'Switch to English',
   'home.heading': 'عبدالله الحازمي',
+  'project.back': 'كل الأعمال',
+  'project.tags.label': 'الوسوم',
+  'project.links.label': 'روابط المشروع',
   'footer.copyright': '© ٢٠٢٦ عبدالله الحازمي',
   'footer.available': 'متاح لمشاريع جديدة',
 };

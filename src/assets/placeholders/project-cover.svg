@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img">
+  <!-- TODO(owner): replace with a real project image (see each project's frontmatter `cover`).
+       SVG used as an <img> cannot read CSS tokens, so these values mirror the palette in tokens.css
+       (paper, sand, tobacco). -->
+  <rect width="1600" height="1000" fill="#f6f0e6"/>
+  <rect x="40" y="40" width="1520" height="920" rx="26" fill="none" stroke="#d4be9d" stroke-width="2"/>
+  <g fill="none" stroke="#9a704f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="680" y="400" width="240" height="180" rx="16"/>
+    <circle cx="740" cy="460" r="18"/>
+    <path d="M690 570l60-60 40 40 40-50 80 70"/>
+  </g>
+</svg>
