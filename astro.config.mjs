@@ -23,6 +23,13 @@ export default defineConfig({
       // The thank-you pages are noindex and must not be listed
       filter: (page) => !new URL(page).pathname.endsWith('/thanks/'),
       i18n: { defaultLocale: 'ar', locales: { ar: 'ar', en: 'en' } },
+      // The i18n option emits ar and en alternates but no x-default. Add one to
+      // every entry, pointing at the Arabic (default-language) version.
+      serialize: (item) => {
+        const arabic = item.links?.find((link) => link.lang === 'ar');
+        if (!arabic) return item;
+        return { ...item, links: [...item.links, { url: arabic.url, lang: 'x-default' }] };
+      },
     }),
   ],
 });
