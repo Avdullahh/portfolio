@@ -1,0 +1,41 @@
+---
+import { useTranslations, type Locale } from '../i18n/ui';
+import { localeUrl, otherLocale } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+  /** Locale-neutral path of the current page, e.g. "/" or "/projects/amwaj/" */
+  path: string;
+}
+const { locale, path } = Astro.props;
+const target = otherLocale(locale);
+// Labels are written in the language being switched TO.
+const t = useTranslations(locale);
+---
+<a
+  class="lang-toggle"
+  href={localeUrl(target, path)}
+  lang={target}
+  hreflang={target}
+  aria-label={t('lang.switch.label')}
+  data-lang-toggle={target}
+>{t('lang.switch.short')}</a>
+
+<style>
+  .lang-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 54px;
+    min-height: 44px;
+    padding-inline: var(--space-3);
+    border-radius: var(--radius-pill);
+    background: var(--color-walnut);
+    color: var(--on-dark);
+    font-size: calc(var(--fs-sm) * var(--script-scale));
+    font-weight: 600;
+    text-decoration: none;
+    transition: background var(--dur-fast);
+  }
+  .lang-toggle:hover { background: var(--accent); color: var(--on-dark); }
+</style>

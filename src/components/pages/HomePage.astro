@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import LangToggle from '../LangToggle.astro';
+import { useTranslations, type Locale } from '../../i18n/ui';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+<Base locale={locale} path="/" title={t('meta.home.title')} description={t('meta.home.description')}>
+  <header class="container bar">
+    <LangToggle locale={locale} path="/" />
+  </header>
+  <main id="main" class="container">
+    <h1>{t('home.heading')}</h1>
+  </main>
+  <footer class="container foot">
+    <span>{t('footer.copyright')}</span>
+    <span>{t('footer.available')}</span>
+  </footer>
+</Base>
+
+<style>
+  .bar { display: flex; justify-content: flex-end; padding-block: var(--space-4); }
+  .foot { display: flex; justify-content: space-between; gap: var(--space-3); padding-block: var(--space-5); border-block-start: 1px solid var(--rule); color: var(--text-muted); font-size: calc(var(--fs-sm) * var(--script-scale)); }
+  main { padding-block: var(--space-8); }
+</style>
