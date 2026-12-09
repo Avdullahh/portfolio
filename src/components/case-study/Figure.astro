@@ -37,6 +37,10 @@ interface Props {
 }
 const { src, alt, width, height, variant = 'plain', url, caption, redactTop, redactHeight, altLang, backdrop } = Astro.props;
 const image = resolveAsset(src);
+// Responsive sizes for real raster files (webp, from Astro's defaults): a phone is sent a small copy.
+// The content column is at most 1040px wide (--container), so nothing needs more than ~976px at 1x.
+const widths = [480, 800, 1200, 1600];
+const sizes = '(max-width: 1040px) 94vw, 976px';
 ---
 <figure class={`cs-frame ${variant}`} data-backdrop={backdrop}>
   <div class="cs-shot shot" style={variant === 'browser' ? undefined : `aspect-ratio:${width}/${height}`}>
@@ -46,7 +50,7 @@ const image = resolveAsset(src);
         {url && <span class="url" dir="ltr">{url}</span>}
       </div>
     )}
-    <Image src={image} alt={alt} lang={altLang} width={width} height={height} class="pic" />
+    <Image src={image} alt={alt} lang={altLang} width={width} height={height} widths={widths} sizes={sizes} class="pic" />
     {redactTop !== undefined && redactHeight !== undefined && (
       <span class="redact" aria-hidden="true" style={`top:${redactTop}%;height:${redactHeight}%`}></span>
     )}

@@ -37,7 +37,7 @@ const thumbHeight = Math.round((thumbWidth * height) / width);
     <div class="slide" data-slide hidden={i > 0}>
       <figure class="cs-frame stage">
         <div class="cs-shot shot">
-          <Image src={resolveAsset(s.src)} alt={s.alt} width={width} height={height} class="pic" />
+          <Image src={resolveAsset(s.src)} alt={s.alt} width={width} height={height} widths={[480, 800, 1200, 1600]} sizes="(max-width: 1040px) 94vw, 976px" class="pic" />
         </div>
       </figure>
       <div class="cap halo">
