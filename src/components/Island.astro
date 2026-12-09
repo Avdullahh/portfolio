@@ -4,7 +4,7 @@
  *
  * Without JS it is a plain row of anchors plus the language link. With JS:
  *  - the active item follows the scroll position (aria-current), and
- *  - hovering or focusing a project row (`[data-project-row]`) morphs the pill
+ *  - hovering or keyboard-focusing a project row (`[data-project-row]`) morphs the pill
  *    into that project's preview (name, kicker, tags, open button).
  * Preview text is read from data-* attributes the Work section puts on its rows.
  *
@@ -291,7 +291,8 @@ const items = [
     });
     document.addEventListener('focusin', (e) => {
       const row = rowOf(e.target);
-      if (row) {
+      // Keyboard focus only: Android Chrome also focuses a link on tap, which flashed the preview
+      if (row?.matches(':focus-visible')) {
         cancelLeave();
         openPreview(row);
       }
