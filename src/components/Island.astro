@@ -69,7 +69,8 @@ const items = [
     color: var(--on-dark);
     border-radius: var(--radius-pill);
     width: 440px;
-    height: 50px;
+    /* 44px items inside 5px padding: the nav links and language pill meet the 44px target size */
+    height: 54px;
     padding: 5px;
     overflow: hidden;
     max-width: calc(100vw - 32px);
@@ -151,7 +152,7 @@ const items = [
     align-items: center;
     gap: 6px;
     flex: none;
-    min-height: 38px;
+    min-height: 44px;
     padding-inline: 16px;
     border-radius: var(--radius-pill);
     background: var(--surface);
@@ -217,9 +218,12 @@ const items = [
     window.addEventListener('resize', queue);
 
     // A click picks the item straight away; ignore scroll updates while the smooth scroll runs
+    // (reduced motion jumps at once, so there is nothing to wait for; the media query is read at click time)
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     links.forEach((a, i) => {
       a.addEventListener('click', () => {
         setActive(i);
+        if (reduced.matches) return;
         lockUntil = performance.now() + 1200;
         window.setTimeout(queue, 1250);
       });
