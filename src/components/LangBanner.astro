@@ -14,7 +14,7 @@
  * It is fixed to the bottom and compact so it never shifts the layout (no CLS)
  * and stays clear of the island nav at the top.
  */
-import { localeMeta, useTranslations, type Locale } from '../i18n/ui';
+import { localeMeta, useTranslations, type Locale, type UIKey } from '../i18n/ui';
 import { localeUrl, otherLocale } from '../i18n/utils';
 
 interface Props {
@@ -25,14 +25,31 @@ interface Props {
 const { locale, path } = Astro.props;
 const target = otherLocale(locale);
 const t = useTranslations(locale);
-// English page -> Arabic banner (suggestAr); Arabic page -> English banner (suggestEn)
-const p = target === 'ar' ? 'banner.suggestAr' : 'banner.suggestEn';
+// English page -> Arabic banner; Arabic page -> English banner. Each banner language has
+// its own typed set of keys, so a typo in any of them is a compile error (no casts).
+const bannerKeys = {
+  en: {
+    label: 'banner.suggestEn.label',
+    message: 'banner.suggestEn.message',
+    go: 'banner.suggestEn.go',
+    stay: 'banner.suggestEn.stay',
+    dismiss: 'banner.suggestEn.dismiss',
+  },
+  ar: {
+    label: 'banner.suggestAr.label',
+    message: 'banner.suggestAr.message',
+    go: 'banner.suggestAr.go',
+    stay: 'banner.suggestAr.stay',
+    dismiss: 'banner.suggestAr.dismiss',
+  },
+} as const satisfies Record<Locale, Record<string, UIKey>>;
+const k = bannerKeys[target];
 const { dir, htmlLang } = localeMeta[target];
 ---
 <div
   class="lang-banner"
   role="region"
-  aria-label={t(`${p}.label` as 'banner.suggestEn.label')}
+  aria-label={t(k.label)}
   lang={htmlLang}
   dir={dir}
   hidden
@@ -40,12 +57,12 @@ const { dir, htmlLang } = localeMeta[target];
   data-page-locale={locale}
   data-target-locale={target}
 >
-  <p class="lb-msg">{t(`${p}.message` as 'banner.suggestEn.message')}</p>
+  <p class="lb-msg">{t(k.message)}</p>
   <div class="lb-actions">
-    <a class="lb-btn lb-go" href={localeUrl(target, path)} hreflang={htmlLang} data-lang-banner-go>{t(`${p}.go` as 'banner.suggestEn.go')}</a>
-    <button class="lb-btn lb-stay" type="button" data-lang-banner-stay>{t(`${p}.stay` as 'banner.suggestEn.stay')}</button>
+    <a class="lb-btn lb-go" href={localeUrl(target, path)} hreflang={htmlLang} data-lang-banner-go>{t(k.go)}</a>
+    <button class="lb-btn lb-stay" type="button" data-lang-banner-stay>{t(k.stay)}</button>
   </div>
-  <button class="lb-close" type="button" aria-label={t(`${p}.dismiss` as 'banner.suggestEn.dismiss')} data-lang-banner-dismiss>
+  <button class="lb-close" type="button" aria-label={t(k.dismiss)} data-lang-banner-dismiss>
     <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" /></svg>
   </button>
 </div>
@@ -76,6 +93,10 @@ const { dir, htmlLang } = localeMeta[target];
     animation: lb-in var(--dur-med) var(--ease-out) both;
   }
   .lang-banner[hidden] { display: none; }
+  /* The scale follows the banner's own language, not the page's: an English banner on an
+     Arabic page would otherwise inherit 1.08 from <html>. (The Arabic banner on an English
+     page gets 1.08 from :lang(ar) matching the banner's own lang attribute.) */
+  .lang-banner[data-target-locale='en'] { --script-scale: 1; }
   .lang-banner .lb-msg { grid-column: 1; margin: 0; padding-inline-start: var(--space-1); }
   .lang-banner .lb-actions {
     grid-column: 1 / -1;
@@ -119,6 +140,18 @@ const { dir, htmlLang } = localeMeta[target];
   }
   .lb-close:hover { background: var(--rule); }
 
+  /* Room for everything on one row: message, buttons, close. */
+  @media (min-width: 48rem) {
+    .lang-banner {
+      max-width: 52rem;
+      grid-template-columns: 1fr auto auto;
+      padding-block: var(--space-2);
+    }
+    .lang-banner .lb-actions { grid-column: 2; grid-row: 1; flex-wrap: nowrap; }
+    .lang-banner .lb-btn { white-space: nowrap; }
+    .lang-banner .lb-close { grid-column: 3; }
+  }
+
   /* Room at the end of the page while the banner is up, so it never covers the last content.
      Nothing visible moves (it only extends the scrollable area), so it adds no layout shift. */
   html.has-lang-banner body { padding-block-end: var(--lang-banner-h, 0px); }
@@ -139,16 +172,35 @@ const { dir, htmlLang } = localeMeta[target];
     const storage = () => window.localStorage;
     const root = document.documentElement;
 
+    // Keeps the end-of-page padding equal to the banner's height: the banner can change
+    // height while it is up (rotation, 375 -> 320px, text zoom).
+    const syncHeight = () => {
+      root.style.setProperty('--lang-banner-h', `${banner.offsetHeight + 16}px`);
+    };
+    let observer: ResizeObserver | null = null;
+    const stopWatching = () => {
+      observer?.disconnect();
+      observer = null;
+      window.removeEventListener('resize', syncHeight);
+    };
+
     const close = (choice: Lang | null) => {
       if (choice) writeChoice(storage, choice);
+      stopWatching();
       banner.hidden = true;
       root.classList.remove('has-lang-banner');
       root.style.removeProperty('--lang-banner-h');
     };
     const show = () => {
       banner.hidden = false;
-      root.style.setProperty('--lang-banner-h', `${banner.offsetHeight + 16}px`);
+      syncHeight();
       root.classList.add('has-lang-banner');
+      if (typeof ResizeObserver === 'function') {
+        observer = new ResizeObserver(syncHeight);
+        observer.observe(banner);
+      } else {
+        window.addEventListener('resize', syncHeight);
+      }
     };
 
     if (shouldShowBanner(page, navigator, storage)) {

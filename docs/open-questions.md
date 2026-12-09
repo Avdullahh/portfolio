@@ -13,6 +13,7 @@ Decisions Claude could not settle without you. Each is marked `TODO(owner)` in t
 ## Carried to later steps
 
 - Step 9: add Open Graph/Twitter/og:image meta to Base.astro (not yet present)
+- Step 9: sitemap needs x-default alternates (@astrojs/sitemap i18n does not emit them; use serialize to add an x-default link to the Arabic URL)
 
 ## Step 5: home page (hero, work, about, footer, nav, star chart)
 
@@ -97,5 +98,5 @@ Decisions Claude could not settle without you. Each is marked `TODO(owner)` in t
 - **"Arabic" means the `ar` primary subtag.** `ar`, `ar-SA`, `ar-EG` count; tags that merely start with the letters (for example `arn`) do not. Behaviour is documented in `docs/language-banner.md`.
 - **Storage key and value.** `aoalhazmi.lang-choice` holds `ar` or `en`; any valid value stops the banner. With storage blocked the choice cannot persist, so the banner can reappear on the next page.
 - **Banner copy.** The English text ("This site is also available in English.", "View this site in English", "Stay in Arabic", "Dismiss", "Language suggestion") is mine; the Arabic is listed in `docs/arabic-review.md`.
-- **Position.** Bottom-centre, 34rem wide at most. On narrow phones the two buttons can wrap to two rows (about 170px tall at 320px and 360px, 120px at 375px).
+- **Position.** Bottom-centre, 34rem wide at most. From 768px up the message, both buttons and the close sit on one row (52rem at most); on narrow phones the buttons stack on a second row.
 - **Existing layout shift (not caused by the banner).** The English home page at 375px records a layout shift of about 0.023 at first paint (font swap in the hero and showcase header), the same with and without the banner. Left alone as it belongs to an earlier step and is under the 0.1 threshold.
