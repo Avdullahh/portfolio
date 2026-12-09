@@ -52,3 +52,15 @@ const t = useTranslations(locale);
   }
   .lang-toggle.is-island:hover { background: var(--accent); }
 </style>
+
+<script>
+  // Using the toggle is a choice: remember it so the suggestion banner stays away.
+  // The toggle itself stays a plain link; this only records, then the browser navigates.
+  import { writeChoice, type Lang } from '../scripts/lang-choice';
+
+  document.addEventListener('click', (e) => {
+    const link = e.target instanceof Element ? e.target.closest<HTMLElement>('[data-lang-toggle]') : null;
+    const lang = link?.dataset.langToggle;
+    if (lang === 'ar' || lang === 'en') writeChoice(() => window.localStorage, lang as Lang);
+  });
+</script>
