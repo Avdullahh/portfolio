@@ -1,0 +1,90 @@
+---
+/** About: heading, short bio and the experience list. Copy lives in src/i18n/home.ts. */
+import { useTranslations, type Locale } from '../../i18n/ui';
+import { home } from '../../i18n/home';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const { about } = home[locale];
+---
+<section id="about" class="about container">
+  <span class="eyebrow">{t('about.eyebrow')}</span>
+  <h2 class="section-title halo">{about.heading.a} <span>{about.heading.b}</span></h2>
+  <div class="body rise halo">
+    <p class="intro">{about.intro}</p>
+    <ol class="jobs">
+      {about.jobs.map((job) => (
+        <li class="job">
+          <span class="when">{job.when}</span>
+          <div>
+            <strong>{job.title}</strong>
+            <span class="org">{job.org}</span>
+            <p>{job.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <div class="shelf" aria-hidden="true"></div>
+</section>
+
+<style>
+  .about { position: relative; min-height: 359px; padding-block-start: 140px; }
+  .eyebrow { display: block; margin-block-end: 16px; }
+  .section-title { margin-block-end: 28px; }
+  .body { display: flex; flex-direction: column; gap: 32px; max-width: 820px; }
+  .intro {
+    color: var(--text-muted);
+    line-height: 1.7;
+    font-size: calc(var(--fs-md) * var(--script-scale));
+  }
+  .jobs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .job {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 6px 24px;
+    padding-block: 20px;
+    border-block-start: 1px solid var(--rule);
+  }
+  .job:last-child { border-block-end: 1px solid var(--rule); }
+  .when {
+    padding-block-start: 4px;
+    font-family: var(--font-mono);
+    font-size: calc(var(--fs-13) * var(--script-scale));
+    color: var(--text-muted);
+  }
+  strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: calc(var(--fs-lg) * var(--script-scale-display));
+    font-weight: 500;
+    line-height: var(--lh-display);
+  }
+  .org {
+    display: block;
+    margin-block-start: 2px;
+    font-size: calc(var(--fs-15) * var(--script-scale));
+    color: var(--color-tobacco);
+  }
+  .job p {
+    margin-block-start: 8px;
+    color: var(--text-muted);
+    font-size: calc(var(--fs-base) * var(--script-scale));
+    line-height: 1.55;
+  }
+  /* The decorative shelf line at the top of the section */
+  .shelf {
+    position: absolute;
+    inset-inline: var(--gutter);
+    inset-block-start: 70px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--color-tobacco);
+    opacity: 0.75;
+    box-shadow: 0 2px 8px var(--shade-3);
+  }
+  @media (max-width: 640px) {
+    .job { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

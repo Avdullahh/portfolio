@@ -1,0 +1,29 @@
+---
+/**
+ * Contact section: PLACEHOLDER (step 6 fills it).
+ * Keep `id="contact"`: the nav and the hero CTA link to it. The intro line, the
+ * Netlify form and the thank-you flow go inside this section.
+ */
+import { useTranslations, type Locale } from '../../i18n/ui';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+<section id="contact" class="contact container">
+  <div class="inner rise halo">
+    <h2>{t('contact.title.a')}<br /><em>{t('contact.title.b')}</em></h2>
+    {/* TODO(step 6): intro line, contact form */}
+  </div>
+</section>
+
+<style>
+  .contact { padding-block: 150px 110px; text-align: center; }
+  .inner { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+  h2 {
+    font-weight: 400;
+    font-size: calc(var(--fs-cta) * var(--script-scale-display));
+    line-height: var(--lh-display);
+  }
+  :global(:lang(ar)) h2 em { color: var(--text-muted); }
+</style>

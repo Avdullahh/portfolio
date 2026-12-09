@@ -2,7 +2,11 @@
 import Base from '../../layouts/Base.astro';
 import Island from '../Island.astro';
 import StarChart from '../StarChart.astro';
+import SiteFooter from '../SiteFooter.astro';
 import Work from '../home/Work.astro';
+import Services from '../home/Services.astro';
+import About from '../home/About.astro';
+import Contact from '../home/Contact.astro';
 import { useTranslations, type Locale } from '../../i18n/ui';
 
 interface Props { locale: Locale }
@@ -10,20 +14,20 @@ const { locale } = Astro.props;
 const t = useTranslations(locale);
 ---
 <Base locale={locale} path="/" title={t('meta.home.title')} description={t('meta.home.description')}>
+  <!-- .page is the stacking context the star chart (z-bg) and the halos sit in -->
   <div class="page">
     <StarChart />
     <Island locale={locale} />
     <main id="main">
       <Work locale={locale} />
+      <Services locale={locale} />
+      <About locale={locale} />
+      <Contact locale={locale} />
     </main>
-    <footer class="container foot">
-      <span>{t('footer.copyright')}</span>
-      <span>{t('availability.label')}</span>
-    </footer>
+    <SiteFooter locale={locale} />
   </div>
 </Base>
 
 <style>
   .page { position: relative; z-index: 0; width: 100%; padding-block-end: var(--space-5); overflow-x: clip; }
-  .foot { display: flex; justify-content: space-between; gap: var(--space-3); padding-block: var(--space-5); border-block-start: 1px solid var(--rule); color: var(--text-muted); font-size: calc(var(--fs-sm) * var(--script-scale)); }
 </style>

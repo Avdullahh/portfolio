@@ -1,0 +1,24 @@
+---
+/**
+ * Services section: PLACEHOLDER (step 6 fills it).
+ * Keep `id="services"`: the nav links to it. The packages, the "not sure which
+ * fits" nudge, the three steps and the CTA from the design go inside this section.
+ */
+import { useTranslations, type Locale } from '../../i18n/ui';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+<section id="services" class="services container">
+  <div class="head rise halo">
+    <span class="eyebrow">{t('nav.services')}</span>
+    <h2 class="section-title">{t('services.title.a')} <span>{t('services.title.b')}</span></h2>
+  </div>
+  {/* TODO(step 6): packages, nudge, steps and CTA */}
+</section>
+
+<style>
+  .services { padding-block-start: 50px; }
+  .head { display: flex; flex-direction: column; gap: 16px; max-width: 780px; }
+</style>

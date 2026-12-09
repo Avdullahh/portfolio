@@ -54,6 +54,7 @@
   --fs-h2: clamp(2.375rem, 4.4vw, 3.3125rem);
   --fs-lead: clamp(1.25rem, 2.2vw, 1.5rem);
   --fs-row: clamp(1.5625rem, 3vw, 2.125rem);
+  --fs-cta: clamp(2.5rem, 5.5vw, 4rem);
   --fs-2xl: clamp(2.125rem, 4.4vw, 3.25rem);
   --lh-tight: 1.1;
   --lh-snug: 1.3;
