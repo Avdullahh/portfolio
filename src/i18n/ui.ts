@@ -15,6 +15,7 @@ export const localeMeta: Record<Locale, { dir: 'rtl' | 'ltr'; htmlLang: string; 
 const en = {
   'meta.home.title': 'Abdullah Alhazmi | Freelance websites, apps and strategy',
   'meta.home.description': 'Freelance websites, online stores, apps and strategy work for businesses in Saudi Arabia.',
+  'meta.og.imageAlt': 'Abdullah Alhazmi, websites, apps and strategy, beside a four-point star',
   'a11y.skip': 'Skip to content',
   'nav.label': 'Main',
   'nav.work': 'Work',
@@ -111,6 +112,7 @@ export type UIKey = keyof typeof en;
 const ar: Record<UIKey, string> = {
   'meta.home.title': 'عبدالله الحازمي | مواقع وتطبيقات واستراتيجية للأعمال',
   'meta.home.description': 'أبني مواقع ومتاجر إلكترونية وتطبيقات للأعمال في السعودية، وأقدّم عملاً استراتيجياً مستقلاً.',
+  'meta.og.imageAlt': 'عبدالله الحازمي، مواقع وتطبيقات واستراتيجية، بجانب نجمة رباعية',
   'a11y.skip': 'تخطَّ إلى المحتوى',
   'nav.label': 'القائمة الرئيسية',
   'nav.work': 'أعمالي',

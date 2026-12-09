@@ -7,13 +7,25 @@ import Work from '../home/Work.astro';
 import Services from '../home/Services.astro';
 import About from '../home/About.astro';
 import Contact from '../home/Contact.astro';
+import { site } from '../../config/site';
 import { useTranslations, type Locale } from '../../i18n/ui';
+import { localeUrl, otherLocale } from '../../i18n/utils';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = useTranslations(locale);
+// Structured data about the owner, built only from src/config/site.ts (name in both languages, url, socials)
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name[locale],
+  alternateName: site.name[otherLocale(locale)],
+  url: new URL(localeUrl(locale, '/'), site.url).href,
+  sameAs: site.socials.map((s) => s.href),
+};
 ---
 <Base locale={locale} path="/" title={t('meta.home.title')} description={t('meta.home.description')}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(person)} />
   <!-- .page is the stacking context the star chart (z-bg) and the halos sit in -->
   <div class="page">
     <StarChart />

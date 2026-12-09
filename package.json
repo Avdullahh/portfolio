@@ -13,6 +13,7 @@
     "check": "astro check",
     "test": "node --test \"tests/*.test.mjs\"",
     "verify:forms": "node scripts/verify-forms.mjs",
+    "verify:seo": "node scripts/verify-seo.mjs",
     "astro": "astro"
   },
   "dependencies": {
@@ -28,6 +29,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "opentype.js": "^2.0.0",
     "typescript": "^6.0.3"
   }
 }

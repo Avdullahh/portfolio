@@ -1,7 +1,8 @@
 ---
 import '../styles/global.css';
 import { localeMeta, type Locale } from '../i18n/ui';
-import { alternateUrls, localeUrl } from '../i18n/utils';
+import { alternateUrls, localeUrl, otherLocale } from '../i18n/utils';
+import { site as siteConfig } from '../config/site';
 import { useTranslations } from '../i18n/ui';
 import LangBanner from '../components/LangBanner.astro';
 
@@ -18,13 +19,34 @@ interface Props {
   description: string;
   /** Keep the page out of search results (e.g. the thank-you pages) */
   noindex?: boolean;
+  /** Open Graph type: "website" for most pages, "article" for case studies */
+  ogType?: 'website' | 'article';
+  /** Absolute URL, or a path on this site, of the sharing image. Defaults to the replaceable public/og-default.png */
+  image?: string;
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
 }
-const { locale, path, title, description, noindex = false } = Astro.props;
+const DEFAULT_IMAGE = { src: '/og-default.png', width: 1200, height: 630 };
+const {
+  locale,
+  path,
+  title,
+  description,
+  noindex = false,
+  ogType = 'website',
+  image,
+  imageAlt,
+  imageWidth = image ? undefined : DEFAULT_IMAGE.width,
+  imageHeight = image ? undefined : DEFAULT_IMAGE.height,
+} = Astro.props;
 const { dir, htmlLang } = localeMeta[locale];
 const t = useTranslations(locale);
 const site = Astro.site!;
 const canonical = new URL(localeUrl(locale, path), site).href;
 const alt = alternateUrls(site, path);
+const ogImage = new URL(image ?? DEFAULT_IMAGE.src, site).href;
+const ogImageAlt = imageAlt ?? t('meta.og.imageAlt');
 // Preload only the faces the first paint needs for this language
 const preload = locale === 'ar' ? [plexArabic, markaziArabic] : [plexSansLatin, newsreaderLatin];
 ---
@@ -41,6 +63,22 @@ const preload = locale === 'ar' ? [plexArabic, markaziArabic] : [plexSansLatin, 
     <link rel="alternate" hreflang="ar" href={alt.byLocale.ar} />
     <link rel="alternate" hreflang="en" href={alt.byLocale.en} />
     <link rel="alternate" hreflang="x-default" href={alt.xDefault} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={siteConfig.name[locale]} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={localeMeta[locale].ogLocale} />
+    <meta property="og:locale:alternate" content={localeMeta[otherLocale(locale)].ogLocale} />
+    <meta property="og:image" content={ogImage} />
+    {imageWidth && <meta property="og:image:width" content={String(imageWidth)} />}
+    {imageHeight && <meta property="og:image:height" content={String(imageHeight)} />}
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     {preload.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
     <slot name="head" />
   </head>

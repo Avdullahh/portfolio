@@ -12,8 +12,7 @@ Decisions Claude could not settle without you. Each is marked `TODO(owner)` in t
 
 ## Carried to later steps
 
-- Step 9: add Open Graph/Twitter/og:image meta to Base.astro (not yet present)
-- Step 9: sitemap needs x-default alternates (@astrojs/sitemap i18n does not emit them; use serialize to add an x-default link to the Arabic URL)
+- Step 9: Open Graph/Twitter/og:image meta and the sitemap x-default alternates are done (see "Step 9" below).
 
 ## Step 5: home page (hero, work, about, footer, nav, star chart)
 
@@ -100,3 +99,15 @@ Decisions Claude could not settle without you. Each is marked `TODO(owner)` in t
 - **Banner copy.** The English text ("This site is also available in English.", "View this site in English", "Stay in Arabic", "Dismiss", "Language suggestion") is mine; the Arabic is listed in `docs/arabic-review.md`.
 - **Position.** Bottom-centre, 34rem wide at most. From 768px up the message, both buttons and the close sit on one row (52rem at most); on narrow phones the buttons stack on a second row.
 - **Existing layout shift (not caused by the banner).** The English home page at 375px records a layout shift of about 0.023 at first paint (font swap in the hero and showcase header), the same with and without the banner. Left alone as it belongs to an earlier step and is under the 0.1 threshold.
+
+## Step 9: SEO and sharing
+
+- **TODO(owner): replace the default sharing image.** `public/og-default.png` (1200 x 630 px, PNG, under about 300 KB is ideal) is a generated placeholder: parchment background, the four-point star, "Abdullah Alhazmi", "Websites, apps and strategy" and "aoalhazmi.com", Latin text only. Overwrite the file with your own artwork at the same size (keep the name, or change `DEFAULT_IMAGE` in `src/layouts/Base.astro`). `npm run verify:seo` checks that the file's real pixel size matches the declared width and height, so keep both at 1200 x 630 or change them together. The image's alt text lives in `meta.og.imageAlt` in `src/i18n/ui.ts` (Arabic is listed in `docs/arabic-review.md`); update it if the artwork changes. The generator is `scripts/make-og-default.mjs` (`node scripts/make-og-default.mjs`, uses the `opentype.js` dev dependency); you do not need it once you have your own image.
+- **Per-project sharing images.** Every project page uses the default image, because the cover is a placeholder. Base.astro already accepts `image`, `imageAlt`, `imageWidth` and `imageHeight` props; wiring an optional frontmatter field to them is a few lines once you have real images. Not done to avoid a schema change.
+- **Titles and descriptions.** Home keeps your own strings (`meta.home.*`). A project page's title is "{project title} | {site name}" and its description is the project's own `summary` (125 characters at most), both unchanged from step 4. The thank-you pages use "Message sent | name" and the page's own sentence. Nothing was rewritten; all titles are at or under 60 characters and descriptions under 160 (`verify:seo` warns if that changes).
+- **Open Graph type.** `website` everywhere except case studies, which are `article` (no article date or author tags are emitted, since the project dates are placeholders).
+- **No `twitter:site` / `twitter:creator`.** There is no Twitter/X handle in `site.ts`, and I did not invent one.
+- **JSON-LD.** A minimal schema.org `Person` is on both home pages: `name` (the page's language), `alternateName` (the other language), `url`, and `sameAs` from `site.socials`. All values come from `src/config/site.ts`. No job title, employer or description is included on purpose. If you add a social to `site.ts` it appears automatically.
+- **Sitemap.** `dist/sitemap-0.xml` lists the 12 indexable URLs (home and five projects, each in both languages) with ar, en and x-default alternates; the thank-you pages are excluded in the config and disallowed in `robots.txt`. Note that a Disallow in `robots.txt` stops crawlers reading the pages, while the `noindex` meta tag on them is what keeps them out of results; both are present.
+- **Checks.** `npm run build && npm run verify:seo` fails on a missing or duplicate title or description, an h1 count other than one, a missing canonical, hreflang or Open Graph/Twitter tag, a relative `og:image`, an `<img>` without `alt`, a noindex page in the sitemap, a sitemap URL with no built file, or a sitemap entry without x-default.
+
