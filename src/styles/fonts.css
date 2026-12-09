@@ -15,3 +15,137 @@
 @import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
 @import '@fontsource/ibm-plex-sans-arabic/arabic-500.css';
 @import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
+
+/* Size-adjusted fallbacks. While a web font is loading, the browser draws the text in a
+   system font; if that font is wider or taller the line breaks move when the real font
+   arrives (layout shift). Each face below is a local system font scaled to the web font's
+   average character width (size-adjust) and given its vertical metrics (ascent, descent,
+   line gap, each divided by size-adjust as the spec requires), so the swap does not reflow.
+   Values were measured in Chromium against the site's own copy and then tuned until the page
+   height and the position of every heading and section were the same with the web fonts
+   blocked and loaded (the Arabic faces need a larger size-adjust than a plain average-width
+   measure suggests, because Arial's Arabic is much narrower than Plex Sans Arabic's).
+   Each is limited to the script of the font it stands in for, so an Arabic letter is never
+   drawn from the Latin fallback (Arial and Times also contain Arabic glyphs). Where a system
+   font is missing (Android, Linux) the face is simply skipped and the stack falls through to
+   system-ui / serif, as before. */
+
+/* Newsreader (headings): Times New Roman, regular and italic */
+@font-face {
+  font-family: 'Newsreader Fallback';
+  font-style: normal;
+  font-weight: 200 800;
+  src: local('Times New Roman'), local('TimesNewRomanPSMT');
+  size-adjust: 105%;
+  ascent-override: 70%;
+  descent-override: 25.2%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Newsreader Fallback';
+  font-style: italic;
+  font-weight: 200 800;
+  src: local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT');
+  size-adjust: 93%;
+  ascent-override: 79%;
+  descent-override: 28.5%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* IBM Plex Sans (body): Arial for 400 and 500, Arial Bold for 600 */
+@font-face {
+  font-family: 'IBM Plex Sans Fallback';
+  font-style: normal;
+  font-weight: 400;
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 100.5%;
+  ascent-override: 102%;
+  descent-override: 27.4%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Fallback';
+  font-style: normal;
+  font-weight: 500;
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 102.7%;
+  ascent-override: 99.8%;
+  descent-override: 26.8%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Fallback';
+  font-style: normal;
+  font-weight: 600 700;
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  size-adjust: 96.6%;
+  ascent-override: 106.1%;
+  descent-override: 28.5%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* IBM Plex Mono (labels, code): Courier New (same 600/1000 advance, so no scaling) */
+@font-face {
+  font-family: 'IBM Plex Mono Fallback';
+  font-style: normal;
+  font-weight: 400 500;
+  src: local('Courier New'), local('CourierNewPSMT');
+  size-adjust: 100%;
+  ascent-override: 102.5%;
+  descent-override: 27.5%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* IBM Plex Sans Arabic (Arabic body): Arial for 400 and 500, Arial Bold for 600 */
+@font-face {
+  font-family: 'IBM Plex Sans Arabic Fallback';
+  font-style: normal;
+  font-weight: 400;
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 118%;
+  ascent-override: 92%;
+  descent-override: 35.2%;
+  line-gap-override: 0%;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic Fallback';
+  font-style: normal;
+  font-weight: 500;
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 121.5%;
+  ascent-override: 89.3%;
+  descent-override: 34.2%;
+  line-gap-override: 0%;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic Fallback';
+  font-style: normal;
+  font-weight: 600 700;
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  size-adjust: 121.3%;
+  ascent-override: 89.4%;
+  descent-override: 34.2%;
+  line-gap-override: 0%;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+/* Markazi Text (Arabic headings): Times New Roman */
+@font-face {
+  font-family: 'Markazi Text Fallback';
+  font-style: normal;
+  font-weight: 400 700;
+  src: local('Times New Roman'), local('TimesNewRomanPSMT');
+  size-adjust: 101%;
+  ascent-override: 83.1%;
+  descent-override: 35.7%;
+  line-gap-override: 0%;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}

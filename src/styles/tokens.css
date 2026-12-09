@@ -39,9 +39,10 @@
 
   /* Fonts. The Latin face comes first; the Arabic face supplies Arabic glyphs
      through unicode-range, so one stack works in both languages. */
-  --font-display: 'Newsreader Variable', 'Markazi Text Variable', Georgia, serif;
-  --font-body: 'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', 'IBM Plex Sans Arabic', ui-monospace, monospace;
+  --font-display: 'Newsreader Variable', 'Markazi Text Variable', 'Newsreader Fallback', 'Markazi Text Fallback', Georgia, serif;
+  --font-body: 'IBM Plex Sans', 'IBM Plex Sans Arabic', 'IBM Plex Sans Fallback', 'IBM Plex Sans Arabic Fallback', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'IBM Plex Sans Arabic', 'IBM Plex Mono Fallback', 'IBM Plex Sans Arabic Fallback', ui-monospace, monospace;
+  /* The *Fallback faces are size-adjusted system fonts (see fonts.css) that hold the layout steady while the web fonts load. */
 
   /* Type scale (px values from the design, in rem) */
   --fs-11: 0.6875rem;
