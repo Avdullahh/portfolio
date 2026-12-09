@@ -36,6 +36,8 @@ Node 24 (`.nvmrc`). Install with `npm ci`.
 - Scroll-driven animation must use `animation-*` longhands with `animation-timeline: view()`; the `animation:` shorthand containing `view()` is dropped by Chromium after build minification.
 - A noindex page needs three things together: `noindex` on `Base`, an exclusion in the sitemap `filter` in `astro.config.mjs`, and `Disallow` lines in `public/robots.txt` (`verify:seo` enforces it).
 - No Content-Security-Policy on purpose (inline scripts and styles); headers live in `netlify.toml`.
+- Wrap every `:hover` style in `@media (hover: hover)` (touch screens otherwise leave it stuck after a tap), keeping `:focus-visible` and state classes outside it.
+- Don't drive per-frame scroll effects through a custom property on a large subtree (it restyles every descendant); write to the one element that moves, as `StarChart.astro` does.
 - `.gitattributes` forces LF; keep new files LF.
 - Browser/Lighthouse audit tooling (Playwright, Lighthouse) is not a repo dependency; install it in a temp directory outside the repo.
 
