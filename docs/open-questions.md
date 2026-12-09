@@ -91,3 +91,11 @@ Decisions Claude could not settle without you. Each is marked `TODO(owner)` in t
   | UK flight punctuality | Dashboard 2 "When": monthly average delay by season | 1410 x 810 |
   | UK flight punctuality | Dashboard 3 "How reliable": delay vs volatility scatter | 1410 x 810 |
   | UK flight punctuality | Dashboard 4 "Who's improving": airline slope chart | 1410 x 810 |
+
+## Step 8: language suggestion banner
+
+- **"Arabic" means the `ar` primary subtag.** `ar`, `ar-SA`, `ar-EG` count; tags that merely start with the letters (for example `arn`) do not. Behaviour is documented in `docs/language-banner.md`.
+- **Storage key and value.** `aoalhazmi.lang-choice` holds `ar` or `en`; any valid value stops the banner. With storage blocked the choice cannot persist, so the banner can reappear on the next page.
+- **Banner copy.** The English text ("This site is also available in English.", "View this site in English", "Stay in Arabic", "Dismiss", "Language suggestion") is mine; the Arabic is listed in `docs/arabic-review.md`.
+- **Position.** Bottom-centre, 34rem wide at most. On narrow phones the two buttons can wrap to two rows (about 170px tall at 320px and 360px, 120px at 375px).
+- **Existing layout shift (not caused by the banner).** The English home page at 375px records a layout shift of about 0.023 at first paint (font swap in the hero and showcase header), the same with and without the banner. Left alone as it belongs to an earlier step and is under the 0.1 threshold.

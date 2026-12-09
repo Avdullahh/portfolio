@@ -30,3 +30,8 @@ written or adapted by Claude and need a native check.
 | `fixes.before` | قبل: | New: screen-reader-only word read before the struck-through chips of the cleaning table (the strike-through is only visual). |
 | `fixes.after` | بعد: | New: same, read before the cleaned value. |
 | `matrix.corner` | المعايير | New: screen-reader-only name of the empty top-left cell of the scored table (the column of row labels, "Criteria"). Chosen over "القيود" as the more common business word. |
+| `banner.suggestAr.label` | اقتراح اللغة | New: accessible name of the language banner shown on English pages. |
+| `banner.suggestAr.message` | الموقع متاح أيضًا باللغة العربية. | New: banner sentence ("This site is also available in Arabic"). |
+| `banner.suggestAr.go` | عرض الموقع بالعربية | New: button, "View this site in Arabic" (mirrors the English "View this site in English"). |
+| `banner.suggestAr.stay` | المتابعة بالإنجليزية | New: "Stay in English". Chose "المتابعة" (continue) over "البقاء" (stay) as the more natural button wording; check. |
+| `banner.suggestAr.dismiss` | إغلاق | New: accessible name of the banner's close (X) button. |
