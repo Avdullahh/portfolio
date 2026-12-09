@@ -26,9 +26,10 @@ export default defineConfig({
       // The i18n option emits ar and en alternates but no x-default. Add one to
       // every entry, pointing at the Arabic (default-language) version.
       serialize: (item) => {
-        const arabic = item.links?.find((link) => link.lang === 'ar');
+        const links = item.links ?? [];
+        const arabic = links.find((link) => link.lang === 'ar');
         if (!arabic) return item;
-        return { ...item, links: [...item.links, { url: arabic.url, lang: 'x-default' }] };
+        return { ...item, links: [...links, { url: arabic.url, lang: 'x-default' }] };
       },
     }),
   ],
