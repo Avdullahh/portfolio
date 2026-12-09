@@ -23,8 +23,10 @@ const { locale } = Astro.props;
 const t = useTranslations(locale);
 
 const nf = new Intl.NumberFormat(locale === 'ar' ? 'ar-u-nu-arab' : 'en', { useGrouping: false });
-/** Western digits to the page's numerals (Arabic-Indic in Arabic). */
-const digits = (value: string | number) => String(value).replace(/\d/g, (d) => nf.format(Number(d)));
+/** The page's numerals 0-9 (Arabic-Indic in Arabic); the script reads them from data-numerals. */
+const numerals = Array.from({ length: 10 }, (_, d) => nf.format(d)).join('');
+/** Western digits to the page's numerals. */
+const digits = (value: string | number) => String(value).replace(/\d/g, (d) => numerals[Number(d)] ?? d);
 
 const sectionLabel = (s: Section) => t(`section.${s}`);
 const countLabel = (n: number) =>
@@ -32,8 +34,10 @@ const countLabel = (n: number) =>
 
 const projects = await getProjects(locale);
 const selected = (await getFeatured(locale))[0] ?? projects[0];
+/** Row kicker, shared with the script (which renumbers after filtering): "01 · Build · 2026". */
+const kickerFormat = '{n} · {section} · {year}';
 const kicker = (index: number, section: Section, year: string) =>
-  `${digits(String(index + 1).padStart(2, '0'))} · ${sectionLabel(section)} · ${year}`;
+  fmt(kickerFormat, { n: digits(String(index + 1).padStart(2, '0')), section: sectionLabel(section), year });
 
 const rows = projects.map((p, index) => {
   const year = digits(p.data.date.getUTCFullYear());
@@ -62,7 +66,8 @@ const arrow = t('arrow.forward');
   id="work"
   class="work container"
   data-work
-  data-lang={locale}
+  data-numerals={numerals}
+  data-kicker-format={kickerFormat}
   data-count-one={t('work.count.one')}
   data-count-two={t('work.count.two')}
   data-count-other={t('work.count.other')}
@@ -88,10 +93,10 @@ const arrow = t('arrow.forward');
       const host = featured && links?.[0] ? new URL(links[0].href).hostname : undefined;
       return (
         <a class="feat halo" href={r.href} aria-label={r.openLabel} data-showcase-item={r.slug} hidden={!r.isSelected}>
-          <span class="frame">
+          <span class="frame" style={`--w:${cover.src.width};--h:${cover.src.height}`}>
             <span class="shot">
               {host && <span class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">{host}</span></span>}
-              <Image class="sc-img" src={cover.src} alt={cover.alt} widths={[640, 960, 1280]} sizes="(max-width: 1040px) 94vw, 976px" loading="lazy" />
+              <Image class="sc-img" src={cover.src} alt={cover.alt} widths={[640, 960, 1280]} sizes="(max-width: 1040px) 94vw, 976px" loading={r.isSelected ? 'eager' : 'lazy'} />
             </span>
           </span>
           <span class="info">
@@ -115,7 +120,6 @@ const arrow = t('arrow.forward');
           class:list={['row', { on: r.isSelected }]}
           href={r.href}
           aria-label={r.openLabel}
-          aria-current={r.isSelected ? 'true' : undefined}
           data-project-row
           data-slug={r.slug}
           data-section={section}
@@ -137,7 +141,8 @@ const arrow = t('arrow.forward');
   </div>
 </section>
 
-<noscript><style is:inline>[data-filters]{display:none}</style></noscript>
+{/* !important: the scoped .fseg rule below is more specific than a bare attribute selector */}
+<noscript><style is:inline>[data-filters]{display:none !important}</style></noscript>
 
 <style>
   .work { padding-block-start: 140px; }
@@ -192,10 +197,11 @@ const arrow = t('arrow.forward');
   .feat { display: block; color: var(--text); text-decoration: none; }
   .feat[hidden] { display: none; }
   .feat:hover { color: var(--text); }
+  /* Frame width comes from the cover's intrinsic size (--w/--h, set inline): the image is capped at its
+     natural width and at the max height, so nothing moves while it loads. */
   .frame {
     display: block;
-    width: fit-content;
-    max-width: 100%;
+    width: min(100%, calc(var(--w) * 1px + 24px), calc(min(620px, 70vh) * var(--w) / var(--h) + 24px));
     margin-inline: auto;
     padding: 12px;
     border-radius: var(--radius-xl);
@@ -222,10 +228,9 @@ const arrow = t('arrow.forward');
   }
   .showcase :global(.sc-img) {
     display: block;
-    width: auto;
+    width: 100%;
     height: auto;
-    max-width: 100%;
-    max-height: min(620px, 70vh);
+    aspect-ratio: var(--w) / var(--h);
   }
   .info {
     display: flex;
@@ -336,7 +341,6 @@ const arrow = t('arrow.forward');
   const root = document.querySelector<HTMLElement>('[data-work]');
 
   if (root) {
-    const lang = root.dataset.lang ?? 'en';
     const rows = Array.from(root.querySelectorAll<HTMLAnchorElement>('[data-project-row]'));
     const panels = new Map(
       Array.from(root.querySelectorAll<HTMLElement>('[data-showcase-item]')).map((el) => [el.dataset.showcaseItem ?? '', el]),
@@ -345,8 +349,9 @@ const arrow = t('arrow.forward');
     const countEl = root.querySelector<HTMLElement>('[data-count]');
     const showcase = root.querySelector<HTMLElement>('#showcase');
 
-    const indic = '٠١٢٣٤٥٦٧٨٩';
-    const digits = (s: string) => (lang === 'ar' ? s.replace(/\d/g, (d) => indic[Number(d)] ?? d) : s);
+    // Numerals and the kicker format come from the server-rendered data-* so both sides agree
+    const numerals = root.dataset.numerals ?? '0123456789';
+    const digits = (s: string) => s.replace(/\d/g, (d) => numerals[Number(d)] ?? d);
     const template = (key: string) => root.dataset[key] ?? '';
     const fill = (tpl: string, vars: Record<string, string>) => tpl.replace(/\{(\w+)\}/g, (m, k: string) => vars[k] ?? m);
 
@@ -362,13 +367,12 @@ const arrow = t('arrow.forward');
       });
       visible.forEach((r, i) => {
         const on = r.dataset.slug === selected;
-        const kicker = `${digits(String(i + 1).padStart(2, '0'))} · ${r.dataset.sectionLabel ?? ''} · ${r.dataset.year ?? ''}`;
+        const n = digits(String(i + 1).padStart(2, '0'));
+        const kicker = fill(template('kickerFormat'), { n, section: r.dataset.sectionLabel ?? '', year: r.dataset.year ?? '' });
         const num = r.querySelector('.num');
-        if (num) num.textContent = digits(String(i + 1).padStart(2, '0'));
+        if (num) num.textContent = n;
         r.dataset.kicker = kicker;
         r.classList.toggle('on', on);
-        if (on) r.setAttribute('aria-current', 'true');
-        else r.removeAttribute('aria-current');
         r.setAttribute('aria-label', fill(template(on ? 'openLabel' : 'showLabel'), { name: r.dataset.name ?? '' }));
         const panelKicker = panels.get(r.dataset.slug ?? '')?.querySelector('[data-kicker]');
         if (panelKicker) panelKicker.textContent = kicker;
