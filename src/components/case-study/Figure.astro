@@ -12,6 +12,9 @@
  *   tablet   the larger rounded frame used for app screens
  *   plain    the standard frame around the image at its natural height (diagrams)
  *
+ * `backdrop="white"` sets a white backdrop behind a picture that does not fill the frame
+ * (the design uses it for the Tableau dashboards).
+ *
  * `redactTop` and `redactHeight` (percent of the image height) draw a plain white
  * bar over a part of the picture (the design uses it to hide a detail).
  * `altLang` sets lang on the image when its alt text is in the other language.
@@ -30,11 +33,12 @@ interface Props {
   redactTop?: number;
   redactHeight?: number;
   altLang?: string;
+  backdrop?: 'white';
 }
-const { src, alt, width, height, variant = 'plain', url, caption, redactTop, redactHeight, altLang } = Astro.props;
+const { src, alt, width, height, variant = 'plain', url, caption, redactTop, redactHeight, altLang, backdrop } = Astro.props;
 const image = resolveAsset(src);
 ---
-<figure class={`cs-frame ${variant}`}>
+<figure class={`cs-frame ${variant}`} data-backdrop={backdrop}>
   <div class="cs-shot shot" style={variant === 'browser' ? undefined : `aspect-ratio:${width}/${height}`}>
     {variant === 'browser' && (
       <div class="bar">
@@ -70,6 +74,9 @@ const image = resolveAsset(src);
   .phone .shot { border-radius: var(--radius-screen); }
   .tablet { padding: 18px; border-radius: var(--radius-device); }
   .tablet .shot { border-radius: var(--radius-lg); }
+  /* A diagram or dashboard keeps its own proportions inside the frame (letterboxed, never cropped) */
+  .plain .pic { flex: 1; min-height: 0; height: 100%; object-fit: contain; }
+  [data-backdrop='white'] .shot { background: var(--color-white); }
   .phone .pic, .tablet .pic { flex: 1; min-height: 0; height: 100%; object-fit: cover; object-position: top; }
 
   .redact { position: absolute; inset-inline: 0; background: var(--color-white); }

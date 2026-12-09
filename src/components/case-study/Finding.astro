@@ -1,0 +1,44 @@
+---
+/**
+ * A finding: a small `kicker` and one big sentence on one side, the supporting points
+ * (a two-item <Checklist>) on the other. Stacks under 860px.
+ *
+ *   <Finding kicker="DASHBOARD 2 · MONTHLY TRENDS" title="Average delay fell about 28%.">
+ *
+ *   <Checklist>
+ *   - First point
+ *   - Second point
+ *   </Checklist>
+ *
+ *   </Finding>
+ */
+interface Props {
+  kicker: string;
+  title: string;
+}
+const { kicker, title } = Astro.props;
+---
+<div class="find">
+  <div class="lead halo">
+    <span class="cs-kicker">{kicker}</span>
+    <p class="big">{title}</p>
+  </div>
+  <div class="points"><slot /></div>
+</div>
+
+<style>
+  .find { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 40px; align-items: start; }
+  .lead { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .points { min-width: 0; padding-block-start: 28px; }
+  .big {
+    font-family: var(--font-display);
+    font-size: calc(var(--fs-big) * var(--script-scale-display));
+    line-height: 1.15;
+    font-weight: 500;
+  }
+  :lang(ar) .big { line-height: var(--lh-snug); }
+  @media (max-width: 860px) {
+    .find { grid-template-columns: minmax(0, 1fr); }
+    .points { padding-block-start: 0; }
+  }
+</style>

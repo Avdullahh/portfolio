@@ -1,0 +1,119 @@
+---
+/**
+ * A scored table: options across, constraints down, a total row, and a colour key.
+ * It is a real <table>; on a narrow screen it scrolls sideways INSIDE its own box
+ * (the box is focusable so keyboard users can scroll it).
+ *
+ *   <Matrix
+ *     label="Three options scored 0 to 5 against four constraints"
+ *     cols={[{ name: 'Option A', sub: 'Classical only' }, { name: 'Option B', sub: 'Hybrid', badge: 'pick' }]}
+ *     rows={[{ label: 'Cost', cells: [{ score: '5', tone: 'hi', text: 'Commodity hardware only' }, ...] }]}
+ *     total={{ label: 'Total', cells: [{ value: '2.50', text: 'Ranked 2nd' }, ...] }}
+ *     legend={[{ tone: 'hi', label: '4 to 5, strong fit' }, ...]}
+ *   />
+ *
+ * `tone` is hi (dark), mid (sand) or lo (outlined). `badge` marks the chosen column.
+ */
+import Legend from './Legend.astro';
+
+interface Props {
+  label: string;
+  cols: { name: string; sub: string; badge?: string }[];
+  rows: { label: string; cells: { score: string; tone: 'hi' | 'mid' | 'lo'; text: string }[] }[];
+  total: { label: string; cells: { value: string; text: string }[] };
+  legend: { tone: 'hi' | 'mid' | 'lo'; label: string }[];
+}
+const { label, cols, rows, total, legend } = Astro.props;
+---
+<div class="matrix">
+  <div class="cs-surface halo box">
+    <div class="scroll" role="region" aria-label={label} tabindex="0">
+      <table>
+        <colgroup><col class="first" />{cols.map(() => <col />)}</colgroup>
+        <thead>
+          <tr>
+            <td></td>
+            {cols.map((c) => (
+              <th scope="col" class="hd">
+                <b>{c.name}{c.badge && <> <span class="cs-tag badge">{c.badge}</span></>}</b>
+                <span>{c.sub}</span>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <th scope="row" class="rl">{r.label}</th>
+              {r.cells.map((c) => (
+                <td class={`cell ${c.tone}`}><b>{c.score}</b><span>{c.text}</span></td>
+              ))}
+            </tr>
+          ))}
+          <tr>
+            <th scope="row" class="rl">{total.label}</th>
+            {total.cells.map((c) => <td class="tot"><b>{c.value}</b><span>{c.text}</span></td>)}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <Legend items={legend} />
+</div>
+
+<style>
+  .matrix { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+  .box { padding: 22px; min-width: 0; }
+  /* The scroll box: the table keeps its width and the box scrolls, never the page */
+  .scroll { overflow-x: auto; border-radius: var(--radius-sm); }
+  table {
+    border-collapse: separate;
+    border-spacing: 8px;
+    /* cancel the outer spacing so the cells meet the card's padding like the design */
+    margin: -8px;
+    width: calc(100% + 16px);
+    min-width: 736px;
+    table-layout: fixed;
+  }
+  col.first { width: 120px; }
+  th, td { padding: 0; text-align: start; font-weight: inherit; vertical-align: middle; }
+
+  .hd { padding: 4px 6px 10px; vertical-align: bottom; }
+  .hd b {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: calc(var(--fs-lg) * var(--script-scale-display));
+    line-height: var(--lh-display);
+  }
+  .badge { margin-inline-start: 4px; vertical-align: 3px; }
+  .hd span:not(.badge) { display: block; margin-block-start: 2px; font-size: calc(var(--fs-sm) * var(--script-scale)); color: var(--text-muted); }
+
+  .rl {
+    font-family: var(--font-mono);
+    font-size: calc(var(--fs-13) * var(--script-scale));
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  :lang(ar) .rl { font-family: var(--font-body); }
+
+  .cell { height: 92px; padding: 14px 16px; border-radius: var(--radius-sm); }
+  .cell b, .tot b {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1;
+  }
+  :lang(ar) .cell b, :lang(ar) .tot b { line-height: var(--lh-snug); }
+  .cell b { font-size: calc(2.125rem * var(--script-scale-display)); }
+  .cell span, .tot span { display: block; margin-block-start: 4px; font-size: calc(var(--fs-sm) * var(--script-scale)); line-height: 1.4; }
+  .hi { background: var(--color-walnut); color: var(--on-dark); }
+  .hi span { color: var(--on-dark-muted); }
+  .mid { background: var(--color-sand); color: var(--text); }
+  .lo { background: var(--surface); color: var(--text-muted); box-shadow: inset 0 0 0 1.5px var(--color-oxblood); }
+
+  .tot { padding: 14px 6px 0; border-block-start: 2px solid var(--color-walnut); vertical-align: top; }
+  .tot b { font-size: calc(var(--fs-stat-sm) * var(--script-scale-display)); }
+  .tot span { color: var(--text-muted); margin-block-start: 2px; }
+</style>

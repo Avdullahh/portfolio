@@ -1,0 +1,9 @@
+---
+/** A short closing note under a section: small muted text on its own halo. Put the Markdown paragraph inside. */
+---
+<div class="note halo"><slot /></div>
+
+<style>
+  .note { max-width: 720px; }
+  .note :global(p) { margin: 0; font-size: calc(var(--fs-15) * var(--script-scale)); line-height: var(--lh-body); color: var(--text-muted); }
+</style>

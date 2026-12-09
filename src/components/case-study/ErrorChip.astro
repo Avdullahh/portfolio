@@ -1,0 +1,20 @@
+---
+/** An error message or log line as a small mono chip, always left to right: <ErrorChip>ORA-01536: space quota exceeded</ErrorChip> */
+---
+<span class="err" dir="ltr"><slot /></span>
+
+<style>
+  .err {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: calc(var(--fs-13) * var(--script-scale));
+    overflow-wrap: anywhere;
+    text-align: start;
+  }
+</style>

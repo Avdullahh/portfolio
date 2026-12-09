@@ -1,0 +1,75 @@
+---
+/**
+ * One table card in a <Schema>. `cols` lists the columns: `key` is the PK/FK tag,
+ * `bold` marks the primary key, `{ sep: true }` draws a divider (fact table only).
+ * Column names are Latin identifiers and read left to right on the Arabic page too.
+ *
+ *   <SchemaTable area="d" name="dim_date" count="36 rows" note="One row per month."
+ *     cols={[{ key: 'PK', name: 'date_key', bold: true }, { name: 'season' }]} />
+ */
+interface Props {
+  area: 'f' | 'd' | 'a' | 'l' | 's';
+  name: string;
+  count: string;
+  cols: ({ key?: string; name: string; bold?: boolean } | { sep: true })[];
+  note: string;
+  fact?: boolean;
+}
+const { area, name, count, cols, note, fact = false } = Astro.props;
+---
+<div class:list={['tbl', { fact }]} style={`grid-area:${area}`}>
+  <div class="tn"><span dir="ltr">{name}</span><small>{count}</small></div>
+  <ul>
+    {cols.map((c) =>
+      'sep' in c ? (
+        <li class="sep" aria-hidden="true"></li>
+      ) : (
+        <li>
+          <span class="k">{c.key}</span>
+          {c.bold ? <b>{c.name}</b> : c.name}
+        </li>
+      )
+    )}
+  </ul>
+  <p class="note">{note}</p>
+</div>
+
+<style>
+  .tbl { min-width: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-md); overflow: hidden; }
+  .tn {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    padding: 12px 16px;
+    border-block-end: 1px solid var(--rule);
+    font-family: var(--font-mono);
+    font-size: calc(var(--fs-sm) * var(--script-scale));
+    font-weight: 500;
+  }
+  .tn span { overflow-wrap: anywhere; }
+  small { font-size: calc(var(--fs-11) * var(--script-scale)); color: var(--text-faint); font-weight: 400; white-space: nowrap; }
+  :lang(ar) small { font-family: var(--font-body); }
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 0;
+    padding: 10px 16px 12px;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: calc(var(--fs-13) * var(--script-scale));
+    color: var(--text-muted);
+  }
+  li { overflow-wrap: anywhere; }
+  li b { font-weight: 500; color: var(--text); }
+  .k { display: inline-block; width: 26px; font-size: calc(var(--fs-11) * var(--script-scale)); color: var(--text-faint); }
+  .note { margin: 0; padding: 0 16px 14px; font-size: calc(var(--fs-13) * var(--script-scale)); color: var(--text-muted); line-height: 1.45; }
+
+  .fact { background: var(--color-walnut); border-color: var(--color-walnut); color: var(--on-dark); }
+  .fact .tn { border-color: var(--ring-on-dark-faint); color: var(--on-dark); }
+  .fact small, .fact .k { color: var(--on-dark-muted); }
+  .fact ul, .fact .note { color: var(--on-dark-muted); }
+  .fact li b { color: var(--on-dark); }
+  .sep { margin-block: 6px 2px; border-block-start: 1px solid var(--ring-on-dark-faint); }
+</style>

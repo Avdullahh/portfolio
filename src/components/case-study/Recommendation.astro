@@ -1,0 +1,41 @@
+---
+/**
+ * The dark recommendation card: a mono `label`, a big serif `title` and a muted explanation.
+ *
+ *   <Recommendation label="MY RECOMMENDATION" title="X25519MLKEM768 hybrid key exchange">
+ *   Hybrid means ...
+ *   </Recommendation>
+ */
+interface Props {
+  label: string;
+  title: string;
+}
+const { label, title } = Astro.props;
+---
+<div class="rec halo">
+  <span class="cs-kicker">{label}</span>
+  <p class="big">{title}</p>
+  <div class="text"><slot /></div>
+</div>
+
+<style>
+  .rec {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+    padding: 28px;
+    border-radius: var(--radius-lg);
+    background: var(--color-walnut);
+    color: var(--on-dark);
+  }
+  .rec .cs-kicker { color: var(--on-dark-muted); }
+  .big {
+    font-family: var(--font-display);
+    font-size: calc(var(--fs-big) * var(--script-scale-display));
+    line-height: var(--lh-display);
+    overflow-wrap: anywhere;
+  }
+  .text { font-size: calc(var(--fs-15) * var(--script-scale)); line-height: var(--lh-body); color: var(--on-dark-muted); }
+  .text :global(p) { margin: 0; }
+</style>

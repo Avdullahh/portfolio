@@ -15,6 +15,24 @@ import Figure from './Figure.astro';
 import FigureGrid from './FigureGrid.astro';
 import Tabs from './Tabs.astro';
 import Tab from './Tab.astro';
+import Steps from './Steps.astro';
+import Step from './Step.astro';
+import Slides from './Slides.astro';
+import Brief from './Brief.astro';
+import Recommendation from './Recommendation.astro';
+import Matrix from './Matrix.astro';
+import Legend from './Legend.astro';
+import Bars from './Bars.astro';
+import Costs from './Costs.astro';
+import Split from './Split.astro';
+import Flow from './Flow.astro';
+import Fixes from './Fixes.astro';
+import Schema from './Schema.astro';
+import SchemaTable from './SchemaTable.astro';
+import ErrorChip from './ErrorChip.astro';
+import Tags from './Tags.astro';
+import Finding from './Finding.astro';
+import Note from './Note.astro';
 
 export const caseStudyComponents = {
   Section,
@@ -29,4 +47,22 @@ export const caseStudyComponents = {
   FigureGrid,
   Tabs,
   Tab,
+  Steps,
+  Step,
+  Slides,
+  Brief,
+  Recommendation,
+  Matrix,
+  Legend,
+  Bars,
+  Costs,
+  Split,
+  Flow,
+  Fixes,
+  Schema,
+  SchemaTable,
+  ErrorChip,
+  Tags,
+  Finding,
+  Note,
 };

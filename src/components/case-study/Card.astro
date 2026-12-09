@@ -7,6 +7,10 @@
  *   <Card icon="globe" title="Website">
  *   Astro and Tailwind on Netlify.
  *   </Card>
+ *
+ * `variant="feature"` is the roomier card for a headline solution (more padding, bigger
+ * title, full-strength text); `variant="roomy"` only widens the gap between parts;
+ * `strong` makes paragraphs full-strength 17px text instead of muted 15px.
  */
 import Icon from './Icon.astro';
 import type { IconName } from './icons';
@@ -15,10 +19,12 @@ interface Props {
   title?: string;
   icon?: IconName;
   kicker?: string;
+  variant?: 'feature' | 'roomy';
+  strong?: boolean;
 }
-const { title, icon, kicker } = Astro.props;
+const { title, icon, kicker, variant, strong = false } = Astro.props;
 ---
-<div class="card cs-surface halo">
+<div class:list={['card', 'cs-surface', 'halo', variant, { strong: strong || variant === 'feature' }]}>
   {(icon || kicker) && (
     <div class="top">
       {icon && <span class="ic"><Icon name={icon} size={icon === 'walk' || icon === 'car' ? 22 : 20} /></span>}
@@ -31,6 +37,9 @@ const { title, icon, kicker } = Astro.props;
 
 <style>
   .card { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .card.roomy { gap: 18px; }
+  .card.feature { gap: var(--space-4); padding: 32px; }
+  .card.feature :global(h3) { font-size: calc(var(--fs-28) * var(--script-scale-display)); }
   .top { display: flex; align-items: center; gap: var(--space-3); }
   .ic {
     display: inline-flex;
@@ -47,4 +56,5 @@ const { title, icon, kicker } = Astro.props;
     line-height: var(--lh-body);
     color: var(--text-muted);
   }
+  .card.strong :global(p) { font-size: calc(var(--fs-body) * var(--script-scale)); color: var(--text); line-height: var(--lh-body); }
 </style>

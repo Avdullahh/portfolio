@@ -1,0 +1,25 @@
+---
+/**
+ * Two blocks side by side (stacked under 860px). `ratio="wide"` gives the first one
+ * more room (a diagram beside its notes).
+ *
+ *   <Split ratio="wide">
+ *     <Figure ... />
+ *     <Card>...</Card>
+ *   </Split>
+ */
+interface Props {
+  ratio?: 'even' | 'wide';
+}
+const { ratio = 'even' } = Astro.props;
+---
+<div class:list={['split', ratio]}><slot /></div>
+
+<style>
+  .split { display: grid; gap: 20px; align-items: start; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .split.wide { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+  .split > :global(*) { min-width: 0; }
+  @media (max-width: 860px) {
+    .split, .split.wide { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

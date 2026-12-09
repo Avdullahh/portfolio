@@ -1,0 +1,33 @@
+---
+/**
+ * A colour key under a chart or table. `tone` picks the swatch:
+ * hi / mid / lo (the Matrix scores) or crypto / network (the Bars segments).
+ *
+ *   <Legend items={[{ tone: 'crypto', label: 'Crypto work' }, { tone: 'network', label: 'Network' }]} />
+ */
+interface Props {
+  items: { tone: 'hi' | 'mid' | 'lo' | 'crypto' | 'network'; label: string }[];
+}
+const { items } = Astro.props;
+---
+<ul class="legend">
+  {items.map((i) => <li><i class={i.tone} aria-hidden="true"></i>{i.label}</li>)}
+</ul>
+
+<style>
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: calc(var(--fs-sm) * var(--script-scale));
+    color: var(--text-muted);
+  }
+  i { display: inline-block; width: 14px; height: 14px; margin-inline-end: 8px; border-radius: 4px; vertical-align: -2px; }
+  .hi { background: var(--color-walnut); }
+  .mid, .network { background: var(--color-sand); }
+  .lo { background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--color-oxblood); }
+  .crypto { background: var(--color-oxblood); }
+</style>

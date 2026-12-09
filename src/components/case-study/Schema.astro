@@ -1,0 +1,24 @@
+---
+/**
+ * A star schema: one dark fact table in the middle, dimension tables around it.
+ * Put <SchemaTable> children inside; each names its grid area (f = fact, d = top left,
+ * a = top right, l = bottom left, s = bottom right). Under 860px they stack, fact first.
+ */
+---
+<div class="schema-box cs-surface halo">
+  <div class="schema"><slot /></div>
+</div>
+
+<style>
+  .schema-box { padding: 22px; min-width: 0; }
+  .schema {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-areas: 'd f a' 'l f s';
+    gap: 16px 20px;
+    align-items: center;
+  }
+  @media (max-width: 860px) {
+    .schema { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'f' 'd' 'a' 'l' 's'; }
+  }
+</style>

@@ -1,0 +1,145 @@
+---
+/**
+ * A slide viewer: the current slide big, a live caption, previous / next buttons and a
+ * thumbnail strip. Slides are data, images are named relative to src/assets.
+ *
+ *   {/* TODO(owner): replace the five slide images *\/}
+ *   <Slides width={1625} height={1125} slides={[
+ *     { src: 'placeholders/figure.svg', title: 'The city in motion', caption: 'One line.', alt: 'Slide: ...' },
+ *   ]} />
+ *
+ * Without JavaScript every slide is shown, one under the other, each with its caption, and the
+ * buttons and thumbnails are hidden (ProjectPage's <noscript> style). With JavaScript one slide
+ * shows at a time; the buttons wrap round, the thumbnails are toggle buttons (aria-pressed) and
+ * the new slide's number, title and caption are announced politely. Buttons are labelled
+ * from i18n, and the arrows turn with the page direction.
+ */
+import { Image } from 'astro:assets';
+import { resolveAsset } from '../../lib/assets';
+import { fmt, useTranslations, type Locale } from '../../i18n/ui';
+
+interface Props {
+  slides: { src: string; title: string; caption: string; alt: string }[];
+  /** Real pixel size of every slide image (they share one ratio) */
+  width: number;
+  height: number;
+}
+const { slides, width, height } = Astro.props;
+const locale = (Astro.currentLocale ?? 'ar') as Locale;
+const t = useTranslations(locale);
+const nf = new Intl.NumberFormat(locale === 'ar' ? 'ar-u-nu-arab' : 'en', { useGrouping: false });
+const total = nf.format(slides.length);
+const thumbWidth = 360;
+const thumbHeight = Math.round((thumbWidth * height) / width);
+---
+<div class="slides" data-slides style={`--count:${slides.length}`}>
+  {slides.map((s, i) => (
+    <div class="slide" data-slide hidden={i > 0}>
+      <figure class="cs-frame stage">
+        <div class="cs-shot shot">
+          <Image src={resolveAsset(s.src)} alt={s.alt} width={width} height={height} class="pic" />
+        </div>
+      </figure>
+      <div class="cap halo">
+        <span class="cs-kicker">{fmt(t('slides.counter'), { n: nf.format(i + 1), total })}</span>
+        <strong>{s.title}</strong>
+        <span class="text">{s.caption}</span>
+      </div>
+    </div>
+  ))}
+  <div class="btns controls" data-controls>
+    <button type="button" class="btn btn-line" data-prev aria-label={t('slides.prev')}><span aria-hidden="true">{t('arrow.back')}</span></button>
+    <button type="button" class="btn btn-ink" data-next aria-label={t('slides.next')}><span aria-hidden="true">{t('arrow.forward')}</span></button>
+  </div>
+  <div class="thumbs controls">
+    {slides.map((s, i) => (
+      <button
+        type="button"
+        class="thumb"
+        data-thumb
+        aria-pressed={i === 0 ? 'true' : 'false'}
+        aria-label={fmt(t('slides.item'), { n: nf.format(i + 1), title: s.title })}
+      >
+        <Image src={resolveAsset(s.src)} alt="" width={thumbWidth} height={thumbHeight} class="tpic" />
+      </button>
+    ))}
+  </div>
+  <p class="sr-only" aria-live="polite" data-announce></p>
+</div>
+
+<style>
+  .slides {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 20px 16px;
+    align-items: end;
+  }
+  /* Only the current slide is in the grid; its two parts take their own cells */
+  .slide { display: contents; }
+  .slide[hidden] { display: none; }
+  .stage { grid-column: 1 / -1; grid-row: 1; padding: 10px; }
+  .shot { aspect-ratio: 1625 / 1125; border-radius: 12px; }
+  .pic { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--color-deck); }
+  .cap { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .cap strong {
+    font-family: var(--font-display);
+    font-size: calc(var(--fs-28) * var(--script-scale-display));
+    font-weight: 500;
+    line-height: 1.15;
+  }
+  :lang(ar) .cap strong { line-height: var(--lh-snug); }
+  .cap .text { font-size: calc(var(--fs-body) * var(--script-scale)); line-height: var(--lh-body); color: var(--text-muted); }
+  .controls.btns { grid-column: 2; grid-row: 2; display: flex; gap: 10px; }
+  .controls .btn { min-width: 64px; }
+  .thumbs {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    display: grid;
+    grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+    gap: 10px;
+    align-items: stretch;
+  }
+  .thumb {
+    min-height: 44px;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--color-deck);
+    opacity: 0.55;
+    cursor: pointer;
+    transition: opacity var(--dur-fast), border-color var(--dur-fast);
+  }
+  .thumb:hover { opacity: 0.85; }
+  .thumb[aria-pressed='true'] { border-color: var(--color-walnut); opacity: 1; }
+  .tpic { display: block; width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 640px) {
+    .slides { grid-template-columns: minmax(0, 1fr); }
+    .controls.btns { grid-column: 1; grid-row: 3; }
+    .thumbs { grid-row: 4; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-slides]').forEach((root) => {
+    const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-slide]'));
+    const thumbs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-thumb]'));
+    const announce = root.querySelector<HTMLElement>('[data-announce]');
+    let current = 0;
+
+    const show = (index: number) => {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => (slide.hidden = i !== current));
+      thumbs.forEach((thumb, i) => thumb.setAttribute('aria-pressed', String(i === current)));
+      // Say the new slide's number, title and caption (the shown slide's own text)
+      if (announce) {
+        const parts = Array.from(slides[current].querySelectorAll('.cap > *'), (el) => el.textContent?.trim() ?? '');
+        announce.textContent = parts.join('. ');
+      }
+    };
+
+    root.querySelector('[data-prev]')?.addEventListener('click', () => show(current - 1));
+    root.querySelector('[data-next]')?.addEventListener('click', () => show(current + 1));
+    thumbs.forEach((thumb, i) => thumb.addEventListener('click', () => show(i)));
+  });
+</script>

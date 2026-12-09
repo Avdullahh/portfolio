@@ -1,0 +1,59 @@
+---
+/**
+ * A left-to-right process: numbered steps joined by arrows. The arrows point the
+ * way the language reads (they mirror in Arabic) and drop away when the steps
+ * stack into two columns under 860px.
+ *
+ *   <Flow steps={[{ n: '01 · Raw data', title: '36 CSV files', note: 'One per month' }, ...]} />
+ */
+interface Props {
+  steps: { n: string; title: string; note: string }[];
+}
+const { steps } = Astro.props;
+---
+<ol class="flow halo">
+  {steps.map((s) => (
+    <li class="step">
+      <span>{s.n}</span>
+      <strong>{s.title}</strong>
+      <em>{s.note}</em>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .flow { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+  .step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding: 14px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+  }
+  .step:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    inset-inline-end: -19px;
+    top: 50%;
+    /* scaleX(-1) in Arabic turns the arrow around */
+    transform: translateY(-50%) scaleX(var(--dir));
+    color: var(--color-tobacco);
+    font-size: calc(var(--fs-15) * var(--script-scale));
+  }
+  span {
+    font-family: var(--font-mono);
+    font-size: calc(var(--fs-xs) * var(--script-scale));
+    color: var(--text-faint);
+  }
+  :lang(ar) span { font-family: var(--font-body); }
+  strong { font-weight: 600; overflow-wrap: anywhere; }
+  em { font-style: normal; font-size: calc(var(--fs-13) * var(--script-scale)); color: var(--text-muted); }
+  @media (max-width: 860px) {
+    .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .step::after { display: none; }
+  }
+</style>

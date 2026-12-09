@@ -1,13 +1,19 @@
 ---
-/** One big number with a caption. Use inside <Stats>. `unit` is the small suffix ("/5"). Copy numerals as the language writes them. */
+/**
+ * One big number with a caption. Use inside <Stats>. `unit` is the small suffix ("/5").
+ * Copy numerals as the language writes them. `compact` is the smaller version for use inside a card.
+ */
 interface Props {
   value: string;
   label: string;
   unit?: string;
+  compact?: boolean;
 }
-const { value, label, unit } = Astro.props;
+const { value, label, unit, compact = false } = Astro.props;
+// A long figure ("120,559") is set a little smaller so it stays on one line in a four-across row
+const long = !compact && value.length > 6;
 ---
-<div class="stat">
+<div class:list={['stat', { compact, long }]}>
   <b>{value}{unit && <small>{unit}</small>}</b>
   <span>{label}</span>
 </div>
@@ -20,6 +26,9 @@ const { value, label, unit } = Astro.props;
     padding-block: var(--space-5);
     border-block-start: 2px solid var(--color-walnut);
   }
+  .stat.compact { padding-block: 14px 0; border-block-start-width: 1px; }
+  .long b { font-size: calc(var(--fs-cs-stat) * var(--script-scale-display) * 0.78); }
+  .compact b { font-size: calc(var(--fs-stat-sm) * var(--script-scale)); }
   b {
     font-family: var(--font-display);
     font-weight: 500;

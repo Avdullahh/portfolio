@@ -1,0 +1,15 @@
+---
+/** A row of small outlined pills (methods, tools): <Tags items={['LOD expressions', 'STDEV']} /> */
+interface Props {
+  items: string[];
+}
+const { items } = Astro.props;
+---
+<ul class="tags">
+  {items.map((i) => <li class="cs-tag">{i}</li>)}
+</ul>
+
+<style>
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .tags :global(.cs-tag) { white-space: normal; }
+</style>

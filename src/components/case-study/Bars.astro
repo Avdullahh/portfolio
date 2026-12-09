@@ -1,0 +1,54 @@
+---
+/**
+ * Horizontal bars drawn in CSS. Each bar is one row: a label, a track made of
+ * segments (`w` is the width in percent of the track, `k` the kind) and a value line.
+ * The track is announced as one image with `aria`; the value line is real text.
+ *
+ *   <Bars rows={[
+ *     { label: 'DH-2048', aria: 'DH-2048: 1.77 ms crypto, 18.38 ms network',
+ *       segs: [{ w: 8.05, k: 'crypto' }, { w: 83.55, k: 'network' }], value: '20.15 ms average' },
+ *   ]} />
+ *
+ * `k`: crypto (oxblood), network (sand), total (walnut, rounded). Pair with <Legend>.
+ */
+interface Props {
+  rows: {
+    label: string;
+    aria: string;
+    segs: { w: number; k: 'crypto' | 'network' | 'total' }[];
+    value: string;
+  }[];
+}
+const { rows } = Astro.props;
+---
+<div class="bars">
+  {rows.map((r) => (
+    <div class="brow">
+      <span class="lb">{r.label}</span>
+      <div>
+        <div class="track" role="img" aria-label={r.aria}>
+          {r.segs.map((s) => <div class={`seg ${s.k}`} style={`width:${s.w}%`}></div>)}
+        </div>
+        <div class="bval">{r.value}</div>
+      </div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .bars { display: flex; flex-direction: column; gap: 16px; }
+  .brow { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: center; }
+  .lb {
+    font-family: var(--font-mono);
+    font-size: calc(var(--fs-13) * var(--script-scale));
+    color: var(--text);
+    text-align: start;
+    unicode-bidi: isolate;
+  }
+  .track { display: flex; height: 30px; border-radius: 8px; overflow: hidden; background: var(--bg); }
+  .seg { min-width: 4px; }
+  .crypto { background: var(--color-oxblood); }
+  .network { background: var(--color-sand); }
+  .total { background: var(--color-walnut); border-radius: 8px; min-width: 0; }
+  .bval { margin-block-start: 4px; font-size: calc(var(--fs-sm) * var(--script-scale)); color: var(--text-muted); }
+</style>

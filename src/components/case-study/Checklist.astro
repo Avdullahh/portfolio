@@ -1,18 +1,30 @@
 ---
 /**
- * A list with star bullets. Write a Markdown list inside:
+ * A list with star bullets. Write a Markdown list inside; **bold** lead-ins work.
  *
  *   <Checklist>
  *   - First point
- *   - Second point
+ *   - **Bold lead-in.** Then the rest.
  *   </Checklist>
+ *
+ * `rule` draws a divider above the list (inside a card, under the paragraph);
+ * `small` sets the list in 15px instead of the body size.
  */
+interface Props {
+  rule?: boolean;
+  small?: boolean;
+}
+const { rule = false, small = false } = Astro.props;
 ---
-<div class="checklist"><slot /></div>
+<div class:list={['checklist', { rule, small }]}><slot /></div>
 
 <style>
   .checklist :global(ul) { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; color: var(--text-muted); line-height: 1.5; }
   .checklist :global(li) { position: relative; padding-inline-start: 32px; }
   .checklist :global(li)::before { content: '✦'; position: absolute; inset-inline-start: 0; color: var(--color-tobacco); }
   .checklist :global(li p) { margin: 0; }
+  .checklist :global(strong) { font-weight: 600; color: var(--text); }
+  .rule { padding-block-start: var(--space-4); border-block-start: 1px solid var(--rule); }
+  .small :global(ul) { gap: 10px; font-size: calc(var(--fs-15) * var(--script-scale)); }
+  .small :global(li)::before { margin-block-start: 2px; }
 </style>

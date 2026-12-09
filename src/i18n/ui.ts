@@ -83,6 +83,12 @@ const en = {
   'arrow.back': '←',
   'project.tags.label': 'Tags',
   'project.links.label': 'Project links',
+  'slides.counter': 'SLIDE {n} OF {total}',
+  'slides.prev': 'Previous slide',
+  'slides.next': 'Next slide',
+  'slides.item': 'Slide {n}: {title}',
+  'fixes.before': 'Before:',
+  'fixes.after': 'After:',
   'footer.copyright': '© 2026 Abdullah Alhazmi',
 } as const;
 
@@ -159,6 +165,12 @@ const ar: Record<UIKey, string> = {
   'arrow.back': '→',
   'project.tags.label': 'الوسوم',
   'project.links.label': 'روابط المشروع',
+  'slides.counter': 'الشريحة {n} من {total}',
+  'slides.prev': 'الشريحة السابقة',
+  'slides.next': 'الشريحة التالية',
+  'slides.item': 'الشريحة {n}: {title}',
+  'fixes.before': 'قبل:',
+  'fixes.after': 'بعد:',
   'footer.copyright': '© ٢٠٢٦ عبدالله الحازمي',
 };
 

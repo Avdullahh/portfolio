@@ -7,13 +7,14 @@
  *     ...blocks or Markdown...
  *   </Section>
  *
- * `space="tight"` shortens the gap above (the first section after the header).
+ * `space="tight"` shortens the gap above (the first section after the header);
+ * `space="snug"` shortens it further (a stat row straight under the header).
  */
 interface Props {
   title?: string;
   lead?: string;
   id?: string;
-  space?: 'normal' | 'tight';
+  space?: 'normal' | 'tight' | 'snug';
 }
 const { title, lead, id, space = 'normal' } = Astro.props;
 ---
@@ -31,4 +32,5 @@ const { title, lead, id, space = 'normal' } = Astro.props;
     padding-block-start: var(--space-9);
   }
   .cs-section.tight { padding-block-start: var(--space-8); }
+  .cs-section.snug { padding-block-start: var(--space-7); }
 </style>

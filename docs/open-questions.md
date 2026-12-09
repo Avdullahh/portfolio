@@ -66,3 +66,28 @@ Decisions Claude could not settle without you. Each is marked `TODO(owner)` in t
   | MindVault | Mind map | 2260 x 1652 |
 
   Sizes marked "about" are my guess: the design's own files are missing, so the browser-frame image size is not known. Any size works because it is cropped to a 540px-tall frame; set `width`/`height` to the real pixels.
+
+## Step 7b: Jeddah Last Mile, Post-quantum, UK flight punctuality
+
+- **Header buttons omitted (files not in the export).** Post-quantum: "Read the report (PDF)" and "Code and data"; UK flight punctuality: "Read the report (PDF)". The design points them at uploaded files (`/_blob/...`) that are not in the export; the "Code and data" button in the design also points at an in-page `#files` anchor that does not exist anywhere in the page. No label is kept as plain text. To add them, put `links:` entries in the page's frontmatter (both languages) with public URLs; each file has a `TODO(owner)` comment with the exact labels. The English "Read the report (PDF)" and Arabic "اقرأ التقرير (PDF، بالإنجليزية)" notes that the PDF is in English.
+- **Post-quantum demo images not built.** The design's script defines three CrypTool demo screenshots (Diffie-Hellman, BB84 clean, BB84 with Eve) with captions and a tab switcher, but the page markup never uses them and the script has English text only (no Arabic). They are not on the page. If you want them: supply three screenshots and Arabic captions; `Tabs` + `Figure` is ready.
+- **Jeddah slide viewer: five slide images.** Shared placeholder `src/assets/placeholders/figure.svg` for now (`TODO(owner)` comment in both files). Letterboxed on the design's navy.
+- **Spacing row in the Arabic cleaning table.** The design's Arabic page had a single space in the "before" chip, so before and after looked identical. I used the same double-spaced string as the English page. Copy is otherwise verbatim.
+- **Small tobacco text is a little darker than the design** (`--text-faint`): the design's tobacco on paper is about 3.4:1; labels like "01 · Raw data" and column tags now reach 4.5:1. Big numerals keep the original colour.
+- **Screen-reader extras.** The cleaning table has hidden "Before:/After:" words (Arabic logged in arabic-review.md), the slide viewer announces the new slide, and the scored table's scroll box is keyboard focusable. These are the only text additions to the design copy.
+- **Stat "120,559"** is set at 78% size (all long values are), because at full size it wrapped onto two lines in a four-across row.
+
+  Images the owner must supply (all are the shared placeholder for now; sizes are the design's own aspect ratios where it had one):
+
+  | Page | Image | Size |
+  |---|---|---|
+  | Jeddah Last Mile | Slide 1 "The city in motion" (alt "Slide: survey findings and the four needs residents named, beside a map of Jeddah") | 1625 x 1125 |
+  | Jeddah Last Mile | Slide 2 "Walking is out for three months a year" (heat index across the year) | 1625 x 1125 |
+  | Jeddah Last Mile | Slide 3 "The solution for both" (shuttle and parking robot compared) | 1625 x 1125 |
+  | Jeddah Last Mile | Slide 4 "What the pilot changes" (two journeys into Jeddah Central) | 1625 x 1125 |
+  | Jeddah Last Mile | Slide 5 "Next step" (pilot inside the existing TGA agreement) | 1625 x 1125 |
+  | Post-quantum | Architecture diagram: two data centres, HSMs, key management servers, dedicated fibre VLAN | unknown, I assumed 1600 x 1000; any size works, set `width`/`height` to the real pixels |
+  | UK flight punctuality | Dashboard 1 "Where": world map of delay by destination | 1410 x 810 |
+  | UK flight punctuality | Dashboard 2 "When": monthly average delay by season | 1410 x 810 |
+  | UK flight punctuality | Dashboard 3 "How reliable": delay vs volatility scatter | 1410 x 810 |
+  | UK flight punctuality | Dashboard 4 "Who's improving": airline slope chart | 1410 x 810 |

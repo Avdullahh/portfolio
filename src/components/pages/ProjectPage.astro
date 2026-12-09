@@ -26,13 +26,16 @@ const path = `/projects/${project.slug}/`;
 const { Content } = await render(project);
 ---
 <Base locale={locale} path={path} title={`${project.data.title} | ${site.name[locale]}`} description={project.data.summary}>
-  <!-- Without JavaScript the tab buttons do nothing: show every panel under its own label instead -->
+  <!-- Without JavaScript the tab buttons and slide controls do nothing: show every panel / slide, stacked, instead -->
   <noscript slot="head">
     <style is:inline>
       [data-tabs] [role='tablist'] { display: none !important; }
       [data-tabs] [role='tabpanel'][hidden] { display: flex !important; }
       [data-tabs] .tab-label { display: block !important; }
       [data-tabs] .panels { display: flex; flex-direction: column; gap: 2rem; }
+      [data-slides] { display: flex !important; flex-direction: column; gap: 2rem; }
+      [data-slides] .slide, [data-slides] .slide[hidden] { display: flex !important; flex-direction: column; gap: 1rem; }
+      [data-slides] .controls { display: none !important; }
     </style>
   </noscript>
   <!-- .page is the stacking context the star chart (z-bg) and the halos sit in -->

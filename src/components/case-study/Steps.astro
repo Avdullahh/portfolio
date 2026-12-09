@@ -1,0 +1,19 @@
+---
+/**
+ * Numbered rows ("01 The problem"): a big numeral beside a heading and a paragraph.
+ * Write the numeral as the language writes it (01 / ٠١).
+ *
+ *   <Steps>
+ *     <Step n="01" title="The problem">
+ *     One paragraph.
+ *     </Step>
+ *   </Steps>
+ *
+ * The list is an <ol>, so screen readers already count the rows; the numeral is for the eye.
+ */
+---
+<ol class="steps"><slot /></ol>
+
+<style>
+  .steps { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+</style>

@@ -1,0 +1,27 @@
+---
+/**
+ * Cost lines: a big serif figure with a one-line explanation, divided by rules.
+ *
+ *   <Costs items={[{ value: '£165,000', label: 'Upfront, for 4 HSMs, servers, fibre and setup' }]} />
+ */
+interface Props {
+  items: { value: string; label: string }[];
+}
+const { items } = Astro.props;
+---
+<ul class="costs">
+  {items.map((i) => <li><b>{i.value}</b><span>{i.label}</span></li>)}
+</ul>
+
+<style>
+  .costs { margin: 0; padding: 0; list-style: none; }
+  li { display: flex; flex-direction: column; gap: 2px; padding-block: 14px; border-block-start: 1px solid var(--rule); }
+  b {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: calc(2rem * var(--script-scale-display));
+    line-height: 1.05;
+  }
+  :lang(ar) b { line-height: var(--lh-snug); }
+  span { font-size: calc(var(--fs-sm) * var(--script-scale)); color: var(--text-muted); }
+</style>

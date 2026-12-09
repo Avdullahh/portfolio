@@ -1,0 +1,72 @@
+---
+/**
+ * Before-and-after cleaning rows: what was wrong (struck-through chips), an arrow, what it
+ * became (a dark chip). The chips are data, so each takes its own direction (English
+ * strings stay left-to-right on the Arabic page). The arrow turns with the page direction.
+ * Screen readers get "Before:" and "After:" since the strike-through is only visual.
+ *
+ *   <Fixes rows={[{ what: 'Spacing', from: ['British Airways  Cityflyer'], to: 'British Airways Cityflyer' }]} />
+ *
+ * Spaces inside a chip are kept exactly (the double space above is the point).
+ */
+import { useTranslations, type Locale } from '../../i18n/ui';
+
+interface Props {
+  rows: { what: string; from: string[]; to: string }[];
+}
+const { rows } = Astro.props;
+const t = useTranslations((Astro.currentLocale ?? 'ar') as Locale);
+---
+<div class="fixes cs-surface halo">
+  {rows.map((r) => (
+    <div class="fix">
+      <span class="what">{r.what}</span>
+      <div class="ba">
+        <span class="sr-only">{t('fixes.before')}</span>
+        {r.from.map((f) => <del class="chip bad" dir="auto">{f}</del>)}
+        <span class="to" aria-hidden="true">→</span>
+        <span class="sr-only">{t('fixes.after')}</span>
+        <ins class="chip good" dir="auto">{r.to}</ins>
+      </div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .fixes { display: flex; flex-direction: column; }
+  .fix {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 8px 20px;
+    align-items: center;
+    padding-block: 14px;
+    border-block-start: 1px solid var(--rule);
+  }
+  .fix:first-child { border-block-start: 0; padding-block-start: 0; }
+  .what {
+    font-family: var(--font-mono);
+    font-size: calc(var(--fs-xs) * var(--script-scale));
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  :lang(ar) .what { font-family: var(--font-body); }
+  .ba { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+  .chip {
+    font-family: var(--font-mono);
+    font-size: calc(var(--fs-13) * var(--script-scale));
+    padding: 5px 10px;
+    border-radius: 8px;
+    white-space: pre-wrap;
+    text-decoration: none;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .bad { background: var(--bg); color: var(--text-muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--color-oxblood) 45%, transparent); }
+  .good { background: var(--color-walnut); color: var(--on-dark); }
+  /* The arrow follows the reading direction: scaleX(-1) in Arabic */
+  .to { display: inline-block; color: var(--color-tobacco); transform: scaleX(var(--dir)); }
+  @media (max-width: 640px) {
+    .fix { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

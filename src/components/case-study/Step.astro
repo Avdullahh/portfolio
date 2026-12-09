@@ -1,0 +1,37 @@
+---
+/** One row of <Steps>: `n` is the printed numeral, `title` the heading, the body is Markdown. */
+interface Props {
+  n: string;
+  title: string;
+}
+const { n, title } = Astro.props;
+---
+<li class="step rise halo">
+  <span class="num" aria-hidden="true">{n}</span>
+  <div class="body">
+    <h3 class="cs-h3">{title}</h3>
+    <slot />
+  </div>
+</li>
+
+<style>
+  .step {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 20px;
+    padding-block: 28px;
+    border-block-start: 1px solid var(--rule);
+  }
+  .num {
+    font-family: var(--font-display);
+    font-size: calc(var(--fs-step) * var(--script-scale-display));
+    line-height: 1;
+    color: var(--color-tobacco);
+  }
+  .body { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .body :global(p) {
+    font-size: calc(var(--fs-body) * var(--script-scale));
+    line-height: var(--lh-body);
+    color: var(--text-muted);
+  }
+</style>
