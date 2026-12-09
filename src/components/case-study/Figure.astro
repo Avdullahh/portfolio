@@ -38,7 +38,9 @@ interface Props {
   /** `sizes` attribute when the figure is narrower than the content column (for example inside a Split) */
   sizes?: string;
 }
-const { src, alt, width, height, variant = 'plain', url, caption, redactTop, redactHeight, altLang, backdrop, sizes = '(max-width: 1040px) 94vw, 976px' } = Astro.props;
+const { src, alt, width, height, variant = 'plain', url, caption, redactTop, redactHeight, altLang, backdrop, sizes: sizesProp } = Astro.props;
+// Phones sit three across in a grid, so they are about a third of the column wide (full width only on narrow screens).
+const sizes = sizesProp ?? (variant === 'phone' ? '(max-width: 520px) 94vw, 31vw' : '(max-width: 1040px) 94vw, 976px');
 const image = resolveAsset(src);
 // Responsive sizes for real raster files (webp, from Astro's defaults): a phone is sent a small copy.
 // The content column is at most 1040px wide (--container), so nothing needs more than ~976px at 1x.
