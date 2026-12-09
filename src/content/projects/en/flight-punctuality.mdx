@@ -5,8 +5,7 @@ section: toolkit
 featured: false
 order: 5
 cover:
-  # TODO(owner): replace the shared placeholder with a real image for this project.
-  src: ../../../assets/placeholders/project-cover.svg
+  src: ../../../assets/flight-punctuality/delay-map.jpg
   alt: 'Tableau map of UK flight delays by destination country'
 tags: ['toolkit', 'data']
 date: 2026-01-01
@@ -136,12 +135,11 @@ The workspace ran out of space halfway through the load. I split it into one bat
 
 <Section title="What the data shows" lead="Four Tableau dashboards, each built for a manager asking one question.">
 
-{/* TODO(owner): replace the four dashboard screenshots (Tableau exports, 1410 x 810 each) */}
 <Tabs id="dashboards" label="Dashboard" initial={0}>
 
 <Tab label="Where">
 
-<Figure variant="plain" backdrop="white" src="placeholders/figure.svg" width={1410} height={810} alt="World map of UK flight delays by destination country, 2023 to 2025, with year, season and minimum-flights filters" />
+<Figure variant="plain" backdrop="white" src="flight-punctuality/delay-map.jpg" width={1375} height={801} alt="World map of UK flight delays by destination country, 2023 to 2025, with year, season and minimum-flights filters" />
 
 <Finding kicker="DASHBOARD 1 · DELAY BY DESTINATION" title="Kenya averages 34 minutes late, more than double the UK domestic 15.2.">
 
@@ -158,7 +156,7 @@ The workspace ran out of space halfway through the load. I split it into one bat
 
 <Tab label="When">
 
-<Figure variant="plain" backdrop="white" src="placeholders/figure.svg" width={1410} height={810} alt="Monthly average delay by season across 2023 to 2025, over grey bars of flight volume, with a 15-minute benchmark line" />
+<Figure variant="plain" backdrop="white" src="flight-punctuality/monthly-trends.jpg" width={1412} height={812} alt="Monthly average delay by season across 2023 to 2025, over grey bars of flight volume, with a 15-minute benchmark line" />
 
 <Finding kicker="DASHBOARD 2 · MONTHLY TRENDS" title="Average delay fell about 28% in three years, from 21 to 15 minutes.">
 
@@ -175,7 +173,7 @@ The workspace ran out of space halfway through the load. I split it into one bat
 
 <Tab label="How reliable">
 
-<Figure variant="plain" backdrop="white" src="placeholders/figure.svg" width={1410} height={810} alt="Scatter plot of airlines by average delay and month-to-month volatility, split into four quadrants by median lines" />
+<Figure variant="plain" backdrop="white" src="flight-punctuality/delay-vs-volatility.jpg" width={1410} height={811} alt="Scatter plot of airlines by average delay and month-to-month volatility, split into four quadrants by median lines" />
 
 <Finding kicker="DASHBOARD 3 · DELAY VS VOLATILITY" title="Scheduled airlines own the fast and reliable corner.">
 
@@ -192,7 +190,7 @@ The workspace ran out of space halfway through the load. I split it into one bat
 
 <Tab label="Who’s improving">
 
-<Figure variant="plain" backdrop="white" src="placeholders/figure.svg" width={1410} height={810} alt="Slope chart of average delay for airlines with over 30,000 flights, 2023 to 2025, most lines falling" />
+<Figure variant="plain" backdrop="white" src="flight-punctuality/airline-trajectory.jpg" width={1454} height={808} alt="Slope chart of average delay for airlines with over 30,000 flights, 2023 to 2025, most lines falling" />
 
 <Finding kicker="DASHBOARD 4 · AIRLINE TRAJECTORY" title="Big airlines are getting better, and the gap between them is closing.">
 

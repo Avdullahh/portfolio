@@ -5,8 +5,7 @@ section: toolkit
 featured: false
 order: 5
 cover:
-  # TODO(owner): replace the shared placeholder with a real image for this project.
-  src: ../../../assets/placeholders/project-cover.svg
+  src: ../../../assets/flight-punctuality/delay-map.jpg
   alt: 'خريطة Tableau لتأخير الرحلات حسب دولة الوجهة'
 tags: ['تحليل', 'البيانات']
 date: 2026-01-01
@@ -137,12 +136,11 @@ meta:
 
 <Section title="ماذا تقول البيانات" lead="أربع لوحات في Tableau، كل منها لمدير يطرح سؤالًا واحدًا.">
 
-{/* TODO(owner): replace the four dashboard screenshots (Tableau exports, 1410 x 810 each) */}
 <Tabs id="dashboards" label="اللوحة" initial={0}>
 
 <Tab label="أين">
 
-<Figure variant="plain" backdrop="white" src="placeholders/figure.svg" width={1410} height={810} alt="خريطة لتأخير الرحلات من بريطانيا حسب دولة الوجهة، ٢٠٢٣ إلى ٢٠٢٥، مع فلاتر السنة والموسم والحد الأدنى للرحلات" />
+<Figure variant="plain" backdrop="white" src="flight-punctuality/delay-map.jpg" width={1375} height={801} alt="خريطة لتأخير الرحلات من بريطانيا حسب دولة الوجهة، ٢٠٢٣ إلى ٢٠٢٥، مع فلاتر السنة والموسم والحد الأدنى للرحلات" />
 
 <Finding kicker="اللوحة ١ · التأخير حسب الوجهة" title="كينيا بمتوسط تأخير ٣٤ دقيقة، أكثر من ضعف الرحلات الداخلية في بريطانيا (١٥٫٢ دقيقة).">
 
@@ -159,7 +157,7 @@ meta:
 
 <Tab label="متى">
 
-<Figure variant="plain" backdrop="white" src="placeholders/figure.svg" width={1410} height={810} alt="متوسط التأخير الشهري حسب الموسم من ٢٠٢٣ إلى ٢٠٢٥، فوق أعمدة رمادية لعدد الرحلات، مع خط مرجعي عند ١٥ دقيقة" />
+<Figure variant="plain" backdrop="white" src="flight-punctuality/monthly-trends.jpg" width={1412} height={812} alt="متوسط التأخير الشهري حسب الموسم من ٢٠٢٣ إلى ٢٠٢٥، فوق أعمدة رمادية لعدد الرحلات، مع خط مرجعي عند ١٥ دقيقة" />
 
 <Finding kicker="اللوحة ٢ · الاتجاه الشهري" title="انخفض متوسط التأخير نحو ٢٨٪ خلال ثلاث سنوات، من ٢١ إلى ١٥ دقيقة.">
 
@@ -176,7 +174,7 @@ meta:
 
 <Tab label="مدى الموثوقية">
 
-<Figure variant="plain" backdrop="white" src="placeholders/figure.svg" width={1410} height={810} alt="مخطط انتشار لشركات الطيران حسب متوسط التأخير والتذبذب الشهري، مقسم إلى أربعة أرباع بخطوط الوسيط" />
+<Figure variant="plain" backdrop="white" src="flight-punctuality/delay-vs-volatility.jpg" width={1410} height={811} alt="مخطط انتشار لشركات الطيران حسب متوسط التأخير والتذبذب الشهري، مقسم إلى أربعة أرباع بخطوط الوسيط" />
 
 <Finding kicker="اللوحة ٣ · التأخير مقابل التذبذب" title="شركات الطيران المجدولة تتصدر زاوية السرعة والموثوقية.">
 
@@ -193,7 +191,7 @@ meta:
 
 <Tab label="من يتحسن">
 
-<Figure variant="plain" backdrop="white" src="placeholders/figure.svg" width={1410} height={810} alt="مخطط ميل لمتوسط تأخير الشركات التي تجاوزت ٣٠ ألف رحلة، من ٢٠٢٣ إلى ٢٠٢٥، ومعظم الخطوط تنخفض" />
+<Figure variant="plain" backdrop="white" src="flight-punctuality/airline-trajectory.jpg" width={1454} height={808} alt="مخطط ميل لمتوسط تأخير الشركات التي تجاوزت ٣٠ ألف رحلة، من ٢٠٢٣ إلى ٢٠٢٥، ومعظم الخطوط تنخفض" />
 
 <Finding kicker="اللوحة ٤ · مسار شركات الطيران" title="شركات الطيران الكبرى تتحسن، والفجوة بينها تضيق.">
 
