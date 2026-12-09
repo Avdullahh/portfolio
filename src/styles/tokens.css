@@ -1,0 +1,101 @@
+/* Design tokens. Every colour, font and spacing value used by components
+   lives here. Components reference var(--...) and never hard-code values. */
+:root {
+  /* Palette: old library */
+  --color-walnut: #302622;     /* ink, text, dark surfaces */
+  --color-oxblood: #67343a;    /* accent, links, secondary text */
+  --color-tobacco: #9a704f;    /* muted accent, placeholders */
+  --color-parchment: #ede2cf;  /* page background */
+  --color-paper: #f6f0e6;      /* cards, raised surfaces */
+  --color-sand: #d4be9d;       /* rules, borders, frames */
+  --color-white: #ffffff;      /* image backdrops */
+  --color-ok: #1f9d63;         /* availability dot */
+
+  /* Semantic aliases */
+  --bg: var(--color-parchment);
+  --surface: var(--color-paper);
+  --text: var(--color-walnut);
+  --text-muted: var(--color-oxblood);
+  --accent: var(--color-oxblood);
+  --rule: var(--color-sand);
+  --on-dark: var(--color-parchment);
+  --on-dark-muted: var(--color-sand);
+
+  /* Translucent shades (derived, so they follow the palette) */
+  --shade-line: color-mix(in srgb, var(--color-walnut) 18%, transparent);
+  --shade-1: color-mix(in srgb, var(--color-walnut) 10%, transparent);
+  --shade-2: color-mix(in srgb, var(--color-walnut) 18%, transparent);
+  --shade-3: color-mix(in srgb, var(--color-walnut) 20%, transparent);
+  --glow-oxblood: color-mix(in srgb, var(--color-oxblood) 15%, transparent);
+  --ring-on-dark: color-mix(in srgb, var(--color-sand) 45%, transparent);
+  --ring-on-dark-faint: color-mix(in srgb, var(--color-sand) 30%, transparent);
+
+  /* Fonts. The Latin face comes first; the Arabic face supplies Arabic glyphs
+     through unicode-range, so one stack works in both languages. */
+  --font-display: 'Newsreader Variable', 'Markazi Text Variable', Georgia, serif;
+  --font-body: 'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'IBM Plex Sans Arabic', ui-monospace, monospace;
+
+  /* Type scale (px values from the design, in rem) */
+  --fs-xs: 0.75rem;     /* 12 */
+  --fs-sm: 0.875rem;    /* 14 */
+  --fs-base: 1rem;      /* 16 */
+  --fs-body: 1.0625rem; /* 17, body copy */
+  --fs-md: 1.125rem;    /* 18 */
+  --fs-lg: 1.375rem;    /* 22 */
+  --fs-xl: 1.6875rem;   /* 27 */
+  --fs-2xl: clamp(2.125rem, 4.4vw, 3.25rem);
+  --lh-tight: 1.1;
+  --lh-snug: 1.3;
+  --lh-body: 1.55;
+  --tracking-display: -0.01em;
+  --tracking-label: 0.06em;
+  /* Arabic faces run smaller than Newsreader / Plex Sans. Components multiply
+     font sizes by this so one rule serves both scripts. */
+  --script-scale: 1;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --gutter: clamp(16px, 4vw, 32px);
+  --container: 1040px;
+
+  /* Radii */
+  --radius-sm: 14px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 26px;
+  --radius-pill: 999px;
+
+  /* Shadows and motion */
+  --shadow-card: 0 18px 40px var(--shade-1);
+  --shadow-float: 0 12px 32px var(--shade-2);
+  --shadow-lift: 0 8px 20px var(--shade-3);
+  --inset-rule: inset 0 0 0 1px var(--rule);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.2, 0.9, 0.25, 1.08);
+  --dur-fast: 0.2s;
+  --dur-med: 0.3s;
+  --dur-slow: 0.45s;
+
+  /* Layers */
+  --z-bg: -1;
+  --z-nav: 20;
+  --z-banner: 30;
+
+  --nav-offset: 96px; /* scroll-margin below the fixed nav */
+}
+
+:lang(ar) {
+  --script-scale: 1.08;
+  --lh-snug: 1.3;
+  --tracking-display: 0;
+  --tracking-label: 0;
+}
