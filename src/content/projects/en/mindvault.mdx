@@ -1,0 +1,81 @@
+---
+title: 'MindVault'
+summary: 'A complete iPad app that connects ideas, goals and projects, with AI that picks your next move. Shipped to the App Store.'
+section: build
+featured: false
+order: 2
+cover:
+  # TODO(owner): replace the shared placeholder with a real image for this project.
+  src: ../../../assets/placeholders/project-cover.svg
+  alt: 'MindVault home screen'
+tags: ['build', 'React Native']
+date: 2026-01-01
+links:
+  - label: 'View on the App Store'
+    href: https://apps.apple.com/us/app/mindvault-smart-idea-capture/id6778477597
+kicker: 'BUILD · IOS APP'
+tagline: 'an app where ideas turn into plans.'
+meta:
+  - { label: 'Role', value: 'Solo: research, design and build' }
+  - { label: 'Platform', value: 'iPad first, iOS' }
+  - { label: 'Stack', value: 'React Native, Expo, TypeScript, NativeWind, Supabase' }
+  - { label: 'Status', value: 'Shipped, 2026' }
+---
+
+<Section title="What I built" lead="I compared existing tools and found none that joined ideas, goals and projects with AI help in one place. So I built it." space="tight">
+
+{/* TODO(owner): replace the four app screenshots (iPad, 2260 x 1652 each) */}
+<Tabs id="features" label="Features" initial={0}>
+
+<Tab label="Home" title="Today’s Move" line="Reads your ideas, goals and projects, then picks one thing worth acting on today, with the reason why.">
+
+<Figure variant="tablet" src="placeholders/figure.svg" width={2260} height={1652} alt="MindVault home screen with counts and Today’s Move" />
+
+</Tab>
+
+<Tab label="Ideas" title="Capture ideas" line="Get a thought down fast, then search it later.">
+
+<Figure variant="tablet" src="placeholders/figure.svg" width={2260} height={1652} alt="MindVault ideas list with search" />
+
+</Tab>
+
+<Tab label="Projects" title="Plan with AI" line="Turns a project goal into a task plan you can tick off.">
+
+<Figure variant="tablet" src="placeholders/figure.svg" width={2260} height={1652} alt="MindVault project page with an AI-generated task plan" />
+
+</Tab>
+
+<Tab label="Map" title="Mind map" line="Shows how your ideas, projects and goals connect.">
+
+<Figure variant="tablet" src="placeholders/figure.svg" width={2260} height={1652} alt="MindVault mind map of connected ideas, projects and goals" />
+
+</Tab>
+
+</Tabs>
+
+</Section>
+
+<Section title="Under the hood">
+
+<Stats cols="two">
+<Stat value="17" label="Database tables, designed and deployed on Supabase" />
+<Stat value="0" label="Separate servers: backend logic runs in Supabase Edge Functions" />
+</Stats>
+
+<Card title="Decisions I made">
+
+<Checklist>
+
+- Row-level security, so each user only reaches their own data
+- A sign-up trigger that seeds default categories for new users
+- Apple and Google Sign In, plus email and password
+
+</Checklist>
+
+</Card>
+
+<Callout label="OUTCOME">
+Shipped to the App Store. Built solo, from database design to release.
+</Callout>
+
+</Section>

@@ -1,0 +1,81 @@
+---
+title: 'مايند فولت'
+summary: 'تطبيق آيباد متكامل يربط أفكارك وأهدافك ومشاريعك، مع ذكاء اصطناعي يقترح خطوتك التالية. متاح على App Store.'
+section: build
+featured: false
+order: 2
+cover:
+  # TODO(owner): replace the shared placeholder with a real image for this project.
+  src: ../../../assets/placeholders/project-cover.svg
+  alt: 'الشاشة الرئيسية لتطبيق مايند فولت'
+tags: ['تطوير', 'React Native']
+date: 2026-01-01
+links:
+  - label: 'حمّله من App Store'
+    href: https://apps.apple.com/us/app/mindvault-smart-idea-capture/id6778477597
+kicker: 'تطوير · تطبيق iOS'
+tagline: 'تطبيق يحوّل الأفكار إلى خطط.'
+meta:
+  - { label: 'دوري', value: 'عمل فردي: البحث والتصميم والتطوير' }
+  - { label: 'المنصة', value: 'iOS، مصمم للآيباد أولًا' }
+  - { label: 'التقنيات', value: 'React Native, Expo, TypeScript, NativeWind, Supabase' }
+  - { label: 'الحالة', value: 'متاح على المتجر، ٢٠٢٦' }
+---
+
+<Section title="ما بنيته" lead="قارنت الأدوات المتاحة فلم أجد أداة تجمع الأفكار والأهداف والمشاريع مع مساعدة الذكاء الاصطناعي في مكان واحد، فبنيتها." space="tight">
+
+{/* TODO(owner): replace the four app screenshots (iPad, 2260 x 1652 each) */}
+<Tabs id="features" label="المزايا" initial={0}>
+
+<Tab label="الرئيسية" title="خطوة اليوم" line="يقرأ أفكارك وأهدافك ومشاريعك، ثم يختار لك خطوة واحدة تستحق التنفيذ اليوم، مع السبب.">
+
+<Figure variant="tablet" src="placeholders/figure.svg" width={2260} height={1652} alt="الشاشة الرئيسية لتطبيق مايند فولت وخطوة اليوم" />
+
+</Tab>
+
+<Tab label="الأفكار" title="التقاط الأفكار" line="دوّن الفكرة بسرعة، وابحث عنها متى احتجتها.">
+
+<Figure variant="tablet" src="placeholders/figure.svg" width={2260} height={1652} alt="قائمة الأفكار في مايند فولت مع البحث" />
+
+</Tab>
+
+<Tab label="المشاريع" title="التخطيط بالذكاء الاصطناعي" line="يحوّل هدف المشروع إلى خطة مهام تنجزها خطوة بخطوة.">
+
+<Figure variant="tablet" src="placeholders/figure.svg" width={2260} height={1652} alt="صفحة مشروع في مايند فولت مع خطة مهام من الذكاء الاصطناعي" />
+
+</Tab>
+
+<Tab label="الخريطة" title="خريطة ذهنية" line="تُظهر كيف ترتبط أفكارك ومشاريعك وأهدافك ببعضها.">
+
+<Figure variant="tablet" src="placeholders/figure.svg" width={2260} height={1652} alt="خريطة ذهنية تربط الأفكار والمشاريع والأهداف في مايند فولت" />
+
+</Tab>
+
+</Tabs>
+
+</Section>
+
+<Section title="البنية التقنية">
+
+<Stats cols="two">
+<Stat value="١٧" label="جدولًا في قاعدة البيانات، صمّمتها ونشرتها على Supabase" />
+<Stat value="٠" label="خوادم منفصلة: المنطق الخلفي يعمل داخل Supabase Edge Functions" />
+</Stats>
+
+<Card title="قرارات اتخذتها">
+
+<Checklist>
+
+- حماية على مستوى الصفوف، فلا يصل كل مستخدم إلا إلى بياناته
+- مُشغّل عند التسجيل يضيف تصنيفات افتراضية للمستخدمين الجدد
+- تسجيل الدخول عبر Apple وGoogle، أو بالبريد وكلمة المرور
+
+</Checklist>
+
+</Card>
+
+<Callout label="النتيجة">
+متاح على App Store. بنيته وحدي، من تصميم قاعدة البيانات حتى الإطلاق.
+</Callout>
+
+</Section>
