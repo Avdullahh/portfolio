@@ -6,14 +6,16 @@ interface Props {
   locale: Locale;
   /** Locale-neutral path of the current page, e.g. "/" or "/projects/amwaj/" */
   path: string;
+  /** "island" restyles the link to sit inside the dark nav pill. It stays a plain link. */
+  variant?: 'solid' | 'island';
 }
-const { locale, path } = Astro.props;
+const { locale, path, variant = 'solid' } = Astro.props;
 const target = otherLocale(locale);
 // Labels are written in the language being switched TO.
 const t = useTranslations(locale);
 ---
 <a
-  class="lang-toggle"
+  class:list={['lang-toggle', { 'is-island': variant === 'island' }]}
   href={localeUrl(target, path)}
   lang={target}
   hreflang={target}
@@ -38,4 +40,15 @@ const t = useTranslations(locale);
     transition: background var(--dur-fast);
   }
   .lang-toggle:hover { background: var(--accent); color: var(--on-dark); }
+
+  /* Inside the island: outlined, stretches to the pill's inner height */
+  .lang-toggle.is-island {
+    flex: 0 0 auto;
+    align-self: stretch;
+    min-height: 0;
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--ring-island);
+    transition: background var(--dur-med);
+  }
+  .lang-toggle.is-island:hover { background: var(--accent); }
 </style>

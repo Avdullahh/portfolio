@@ -1,0 +1,285 @@
+---
+/**
+ * The morphing pill nav ("island"), fixed to the top.
+ *
+ * Without JS it is a plain row of anchors plus the language link. With JS:
+ *  - the active item follows the scroll position (aria-current), and
+ *  - hovering or focusing a project row (`[data-project-row]`) morphs the pill
+ *    into that project's preview (name, kicker, tags, open button).
+ * Preview text is read from data-* attributes the Work section puts on its rows.
+ */
+import LangToggle from './LangToggle.astro';
+import { useTranslations, type Locale } from '../i18n/ui';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+const items = [
+  { id: 'work', label: t('nav.work') },
+  { id: 'services', label: t('nav.services') },
+  { id: 'about', label: t('nav.about') },
+  { id: 'contact', label: t('nav.contact') },
+] as const;
+---
+<div class="island-wrap">
+  <div class="island" data-island>
+    <nav class="seg" aria-label={t('nav.label')} data-island-nav>
+      {items.map((item, i) => (
+        <a href={`#${item.id}`} data-nav={item.id} class:list={{ on: i === 0 }} aria-current={i === 0 ? 'true' : undefined}>{item.label}</a>
+      ))}
+      <LangToggle locale={locale} path="/" variant="island" />
+    </nav>
+    <div class="pv" role="status" aria-live="polite" data-island-preview hidden>
+      <span class="pv-k" data-pv="kicker"></span>
+      <div class="pv-top">
+        <strong class="pv-name" data-pv="name"></strong>
+        <a class="pv-btn" href="#work" data-pv="href">{t('island.open')} <span aria-hidden="true">{t('arrow.forward')}</span></a>
+      </div>
+      <p data-pv="line"></p>
+      <div class="pv-tags" data-pv="tags"></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .island-wrap {
+    position: fixed;
+    inset-block-start: 16px;
+    inset-inline: 0;
+    display: flex;
+    justify-content: center;
+    z-index: var(--z-nav);
+    pointer-events: none;
+  }
+  .island {
+    interpolate-size: allow-keywords;
+    pointer-events: auto;
+    background: var(--color-walnut);
+    color: var(--on-dark);
+    border-radius: var(--radius-pill);
+    width: 440px;
+    height: 50px;
+    padding: 5px;
+    overflow: hidden;
+    max-width: calc(100vw - 32px);
+    box-shadow: var(--shadow-float);
+    transition:
+      width var(--dur-slow) var(--ease-spring),
+      height var(--dur-slow) var(--ease-spring),
+      border-radius var(--dur-slow),
+      padding var(--dur-slow);
+  }
+  .island.open {
+    width: min(460px, calc(100vw - 32px));
+    height: auto;
+    border-radius: 24px;
+    padding: 18px 20px 20px;
+  }
+
+  .seg { display: flex; height: 100%; gap: 2px; }
+  .seg[hidden] { display: none; }
+  .seg a:not([data-lang-toggle]) {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-pill);
+    color: var(--on-dark);
+    text-decoration: none;
+    font-size: calc(var(--fs-15) * var(--script-scale));
+    font-weight: 500;
+    transition: background var(--dur-fast), color var(--dur-fast);
+  }
+  @media (max-width: 360px) {
+    .seg a:not([data-lang-toggle]) { font-size: calc(var(--fs-sm) * var(--script-scale)); }
+  }
+  .seg a:not([data-lang-toggle]):hover { background: var(--accent); color: var(--on-dark); }
+  .seg a.on,
+  .seg a.on:hover { background: var(--surface); color: var(--text); }
+
+  /* Preview state */
+  .pv {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    animation: pv-fade var(--dur-med) 0.12s both;
+  }
+  .pv[hidden] { display: none; }
+  .pv, .pv * { white-space: normal; }
+  .pv p { overflow-wrap: break-word; margin: 0; font-size: calc(var(--fs-sm) * var(--script-scale)); line-height: 1.45; color: var(--on-dark-muted); }
+  .pv-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; min-width: 0; }
+  .pv-k {
+    font-family: var(--font-mono);
+    font-size: calc(var(--fs-11) * var(--script-scale));
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--on-dark-muted);
+  }
+  .pv-name {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--font-display);
+    font-size: calc(var(--fs-24) * var(--script-scale-display));
+    font-weight: 500;
+    letter-spacing: var(--tracking-display);
+    line-height: var(--lh-display);
+  }
+  .pv-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+    min-height: 38px;
+    padding-inline: 16px;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    color: var(--text);
+    font-size: calc(var(--fs-sm) * var(--script-scale));
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .pv-btn:hover { background: var(--rule); color: var(--text); }
+  .pv-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pv-tags :global(.ptag) {
+    font-family: var(--font-mono);
+    font-size: calc(var(--fs-xs) * var(--script-scale));
+    border: 1px solid var(--ring-on-dark);
+    border-radius: var(--radius-pill);
+    padding: 3px 9px;
+    color: var(--on-dark);
+    white-space: nowrap;
+  }
+  @keyframes pv-fade {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+  }
+</style>
+
+<script>
+  const island = document.querySelector<HTMLElement>('[data-island]');
+  const nav = island?.querySelector<HTMLElement>('[data-island-nav]');
+  const preview = island?.querySelector<HTMLElement>('[data-island-preview]');
+
+  if (island && nav && preview) {
+    /* ---------- Active item follows the scroll position ---------- */
+    const links = Array.from(island.querySelectorAll<HTMLAnchorElement>('a[data-nav]'));
+    const targets = links.map((a) => document.getElementById(a.dataset.nav ?? ''));
+    let lockUntil = 0;
+    let navRaf = 0;
+
+    const setActive = (index: number) => {
+      links.forEach((a, i) => {
+        a.classList.toggle('on', i === index);
+        if (i === index) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    };
+    const updateActive = () => {
+      navRaf = 0;
+      if (performance.now() < lockUntil) return;
+      const line = window.innerHeight * 0.4;
+      let current = 0;
+      targets.forEach((el, i) => {
+        if (el && el.getBoundingClientRect().top <= line) current = i;
+      });
+      const doc = document.documentElement;
+      // The last section can be shorter than the viewport, so the bottom of the page counts as "there"
+      if (window.innerHeight + window.scrollY >= doc.scrollHeight - 2) current = links.length - 1;
+      setActive(current);
+    };
+    const queue = () => {
+      if (!navRaf) navRaf = requestAnimationFrame(updateActive);
+    };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+
+    // A click picks the item straight away; ignore scroll updates while the smooth scroll runs
+    links.forEach((a, i) => {
+      a.addEventListener('click', () => {
+        setActive(i);
+        lockUntil = performance.now() + 1200;
+        window.setTimeout(queue, 1250);
+      });
+    });
+    updateActive();
+
+    /* ---------- Hover or focus on a project row morphs the pill into its preview ---------- */
+    let leaveTimer = 0;
+    const cancelLeave = () => {
+      window.clearTimeout(leaveTimer);
+      leaveTimer = 0;
+    };
+    const part = (name: string) => preview.querySelector<HTMLElement>(`[data-pv="${name}"]`)!;
+
+    const openPreview = (row: HTMLElement) => {
+      part('kicker').textContent = row.dataset.kicker ?? '';
+      part('name').textContent = row.dataset.name ?? '';
+      part('line').textContent = row.dataset.line ?? '';
+      (part('href') as HTMLAnchorElement).href = (row as HTMLAnchorElement).href;
+      const tags = part('tags');
+      tags.replaceChildren(
+        ...(row.dataset.tags ?? '')
+          .split('|')
+          .filter(Boolean)
+          .map((tag) => {
+            const el = document.createElement('span');
+            el.className = 'ptag';
+            el.textContent = tag;
+            return el;
+          }),
+      );
+      nav.hidden = true;
+      preview.hidden = false;
+      island.classList.add('open');
+    };
+    const closePreview = () => {
+      cancelLeave();
+      island.classList.remove('open');
+      preview.hidden = true;
+      nav.hidden = false;
+    };
+    const scheduleClose = () => {
+      cancelLeave();
+      leaveTimer = window.setTimeout(closePreview, 150);
+    };
+    const rowOf = (target: EventTarget | null) =>
+      target instanceof Element ? target.closest<HTMLElement>('[data-project-row]') : null;
+
+    // Pointer hover only on devices that really hover; a tap should just follow the link
+    const canHover = window.matchMedia('(hover: hover)');
+    document.addEventListener('mouseover', (e) => {
+      if (!canHover.matches) return;
+      const row = rowOf(e.target);
+      if (row) {
+        cancelLeave();
+        openPreview(row);
+      }
+    });
+    document.addEventListener('mouseout', (e) => {
+      if (canHover.matches && rowOf(e.target)) scheduleClose();
+    });
+    document.addEventListener('focusin', (e) => {
+      const row = rowOf(e.target);
+      if (row) {
+        cancelLeave();
+        openPreview(row);
+      }
+    });
+    document.addEventListener('focusout', (e) => {
+      if (rowOf(e.target)) scheduleClose();
+    });
+    island.addEventListener('mouseenter', cancelLeave);
+    island.addEventListener('mouseleave', () => {
+      if (!preview.hidden) scheduleClose();
+    });
+    // Picking a row or changing the filter dismisses the preview at once
+    document.addEventListener('click', (e) => {
+      if (rowOf(e.target)) closePreview();
+    });
+    document.addEventListener('work:change', closePreview);
+  }
+</script>

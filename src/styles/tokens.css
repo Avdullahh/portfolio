@@ -28,6 +28,7 @@
   --shade-3: color-mix(in srgb, var(--color-walnut) 20%, transparent);
   --glow-oxblood: color-mix(in srgb, var(--color-oxblood) 15%, transparent);
   --ring-on-dark: color-mix(in srgb, var(--color-sand) 45%, transparent);
+  --ring-island: color-mix(in srgb, var(--color-parchment) 35%, transparent);
   --ring-on-dark-faint: color-mix(in srgb, var(--color-sand) 30%, transparent);
 
   /* Fonts. The Latin face comes first; the Arabic face supplies Arabic glyphs
@@ -37,13 +38,22 @@
   --font-mono: 'IBM Plex Mono', 'IBM Plex Sans Arabic', ui-monospace, monospace;
 
   /* Type scale (px values from the design, in rem) */
+  --fs-11: 0.6875rem;
   --fs-xs: 0.75rem;     /* 12 */
+  --fs-13: 0.8125rem;
   --fs-sm: 0.875rem;    /* 14 */
+  --fs-15: 0.9375rem;
   --fs-base: 1rem;      /* 16 */
   --fs-body: 1.0625rem; /* 17, body copy */
   --fs-md: 1.125rem;    /* 18 */
   --fs-lg: 1.375rem;    /* 22 */
+  --fs-24: 1.5rem;
   --fs-xl: 1.6875rem;   /* 27 */
+  --fs-30: 1.875rem;
+  --fs-hero: clamp(2.5rem, 4.8vw, 3.5rem);
+  --fs-h2: clamp(2.375rem, 4.4vw, 3.3125rem);
+  --fs-lead: clamp(1.25rem, 2.2vw, 1.5rem);
+  --fs-row: clamp(1.5625rem, 3vw, 2.125rem);
   --fs-2xl: clamp(2.125rem, 4.4vw, 3.25rem);
   --lh-tight: 1.1;
   --lh-snug: 1.3;
