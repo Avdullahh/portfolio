@@ -1,0 +1,34 @@
+---
+/**
+ * A case-study section: the page's width and rhythm, an optional heading and an
+ * optional lead line. Everything in a case study sits in a Section.
+ *
+ *   <Section title="What I built" lead="One line that frames the section.">
+ *     ...blocks or Markdown...
+ *   </Section>
+ *
+ * `space="tight"` shortens the gap above (the first section after the header).
+ */
+interface Props {
+  title?: string;
+  lead?: string;
+  id?: string;
+  space?: 'normal' | 'tight';
+}
+const { title, lead, id, space = 'normal' } = Astro.props;
+---
+<section class:list={['cs-section', 'container', space]} id={id}>
+  {title && <h2 class="cs-h2 halo rise">{title}</h2>}
+  {lead && <p class="cs-lead halo">{lead}</p>}
+  <slot />
+</section>
+
+<style>
+  .cs-section {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--space-4) + var(--space-1));
+    padding-block-start: var(--space-9);
+  }
+  .cs-section.tight { padding-block-start: var(--space-8); }
+</style>

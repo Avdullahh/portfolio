@@ -1,0 +1,30 @@
+---
+import { useTranslations, type Locale } from '../../i18n/ui';
+import { localeUrl } from '../../i18n/utils';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+<footer class="container">
+  <div class="bar">
+    <span>{t('footer.copyright')}</span>
+    <a href={localeUrl(locale, '/')}>{t('project.home')}</a>
+  </div>
+</footer>
+
+<style>
+  footer { padding-block-start: calc(var(--space-8) + var(--space-4)); }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block-start: var(--space-5);
+    border-block-start: 1px solid var(--rule);
+    font-size: calc(var(--fs-sm) * var(--script-scale));
+    color: var(--text-muted);
+  }
+  .bar a { color: var(--text-muted); }
+  .bar a:hover { color: var(--text); }
+</style>

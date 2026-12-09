@@ -7,13 +7,23 @@
  *  - hovering or focusing a project row (`[data-project-row]`) morphs the pill
  *    into that project's preview (name, kicker, tags, open button).
  * Preview text is read from data-* attributes the Work section puts on its rows.
+ *
+ * On any other page (a case study) pass `path`, the page's locale-neutral path:
+ * the items then link to the home page's sections, "Work" is marked as the
+ * current area, the language link points at this page, and there is no script
+ * behaviour (no preview markup is rendered, so the script does nothing).
  */
 import LangToggle from './LangToggle.astro';
 import { useTranslations, type Locale } from '../i18n/ui';
+import { localeUrl } from '../i18n/utils';
 
-interface Props { locale: Locale }
-const { locale } = Astro.props;
+interface Props {
+  locale: Locale;
+  path?: string;
+}
+const { locale, path } = Astro.props;
 const t = useTranslations(locale);
+const home = path ? localeUrl(locale, '/') : '';
 
 const items = [
   { id: 'work', label: t('nav.work') },
@@ -26,11 +36,11 @@ const items = [
   <div class="island" data-island>
     <nav class="seg" aria-label={t('nav.label')} data-island-nav>
       {items.map((item, i) => (
-        <a href={`#${item.id}`} data-nav={item.id} class:list={{ on: i === 0 }} aria-current={i === 0 ? 'true' : undefined}>{item.label}</a>
+        <a href={`${home}#${item.id}`} data-nav={item.id} class:list={{ on: i === 0 }} aria-current={i === 0 ? 'true' : undefined}>{item.label}</a>
       ))}
-      <LangToggle locale={locale} path="/" variant="island" />
+      <LangToggle locale={locale} path={path ?? '/'} variant="island" />
     </nav>
-    <div class="pv" role="status" aria-live="polite" data-island-preview hidden>
+    {!path && <div class="pv" role="status" aria-live="polite" data-island-preview hidden>
       <span class="pv-k" data-pv="kicker"></span>
       <div class="pv-top">
         <strong class="pv-name" data-pv="name"></strong>
@@ -38,7 +48,7 @@ const items = [
       </div>
       <p data-pv="line"></p>
       <div class="pv-tags" data-pv="tags"></div>
-    </div>
+    </div>}
   </div>
 </div>
 

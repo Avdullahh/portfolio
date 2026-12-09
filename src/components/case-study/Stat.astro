@@ -1,0 +1,38 @@
+---
+/** One big number with a caption. Use inside <Stats>. `unit` is the small suffix ("/5"). Copy numerals as the language writes them. */
+interface Props {
+  value: string;
+  label: string;
+  unit?: string;
+}
+const { value, label, unit } = Astro.props;
+---
+<div class="stat">
+  <b>{value}{unit && <small>{unit}</small>}</b>
+  <span>{label}</span>
+</div>
+
+<style>
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-block: var(--space-5);
+    border-block-start: 2px solid var(--color-walnut);
+  }
+  b {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: calc(var(--fs-cs-stat) * var(--script-scale-display));
+    line-height: 1;
+    letter-spacing: calc(var(--tracking-display) * 2);
+    overflow-wrap: anywhere;
+  }
+  :lang(ar) b { line-height: var(--lh-snug); }
+  small { font-size: 0.45em; color: var(--color-tobacco); }
+  span {
+    color: var(--text-muted);
+    font-size: calc(var(--fs-15) * var(--script-scale));
+    line-height: 1.45;
+  }
+</style>

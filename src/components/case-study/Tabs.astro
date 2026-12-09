@@ -1,0 +1,121 @@
+---
+/**
+ * Switch between panels with a segmented pill, e.g. the two language
+ * screenshots or the app's feature screens.
+ *
+ *   <Tabs id="features" label="Features" title="Optional heading beside the buttons" initial={0}>
+ *     <Tab label="Home" title="Today's Move" line="One line.">
+ *       <Figure ... />
+ *     </Tab>
+ *     <Tab label="Ideas">...</Tab>
+ *   </Tabs>
+ *
+ * `id` must be unique on the page. `label` names the group for screen readers.
+ * `initial` is the index of the panel shown first (use it to start on the
+ * page's own language).
+ *
+ * The first panel and the buttons are rendered into the HTML, so nothing moves
+ * when the script runs. Without JavaScript ProjectPage's <noscript> style shows
+ * every panel under its own label and hides the buttons.
+ */
+interface Props {
+  id: string;
+  label: string;
+  title?: string;
+  initial?: number;
+}
+const { id, label, title, initial = 0 } = Astro.props;
+
+// Render the panels first so the buttons can be built from their labels
+// (the Tab component writes data-tab-label on each panel's root).
+const rendered = await Astro.slots.render('default');
+const decode = (s: string) =>
+  s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+const labels: string[] = [];
+const panels = rendered.replace(/data-tab-label="([^"]*)"/g, (_m, raw: string) => {
+  const i = labels.push(decode(raw)) - 1;
+  return `data-tab-label="${raw}" id="${id}-panel-${i}" aria-labelledby="${id}-tab-${i}"${i === initial ? '' : ' hidden'}`;
+});
+---
+<div class="tabs" data-tabs>
+  <div class:list={['head', { titled: !!title }]}>
+    {title && <h2 class="cs-h2 halo rise">{title}</h2>}
+    <div class="tablist" role="tablist" aria-label={label}>
+      {labels.map((text, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`${id}-tab-${i}`}
+          aria-controls={`${id}-panel-${i}`}
+          aria-selected={i === initial ? 'true' : 'false'}
+          tabindex={i === initial ? 0 : -1}
+        >{text}</button>
+      ))}
+    </div>
+  </div>
+  <div class="panels" set:html={panels} />
+</div>
+
+<style>
+  .tabs { display: flex; flex-direction: column; gap: calc(var(--space-4) + var(--space-1)); }
+  .head.titled { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .tablist {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px;
+    /* A pill for one row (44px buttons + padding = 52px); a rounded bar when the buttons wrap */
+    border-radius: var(--radius-xl);
+    background: var(--rule);
+    align-self: flex-start;
+    width: fit-content;
+    max-width: 100%;
+  }
+  button {
+    min-height: 44px;
+    padding-inline: 18px;
+    border: 0;
+    border-radius: var(--radius-xl);
+    background: none;
+    color: var(--text);
+    font: inherit;
+    font-size: calc(var(--fs-15) * var(--script-scale));
+    font-weight: 500;
+    cursor: pointer;
+  }
+  button[aria-selected='true'] { background: var(--color-walnut); color: var(--on-dark); }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls') ?? ''));
+    const rtl = getComputedStyle(root).direction === 'rtl';
+
+    const select = (index: number, focus = false) => {
+      tabs.forEach((tab, i) => {
+        const on = i === index;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        if (panels[i]) panels[i].hidden = !on;
+      });
+      if (focus) tabs[index]?.focus();
+    };
+
+    tabs.forEach((tab, i) => tab.addEventListener('click', () => select(i)));
+    root.querySelector('[role="tablist"]')?.addEventListener('keydown', (event) => {
+      const e = event as KeyboardEvent;
+      const current = tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true');
+      // Arrow keys follow the screen: in a right-to-left page the right arrow goes back
+      const step = e.key === 'ArrowRight' ? (rtl ? -1 : 1) : e.key === 'ArrowLeft' ? (rtl ? 1 : -1) : 0;
+      let next = -1;
+      if (step) next = (current + step + tabs.length) % tabs.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = tabs.length - 1;
+      if (next >= 0) {
+        e.preventDefault();
+        select(next, true);
+      }
+    });
+  });
+</script>

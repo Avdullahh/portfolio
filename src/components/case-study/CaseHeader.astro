@@ -1,0 +1,71 @@
+---
+/**
+ * The top of a case study, from the project's frontmatter: back link, kicker,
+ * title with a muted tagline, the meta list and the link buttons.
+ * `kicker`, `tagline` and `meta` are optional; the summary stands in for a missing tagline.
+ */
+import { useTranslations, type Locale } from '../../i18n/ui';
+import { localeUrl } from '../../i18n/utils';
+import type { Project } from '../../lib/projects';
+
+interface Props {
+  locale: Locale;
+  project: Project;
+}
+const { locale, project } = Astro.props;
+const t = useTranslations(locale);
+const { title, tagline, summary, kicker, meta, links } = project.data;
+---
+<header class="head container">
+  <a class="back cs-kicker" href={`${localeUrl(locale, '/')}#work`}><span aria-hidden="true">{t('arrow.back')}</span> {t('project.back')}</a>
+  {kicker && <span class="cs-kicker">{kicker}</span>}
+  <h1 class="halo">{title}{tagline && <> <span>{tagline}</span></>}</h1>
+  {!tagline && <p class="cs-lead halo">{summary}</p>}
+  {meta && meta.length > 0 && (
+    <dl class="meta halo">
+      {meta.map((m) => <div><dt>{m.label}</dt><dd>{m.value}</dd></div>)}
+    </dl>
+  )}
+  {links && links.length > 0 && (
+    <div class="btns" aria-label={t('project.links.label')} role="group">
+      {links.map((l, i) => (
+        <a class:list={['btn', i === 0 ? 'btn-ink' : 'btn-line']} href={l.href} target="_blank" rel="noopener">{l.label}</a>
+      ))}
+    </div>
+  )}
+</header>
+
+<style>
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--space-5) + var(--space-1));
+    padding-block-start: calc(var(--space-9) + var(--space-4));
+  }
+  .back { align-self: flex-start; text-decoration: none; }
+  h1 {
+    font-size: calc(var(--fs-cs-title) * var(--script-scale-display));
+    line-height: var(--lh-display);
+    letter-spacing: calc(var(--tracking-display) * 2);
+  }
+  h1 span { color: var(--color-tobacco); }
+  .meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    gap: var(--space-5);
+    margin: 0;
+    padding-block-start: var(--space-5);
+    border-block-start: 1px solid var(--rule);
+  }
+  .meta div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  dt {
+    font-family: var(--font-mono);
+    font-size: calc(var(--fs-xs) * var(--script-scale));
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label);
+  }
+  :lang(ar) dt { font-family: var(--font-body); }
+  dd { margin: 0; font-weight: 500; line-height: 1.45; overflow-wrap: anywhere; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+</style>

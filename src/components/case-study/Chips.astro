@@ -1,0 +1,28 @@
+---
+/** Dark check-mark pills: <Chips items={['SPF', 'DKIM']} />. `icon` picks another icon from icons.ts. */
+import Icon from './Icon.astro';
+import type { IconName } from './icons';
+
+interface Props {
+  items: string[];
+  icon?: IconName;
+}
+const { items, icon = 'check' } = Astro.props;
+---
+<ul class="chips">
+  {items.map((item) => <li><Icon name={icon} />{item}</li>)}
+</ul>
+
+<style>
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 10px 16px;
+    border-radius: var(--radius-pill);
+    background: var(--color-walnut);
+    color: var(--on-dark);
+    font-weight: 500;
+  }
+</style>

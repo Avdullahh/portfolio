@@ -1,0 +1,105 @@
+/* Primitives shared by the case-study blocks (src/components/case-study/).
+   Imported once by ProjectPage. Everything is token-driven and uses logical
+   properties, so one sheet serves both directions. */
+
+/* Small mono label, e.g. the kicker above a title or a card */
+.cs-kicker {
+  font-family: var(--font-mono);
+  font-size: calc(var(--fs-13) * var(--script-scale));
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+/* Plex Mono's wide space makes Arabic phrases look gappy; the body face reads better */
+:lang(ar) .cs-kicker { font-family: var(--font-body); }
+
+.cs-h2 {
+  font-size: calc(var(--fs-cs-h2) * var(--script-scale-display));
+  line-height: var(--lh-display);
+  letter-spacing: calc(var(--tracking-display) * 1.5);
+}
+.cs-h3 {
+  font-size: calc(var(--fs-24) * var(--script-scale-display));
+  line-height: 1.2;
+}
+:lang(ar) .cs-h3 { line-height: var(--lh-snug); }
+
+.cs-lead {
+  max-width: 720px;
+  font-size: calc(var(--fs-19) * var(--script-scale));
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+.cs-small {
+  font-size: calc(var(--fs-15) * var(--script-scale));
+  line-height: var(--lh-body);
+  color: var(--text-muted);
+}
+
+/* Raised card */
+.cs-surface {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+}
+
+/* Frame + screen: the sand picture frame every figure sits in */
+.cs-frame {
+  display: block;
+  margin: 0;
+  padding: 12px;
+  background: var(--rule);
+  border-radius: var(--radius-xl);
+}
+.cs-shot {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--inset-rule);
+  overflow: hidden;
+  transition: transform 0.5s var(--ease-out);
+}
+.cs-frame:hover .cs-shot { transform: scale(1.012); }
+
+/* Outlined pill label */
+.cs-tag {
+  font-family: var(--font-mono);
+  font-size: calc(var(--fs-xs) * var(--script-scale));
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+  color: var(--text-muted);
+  background: var(--surface);
+  white-space: nowrap;
+}
+
+/* Prose that Markdown puts directly inside a Section */
+.cs-section > p,
+.cs-section > ul:not([class]),
+.cs-section > ol:not([class]) { max-width: 720px; }
+.cs-section > ul:not([class]),
+.cs-section > ol:not([class]) { padding-inline-start: 1.25em; margin: 0; }
+.cs-section a { color: var(--text-muted); }
+.cs-section a:hover { color: var(--text); }
+.cs-section :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+/* Fenced code blocks */
+.cs-section pre {
+  margin: 0;
+  padding: 24px 26px;
+  background: var(--color-walnut);
+  color: var(--on-dark);
+  border-radius: var(--radius-lg);
+  font-family: var(--font-mono);
+  font-size: calc(var(--fs-sm) * var(--script-scale));
+  line-height: 1.7;
+  overflow-x: auto;
+  white-space: pre;
+}

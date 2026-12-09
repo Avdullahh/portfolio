@@ -15,7 +15,7 @@ function parseId(id: string): { locale: Locale; slug: string } {
   const slug = rest.join('/');
   if (!isLocale(locale) || !slug) {
     throw new Error(
-      `Project "${id}" must live at src/content/projects/<${locales.join('|')}>/<slug>.md`,
+      `Project "${id}" must live at src/content/projects/<${locales.join('|')}>/<slug>.mdx`,
     );
   }
   return { locale, slug };
@@ -33,7 +33,7 @@ function loadAll(): Promise<Project[]> {
     for (const [slug, have] of bySlug) {
       const missing = locales.filter((l) => !have.has(l));
       if (missing.length) {
-        throw new Error(`Project "${slug}" has no ${missing.join(', ')} version; add src/content/projects/<locale>/${slug}.md`);
+        throw new Error(`Project "${slug}" has no ${missing.join(', ')} version; add src/content/projects/<locale>/${slug}.mdx`);
       }
     }
     return all;

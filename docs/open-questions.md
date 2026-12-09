@@ -39,3 +39,30 @@ Decisions Claude could not settle without you. Each is marked `TODO(owner)` in t
 - **Design details dropped or changed.** The Starter card's inline `height: 98px` on the terms block was a design-tool artifact; removed (terms are pinned to the card bottom instead). The package feature star is hidden from screen readers. The dark card's shadow uses the existing 18% token instead of a one-off value. Arabic eyebrows, form labels and package terms use the body face instead of Plex Mono, whose wide space made Arabic phrases look gappy (the `.eyebrow` change in `shared.css` also affects the step 5 About eyebrow).
 - **Thank-you pages.** `/thanks/` and `/en/thanks/` are `noindex` and excluded from the sitemap. Their copy is the design's own "Message sent / Thanks, I'll reply within one business day." in both languages.
 - **Resolved from step 5.** The nav "short page" caveat is gone: with the real Services section, each of the four nav items is active over a long scroll range at 375px and 1440px in both languages.
+
+## Step 7a: case-study infrastructure, Amwaj, MindVault
+
+- **MDX instead of Markdown (for you to veto).** The brief says projects are Markdown, but the case studies need rich blocks. `@astrojs/mdx` is added (an Astro integration, not a UI framework). Each project is still ONE file per language, now `<slug>.mdx` (a `.md` file still works), and the blocks need no imports. Authoring guide: `docs/case-study-blocks.md`. To go back to pure Markdown you would lose the stat rows, tabs, cards and figures.
+- **Optional frontmatter extras.** `kicker`, `tagline` and `meta` (list of label/value) are optional and feed the page header (the design's "BUILD · FAMILY BUSINESS", the muted half of the title, and the Role/Stack/Year list). Nothing required was added.
+- **Base layout change.** `Base.astro` gained a named `head` slot (used for a `<noscript>` style so tab panels show without JavaScript). Nothing else in it changed.
+- **Case pages vs the earlier simple page.** The old placeholder page (cover image, tags, links list) is replaced by the design's layout. The design's case pages show no cover image and no tag list, so neither is shown; tags and cover remain home-page data. The first tag is shown on the "Next project" row, as in the design.
+- **Island nav on case pages.** It links back to the home sections (`/#work`, ...), marks "Work" as current and has the language link for this page; the scroll tracking and project preview exist only on the home page.
+- **Tabs start on the page's language (Amwaj).** The design's English/Arabic switch opens on the page's own language, so the Arabic page opens on the Arabic screenshot. Set per file with `initial`.
+- **Tabs without JavaScript.** Every panel is shown, stacked, each under its own label, and the buttons are hidden. With JavaScript they are tabs with arrow-key, Home and End support (arrows follow the screen direction in Arabic).
+- **Amwaj's white bar.** The design draws a white box over part of the third phone screenshot (the Amazon.sa listing), presumably hiding a detail. Kept as `redactTop`/`redactHeight` on that figure. If you supply an already-redacted image, delete those two props in both language files.
+- **Design details not replicated.** The design's `.code` block style exists but no page uses it (fenced code blocks are styled anyway). The Amwaj and MindVault buttons in the design were plain links; they now open in a new tab like the other external links. The browser frame's language switch is now a labelled tab group (`role=tablist`) instead of two toggle buttons.
+- **Images the owner must supply** (all are the shared `src/assets/placeholders/figure.svg` for now; each use has a `TODO(owner)` comment in its content file, in both languages). To swap one, put the file in `src/assets/` and change the `src` in the `.mdx` (and keep `width`/`height` equal to its pixel size):
+
+  | Page | Image | Size |
+  |---|---|---|
+  | Amwaj | Home page in English, browser frame (alt "Amwaj Alkhaleej homepage in English") | about 1440 x 900, cropped from the top |
+  | Amwaj | Home page in Arabic, browser frame | about 1440 x 900 |
+  | Amwaj | Arabic homepage on a phone | 1206 x 2142 |
+  | Amwaj | Mixers and basins category on a phone | 1206 x 2142 |
+  | Amwaj | Amazon.sa product listing on a phone (white bar drawn over it, see above) | 1206 x 2142 |
+  | MindVault | Home screen with counts and Today's Move | 2260 x 1652 |
+  | MindVault | Ideas list with search | 2260 x 1652 |
+  | MindVault | Project page with an AI task plan | 2260 x 1652 |
+  | MindVault | Mind map | 2260 x 1652 |
+
+  Sizes marked "about" are my guess: the design's own files are missing, so the browser-frame image size is not known. Any size works because it is cropped to a 540px-tall frame; set `width`/`height` to the real pixels.

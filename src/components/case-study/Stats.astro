@@ -1,0 +1,20 @@
+---
+/**
+ * A row of big numbers. `cols="two"` makes wider cells (two per row).
+ *
+ *   <Stats>
+ *     <Stat value="17" label="Database tables" />
+ *     <Stat value="4.50" unit="/5" label="Weighted score" />
+ *   </Stats>
+ */
+interface Props {
+  cols?: 'four' | 'two';
+}
+const { cols = 'four' } = Astro.props;
+---
+<div class:list={['stats', 'halo', 'rise', cols]}><slot /></div>
+
+<style>
+  .stats { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
+  .stats.two { gap: calc(var(--space-4) + var(--space-1)); grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+</style>

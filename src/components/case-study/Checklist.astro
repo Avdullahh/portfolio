@@ -1,0 +1,18 @@
+---
+/**
+ * A list with star bullets. Write a Markdown list inside:
+ *
+ *   <Checklist>
+ *   - First point
+ *   - Second point
+ *   </Checklist>
+ */
+---
+<div class="checklist"><slot /></div>
+
+<style>
+  .checklist :global(ul) { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; color: var(--text-muted); line-height: 1.5; }
+  .checklist :global(li) { position: relative; padding-inline-start: 32px; }
+  .checklist :global(li)::before { content: '✦'; position: absolute; inset-inline-start: 0; color: var(--color-tobacco); }
+  .checklist :global(li p) { margin: 0; }
+</style>

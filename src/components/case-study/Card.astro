@@ -1,0 +1,50 @@
+---
+/**
+ * A raised card with an optional icon, kicker and heading; the body is
+ * whatever you put inside (a Markdown paragraph, a <Checklist>...).
+ * Also works alone as a plain panel:
+ *
+ *   <Card icon="globe" title="Website">
+ *   Astro and Tailwind on Netlify.
+ *   </Card>
+ */
+import Icon from './Icon.astro';
+import type { IconName } from './icons';
+
+interface Props {
+  title?: string;
+  icon?: IconName;
+  kicker?: string;
+}
+const { title, icon, kicker } = Astro.props;
+---
+<div class="card cs-surface halo">
+  {(icon || kicker) && (
+    <div class="top">
+      {icon && <span class="ic"><Icon name={icon} size={icon === 'walk' || icon === 'car' ? 22 : 20} /></span>}
+      {kicker && <span class="cs-kicker">{kicker}</span>}
+    </div>
+  )}
+  {title && <h3 class="cs-h3">{title}</h3>}
+  <slot />
+</div>
+
+<style>
+  .card { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .top { display: flex; align-items: center; gap: var(--space-3); }
+  .ic {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--text-muted);
+  }
+  .card :global(p) {
+    font-size: calc(var(--fs-15) * var(--script-scale));
+    line-height: var(--lh-body);
+    color: var(--text-muted);
+  }
+</style>

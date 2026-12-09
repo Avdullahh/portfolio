@@ -41,6 +41,7 @@ const preload = locale === 'ar' ? [plexArabic, markaziArabic] : [plexSansLatin, 
     <link rel="alternate" hreflang="en" href={alt.byLocale.en} />
     <link rel="alternate" hreflang="x-default" href={alt.xDefault} />
     {preload.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
+    <slot name="head" />
   </head>
   <body>
     <a class="skip sr-only" href="#main">{t('a11y.skip')}</a>

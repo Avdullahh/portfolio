@@ -1,0 +1,41 @@
+---
+/**
+ * One panel of a <Tabs>. `title` and `line` are an optional heading and caption
+ * shown above the panel's content (the feature title and one-line description).
+ */
+interface Props {
+  label: string;
+  title?: string;
+  line?: string;
+}
+const { label, title, line } = Astro.props;
+---
+<div class="tab-panel" role="tabpanel" data-tab-label={label}>
+  <p class="tab-label cs-kicker">{label}</p>
+  {title && (
+    <div class="tab-head halo">
+      <strong>{title}</strong>
+      {line && <span>{line}</span>}
+    </div>
+  )}
+  <slot />
+</div>
+
+<style>
+  .tab-panel { display: flex; flex-direction: column; gap: calc(var(--space-4) + var(--space-1)); min-width: 0; }
+  .tab-panel[hidden] { display: none; }
+  /* The label only shows when the tab buttons cannot (no JavaScript): see ProjectPage's <noscript> */
+  .tab-label { display: none; margin: 0; }
+  .tab-head { display: flex; flex-direction: column; gap: 4px; }
+  .tab-head strong {
+    font-family: var(--font-display);
+    font-size: calc(var(--fs-28) * var(--script-scale-display));
+    font-weight: 500;
+    line-height: var(--lh-display);
+  }
+  .tab-head span {
+    font-size: calc(var(--fs-body) * var(--script-scale));
+    line-height: var(--lh-body);
+    color: var(--text-muted);
+  }
+</style>

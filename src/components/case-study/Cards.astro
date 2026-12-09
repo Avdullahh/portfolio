@@ -1,0 +1,13 @@
+---
+/** A grid of <Card>s: three across by default, `cols="two"` for roomier cards. */
+interface Props {
+  cols?: 'three' | 'two';
+}
+const { cols = 'three' } = Astro.props;
+---
+<div class:list={['cards', cols]}><slot /></div>
+
+<style>
+  .cards { display: grid; gap: calc(var(--space-4) + var(--space-1)); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .cards.two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+</style>

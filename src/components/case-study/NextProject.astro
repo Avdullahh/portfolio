@@ -1,0 +1,59 @@
+---
+/** "Next project" row: the following project in home-page order, wrapping to the first. */
+import { useTranslations, type Locale } from '../../i18n/ui';
+import { localeUrl } from '../../i18n/utils';
+import { getProjects, type Project } from '../../lib/projects';
+
+interface Props {
+  locale: Locale;
+  project: Project;
+}
+const { locale, project } = Astro.props;
+const t = useTranslations(locale);
+const all = await getProjects(locale);
+const next = all[(all.findIndex((p) => p.slug === project.slug) + 1) % all.length];
+---
+{next && next.slug !== project.slug && (
+  <section class="next container" aria-labelledby="next-heading">
+    <span class="cs-kicker" id="next-heading">{t('project.next')}</span>
+    <a class="row halo" href={localeUrl(locale, `/projects/${next.slug}/`)}>
+      <span class="name">{next.data.title}</span>
+      <span class="cs-tag">{next.data.tags[0] ?? next.data.section}</span>
+      <span class="arr" aria-hidden="true">{t('arrow.forward')}</span>
+    </a>
+  </section>
+)}
+
+<style>
+  .next { display: block; padding-block-start: calc(var(--space-9) + var(--space-5)); }
+  #next-heading { display: block; margin-block-end: var(--space-3); }
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 22px;
+    align-items: center;
+    gap: var(--space-4);
+    padding: 26px var(--space-4);
+    border-block: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    text-decoration: none;
+    transition: background var(--dur-fast);
+  }
+  .row:hover, .row:focus-visible { background: var(--surface); color: var(--text); }
+  .name {
+    font-family: var(--font-display);
+    font-size: calc(var(--fs-row) * var(--script-scale-display));
+    font-weight: 500;
+    letter-spacing: var(--tracking-display);
+    line-height: var(--lh-display);
+    transition: transform var(--dur-med) var(--ease-out);
+  }
+  .row:hover .name, .row:focus-visible .name { transform: translateX(calc(8px * var(--dir))); }
+  .arr {
+    font-size: calc(var(--fs-md) * var(--script-scale));
+    opacity: 0;
+    transform: translateX(calc(-6px * var(--dir)));
+    transition: opacity var(--dur-fast), transform var(--dur-fast);
+  }
+  .row:hover .arr, .row:focus-visible .arr { opacity: 1; transform: none; }
+</style>

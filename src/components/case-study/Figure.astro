@@ -1,0 +1,77 @@
+---
+/**
+ * An image in the design's picture frame. Name the file relative to src/assets;
+ * `width` and `height` are the image's real pixel size (they reserve the space,
+ * so nothing jumps while it loads).
+ *
+ *   <Figure variant="browser" url="www.amwajk.com" src="amwaj/home-en.png" width={1440} height={1800} alt="..." />
+ *
+ * variant:
+ *   browser  browser window with a URL bar, fixed 540px tall, cropped from the top
+ *   phone    rounded phone frame at the image's own ratio
+ *   tablet   the larger rounded frame used for app screens
+ *   plain    the standard frame around the image at its natural height (diagrams)
+ *
+ * `redactTop` and `redactHeight` (percent of the image height) draw a plain white
+ * bar over a part of the picture (the design uses it to hide a detail).
+ * `altLang` sets lang on the image when its alt text is in the other language.
+ */
+import { Image } from 'astro:assets';
+import { resolveAsset } from '../../lib/assets';
+
+interface Props {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  variant?: 'browser' | 'phone' | 'tablet' | 'plain';
+  url?: string;
+  caption?: string;
+  redactTop?: number;
+  redactHeight?: number;
+  altLang?: string;
+}
+const { src, alt, width, height, variant = 'plain', url, caption, redactTop, redactHeight, altLang } = Astro.props;
+const image = resolveAsset(src);
+---
+<figure class={`cs-frame ${variant}`}>
+  <div class="cs-shot shot" style={variant === 'browser' ? undefined : `aspect-ratio:${width}/${height}`}>
+    {variant === 'browser' && (
+      <div class="bar">
+        <i></i><i></i><i></i>
+        {url && <span class="url" dir="ltr">{url}</span>}
+      </div>
+    )}
+    <Image src={image} alt={alt} lang={altLang} width={width} height={height} class="pic" />
+    {redactTop !== undefined && redactHeight !== undefined && (
+      <span class="redact" aria-hidden="true" style={`top:${redactTop}%;height:${redactHeight}%`}></span>
+    )}
+  </div>
+  {caption && <figcaption class="cs-small">{caption}</figcaption>}
+</figure>
+
+<style>
+  figure { min-width: 0; }
+  .shot { position: relative; }
+  .pic { display: block; width: 100%; }
+
+  .browser .shot { height: 540px; }
+  .bar { display: flex; align-items: center; gap: 6px; padding: 12px 16px; border-block-end: 1px solid var(--rule); }
+  .bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--rule); }
+  .url {
+    margin-inline-start: 10px;
+    font-family: var(--font-mono);
+    font-size: calc(var(--fs-xs) * var(--script-scale));
+    color: var(--text-muted);
+  }
+  .browser .pic { flex: 1; min-height: 0; height: 100%; object-fit: cover; object-position: top; }
+
+  .phone { border-radius: var(--radius-phone); }
+  .phone .shot { border-radius: var(--radius-screen); }
+  .tablet { padding: 18px; border-radius: var(--radius-device); }
+  .tablet .shot { border-radius: var(--radius-lg); }
+  .phone .pic, .tablet .pic { flex: 1; min-height: 0; height: 100%; object-fit: cover; object-position: top; }
+
+  .redact { position: absolute; inset-inline: 0; background: var(--color-white); }
+  figcaption { margin-block-start: var(--space-3); }
+</style>

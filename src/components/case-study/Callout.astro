@@ -1,0 +1,48 @@
+---
+/**
+ * The dark band for the takeaway. Give it a mono `label` ("OUTCOME") or a serif `title`;
+ * `muted` softens the body text.
+ *
+ *   <Callout label="OUTCOME">Shipped to the App Store.</Callout>
+ */
+interface Props {
+  label?: string;
+  title?: string;
+  /** Softer text colour for longer explanations */
+  muted?: boolean;
+}
+const { label, title, muted = false } = Astro.props;
+---
+<div class="callout halo">
+  {label && <span class="label">{label}</span>}
+  {title && <strong class="title">{title}</strong>}
+  <div class:list={['text', { muted }]}><slot /></div>
+</div>
+
+<style>
+  .callout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 20px;
+    padding: 22px 28px;
+    border-radius: var(--radius-lg);
+    background: var(--color-walnut);
+    color: var(--on-dark);
+  }
+  .label {
+    font-family: var(--font-mono);
+    font-size: calc(var(--fs-13) * var(--script-scale));
+    letter-spacing: 0.04em;
+    color: var(--on-dark-muted);
+  }
+  :lang(ar) .label { font-family: var(--font-body); }
+  .title {
+    font-family: var(--font-display);
+    font-size: calc(var(--fs-24) * var(--script-scale-display));
+    font-weight: 500;
+  }
+  .text { flex: 1 1 320px; min-width: 0; font-size: calc(var(--fs-body) * var(--script-scale)); line-height: 1.5; }
+  .text.muted { color: var(--on-dark-muted); }
+  .text :global(p) { margin: 0; }
+</style>
