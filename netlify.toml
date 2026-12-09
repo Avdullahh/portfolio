@@ -4,3 +4,19 @@
 
 [build.environment]
   NODE_VERSION = "24"
+
+# Hashed build output never changes under the same name, so browsers may keep it for a year.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Basic security headers on every response. No Content-Security-Policy on purpose: the pages
+# use inline scripts and styles that a CSP would have to allow with hashes (see docs/open-questions.md).
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
