@@ -22,9 +22,9 @@
     background var(--dur-fast);
 }
 .btn-ink { background: var(--color-walnut); color: var(--on-dark); }
-.btn-ink:hover { color: var(--on-dark); transform: translateY(-2px); box-shadow: var(--shadow-lift); }
+@media (hover: hover) { .btn-ink:hover { color: var(--on-dark); transform: translateY(-2px); box-shadow: var(--shadow-lift); } }
 .btn-line { background: var(--surface); color: var(--text); box-shadow: var(--inset-rule); }
-.btn-line:hover { color: var(--text); transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--color-walnut); }
+@media (hover: hover) { .btn-line:hover { color: var(--text); transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--color-walnut); } }
 .btn:active { transform: scale(0.97); }
 
 /* Availability pill with a pinging dot */

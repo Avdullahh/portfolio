@@ -121,9 +121,9 @@ const { dir, htmlLang } = localeMeta[target];
     transition: background var(--dur-fast), color var(--dur-fast);
   }
   .lb-go { background: var(--color-walnut); color: var(--on-dark); }
-  .lb-go:hover { background: var(--accent); color: var(--on-dark); }
+  @media (hover: hover) { .lb-go:hover { background: var(--accent); color: var(--on-dark); } }
   .lb-stay { background: transparent; color: var(--text); box-shadow: var(--inset-rule); }
-  .lb-stay:hover { background: var(--rule); }
+  @media (hover: hover) { .lb-stay:hover { background: var(--rule); } }
   .lb-close {
     display: inline-flex;
     align-items: center;
@@ -138,7 +138,7 @@ const { dir, htmlLang } = localeMeta[target];
     cursor: pointer;
     transition: background var(--dur-fast);
   }
-  .lb-close:hover { background: var(--rule); }
+  @media (hover: hover) { .lb-close:hover { background: var(--rule); } }
 
   /* Room for everything on one row: message, buttons, close. */
   @media (min-width: 48rem) {

@@ -196,7 +196,7 @@ const arrow = t('arrow.forward');
   .showcase { margin-block-end: 40px; scroll-margin-top: var(--nav-offset); }
   .feat { display: block; color: var(--text); text-decoration: none; }
   .feat[hidden] { display: none; }
-  .feat:hover { color: var(--text); }
+  @media (hover: hover) { .feat:hover { color: var(--text); } }
   /* Frame width comes from the cover's intrinsic size (--w/--h, set inline): the image is capped at its
      natural width and at the max height, so nothing moves while it loads. */
   .frame {
@@ -208,7 +208,7 @@ const arrow = t('arrow.forward');
     background: var(--rule);
     transition: background var(--dur-med);
   }
-  .feat:hover .frame { background: var(--color-tobacco); }
+  @media (hover: hover) { .feat:hover .frame { background: var(--color-tobacco); } }
   .shot {
     display: block;
     border-radius: var(--radius-md);
@@ -217,7 +217,7 @@ const arrow = t('arrow.forward');
     overflow: hidden;
     transition: transform 0.5s var(--ease-out);
   }
-  .feat:hover .shot { transform: scale(1.012); }
+  @media (hover: hover) { .feat:hover .shot { transform: scale(1.012); } }
   .bar { display: flex; gap: 6px; padding: 14px 16px; border-block-end: 1px solid var(--rule); }
   .bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--rule); }
   .url {
@@ -270,7 +270,7 @@ const arrow = t('arrow.forward');
     white-space: nowrap;
     transition: transform 0.18s var(--ease-out);
   }
-  .feat:hover .open { transform: translateX(calc(4px * var(--dir))); }
+  @media (hover: hover) { .feat:hover .open { transform: translateX(calc(4px * var(--dir))); } }
 
   /* Numbered rows */
   .rows { display: flex; flex-direction: column; border-block-end: 1px solid var(--rule); }
@@ -287,7 +287,8 @@ const arrow = t('arrow.forward');
     transition: background var(--dur-med);
   }
   .row[hidden] { display: none; }
-  .row:hover, .row:focus-visible, .row.on { background: var(--surface); color: var(--text); }
+  @media (hover: hover) { .row:hover { background: var(--surface); color: var(--text); } }
+  .row:focus-visible, .row.on { background: var(--surface); color: var(--text); }
   .num, .yr {
     font-family: var(--font-mono);
     font-size: calc(var(--fs-13) * var(--script-scale));
@@ -308,7 +309,8 @@ const arrow = t('arrow.forward');
     line-height: var(--lh-display);
     transition: transform var(--dur-med) var(--ease-out);
   }
-  .row:hover .rname, .row:focus-visible .rname { transform: translateX(calc(8px * var(--dir))); }
+  @media (hover: hover) { .row:hover .rname { transform: translateX(calc(8px * var(--dir))); } }
+  .row:focus-visible .rname { transform: translateX(calc(8px * var(--dir))); }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
   .tag {
     font-family: var(--font-mono);
@@ -325,7 +327,8 @@ const arrow = t('arrow.forward');
     transition: opacity var(--dur-fast), transform var(--dur-fast);
     font-size: 18px;
   }
-  .row:hover .arr, .row:focus-visible .arr, .row.on .arr { opacity: 1; transform: none; }
+  @media (hover: hover) { .row:hover .arr { opacity: 1; transform: none; } }
+  .row:focus-visible .arr, .row.on .arr { opacity: 1; transform: none; }
   /* Without JS every row opens its page; with JS a row outside the showcase shows an up arrow */
   .a-show { display: none; }
   .is-live .row:not(.on) .a-open { display: none; }

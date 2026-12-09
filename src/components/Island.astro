@@ -108,7 +108,7 @@ const items = [
     /* Give the four items a few more pixels: the language pill needs no more than a 44px target */
     .seg :global(.lang-toggle.is-island) { min-width: 46px; }
   }
-  .seg a:hover { background: var(--accent); color: var(--on-dark); }
+  @media (hover: hover) { .seg a:hover { background: var(--accent); color: var(--on-dark); } }
   .seg a.on,
   .seg a.on:hover { background: var(--surface); color: var(--text); }
 
@@ -161,7 +161,7 @@ const items = [
     font-weight: 600;
     text-decoration: none;
   }
-  .pv-btn:hover { background: var(--rule); color: var(--text); }
+  @media (hover: hover) { .pv-btn:hover { background: var(--rule); color: var(--text); } }
   .pv-btn:focus-visible { outline-color: var(--on-dark); outline-offset: 2px; }
   .pv-tags { display: flex; flex-wrap: wrap; gap: 6px; }
   .pv-tags :global(.ptag) {

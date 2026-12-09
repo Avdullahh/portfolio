@@ -39,7 +39,8 @@ const next = all[(all.findIndex((p) => p.slug === project.slug) + 1) % all.lengt
     text-decoration: none;
     transition: background var(--dur-fast);
   }
-  .row:hover, .row:focus-visible { background: var(--surface); color: var(--text); }
+  @media (hover: hover) { .row:hover { background: var(--surface); color: var(--text); } }
+  .row:focus-visible { background: var(--surface); color: var(--text); }
   .name {
     font-family: var(--font-display);
     font-size: calc(var(--fs-row) * var(--script-scale-display));
@@ -48,12 +49,14 @@ const next = all[(all.findIndex((p) => p.slug === project.slug) + 1) % all.lengt
     line-height: var(--lh-display);
     transition: transform var(--dur-med) var(--ease-out);
   }
-  .row:hover .name, .row:focus-visible .name { transform: translateX(calc(8px * var(--dir))); }
+  @media (hover: hover) { .row:hover .name { transform: translateX(calc(8px * var(--dir))); } }
+  .row:focus-visible .name { transform: translateX(calc(8px * var(--dir))); }
   .arr {
     font-size: calc(var(--fs-md) * var(--script-scale));
     opacity: 0;
     transform: translateX(calc(-6px * var(--dir)));
     transition: opacity var(--dur-fast), transform var(--dur-fast);
   }
-  .row:hover .arr, .row:focus-visible .arr { opacity: 1; transform: none; }
+  @media (hover: hover) { .row:hover .arr { opacity: 1; transform: none; } }
+  .row:focus-visible .arr { opacity: 1; transform: none; }
 </style>
