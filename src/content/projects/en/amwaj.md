@@ -13,6 +13,5 @@ date: 2026-01-01
 links:
   - label: 'Visit amwajk.com'
     href: https://www.amwajk.com
+# TODO(owner): case-study text for this project goes in the body below (filled in a later step).
 ---
-
-TODO(owner): case-study text for this project (filled in a later step).

@@ -27,7 +27,7 @@ const { Content } = await render(project);
     <article class="project">
       <h1>{title}</h1>
       <p class="summary">{summary}</p>
-      <Image class="cover" src={cover.src} alt={cover.alt} />
+      <Image class="cover" src={cover.src} alt={cover.alt} loading="eager" fetchpriority="high" />
       <div class="body"><Content /></div>
       {tags.length > 0 && (
         <ul class="tags" aria-label={t('project.tags.label')}>

@@ -10,6 +10,5 @@ cover:
   alt: 'شريحة من عرض الميل الأخير تعرض نتائج الاستبيان'
 tags: ['استراتيجية', 'مدن ذكية']
 date: 2026-08-23
+# TODO(owner): case-study text for this project goes in the body below (filled in a later step).
 ---
-
-TODO(owner): case-study text for this project (filled in a later step).

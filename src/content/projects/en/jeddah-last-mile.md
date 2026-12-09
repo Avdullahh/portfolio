@@ -10,6 +10,5 @@ cover:
   alt: 'Jeddah Last Mile pitch slide with survey findings'
 tags: ['strategy', 'smart city']
 date: 2026-08-23
+# TODO(owner): case-study text for this project goes in the body below (filled in a later step).
 ---
-
-TODO(owner): case-study text for this project (filled in a later step).

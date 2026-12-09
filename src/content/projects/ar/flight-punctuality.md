@@ -11,6 +11,5 @@ cover:
 tags: ['تحليل', 'البيانات']
 date: 2026-01-01
 # TODO(owner): the design links "Read the report (PDF)" to an uploaded file; add its public URL as a `links` entry (label: "Read the report (PDF)" / "اقرأ التقرير (PDF، بالإنجليزية)").
+# TODO(owner): case-study text for this project goes in the body below (filled in a later step).
 ---
-
-TODO(owner): case-study text for this project (filled in a later step).
