@@ -53,6 +53,11 @@
   /* Arabic faces run smaller than Newsreader / Plex Sans. Components multiply
      font sizes by this so one rule serves both scripts. */
   --script-scale: 1;
+  /* Markazi Text (the Arabic display serif) needs a bigger bump than Plex Arabic. */
+  --script-scale-display: 1;
+  --lh-display: var(--lh-tight);
+  /* +1 in LTR, -1 in RTL: multiply directional offsets (nudges, slides) by it. */
+  --dir: 1;
 
   /* Spacing */
   --space-1: 0.25rem;
@@ -95,7 +100,10 @@
 
 :lang(ar) {
   --script-scale: 1.08;
+  --script-scale-display: 1.2;
   --lh-snug: 1.3;
+  --lh-display: var(--lh-snug);
+  --dir: -1;
   --tracking-display: 0;
   --tracking-label: 0;
 }
