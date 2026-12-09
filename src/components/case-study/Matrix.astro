@@ -15,6 +15,7 @@
  * `tone` is hi (dark), mid (sand) or lo (outlined). `badge` marks the chosen column.
  */
 import Legend from './Legend.astro';
+import { useTranslations, type Locale } from '../../i18n/ui';
 
 interface Props {
   label: string;
@@ -24,6 +25,7 @@ interface Props {
   legend: { tone: 'hi' | 'mid' | 'lo'; label: string }[];
 }
 const { label, cols, rows, total, legend } = Astro.props;
+const t = useTranslations((Astro.currentLocale ?? 'ar') as Locale);
 ---
 <div class="matrix">
   <div class="cs-surface halo box">
@@ -32,7 +34,7 @@ const { label, cols, rows, total, legend } = Astro.props;
         <colgroup><col class="first" />{cols.map(() => <col />)}</colgroup>
         <thead>
           <tr>
-            <td></td>
+            <th scope="col"><span class="sr-only">{t('matrix.corner')}</span></th>
             {cols.map((c) => (
               <th scope="col" class="hd">
                 <b>{c.name}{c.badge && <> <span class="cs-tag badge">{c.badge}</span></>}</b>

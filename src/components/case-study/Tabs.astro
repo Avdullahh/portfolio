@@ -34,7 +34,7 @@ const decode = (s: string) =>
 const labels: string[] = [];
 const panels = rendered.replace(/data-tab-label="([^"]*)"/g, (_m, raw: string) => {
   const i = labels.push(decode(raw)) - 1;
-  return `data-tab-label="${raw}" id="${id}-panel-${i}" aria-labelledby="${id}-tab-${i}"${i === initial ? '' : ' hidden'}`;
+  return `data-tab-label="${raw}" id="${id}-panel-${i}" aria-labelledby="${id}-tab-${i}" tabindex="0"${i === initial ? '' : ' hidden'}`;
 });
 ---
 <div class="tabs" data-tabs>

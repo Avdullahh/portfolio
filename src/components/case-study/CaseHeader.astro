@@ -42,7 +42,16 @@ const { title, tagline, summary, kicker, meta, links } = project.data;
     gap: calc(var(--space-5) + var(--space-1));
     padding-block-start: calc(var(--space-9) + var(--space-4));
   }
-  .back { align-self: flex-start; text-decoration: none; }
+  /* 44px tap target; the negative block margin cancels the extra height so the page layout stays put */
+  .back {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    margin-block: calc((1lh - 44px) / 2);
+    text-decoration: none;
+  }
   h1 {
     font-size: calc(var(--fs-cs-title) * var(--script-scale-display));
     line-height: var(--lh-display);

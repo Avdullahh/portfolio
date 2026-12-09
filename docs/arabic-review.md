@@ -29,3 +29,4 @@ written or adapted by Claude and need a native check.
 | `contact.err.summary.many` | يوجد {n} حقول تحتاج إلى مراجعتك. | New: same announcement for 3 or 4 fields (the form has at most 4 required fields, so the 3-10 plural rule is always correct; `{n}` is replaced in the browser). |
 | `fixes.before` | قبل: | New: screen-reader-only word read before the struck-through chips of the cleaning table (the strike-through is only visual). |
 | `fixes.after` | بعد: | New: same, read before the cleaned value. |
+| `matrix.corner` | المعايير | New: screen-reader-only name of the empty top-left cell of the scored table (the column of row labels, "Criteria"). Chosen over "القيود" as the more common business word. |

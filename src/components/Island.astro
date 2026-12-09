@@ -104,6 +104,8 @@ const items = [
   }
   @media (max-width: 360px) {
     .seg a { font-size: calc(var(--fs-sm) * var(--script-scale)); }
+    /* Give the four items a few more pixels: the language pill needs no more than a 44px target */
+    .seg :global(.lang-toggle.is-island) { min-width: 46px; }
   }
   .seg a:hover { background: var(--accent); color: var(--on-dark); }
   .seg a.on,

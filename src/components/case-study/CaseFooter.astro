@@ -25,6 +25,13 @@ const t = useTranslations(locale);
     font-size: calc(var(--fs-sm) * var(--script-scale));
     color: var(--text-muted);
   }
-  .bar a { color: var(--text-muted); }
+  /* 44px tap target; the negative block margin cancels the extra height so the bar keeps its size */
+  .bar a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-block: calc((1lh - 44px) / 2);
+    color: var(--text-muted);
+  }
   .bar a:hover { color: var(--text); }
 </style>

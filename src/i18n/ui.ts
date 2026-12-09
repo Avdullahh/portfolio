@@ -89,6 +89,7 @@ const en = {
   'slides.item': 'Slide {n}: {title}',
   'fixes.before': 'Before:',
   'fixes.after': 'After:',
+  'matrix.corner': 'Criteria',
   'footer.copyright': '© 2026 Abdullah Alhazmi',
 } as const;
 
@@ -171,6 +172,7 @@ const ar: Record<UIKey, string> = {
   'slides.item': 'الشريحة {n}: {title}',
   'fixes.before': 'قبل:',
   'fixes.after': 'بعد:',
+  'matrix.corner': 'المعايير',
   'footer.copyright': '© ٢٠٢٦ عبدالله الحازمي',
 };
 
