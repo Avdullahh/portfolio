@@ -64,6 +64,11 @@ const arrow = t('arrow.forward');
   .line { display: grid; grid-template-columns: minmax(0, 1fr); }
   .line > * { grid-area: 1 / 1; }
   .ghost { visibility: hidden; pointer-events: none; user-select: none; }
+  /* Reduced motion: the line never changes, so only the first phrase (the one on screen) needs room;
+     the other ghosts would leave a gap under it when a longer phrase wraps to more lines. */
+  @media (prefers-reduced-motion: reduce) {
+    .ghost:nth-child(n + 3) { display: none; }
+  }
   /* Same room as the spark (0.8em + its 6px margin) so wrapping matches the live line */
   .gap { display: inline-block; width: calc(0.8em + 6px); }
 
