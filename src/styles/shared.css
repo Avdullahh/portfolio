@@ -120,13 +120,26 @@
 /* Scroll rise: blocks fade and slide up as they enter the viewport. Only where
    scroll-driven animations exist; reduced motion removes it (global.css). */
 @supports (animation-timeline: view()) {
+  /* Longhands on purpose: the `animation` shorthand resets animation-timeline, and
+     `animation: rise linear both` followed by `animation-timeline: view()` is minified
+     into one shorthand with `view()` in it, which Chromium rejects (the rule is dropped
+     and nothing animates). The end of the range is capped at 160px of scroll so a very tall
+     block (the home page's long sections) is fully visible once its top is 160px into the
+     viewport, instead of fading in over most of its height. The fade starts at 0.4, not 0:
+     a full-page screenshot (Playwright, DevTools) renders blocks below the fold at their
+     start state, because their view timeline never advances, and at 0 they came out blank. */
   .rise {
-    animation: rise linear both;
+    animation-name: rise;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
     animation-timeline: view();
-    animation-range: entry 0% entry 70%;
+    animation-range: entry 0% entry min(70%, 160px);
   }
   @keyframes rise {
-    from { opacity: 0; transform: translateY(24px); }
+    from { opacity: 0.4; transform: translateY(24px); }
     to { opacity: 1; transform: none; }
+  }
+  @media print {
+    .rise { animation: none; }
   }
 }
