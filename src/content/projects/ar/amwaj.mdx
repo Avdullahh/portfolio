@@ -5,8 +5,7 @@ section: build
 featured: true
 order: 1
 cover:
-  # TODO(owner): replace the shared placeholder with a real image for this project.
-  src: ../../../assets/placeholders/project-cover.svg
+  src: ../../../assets/amwaj/home-ar.png
   alt: 'الصفحة الرئيسية لموقع أمواج الخليج بالعربية'
 tags: ['تطوير', 'Astro']
 date: 2026-01-01
@@ -24,18 +23,17 @@ meta:
 
 <Section space="tight">
 
-{/* TODO(owner): replace both screenshots (full-page captures of the English and Arabic home pages, about 1440 x 900) */}
 <Tabs id="site-language" label="لغة الموقع" title="موقع واحد بلغتين" initial={1}>
 
 <Tab label="English">
 
-<Figure variant="browser" url="www.amwajk.com" src="placeholders/figure.svg" width={1440} height={900} alt="الصفحة الرئيسية لموقع أمواج الخليج بالإنجليزية" />
+<Figure variant="browser" url="www.amwajk.com" src="amwaj/home-en.png" width={1907} height={1078} alt="الصفحة الرئيسية لموقع أمواج الخليج بالإنجليزية" />
 
 </Tab>
 
 <Tab label="العربية">
 
-<Figure variant="browser" url="www.amwajk.com" src="placeholders/figure.svg" width={1440} height={900} alt="الصفحة الرئيسية لمؤسسة أمواج الخليج بالعربية" altLang="ar" />
+<Figure variant="browser" url="www.amwajk.com" src="amwaj/home-ar.png" width={1903} height={1078} alt="الصفحة الرئيسية لمؤسسة أمواج الخليج بالعربية" altLang="ar" />
 
 </Tab>
 
@@ -81,14 +79,13 @@ meta:
 
 <Section title="على الجوال">
 
-{/* TODO(owner): replace the three phone screenshots (1206 x 2142 each). The white bar on the third hides a detail in the Amazon.sa listing; remove redactTop/redactHeight if the image is already redacted. */}
 <FigureGrid>
 
-<Figure variant="phone" src="placeholders/figure.svg" width={1206} height={2142} alt="الصفحة الرئيسية بالعربية على الجوال" />
+<Figure variant="phone" src="amwaj/phone-home-ar.jpg" width={1206} height={2144} alt="الصفحة الرئيسية بالعربية على الجوال" />
 
-<Figure variant="phone" src="placeholders/figure.svg" width={1206} height={2142} alt="قسم الخلاطات والمغاسل على الجوال" />
+<Figure variant="phone" src="amwaj/phone-category.jpg" width={1206} height={2267} alt="قسم الخلاطات والمغاسل على الجوال" />
 
-<Figure variant="phone" src="placeholders/figure.svg" width={1206} height={2142} alt="منتج أمواج الخليج على أمازون السعودية" redactTop={11.81} redactHeight={7.94} />
+<Figure variant="phone" src="amwaj/phone-listing.jpg" width={1206} height={2371} alt="منتج أمواج الخليج على أمازون السعودية" />
 
 </FigureGrid>
 
