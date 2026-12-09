@@ -7,7 +7,7 @@
  *   <Figure variant="browser" url="www.amwajk.com" src="amwaj/home-en.png" width={1440} height={1800} alt="..." />
  *
  * variant:
- *   browser  browser window with a URL bar, fixed 540px tall, cropped from the top
+ *   browser  browser window with a URL bar, at most 540px tall (a taller screenshot is cropped from the bottom)
  *   phone    rounded phone frame at the image's own ratio
  *   tablet   the larger rounded frame used for app screens
  *   plain    the standard frame around the image at its natural height (diagrams)
@@ -17,6 +17,7 @@
  *
  * `redactTop` and `redactHeight` (percent of the image height) draw a plain white
  * bar over a part of the picture (the design uses it to hide a detail).
+ * `sizes` overrides the responsive `sizes` attribute for a figure that is narrower than the column.
  * `altLang` sets lang on the image when its alt text is in the other language.
  */
 import { Image } from 'astro:assets';
@@ -34,13 +35,14 @@ interface Props {
   redactHeight?: number;
   altLang?: string;
   backdrop?: 'white';
+  /** `sizes` attribute when the figure is narrower than the content column (for example inside a Split) */
+  sizes?: string;
 }
-const { src, alt, width, height, variant = 'plain', url, caption, redactTop, redactHeight, altLang, backdrop } = Astro.props;
+const { src, alt, width, height, variant = 'plain', url, caption, redactTop, redactHeight, altLang, backdrop, sizes = '(max-width: 1040px) 94vw, 976px' } = Astro.props;
 const image = resolveAsset(src);
 // Responsive sizes for real raster files (webp, from Astro's defaults): a phone is sent a small copy.
 // The content column is at most 1040px wide (--container), so nothing needs more than ~976px at 1x.
 const widths = [480, 800, 1200, 1600];
-const sizes = '(max-width: 1040px) 94vw, 976px';
 ---
 <figure class={`cs-frame ${variant}`} data-backdrop={backdrop}>
   <div class="cs-shot shot" style={variant === 'browser' ? undefined : `aspect-ratio:${width}/${height}`}>
@@ -63,7 +65,8 @@ const sizes = '(max-width: 1040px) 94vw, 976px';
   .shot { position: relative; }
   .pic { display: block; width: 100%; }
 
-  .browser .shot { height: 540px; }
+  /* At most 540px tall: a taller screenshot is cropped from the bottom, a wide one on a narrow screen is shown whole */
+  .browser .shot { max-height: 540px; }
   .bar { display: flex; align-items: center; gap: 6px; padding: 12px 16px; border-block-end: 1px solid var(--rule); }
   .bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--rule); }
   .url {
@@ -72,7 +75,7 @@ const sizes = '(max-width: 1040px) 94vw, 976px';
     font-size: calc(var(--fs-xs) * var(--script-scale));
     color: var(--text-muted);
   }
-  .browser .pic { flex: 1; min-height: 0; height: 100%; object-fit: cover; object-position: top; }
+  .browser .pic { flex: 0 1 auto; min-height: 0; height: auto; object-fit: cover; object-position: top; }
 
   .phone { border-radius: var(--radius-phone); }
   .phone .shot { border-radius: var(--radius-screen); }

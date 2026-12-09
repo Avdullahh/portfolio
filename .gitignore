@@ -9,3 +9,6 @@ dist/
 .DS_Store
 Thumbs.db
 .claude/settings.local.json
+
+# Unprocessed originals supplied by the owner (the optimised copies live in src/assets)
+portfolio-images/
