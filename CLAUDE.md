@@ -43,5 +43,5 @@ Node 24 (`.nvmrc`). Install with `npm ci`.
 
 - Never invent facts, numbers, client names, testimonials or an email address. Missing data becomes a `TODO(owner)` comment plus an entry in `docs/open-questions.md`; Arabic you author yourself gets a row in `docs/arabic-review.md`. Both files are append-only logs of decisions the owner has yet to review.
 - Don't display prices, phone numbers, WhatsApp or booking links. Contact is the Netlify form only: no email address, `mailto:`, phone or booking link anywhere in the source (the owner's address lives only in Netlify's form notification settings).
-- Placeholder images are marked `TODO(owner)`; the owner will supply real ones.
+- Real images live in `src/assets/<project>/` (originals in the git-ignored `portfolio-images/`); a new project without images uses `src/assets/placeholders/` marked `TODO(owner)`.
 - Commit in small steps with clear messages; the project's commits end with the `Co-Authored-By` trailer given by the harness. The repo commits as `Avdullahh`. Don't push.

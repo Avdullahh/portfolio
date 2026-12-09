@@ -55,7 +55,8 @@ src/
   pages/en/             English routes, mirror of the above
   scripts/lang-choice.ts   pure logic of the language suggestion banner
   styles/               tokens.css (all colours, fonts, spacing), global, shared, case-study, fonts
-  assets/placeholders/  project-cover.svg and figure.svg, used until real images arrive
+  assets/<project>/     the real case-study images (amwaj, mindvault, jeddah-last-mile, post-quantum, flight-punctuality)
+  assets/placeholders/  project-cover.svg and figure.svg, for a new project until its images arrive
 ```
 
 Route files are thin: they pass `locale` to a component in `src/components/pages/`. Pages name
@@ -273,8 +274,7 @@ The full list, with reasoning, is "Before launch (owner checklist)" at the end o
 [docs/open-questions.md](docs/open-questions.md). In short:
 
 - [x] Contact email: intentionally not in the source; the form is the only contact route (set the notification address in Netlify).
-- [ ] Real images: ten project covers and every case-study figure and slide (listed in the step 7a and 7b
-      tables in `docs/open-questions.md`), with real `width` and `height`, and alt text that still fits.
+- [x] Real images: all covers, figures and slides are in `src/assets/<project>/` with real `width` and `height` (see "Images step" in `docs/open-questions.md`). The unprocessed originals are git-ignored in `portfolio-images/`.
 - [ ] Sharing image: replace `public/og-default.png` (1200 x 630).
 - [ ] Arabic review: go through [docs/arabic-review.md](docs/arabic-review.md).
 - [ ] Missing project links (PDF and code for Post-quantum and UK flight punctuality), real dates, prices

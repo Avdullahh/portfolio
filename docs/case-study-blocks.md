@@ -40,7 +40,7 @@ Without `tagline` the summary is shown under the title instead.
 | `<Chips items icon?>` | | Dark check pills |
 | `<Checklist>` | | Wrap a Markdown list; gets star bullets |
 | `<Callout label? title? muted?>` | | Dark takeaway band |
-| `<Figure>` | `src alt width height variant url caption redactTop redactHeight altLang` | Framed image. `variant`: `browser` (URL bar, 540px tall), `phone`, `tablet`, `plain` |
+| `<Figure>` | `src alt width height variant url caption redactTop redactHeight altLang backdrop sizes` | Framed image. `variant`: `browser` (URL bar, at most 540px tall), `phone`, `tablet`, `plain`. `sizes` only for a figure narrower than the column (a Split) |
 | `<FigureGrid min?>` | | Figures side by side (phones) |
 | `<Tabs id label title? initial?>` + `<Tab label title? line?>` | | Switch between panels. `initial` = index shown first (Amwaj's Arabic page starts on the Arabic screenshot) |
 
