@@ -1,0 +1,163 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Amwaj.dc.html": {
+      "expand": "fill",
+      "h": 3700,
+      "is_interactive": true,
+      "title": "Case study · Amwaj Alkhaleej",
+      "w": 1440,
+      "x": 0,
+      "y": 5600
+    },
+    "CaseStudy.dc.html": {
+      "expand": "fill",
+      "h": 2700,
+      "is_interactive": true,
+      "title": "Echo case study (parked)",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "FlightPunctuality.dc.html": {
+      "expand": "fill",
+      "h": 4400,
+      "is_interactive": true,
+      "title": "Case study · UK flight punctuality",
+      "w": 1440,
+      "x": 6080,
+      "y": 5600
+    },
+    "JeddahLastMile.dc.html": {
+      "expand": "fill",
+      "h": 3500,
+      "is_interactive": true,
+      "title": "Case study · Jeddah Last Mile",
+      "w": 1440,
+      "x": 3040,
+      "y": 5600
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 4100,
+      "is_interactive": true,
+      "title": "Home (one page)",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "MindVault.dc.html": {
+      "expand": "fill",
+      "h": 3100,
+      "is_interactive": true,
+      "title": "Case study · MindVault",
+      "w": 1440,
+      "x": 1520,
+      "y": 5600
+    },
+    "PostQuantum.dc.html": {
+      "expand": "fill",
+      "h": 4400,
+      "is_interactive": true,
+      "title": "Case study · Post-quantum key exchange",
+      "w": 1440,
+      "x": 4560,
+      "y": 5600
+    },
+    "StarChart.dc.html": {
+      "h": 900,
+      "title": "Star chart background",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "TypeOptions.dc.html": {
+      "h": 2940,
+      "title": "Typography options",
+      "w": 1200,
+      "x": 4560,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-10-09T12:00:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "specCase",
+    "specMain",
+    "title",
+    "note-otwkd3",
+    "specChart",
+    "caseTitle"
+  ],
+  "notes": {
+    "caseTitle": {
+      "kind": "title1",
+      "maxW": 7520,
+      "text": "Case studies",
+      "w": 240,
+      "x": 0,
+      "y": 5260
+    },
+    "note-otwkd3": {
+      "bold": false,
+      "kind": "title1",
+      "size": 40,
+      "text": "Color Palette:\nwalnut: #302622\noxblood: #67343A\ntobacco: #9A704F\naged pape: #D4BE9D\nparchment: #EDE2CF",
+      "w": 240,
+      "x": -1004,
+      "y": -320
+    },
+    "specCase": {
+      "fill": "teal",
+      "size": 24,
+      "text": "Case study specs\n\n• Same pill nav, no morph.\n• Framed hero shot zooms 1.5% on hover.\n• Sections fade up as they scroll in.\n• 'Next project' row behaves like the home rows and links back home.",
+      "w": 700,
+      "x": 1520,
+      "y": 4220
+    },
+    "specChart": {
+      "fill": "teal",
+      "size": 24,
+      "text": "Star chart background specs\n\n• Fixed behind both pages; content scrolls over it.\n• Scroll progress (0 to 1 down the page) rotates the chart 0 to 70° and drifts it up 60px.\n• Constellation draws itself segment by segment as you scroll; each star appears as its line arrives. Big stars are four-point sparkles.\n• Paper grain and a tobacco vignette give the aged-page feel.\n• Reduced motion: chart stays still, constellation shown complete.\n• On the canvas it shows the 'progress' tweak value, since artboards don't scroll here.",
+      "w": 700,
+      "x": 3040,
+      "y": 1020
+    },
+    "specMain": {
+      "fill": "teal",
+      "size": 24,
+      "text": "Home specs\n\n• Pill nav (fixed, top centre): Work / Services / About / Contact jump to sections; active item turns white.\n• Morph: hovering or focusing the featured project or any row grows the pill into a preview card (title, one-liner, tags, View). 450ms spring-ish ease. Leaves after 150ms so you can move into it.\n• Ambient hero: dot field ripples left to right on a loop (3s per dot, staggered 110ms by column), dots warm to coral at the crest.\n• Typewriter: types 75ms per letter, holds 1.6s, deletes 35ms per letter, cycles 3 lines. Screen readers get the full sentence.\n• Rows: background lifts to white, title slides 8px right, arrow fades in.\n• Filter pills (All / Build / Strategy / Toolkit) re-number the list.\n• Copy email: button reads 'Copied' for 1.6s.\n• Reduced motion: dots still, typewriter swaps whole lines every 2.6s, no transitions.",
+      "w": 700,
+      "x": 0,
+      "y": 4220
+    },
+    "title": {
+      "kind": "title1",
+      "maxW": 2960,
+      "text": "Portfolio prototype",
+      "w": 240,
+      "x": 0,
+      "y": -320
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "CaseStudy.dc.html",
+    "StarChart.dc.html",
+    "TypeOptions.dc.html",
+    "Amwaj.dc.html",
+    "MindVault.dc.html",
+    "JeddahLastMile.dc.html",
+    "PostQuantum.dc.html",
+    "FlightPunctuality.dc.html"
+  ],
+  "pages": [],
+  "title": "Portfolio Prototype"
+}

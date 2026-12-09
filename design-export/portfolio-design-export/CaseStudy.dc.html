@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Echo | Case study</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400;1,6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EDE2CF;color:#302622;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:17px;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#302622}a:hover{color:#67343A}
+.col{width:100%;max-width:1040px;margin:0 auto;padding-left:clamp(16px,4vw,32px);padding-right:clamp(16px,4vw,32px)}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+:focus-visible{outline:2px solid #67343A;outline-offset:3px}
+.island-wrap{position:fixed;top:16px;left:0;right:0;display:flex;justify-content:center;z-index:20;pointer-events:none}
+.island{pointer-events:auto;background:#302622;border-radius:999px;width:380px;height:50px;padding:5px;max-width:calc(100vw - 32px);box-shadow:0 12px 32px rgba(48,38,34,.18)}
+.seg{display:flex;height:100%;gap:2px}
+.seg a{flex:1;display:flex;align-items:center;justify-content:center;border-radius:999px;color:#EDE2CF;text-decoration:none;font-size:15px;font-weight:500;transition:background .25s}
+.seg a:hover{color:#EDE2CF;background:#67343A}
+.seg a.on,.seg a.on:hover{background:#F6F0E6;color:#302622}
+.two{margin:0;font-family:'Newsreader',serif;font-size:clamp(40px,5.6vw,68px);line-height:1.05;letter-spacing:-.02em;font-weight:500}
+.two span{color:#9A704F}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:24px;border-top:1px solid #D4BE9D;padding-top:24px}
+.meta div{display:flex;flex-direction:column;gap:6px}
+.meta dt{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#67343A;text-transform:uppercase;letter-spacing:.06em}
+.meta dd{margin:0;font-weight:500}
+.frame{display:block;padding:12px;background:#D4BE9D;border-radius:26px}
+.shot{display:flex;flex-direction:column;background:#F6F0E6;border-radius:16px;box-shadow:inset 0 0 0 1px #D4BE9D;overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.frame:hover .shot{transform:scale(1.015)}
+.bar{display:flex;gap:6px;padding:14px 16px;border-bottom:1px solid #D4BE9D}
+.bar i{width:10px;height:10px;border-radius:50%;background:#D4BE9D}
+.shot-body{flex:1;display:flex;align-items:center;justify-content:center;color:#67343A;font-size:15px}
+.sec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px 48px;padding-top:40px;border-top:1px solid #D4BE9D}
+.sec h2{margin:0;font-family:'Newsreader',serif;font-size:28px;letter-spacing:-.01em;font-weight:500}
+.sec p{margin:0;color:#67343A;line-height:1.75;font-size:18px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto 22px;align-items:center;gap:16px;padding:26px 16px;border-top:1px solid #D4BE9D;border-bottom:1px solid #D4BE9D;color:#302622;text-decoration:none;border-radius:14px;transition:background .25s}
+.row:hover,.row:focus-visible{background:#F6F0E6;color:#302622}
+.rname{font-family:'Newsreader',serif;font-size:clamp(27px,3.4vw,38px);font-weight:500;letter-spacing:-.01em;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.row:hover .rname,.row:focus-visible .rname{transform:translateX(8px)}
+.arr{opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s;font-size:18px}
+.row:hover .arr,.row:focus-visible .arr{opacity:1;transform:none}
+.tag{font-family:'IBM Plex Mono',monospace;font-size:12px;border:1px solid #D4BE9D;border-radius:999px;padding:4px 10px;color:#67343A;background:#F6F0E6}
+@supports (animation-timeline: view()){
+.rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+.page{overflow-x:clip}
+.halo{position:relative}
+.halo::before{content:"";position:absolute;z-index:-1;inset:-56px -72px;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(237,226,207,.9) 0%,rgba(237,226,207,.68) 50%,rgba(237,226,207,0) 100%),radial-gradient(closest-side at 50% 60%,rgba(48,38,34,.11) 0%,rgba(48,38,34,.045) 55%,rgba(48,38,34,0) 100%)}
+@media (max-width:640px){.halo::before{inset:-32px -20px}}
+</style>
+</helmet>
+<div class="page" style="position:relative;z-index:0;width:100%;padding-bottom:40px">
+<dc-import name="StarChart" hint-size="0px,0px"></dc-import>
+
+<div class="island-wrap">
+<nav aria-label="Main" class="island"><div class="seg">
+<a class="on" href="Main.dc.html">Work</a>
+<a href="Main.dc.html">Services</a>
+<a href="Main.dc.html">About</a>
+<a href="Main.dc.html">Contact</a>
+</div></nav>
+</div>
+
+<section class="col" style="padding-top:112px;display:flex;flex-direction:column;gap:28px">
+<a href="Main.dc.html" class="mono" style="font-size:13px;color:#67343A;text-decoration:none">← All work</a>
+<h1 class="two halo">Echo <span>shows you who is tracking you, then blocks them.</span></h1>
+<dl class="meta halo" style="margin:0">
+<div><dt>Role</dt><dd>Design and build (final year project)</dd></div>
+<div><dt>Context</dt><dd>BSc Computer Science, Kingston University</dd></div>
+<div><dt>Stack</dt><dd>React 18, TypeScript, Tailwind, Vite, Node.js, Express, MongoDB</dd></div>
+<div><dt>Year</dt><dd>2026</dd></div>
+</dl>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><a href="https://github.com/Avdullahh/Echo" style="display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:#302622;color:#EDE2CF;font-weight:600;text-decoration:none">View on GitHub</a><a href="#" style="display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:#F6F0E6;color:#302622;font-weight:600;text-decoration:none;box-shadow:inset 0 0 0 1px #D4BE9D">Chrome Web Store [link]</a></div>
+</section>
+
+<section class="col" style="padding-top:48px">
+<div class="frame halo"><div class="shot" style="height:560px"><div class="bar"><i></i><i></i><i></i></div><div class="shot-body">[Echo screenshot: dashboard popup on a real site]</div></div></div>
+</section>
+
+<section class="col" style="padding-top:96px;display:flex;flex-direction:column;gap:72px">
+<div class="sec rise halo"><h2>Problem</h2><p>Blockers stop trackers quietly, so people never see what is being collected about them. Echo set out to do both: block the tracking, and make it visible in plain language.</p></div>
+<div class="sec rise halo"><h2>Approach</h2><p>Built on Chrome Manifest V3. EasyList filters are compiled into declarativeNetRequest rulesets at build time, and a DuckDuckGo tracker list is served from a Node.js backend as dynamic rules. A service worker registers rules, handles allowlisting and refreshes the lists. On top sit cookie banner detection, a local ProfileEngine that infers what your browsing reveals about you, and a four-tab dashboard.</p></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px">
+<div class="frame"><div class="shot" style="height:360px"><div class="bar"><i></i><i></i><i></i></div><div class="shot-body">[Screenshot: tracker list tab]</div></div></div>
+<div class="frame"><div class="shot" style="height:360px"><div class="bar"><i></i><i></i><i></i></div><div class="shot-body">[Diagram: how a request gets blocked]</div></div></div>
+</div>
+<div class="sec rise halo"><h2>Outcome</h2><p>Released as v1.0.0 on the Chrome Web Store. It scored 85 on the System Usability Scale in guerrilla usability testing, and a 49-test black-box functional suite passed 87.8% clean.</p></div>
+</section>
+
+<section class="col" style="padding-top:120px">
+<span class="mono" style="display:block;font-size:13px;color:#67343A;margin-bottom:12px">Next project</span>
+<a class="row halo" href="Main.dc.html"><span class="rname">Jeddah Last Mile</span><span class="tag">strategy</span><span class="arr" aria-hidden="true">→</span></a>
+</section>
+
+<footer class="col" style="padding-top:80px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid #D4BE9D;padding-top:24px;font-size:14px;color:#67343A">
+<span>© 2026 Abdullah Alhazmi</span>
+<a href="Main.dc.html" style="color:#67343A">Back to home</a>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

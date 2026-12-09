@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jeddah Last Mile | Case study</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400;1,6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Markazi+Text:wght@400..700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EDE2CF;color:#302622;font-family:'IBM Plex Sans','IBM Plex Sans Arabic',system-ui,sans-serif;font-size:17px;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#302622}a:hover{color:#67343A}
+.col{width:100%;max-width:1040px;margin:0 auto;padding-left:clamp(16px,4vw,32px);padding-right:clamp(16px,4vw,32px)}
+.mono{font-family:'IBM Plex Mono','IBM Plex Sans Arabic',ui-monospace,monospace}
+.serif{font-family:'Newsreader','Markazi Text',serif}
+:focus-visible{outline:2px solid #67343A;outline-offset:3px}
+.island-wrap{position:fixed;top:16px;left:0;right:0;display:flex;justify-content:center;z-index:20;pointer-events:none}
+.island{pointer-events:auto;background:#302622;border-radius:999px;width:440px;height:50px;padding:5px;max-width:calc(100vw - 32px);box-shadow:0 12px 32px rgba(48,38,34,.18)}
+.seg{display:flex;height:100%;gap:2px}
+.seg a{flex:1;display:flex;align-items:center;justify-content:center;border-radius:999px;color:#EDE2CF;text-decoration:none;font-size:15px;font-weight:500;transition:background .25s}
+.seg a:hover{color:#EDE2CF;background:#67343A}
+.seg a.on,.seg a.on:hover{background:#F6F0E6;color:#302622}
+.kicker{font-family:'IBM Plex Mono','IBM Plex Sans Arabic',monospace;font-size:13px;color:#67343A;letter-spacing:.04em}
+.two{margin:0;font-family:'Newsreader','Markazi Text',serif;font-size:clamp(40px,5.6vw,68px);line-height:1.05;letter-spacing:-.02em;font-weight:500}
+.two span{color:#9A704F}
+.h2{margin:0;font-family:'Newsreader','Markazi Text',serif;font-size:clamp(30px,3.6vw,42px);line-height:1.1;letter-spacing:-.015em;font-weight:500}
+.h3{margin:0;font-family:'Newsreader','Markazi Text',serif;font-size:24px;line-height:1.2;font-weight:500}
+.lead{margin:0;color:#67343A;font-size:19px;line-height:1.6;max-width:720px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:24px;border-top:1px solid #D4BE9D;padding-top:24px;margin:0}
+.meta div{display:flex;flex-direction:column;gap:6px}
+.meta dt{font-family:'IBM Plex Mono','IBM Plex Sans Arabic',monospace;font-size:12px;color:#67343A;text-transform:uppercase;letter-spacing:.06em}
+.meta dd{margin:0;font-weight:500;line-height:1.45}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:inherit;font-size:16px;font-weight:600;text-decoration:none;border:0;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s}
+.ink{background:#302622;color:#EDE2CF}.ink:hover{color:#EDE2CF;transform:translateY(-2px);box-shadow:0 8px 20px rgba(48,38,34,.2)}
+.line{background:#F6F0E6;color:#302622;box-shadow:inset 0 0 0 1px #D4BE9D}.line:hover{color:#302622;transform:translateY(-2px);box-shadow:inset 0 0 0 1px #302622}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.frame{display:block;padding:12px;background:#D4BE9D;border-radius:26px}
+.shot{display:flex;flex-direction:column;background:#F6F0E6;border-radius:16px;box-shadow:inset 0 0 0 1px #D4BE9D;overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.frame:hover .shot{transform:scale(1.012)}
+.bar{display:flex;align-items:center;gap:6px;padding:12px 16px;border-bottom:1px solid #D4BE9D}
+.bar i{width:10px;height:10px;border-radius:50%;background:#D4BE9D}
+.url{margin-left:10px;font-family:'IBM Plex Mono','IBM Plex Sans Arabic',monospace;font-size:12px;color:#67343A}
+.ph{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#67343A;font-size:15px}
+.surface{background:#F6F0E6;border:1px solid #D4BE9D;border-radius:20px;padding:28px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}
+.stat{display:flex;flex-direction:column;gap:6px;padding:24px 0;border-top:2px solid #302622}
+.stat b{font-family:'Newsreader','Markazi Text',serif;font-weight:500;font-size:clamp(44px,5vw,64px);line-height:1;letter-spacing:-.02em}
+.stat span{color:#67343A;font-size:15px;line-height:1.45}
+.tag{font-family:'IBM Plex Mono','IBM Plex Sans Arabic',monospace;font-size:12px;border:1px solid #D4BE9D;border-radius:999px;padding:4px 10px;color:#67343A;background:#F6F0E6;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.ic{width:40px;height:40px;border-radius:12px;background:#EDE2CF;display:inline-flex;align-items:center;justify-content:center;color:#67343A}
+.small{margin:0;color:#67343A;font-size:15px;line-height:1.55}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto 22px;align-items:center;gap:16px;padding:26px 16px;border-top:1px solid #D4BE9D;border-bottom:1px solid #D4BE9D;color:#302622;text-decoration:none;border-radius:14px;transition:background .25s}
+.row:hover,.row:focus-visible{background:#F6F0E6;color:#302622}
+.rname{font-family:'Newsreader','Markazi Text',serif;font-size:clamp(27px,3.4vw,38px);font-weight:500;letter-spacing:-.01em;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.row:hover .rname,.row:focus-visible .rname{transform:translateX(8px)}
+.arr{opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s;font-size:18px}
+.row:hover .arr,.row:focus-visible .arr{opacity:1;transform:none}
+.toggle{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#D4BE9D}
+.toggle button{border:0;background:none;font:inherit;font-size:15px;font-weight:500;padding:0 18px;min-height:44px;border-radius:999px;cursor:pointer;color:#302622}
+.toggle button.on{background:#302622;color:#EDE2CF}
+.page{overflow-x:clip}
+.halo{position:relative}
+.halo::before{content:"";position:absolute;z-index:-1;inset:-56px -72px;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(237,226,207,.9) 0%,rgba(237,226,207,.68) 50%,rgba(237,226,207,0) 100%),radial-gradient(closest-side at 50% 60%,rgba(48,38,34,.11) 0%,rgba(48,38,34,.045) 55%,rgba(48,38,34,0) 100%)}
+@media (max-width:640px){.halo::before{inset:-32px -20px}}
+@supports (animation-timeline: view()){
+.rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+.thumb{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;cursor:pointer;background:#0f2a40;opacity:.55;transition:opacity .2s,border-color .2s;min-height:44px}
+.thumb:hover{opacity:.85}
+.thumb.on{border-color:#302622;opacity:1}
+.thumb img{display:block;width:100%;height:auto}
+
+.lg{flex:0 0 auto;display:flex;align-items:center;justify-content:center;min-width:54px;padding:0 12px;border:0;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1px rgba(237,226,207,.35);color:#EDE2CF;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .25s}
+.lg:hover{background:#67343A}
+
+/* Arabic sizing: Markazi and Plex Arabic run smaller than Newsreader and Plex Sans */
+.ar .seg a{font-size:16.2px}
+.ar .kicker{font-size:14.04px}
+.ar .two{font-size:clamp(48px,6.72vw,81.6px)}
+.ar .h2{font-size:clamp(36px,4.32vw,50.4px)}
+.ar .h3{font-size:28.8px}
+.ar .lead{font-size:20.52px}
+.ar .meta dt{font-size:12.96px}
+.ar .btn{font-size:17.28px}
+.ar .url{font-size:12.96px}
+.ar .ph{font-size:16.2px}
+.ar .stat b{font-size:clamp(52.8px,6vw,76.8px)}
+.ar .stat span{font-size:16.2px}
+.ar .tag{font-size:12.96px}
+.ar .small{font-size:16.2px}
+.ar .rname{font-size:clamp(32.4px,4.08vw,45.6px)}
+.ar .toggle button{font-size:16.2px}
+.ar .lg{font-size:15.12px}
+.ar{font-size:18.36px}
+.ar *{letter-spacing:0 !important}
+.ar em,.ar i,.ar .typed{font-style:normal !important}
+.ar h2 em{color:#67343A}
+.ar h1,.ar h2,.ar h3,.ar .two,.ar .h2,.ar .h3,.ar .rname,.ar .serif,.ar .big,.ar .pv-name,.ar .stat b,.ar .cell b,.ar .tot b,.ar .cost b{line-height:1.3 !important}
+.ar .row:hover .rname,.ar .row:focus-visible .rname{transform:translateX(-8px)}
+.ar .arr{transform:translateX(6px)}
+.ar .row:hover .arr,.ar .row:focus-visible .arr,.ar .row.on .arr{transform:none}
+.ar .feat:hover .open{transform:translateX(-4px)}
+.ar .flow .step:not(:last-child)::after{content:'←';right:auto;left:-19px}
+.ar .cform{text-align:right}
+.ar input[type=email],.ar .err,.ar code,.ar pre{direction:ltr;text-align:left}
+</style>
+</helmet>
+<div class="page" style="position:relative;z-index:0;width:100%;padding-bottom:40px">
+<dc-import name="StarChart" hint-size="0px,0px"></dc-import>
+<sc-if value="{{isEn}}" hint-placeholder-val="{{true}}">
+<div class="island-wrap"><nav aria-label="Main" class="island"><div class="seg"><a class="on" href="Main.dc.html">Work</a><a href="Main.dc.html">Services</a><a href="Main.dc.html">About</a><a href="Main.dc.html">Contact</a><button type="button" class="lg" lang="ar" onClick="{{toggleLang}}" aria-label="التبديل إلى العربية">عربي</button></div></nav></div>
+<section class="col" style="padding-top:112px;display:flex;flex-direction:column;gap:28px"><a href="Main.dc.html" class="kicker" style="text-decoration:none">← All work</a><span class="kicker">STRATEGY · HYUNDAI MOTOR GROUP, SEOUL</span><h1 class="two halo">Jeddah Last Mile <span>a smart mobility pilot proposition.</span></h1><dl class="meta halo"><div><dt>Role</dt><dd>Smart City Business Development Intern</dd></div><div><dt>Programme</dt><dd>Misk x Hyundai Motor Group, 8 weeks</dd></div><div><dt>Presented</dt><dd>23 Aug 2026</dd></div></dl><div class="btns"></div></section>
+<section class="col" style="padding-top:48px">
+<div class="grid4 halo">
+<div class="stat"><b>50</b><span>Residents surveyed</span></div>
+<div class="stat"><b>3</b><span>Stakeholder interviews</span></div>
+<div class="stat"><b>4</b><span>Needs residents named: shade, walkability, less traffic, better transit</span></div>
+<div class="stat"><b>2</b><span>Solutions paired into one pilot</span></div>
+</div>
+</section>
+<section class="col" style="padding-top:96px;display:flex;flex-direction:column">
+<h2 class="h2 halo rise" style="margin-bottom:20px">From problem to pilot</h2>
+<div class="rise halo" style="display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;padding:28px 0;border-top:1px solid #D4BE9D"><span class="serif" style="font-size:44px;line-height:1;color:#9A704F">01</span><div style="display:flex;flex-direction:column;gap:8px"><h3 class="h3">The problem</h3><p class="small" style="font-size:17px">All 50 residents surveyed travel by car, and 34 want less car dependency. Nothing in Jeddah meets the needs they named.</p></div></div><div class="rise halo" style="display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;padding:28px 0;border-top:1px solid #D4BE9D"><span class="serif" style="font-size:44px;line-height:1;color:#9A704F">02</span><div style="display:flex;flex-direction:column;gap:8px"><h3 class="h3">The evidence</h3><p class="small" style="font-size:17px">The survey and interviews, backed by KAPSARC climate data, TGA ridership figures and TomTom congestion data.</p></div></div><div class="rise halo" style="display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;padding:28px 0;border-top:1px solid #D4BE9D"><span class="serif" style="font-size:44px;line-height:1;color:#9A704F">03</span><div style="display:flex;flex-direction:column;gap:8px"><h3 class="h3">The proposal</h3><p class="small" style="font-size:17px">Pair two smart mobility solutions: a demand-responsive shuttle and an autonomous parking robot.</p></div></div><div class="rise halo" style="display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;padding:28px 0;border-top:1px solid #D4BE9D"><span class="serif" style="font-size:44px;line-height:1;color:#9A704F">04</span><div style="display:flex;flex-direction:column;gap:8px"><h3 class="h3">The path</h3><p class="small" style="font-size:17px">Pilot in Jeddah Central, then scale city-wide, launching under HMG’s existing agreement with the Transport General Authority.</p></div></div>
+</section>
+<section class="col" style="padding-top:96px;display:flex;flex-direction:column;gap:24px">
+<h2 class="h2 halo rise">The two solutions</h2>
+<div class="grid2"><div class="surface halo" style="display:flex;flex-direction:column;gap:16px;padding:32px"><div style="display:flex;align-items:center;gap:12px"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="2"></circle><path d="M10 21l2-6 3 3v3M8 12l2-4 4 1 2 4M12 15l-2-2"></path></svg></span><span class="kicker">ARRIVING WITHOUT A CAR</span></div><h3 class="h3" style="font-size:28px">On-demand shuttle</h3><p class="small" style="font-size:17px;color:#302622">Book a trip. Riders going the same way are grouped, and the vehicle comes to you.</p><ul style="list-style:none;margin:0;padding:16px 0 0;border-top:1px solid #D4BE9D;display:flex;flex-direction:column;gap:10px;color:#67343A;font-size:15px;line-height:1.5"><li style="display:flex;gap:10px;align-items:flex-start"><span style="color:#9A704F;margin-top:2px">✦</span><span>No stop, no wait, no walk in the heat</span></li><li style="display:flex;gap:10px;align-items:flex-start"><span style="color:#9A704F;margin-top:2px">✦</span><span>Trip data to guide wider transport decisions</span></li></ul></div><div class="surface halo" style="display:flex;flex-direction:column;gap:16px;padding:32px"><div style="display:flex;align-items:center;gap:12px"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3zM7 19v1M17 19v1M5 11h14"></path><circle cx="8" cy="14" r=".6"></circle><circle cx="16" cy="14" r=".6"></circle></svg></span><span class="kicker">ARRIVING WITH A CAR</span></div><h3 class="h3" style="font-size:28px">Autonomous parking robot</h3><p class="small" style="font-size:17px;color:#302622">Stop at a drop point and get out. The robot lifts the car and parks it.</p><ul style="list-style:none;margin:0;padding:16px 0 0;border-top:1px solid #D4BE9D;display:flex;flex-direction:column;gap:10px;color:#67343A;font-size:15px;line-height:1.5"><li style="display:flex;gap:10px;align-items:flex-start"><span style="color:#9A704F;margin-top:2px">✦</span><span>No hunting for a space</span></li><li style="display:flex;gap:10px;align-items:flex-start"><span style="color:#9A704F;margin-top:2px">✦</span><span>More cars on the same floor</span></li></ul></div></div>
+<div class="halo" style="background:#302622;color:#EDE2CF;border-radius:20px;padding:24px 28px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline"><strong class="serif" style="font-size:24px;font-weight:500">Why both?</strong><span style="color:#D4BE9D;line-height:1.55;flex:1 1 420px">Cover only the car, and people without one still walk to stations. Cover only the shuttle, and drivers still can’t park.</span></div>
+</section>
+<section class="col" style="padding-top:96px;display:flex;flex-direction:column;gap:20px">
+<h2 class="h2 halo rise">Selected slides</h2>
+<div class="frame" style="padding:10px"><div class="shot" style="aspect-ratio:1625/1125;border-radius:12px"><img src="{{slide.src}}" alt="{{slide.alt}}" style="display:block;width:100%;height:100%;object-fit:contain;background:#0f2a40"></div></div>
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+<div class="halo" style="flex:1 1 420px;display:flex;flex-direction:column;gap:6px" aria-live="polite"><span class="kicker">SLIDE {{slide.n}} OF 5</span><strong class="serif" style="font-size:28px;font-weight:500;line-height:1.15">{{slide.title}}</strong><span class="small" style="font-size:17px">{{slide.cap}}</span></div>
+<div class="btns"><button type="button" class="btn line" onClick="{{prev}}" aria-label="Previous slide">←</button><button type="button" class="btn ink" onClick="{{next}}" aria-label="Next slide">→</button></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px"><sc-for list="{{thumbs}}" as="th" hint-placeholder-count="5"><button type="button" class="{{th.cls}}" onClick="{{th.pick}}" aria-label="{{th.label}}" aria-pressed="{{th.pressed}}"><img src="{{th.src}}" alt=""></button></sc-for></div>
+<p class="small halo">Also in the traineeship: a UAE energy ecosystem map for market entry, and parking robot regulation in Saudi Arabia and the UAE. All ten projects delivered on their agreed deadlines.</p>
+</section>
+<section class="col" style="padding-top:120px"><span class="kicker" style="display:block;margin-bottom:12px">Next project</span><a class="row halo" href="PostQuantum.dc.html"><span class="rname">Post-quantum key exchange</span><span class="tag">toolkit</span><span class="arr" aria-hidden="true">→</span></a></section>
+<footer class="col" style="padding-top:80px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid #D4BE9D;padding-top:24px;font-size:14px;color:#67343A"><span>© 2026 Abdullah Alhazmi</span><a href="Main.dc.html" style="color:#67343A">Back to home</a></div></footer>
+</sc-if>
+<sc-if value="{{isAr}}" hint-placeholder-val="{{false}}"><div class="ar" dir="rtl" lang="ar">
+<div class="island-wrap"><nav aria-label="القائمة الرئيسية" class="island"><div class="seg"><a class="on" href="Main.dc.html">أعمالي</a><a href="Main.dc.html">الخدمات</a><a href="Main.dc.html">نبذة</a><a href="Main.dc.html">تواصل</a><button type="button" class="lg" lang="en" onClick="{{toggleLang}}" aria-label="Switch to English">EN</button></div></nav></div>
+<section class="col" style="padding-top:112px;display:flex;flex-direction:column;gap:28px"><a href="Main.dc.html" class="kicker" style="text-decoration:none">→ كل الأعمال</a><span class="kicker">استراتيجية · مجموعة هيونداي موتور، سيول</span><h1 class="two halo">الميل الأخير في جدة <span>مقترح مشروع تجريبي للتنقل الذكي.</span></h1><dl class="meta halo"><div><dt>دوري</dt><dd>متدرب تطوير أعمال، المدن الذكية</dd></div><div><dt>البرنامج</dt><dd>مسك × مجموعة هيونداي موتور، ٨ أسابيع</dd></div><div><dt>تاريخ العرض</dt><dd>٢٣ أغسطس ٢٠٢٦</dd></div></dl><div class="btns"></div></section>
+<section class="col" style="padding-top:48px">
+<div class="grid4 halo">
+<div class="stat"><b>٥٠</b><span>ساكنًا شاركوا في الاستبيان</span></div>
+<div class="stat"><b>٣</b><span>مقابلات مع الجهات المعنية</span></div>
+<div class="stat"><b>٤</b><span>احتياجات حددها السكان: الظل، وسهولة المشي، وزحام أقل، ونقل عام أفضل</span></div>
+<div class="stat"><b>٢</b><span>حلّان في مشروع تجريبي واحد</span></div>
+</div>
+</section>
+<section class="col" style="padding-top:96px;display:flex;flex-direction:column">
+<h2 class="h2 halo rise" style="margin-bottom:20px">من المشكلة إلى المشروع التجريبي</h2>
+<div class="rise halo" style="display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;padding:28px 0;border-top:1px solid #D4BE9D"><span class="serif" style="font-size:52.8px;line-height:1;color:#9A704F">٠١</span><div style="display:flex;flex-direction:column;gap:8px"><h3 class="h3">المشكلة</h3><p class="small" style="font-size:18.36px">جميع المشاركين الخمسين يتنقلون بالسيارة، و٣٤ منهم يريدون الاعتماد عليها أقل. ولا يوجد في جدة اليوم ما يلبي الاحتياجات التي ذكروها.</p></div></div><div class="rise halo" style="display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;padding:28px 0;border-top:1px solid #D4BE9D"><span class="serif" style="font-size:52.8px;line-height:1;color:#9A704F">٠٢</span><div style="display:flex;flex-direction:column;gap:8px"><h3 class="h3">الأدلة</h3><p class="small" style="font-size:18.36px">الاستبيان والمقابلات، مدعومة ببيانات المناخ من كابسارك، وأعداد الركاب من الهيئة العامة للنقل، وبيانات الازدحام من TomTom.</p></div></div><div class="rise halo" style="display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;padding:28px 0;border-top:1px solid #D4BE9D"><span class="serif" style="font-size:52.8px;line-height:1;color:#9A704F">٠٣</span><div style="display:flex;flex-direction:column;gap:8px"><h3 class="h3">المقترح</h3><p class="small" style="font-size:18.36px">الجمع بين حلّين للتنقل الذكي: نقل جماعي حسب الطلب، وروبوت يصف السيارات ذاتيًا.</p></div></div><div class="rise halo" style="display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;padding:28px 0;border-top:1px solid #D4BE9D"><span class="serif" style="font-size:52.8px;line-height:1;color:#9A704F">٠٤</span><div style="display:flex;flex-direction:column;gap:8px"><h3 class="h3">خطة التنفيذ</h3><p class="small" style="font-size:18.36px">تجربة في وسط جدة ثم التوسع على مستوى المدينة، ضمن الاتفاقية القائمة بين هيونداي والهيئة العامة للنقل.</p></div></div>
+</section>
+<section class="col" style="padding-top:96px;display:flex;flex-direction:column;gap:24px">
+<h2 class="h2 halo rise">الحلّان</h2>
+<div class="grid2"><div class="surface halo" style="display:flex;flex-direction:column;gap:16px;padding:32px"><div style="display:flex;align-items:center;gap:12px"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="2"></circle><path d="M10 21l2-6 3 3v3M8 12l2-4 4 1 2 4M12 15l-2-2"></path></svg></span><span class="kicker">لمن يصل بلا سيارة</span></div><h3 class="h3" style="font-size:33.6px">نقل حسب الطلب</h3><p class="small" style="font-size:18.36px;color:#302622">احجز رحلتك، فيُجمع الركاب المتجهون إلى الوجهة نفسها، وتصلك المركبة إلى مكانك.</p><ul style="list-style:none;margin:0;padding:16px 0 0;border-top:1px solid #D4BE9D;display:flex;flex-direction:column;gap:10px;color:#67343A;font-size:16.2px;line-height:1.5"><li style="display:flex;gap:10px;align-items:flex-start"><span style="color:#9A704F;margin-top:2px">✦</span><span>لا محطة، ولا انتظار، ولا مشي في الحر</span></li><li style="display:flex;gap:10px;align-items:flex-start"><span style="color:#9A704F;margin-top:2px">✦</span><span>بيانات رحلات تدعم قرارات النقل الأوسع</span></li></ul></div><div class="surface halo" style="display:flex;flex-direction:column;gap:16px;padding:32px"><div style="display:flex;align-items:center;gap:12px"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3zM7 19v1M17 19v1M5 11h14"></path><circle cx="8" cy="14" r=".6"></circle><circle cx="16" cy="14" r=".6"></circle></svg></span><span class="kicker">لمن يصل بسيارته</span></div><h3 class="h3" style="font-size:33.6px">روبوت صف السيارات</h3><p class="small" style="font-size:18.36px;color:#302622">توقّف عند نقطة التسليم وانزل، والروبوت يرفع السيارة ويصفّها.</p><ul style="list-style:none;margin:0;padding:16px 0 0;border-top:1px solid #D4BE9D;display:flex;flex-direction:column;gap:10px;color:#67343A;font-size:16.2px;line-height:1.5"><li style="display:flex;gap:10px;align-items:flex-start"><span style="color:#9A704F;margin-top:2px">✦</span><span>لا بحث عن موقف</span></li><li style="display:flex;gap:10px;align-items:flex-start"><span style="color:#9A704F;margin-top:2px">✦</span><span>سيارات أكثر في المساحة نفسها</span></li></ul></div></div>
+<div class="halo" style="background:#302622;color:#EDE2CF;border-radius:20px;padding:24px 28px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline"><strong class="serif" style="font-size:28.8px;font-weight:500">لماذا الحلّان معًا؟</strong><span style="color:#D4BE9D;line-height:1.55;flex:1 1 420px">لو اكتفينا بحل السيارات، سيظل من لا يملك سيارة يمشي إلى المحطات. ولو اكتفينا بالنقل الجماعي، سيظل السائقون بلا مواقف.</span></div>
+</section>
+<section class="col" style="padding-top:96px;display:flex;flex-direction:column;gap:20px">
+<h2 class="h2 halo rise">مختارات من العرض</h2>
+<div class="frame" style="padding:10px"><div class="shot" style="aspect-ratio:1625/1125;border-radius:12px"><img src="{{slide.src}}" alt="{{slide.alt}}" style="display:block;width:100%;height:100%;object-fit:contain;background:#0f2a40"></div></div>
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+<div class="halo" style="flex:1 1 420px;display:flex;flex-direction:column;gap:6px" aria-live="polite"><span class="kicker">الشريحة {{slide.nAr}} من ٥</span><strong class="serif" style="font-size:33.6px;font-weight:500;line-height:1.15">{{slide.title}}</strong><span class="small" style="font-size:18.36px">{{slide.cap}}</span></div>
+<div class="btns"><button type="button" class="btn line" onClick="{{prev}}" aria-label="الشريحة السابقة">→</button><button type="button" class="btn ink" onClick="{{next}}" aria-label="الشريحة التالية">←</button></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px"><sc-for list="{{thumbs}}" as="th" hint-placeholder-count="5"><button type="button" class="{{th.cls}}" onClick="{{th.pick}}" aria-label="{{th.label}}" aria-pressed="{{th.pressed}}"><img src="{{th.src}}" alt=""></button></sc-for></div>
+<p class="small halo">ومن أعمالي الأخرى في البرنامج: خريطة لمنظومة الطاقة في الإمارات لدعم دخول السوق، ودراسة تنظيمات روبوتات صف السيارات في السعودية والإمارات. وسلّمت المشاريع العشرة جميعها في مواعيدها.</p>
+</section>
+<section class="col" style="padding-top:120px"><span class="kicker" style="display:block;margin-bottom:12px">المشروع التالي</span><a class="row halo" href="PostQuantum.dc.html"><span class="rname">تبادل المفاتيح ما بعد الكم</span><span class="tag">تحليل</span><span class="arr" aria-hidden="true">←</span></a></section>
+<footer class="col" style="padding-top:80px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid #D4BE9D;padding-top:24px;font-size:15.12px;color:#67343A"><span>© ٢٠٢٦ عبدالله الحازمي</span><a href="Main.dc.html" style="color:#67343A">العودة للرئيسية</a></div></footer>
+</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3500}}'>
+class Component extends DCLogic {
+  uiLang() {
+    var s = this.state || {};
+    if (s.ui === 'ar' || s.ui === 'en') return s.ui;
+    try { var v = window.localStorage.getItem('pf-lang'); if (v === 'ar' || v === 'en') return v; } catch (e) {}
+    try { var n = (navigator.languages && navigator.languages[0]) || navigator.language || ''; if (/^ar/i.test(n)) return 'ar'; } catch (e) {}
+    return 'en';
+  }
+  toggleUi() {
+    var next = this.uiLang() === 'ar' ? 'en' : 'ar';
+    try { window.localStorage.setItem('pf-lang', next); } catch (e) {}
+    this._pi = 0; this._ci = 0; this._del = false;
+    this.setState({ ui: next, typed: '' });
+  }
+
+  renderVals() {
+    var __ui = this.uiLang();
+    var self = this;
+    var slides = [
+      { src: '/_blob/a2d553b62337bcb0747cfd1479c903cc', title: 'The city in motion', cap: 'My survey of 50 residents: all 50 travel by car, and 34 want less car dependency.', alt: 'Slide: survey findings and the four needs residents named, beside a map of Jeddah' },
+      { src: '/_blob/9e3418dbb8d68977a8cb23009b5b07e7', title: 'Walking is out for three months a year', cap: 'Climate data shows 1,080 hours a year at a dangerous heat level. That is why shade is a must.', alt: 'Slide: heat index across the year, with the summer outdoor work ban highlighted' },
+      { src: '/_blob/c615d7483040546921469fc58af8373c', title: 'The solution for both', cap: 'An on-demand shuttle for people arriving without a car, and a parking robot for those arriving with one.', alt: 'Slide: demand-responsive shuttle and autonomous parking robot compared side by side' },
+      { src: '/_blob/6ca15d9c84b9e5bb1ed3f6a3c765b868', title: 'What the pilot changes', cap: 'Everything up to the district edge exists today. The pilot adds the last step inside Jeddah Central.', alt: 'Slide: two journeys into Jeddah Central, by transit and by car, with the pilot covering the last step' },
+      { src: '/_blob/f72521b726d34b86176cda4fa4ffce0e', title: 'Next step', cap: 'The pilot fits inside HMG’s existing agreement with the Transport General Authority. Nothing new has to be signed.', alt: 'Slide: the pilot placed inside the existing TGA agreement, and the parties involved' }
+    ];
+    if (__ui === 'ar') {
+      var arS = [
+        { title: 'المدينة في حركتها', cap: 'استبياني لخمسين ساكنًا: جميعهم يتنقلون بالسيارة، و٣٤ منهم يريدون الاعتماد عليها أقل.', alt: 'شريحة: نتائج الاستبيان والاحتياجات الأربعة التي حددها السكان، بجانب خريطة جدة' },
+        { title: 'المشي متعذر ثلاثة أشهر في السنة', cap: 'تُظهر بيانات المناخ ١٬٠٨٠ ساعة سنويًا عند مستوى حرارة خطر، ولهذا فالظل ضرورة.', alt: 'شريحة: مؤشر الحرارة على مدار السنة، مع فترة حظر العمل الصيفي' },
+        { title: 'حل للفئتين', cap: 'نقل حسب الطلب لمن يصل بلا سيارة، وروبوت لصف السيارات لمن يصل بسيارته.', alt: 'شريحة: مقارنة بين النقل حسب الطلب وروبوت صف السيارات' },
+        { title: 'ما الذي يغيّره المشروع', cap: 'كل شيء حتى حدود الحي موجود اليوم، والمشروع يضيف الخطوة الأخيرة داخل وسط جدة.', alt: 'شريحة: رحلتان إلى وسط جدة بالنقل العام وبالسيارة، والمشروع يغطي الخطوة الأخيرة' },
+        { title: 'الخطوة التالية', cap: 'يندرج المشروع ضمن الاتفاقية القائمة بين هيونداي والهيئة العامة للنقل، دون الحاجة لتوقيع اتفاق جديد.', alt: 'شريحة: موقع المشروع ضمن اتفاقية الهيئة العامة للنقل والأطراف المعنية' }
+      ];
+      slides = slides.map(function (x, i) { return Object.assign({}, x, arS[i]); });
+    }
+    var cur = (this.state && this.state.s) || 0;
+    var go = function (i) { self.setState({ s: (i + slides.length) % slides.length }); };
+    var s = slides[cur];
+    return {
+      isEn: __ui !== 'ar', isAr: __ui === 'ar', toggleLang: function () { self.toggleUi(); },
+      slide: { src: s.src, title: s.title, cap: s.cap, alt: s.alt, n: cur + 1, nAr: '٠١٢٣٤٥٦٧٨٩'[cur + 1] },
+      prev: function () { go(cur - 1); },
+      next: function () { go(cur + 1); },
+      thumbs: slides.map(function (x, i) {
+        return { src: x.src, label: (__ui === 'ar' ? 'الشريحة ' + '٠١٢٣٤٥٦٧٨٩'[i + 1] + ': ' : 'Slide ' + (i + 1) + ': ') + x.title, cls: i === cur ? 'thumb on' : 'thumb', pressed: i === cur ? 'true' : 'false', pick: function () { go(i); } };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

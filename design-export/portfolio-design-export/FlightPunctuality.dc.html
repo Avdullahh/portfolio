@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UK flight punctuality | Case study</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400;1,6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Markazi+Text:wght@400..700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EDE2CF;color:#302622;font-family:'IBM Plex Sans','IBM Plex Sans Arabic',system-ui,sans-serif;font-size:17px;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#302622}a:hover{color:#67343A}
+.col{width:100%;max-width:1040px;margin:0 auto;padding-left:clamp(16px,4vw,32px);padding-right:clamp(16px,4vw,32px)}
+.mono{font-family:'IBM Plex Mono','IBM Plex Sans Arabic',ui-monospace,monospace}
+.serif{font-family:'Newsreader','Markazi Text',serif}
+:focus-visible{outline:2px solid #67343A;outline-offset:3px}
+.island-wrap{position:fixed;top:16px;left:0;right:0;display:flex;justify-content:center;z-index:20;pointer-events:none}
+.island{pointer-events:auto;background:#302622;border-radius:999px;width:440px;height:50px;padding:5px;max-width:calc(100vw - 32px);box-shadow:0 12px 32px rgba(48,38,34,.18)}
+.seg{display:flex;height:100%;gap:2px}
+.seg a{flex:1;display:flex;align-items:center;justify-content:center;border-radius:999px;color:#EDE2CF;text-decoration:none;font-size:15px;font-weight:500;transition:background .25s}
+.seg a:hover{color:#EDE2CF;background:#67343A}
+.seg a.on,.seg a.on:hover{background:#F6F0E6;color:#302622}
+.kicker{font-family:'IBM Plex Mono','IBM Plex Sans Arabic',monospace;font-size:13px;color:#67343A;letter-spacing:.04em}
+.two{margin:0;font-family:'Newsreader','Markazi Text',serif;font-size:clamp(40px,5.6vw,68px);line-height:1.05;letter-spacing:-.02em;font-weight:500}
+.two span{color:#9A704F}
+.h2{margin:0;font-family:'Newsreader','Markazi Text',serif;font-size:clamp(30px,3.6vw,42px);line-height:1.1;letter-spacing:-.015em;font-weight:500}
+.h3{margin:0;font-family:'Newsreader','Markazi Text',serif;font-size:24px;line-height:1.2;font-weight:500}
+.lead{margin:0;color:#67343A;font-size:19px;line-height:1.6;max-width:720px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:24px;border-top:1px solid #D4BE9D;padding-top:24px;margin:0}
+.meta div{display:flex;flex-direction:column;gap:6px}
+.meta dt{font-family:'IBM Plex Mono','IBM Plex Sans Arabic',monospace;font-size:12px;color:#67343A;text-transform:uppercase;letter-spacing:.06em}
+.meta dd{margin:0;font-weight:500;line-height:1.45}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:inherit;font-size:16px;font-weight:600;text-decoration:none;border:0;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s}
+.ink{background:#302622;color:#EDE2CF}.ink:hover{color:#EDE2CF;transform:translateY(-2px);box-shadow:0 8px 20px rgba(48,38,34,.2)}
+.line{background:#F6F0E6;color:#302622;box-shadow:inset 0 0 0 1px #D4BE9D}.line:hover{color:#302622;transform:translateY(-2px);box-shadow:inset 0 0 0 1px #302622}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.frame{display:block;padding:12px;background:#D4BE9D;border-radius:26px}
+.shot{display:flex;flex-direction:column;background:#F6F0E6;border-radius:16px;box-shadow:inset 0 0 0 1px #D4BE9D;overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.frame:hover .shot{transform:scale(1.012)}
+.bar{display:flex;align-items:center;gap:6px;padding:12px 16px;border-bottom:1px solid #D4BE9D}
+.bar i{width:10px;height:10px;border-radius:50%;background:#D4BE9D}
+.url{margin-left:10px;font-family:'IBM Plex Mono','IBM Plex Sans Arabic',monospace;font-size:12px;color:#67343A}
+.ph{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#67343A;font-size:15px}
+.surface{background:#F6F0E6;border:1px solid #D4BE9D;border-radius:20px;padding:28px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}
+.stat{display:flex;flex-direction:column;gap:6px;padding:24px 0;border-top:2px solid #302622}
+.stat b{font-family:'Newsreader','Markazi Text',serif;font-weight:500;font-size:clamp(44px,5vw,64px);line-height:1;letter-spacing:-.02em}
+.stat span{color:#67343A;font-size:15px;line-height:1.45}
+.tag{font-family:'IBM Plex Mono','IBM Plex Sans Arabic',monospace;font-size:12px;border:1px solid #D4BE9D;border-radius:999px;padding:4px 10px;color:#67343A;background:#F6F0E6;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.ic{width:40px;height:40px;border-radius:12px;background:#EDE2CF;display:inline-flex;align-items:center;justify-content:center;color:#67343A}
+.small{margin:0;color:#67343A;font-size:15px;line-height:1.55}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto 22px;align-items:center;gap:16px;padding:26px 16px;border-top:1px solid #D4BE9D;border-bottom:1px solid #D4BE9D;color:#302622;text-decoration:none;border-radius:14px;transition:background .25s}
+.row:hover,.row:focus-visible{background:#F6F0E6;color:#302622}
+.rname{font-family:'Newsreader','Markazi Text',serif;font-size:clamp(27px,3.4vw,38px);font-weight:500;letter-spacing:-.01em;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.row:hover .rname,.row:focus-visible .rname{transform:translateX(8px)}
+.arr{opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s;font-size:18px}
+.row:hover .arr,.row:focus-visible .arr{opacity:1;transform:none}
+.toggle{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#D4BE9D}
+.toggle button{border:0;background:none;font:inherit;font-size:15px;font-weight:500;padding:0 18px;min-height:44px;border-radius:999px;cursor:pointer;color:#302622}
+.toggle button.on{background:#302622;color:#EDE2CF}
+.page{overflow-x:clip}
+.halo{position:relative}
+.halo::before{content:"";position:absolute;z-index:-1;inset:-56px -72px;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(237,226,207,.9) 0%,rgba(237,226,207,.68) 50%,rgba(237,226,207,0) 100%),radial-gradient(closest-side at 50% 60%,rgba(48,38,34,.11) 0%,rgba(48,38,34,.045) 55%,rgba(48,38,34,0) 100%)}
+@media (max-width:640px){.halo::before{inset:-32px -20px}}
+@supports (animation-timeline: view()){
+.rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
+.flow .step{position:relative;min-width:0}
+.flow .step:not(:last-child)::after{content:'→';position:absolute;right:-19px;top:50%;transform:translateY(-50%);color:#9A704F;font-size:15px}
+@media (max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.flow .step::after{display:none}}
+.step{display:flex;flex-direction:column;gap:4px;padding:14px 14px;border-radius:16px;background:#F6F0E6;border:1px solid #D4BE9D}
+.step span{font-family:'IBM Plex Mono','IBM Plex Sans Arabic',monospace;font-size:12px;color:#9A704F}
+.step strong{font-weight:600}
+.step em{font-style:normal;font-size:13px;color:#67343A}
+.fx{color:#9A704F;display:inline-flex;align-items:center}
+.fixes{display:flex;flex-direction:column}
+.fix{display:grid;grid-template-columns:170px minmax(0,1fr);gap:8px 20px;align-items:center;padding:14px 0;border-top:1px solid #D4BE9D}
+.fix:first-child{border-top:0;padding-top:0}
+.fix .what{font-family:'IBM Plex Mono','IBM Plex Sans Arabic',monospace;font-size:12px;color:#67343A;text-transform:uppercase;letter-spacing:.05em}
+.ba{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.chip{font-family:'IBM Plex Mono','IBM Plex Sans Arabic',monospace;font-size:13px;padding:5px 10px;border-radius:8px;white-space:pre}
+.bad{background:#EDE2CF;color:#67343A;text-decoration:line-through;text-decoration-color:rgba(103,52,58,.45)}
+.good{background:#302622;color:#EDE2CF}
+.to{color:#9A704F}
+@media (max-width:640px){.fix{grid-template-columns:minmax(0,1fr)}}
+.schema{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"d f a" "l f s";gap:16px 20px;align-items:center}
+@media (max-width:860px){.schema{grid-template-columns:minmax(0,1fr);grid-template-areas:"f" "d" "a" "l" "s"}}
+.tbl{background:#F6F0E6;border:1px solid #D4BE9D;border-radius:16px;overflow:hidden}
+.tbl .tn{font-family:'IBM Plex Mono','IBM Plex Sans Arabic',monospace;font-size:14px;font-weight:500;padding:12px 16px;border-bottom:1px solid #D4BE9D;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.tbl .tn small{font-size:11px;color:#9A704F;font-weight:400}
+.tbl ul{list-style:none;margin:0;padding:10px 16px 12px;display:flex;flex-direction:column;gap:5px;font-family:'IBM Plex Mono','IBM Plex Sans Arabic',monospace;font-size:13px;color:#67343A}
+.tbl li b{font-weight:500;color:#302622}
+.tbl .k{display:inline-block;width:26px;font-size:11px;color:#9A704F}
+.tbl .note{padding:0 16px 14px;font-size:13px;color:#67343A;line-height:1.45}
+.tbl.fact{background:#302622;border-color:#302622;color:#EDE2CF}
+.tbl.fact .tn{border-color:rgba(212,190,157,.35);color:#EDE2CF}
+.tbl.fact ul{color:#D4BE9D}
+.tbl.fact li b{color:#EDE2CF}
+.tbl.fact .k{color:#D4BE9D}
+.tbl.fact .sep{border-top:1px solid rgba(212,190,157,.35);margin:6px 0 2px}
+.chk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.chk li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;line-height:1.5}
+.chk li::before{content:"✦";color:#9A704F}
+.chk li b{font-weight:600}
+.err{font-family:'IBM Plex Mono','IBM Plex Sans Arabic',monospace;font-size:13px;background:#EDE2CF;color:#67343A;border-radius:8px;padding:6px 10px;width:fit-content;max-width:100%}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:999px;background:#D4BE9D;width:fit-content;max-width:100%}
+.tabs button{border:0;background:none;font:inherit;font-size:15px;font-weight:500;padding:0 18px;min-height:44px;border-radius:999px;cursor:pointer;color:#302622}
+.tabs button.on{background:#302622;color:#EDE2CF}
+.viz img{display:block;width:100%;aspect-ratio:1410/810;object-fit:contain;background:#fff}
+.find{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 40px;align-items:start}
+@media (max-width:860px){.find{grid-template-columns:minmax(0,1fr)}}
+.big{margin:0;font-family:'Newsreader','Markazi Text',serif;font-size:clamp(26px,3vw,34px);line-height:1.15;font-weight:500}
+
+.lg{flex:0 0 auto;display:flex;align-items:center;justify-content:center;min-width:54px;padding:0 12px;border:0;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1px rgba(237,226,207,.35);color:#EDE2CF;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .25s}
+.lg:hover{background:#67343A}
+
+/* Arabic sizing: Markazi and Plex Arabic run smaller than Newsreader and Plex Sans */
+.ar .seg a{font-size:16.2px}
+.ar .kicker{font-size:14.04px}
+.ar .two{font-size:clamp(48px,6.72vw,81.6px)}
+.ar .h2{font-size:clamp(36px,4.32vw,50.4px)}
+.ar .h3{font-size:28.8px}
+.ar .lead{font-size:20.52px}
+.ar .meta dt{font-size:12.96px}
+.ar .btn{font-size:17.28px}
+.ar .url{font-size:12.96px}
+.ar .ph{font-size:16.2px}
+.ar .stat b{font-size:clamp(52.8px,6vw,76.8px)}
+.ar .stat span{font-size:16.2px}
+.ar .tag{font-size:12.96px}
+.ar .small{font-size:16.2px}
+.ar .rname{font-size:clamp(32.4px,4.08vw,45.6px)}
+.ar .toggle button{font-size:16.2px}
+.ar .flow .step:not(:last-child)::after{font-size:16.2px}
+.ar .step span{font-size:12.96px}
+.ar .step em{font-size:14.04px}
+.ar .fix .what{font-size:12.96px}
+.ar .chip{font-size:14.04px}
+.ar .tbl .tn{font-size:15.12px}
+.ar .tbl .tn small{font-size:11.88px}
+.ar .tbl ul{font-size:14.04px}
+.ar .tbl .k{font-size:11.88px}
+.ar .tbl .note{font-size:14.04px}
+.ar .err{font-size:14.04px}
+.ar .tabs button{font-size:16.2px}
+.ar .big{font-size:clamp(31.2px,3.6vw,40.8px)}
+.ar .lg{font-size:15.12px}
+.ar{font-size:18.36px}
+.ar *{letter-spacing:0 !important}
+.ar em,.ar i,.ar .typed{font-style:normal !important}
+.ar h2 em{color:#67343A}
+.ar h1,.ar h2,.ar h3,.ar .two,.ar .h2,.ar .h3,.ar .rname,.ar .serif,.ar .big,.ar .pv-name,.ar .stat b,.ar .cell b,.ar .tot b,.ar .cost b{line-height:1.3 !important}
+.ar .row:hover .rname,.ar .row:focus-visible .rname{transform:translateX(-8px)}
+.ar .arr{transform:translateX(6px)}
+.ar .row:hover .arr,.ar .row:focus-visible .arr,.ar .row.on .arr{transform:none}
+.ar .feat:hover .open{transform:translateX(-4px)}
+.ar .flow .step:not(:last-child)::after{content:'←';right:auto;left:-19px}
+.ar .cform{text-align:right}
+.ar input[type=email],.ar .err,.ar code,.ar pre{direction:ltr;text-align:left}
+</style>
+</helmet>
+<div class="page" style="position:relative;z-index:0;width:100%;padding-bottom:40px">
+<dc-import name="StarChart" hint-size="0px,0px"></dc-import>
+<sc-if value="{{isEn}}" hint-placeholder-val="{{true}}">
+<div class="island-wrap"><nav aria-label="Main" class="island"><div class="seg"><a class="on" href="Main.dc.html">Work</a><a href="Main.dc.html">Services</a><a href="Main.dc.html">About</a><a href="Main.dc.html">Contact</a><button type="button" class="lg" lang="ar" onClick="{{toggleLang}}" aria-label="التبديل إلى العربية">عربي</button></div></nav></div>
+<section class="col" style="padding-top:112px;display:flex;flex-direction:column;gap:28px"><a href="Main.dc.html" class="kicker" style="text-decoration:none">← All work</a><span class="kicker">TOOLKIT · DATA WAREHOUSE</span><h1 class="two halo">UK flight punctuality <span>three years of delays, modelled and visualised.</span></h1><dl class="meta halo"><div><dt>Context</dt><dd>CI6416 Advanced Data Modelling, Kingston University</dd></div><div><dt>Data</dt><dd>UK airports, 2023 to 2025</dd></div><div><dt>Tools</dt><dd>Tableau Prep, Oracle APEX, Oracle SQL, Tableau</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl><div class="btns"><a class="btn ink" href="/_blob/f6232fa59d6c50871fdcfda5cc1db6c8" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"></path></svg>Read the report (PDF)</a></div></section>
+<section class="col" style="padding-top:72px"><div class="grid4"><div class="stat halo rise"><b>36</b><span>Messy monthly CSV files, cleaned into one dataset</span></div><div class="stat halo rise"><b>120,559</b><span>Rows loaded into the warehouse, none dropped</span></div><div class="stat halo rise"><b>375</b><span>Airlines, across 678 airports</span></div><div class="stat halo rise"><b>4</b><span>Interactive dashboards, each answering one question</span></div></div></section>
+<section class="col" style="padding-top:88px;display:flex;flex-direction:column;gap:20px">
+<h2 class="h2 halo rise">The pipeline</h2>
+<div class="flow halo"><div class="step"><span>01 · Raw data</span><strong>36 CSV files</strong><em>One per month</em></div><div class="step"><span>02 · Clean</span><strong>Tableau Prep</strong><em>Saved as a repeatable flow</em></div><div class="step"><span>03 · Stage</span><strong>Oracle APEX</strong><em>Staging table</em></div><div class="step"><span>04 · Model</span><strong>Oracle SQL</strong><em>Star schema</em></div><div class="step"><span>05 · Analyse</span><strong>OLAP cube</strong><em>Slice, dice, drill</em></div><div class="step"><span>06 · Show</span><strong>Tableau</strong><em>4 dashboards</em></div></div>
+</section>
+<section class="col" style="padding-top:96px;display:flex;flex-direction:column;gap:20px">
+<h2 class="h2 halo rise">What I cleaned</h2>
+<p class="lead halo">Before modelling anything, I fixed six kinds of mess in Tableau Prep.</p>
+<div class="surface halo"><div class="fixes"><div class="fix"><span class="what">Duplicates</span><div class="ba"><span class="chip bad">identical rows</span><span class="to" aria-hidden="true">→</span><span class="chip good">removed after merging</span></div></div><div class="fix"><span class="what">Spacing</span><div class="ba"><span class="chip bad">British Airways  Cityflyer</span><span class="to" aria-hidden="true">→</span><span class="chip good">British Airways Cityflyer</span></div></div><div class="fix"><span class="what">Airline names</span><div class="ba"><span class="chip bad">TUI AIRWAYS LTD</span><span class="chip bad">tui airways ltd</span><span class="to" aria-hidden="true">→</span><span class="chip good">Tui Airways Ltd</span></div></div><div class="fix"><span class="what">Airports</span><div class="ba"><span class="chip bad">LHR</span><span class="to" aria-hidden="true">→</span><span class="chip good">London Heathrow</span></div></div><div class="fix"><span class="what">Service type</span><div class="ba"><span class="chip bad">S</span><span class="chip bad">schedule</span><span class="to" aria-hidden="true">→</span><span class="chip good">Scheduled</span></div></div><div class="fix"><span class="what">Empty rows</span><div class="ba"><span class="chip bad">25 blank rows</span><span class="to" aria-hidden="true">→</span><span class="chip good">excluded</span></div></div></div></div>
+</section>
+<section class="col" style="padding-top:96px;display:flex;flex-direction:column;gap:20px">
+<h2 class="h2 halo rise">The model</h2>
+<p class="lead halo">A star schema: one table of flight facts in the middle, and the things you slice it by around it.</p>
+<div class="surface halo" style="padding:22px"><div class="schema"><div class="tbl fact" style="grid-area:f"><div class="tn">fact_punctuality<small>120,559 rows</small></div><ul><li><span class="k">PK</span><b>punctuality_key</b></li><li><span class="k">FK</span>date_key</li><li><span class="k">FK</span>reporting_airport_key</li><li><span class="k">FK</span>destination_airport_key</li><li><span class="k">FK</span>airline_key</li><li><span class="k">FK</span>service_type_key</li><li class="sep"></li><li><span class="k"></span>flight counts (3)</li><li><span class="k"></span>punctuality bands (%)</li><li><span class="k"></span>cancelled and unmatched (%)</li><li><span class="k"></span>average_delay_mins</li></ul><p class="note" style="color:#D4BE9D">One row per airline, airport pair, service type and month.</p></div><div class="tbl" style="grid-area:d"><div class="tn">dim_date<small>36 rows</small></div><ul><li><span class="k">PK</span><b>date_key</b></li><li><span class="k"></span>reporting_period</li><li><span class="k"></span>year · quarter · month</li><li><span class="k"></span>season</li><li><span class="k"></span>financial_year</li></ul><p class="note">One row per month.</p></div><div class="tbl" style="grid-area:a"><div class="tn">dim_airport<small>678 rows</small></div><ul><li><span class="k">PK</span><b>airport_key</b></li><li><span class="k"></span>airport_name</li><li><span class="k"></span>country</li></ul><p class="note">Used twice: reporting and destination.</p></div><div class="tbl" style="grid-area:l"><div class="tn">dim_airline<small>375 rows</small></div><ul><li><span class="k">PK</span><b>airline_key</b></li><li><span class="k"></span>airline_name</li></ul><p class="note">Name is unique, so no airline splits in two.</p></div><div class="tbl" style="grid-area:s"><div class="tn">dim_service_type<small>2 rows</small></div><ul><li><span class="k">PK</span><b>service_type_key</b></li><li><span class="k"></span>service_type_name</li></ul><p class="note">Scheduled or Charter.</p></div></div></div>
+<div class="grid2" style="margin-top:8px">
+<div class="surface halo rise" style="display:flex;flex-direction:column;gap:16px">
+<span class="kicker">DECISIONS</span>
+<ul class="chk">
+<li><span><b>One airport table, two roles.</b> Each row has a reporting and a destination airport, so the fact table points at the same table twice.</span></li>
+<li><span><b>One date table, three roll-ups.</b> Calendar, financial year and season all sit in the same row.</span></li>
+<li><span><b>Kept 8,055 rows with no reporting airport.</b> That’s about 7% of the data, kept with a LEFT JOIN instead of lost.</span></li>
+</ul>
+</div>
+<div class="surface halo rise" style="display:flex;flex-direction:column;gap:14px">
+<span class="kicker">A SNAG I HIT</span>
+<span class="err">ORA-01536: space quota exceeded</span>
+<p style="margin:0;line-height:1.55">The workspace ran out of space halfway through the load. I split it into one batch per year and cleared each finished year out of staging to free space.</p>
+<div class="stat" style="padding:14px 0 0;border-top-width:1px"><b style="font-size:40px">120,559 / 120,559</b><span>Rows in the fact table, matching the source exactly</span></div>
+</div>
+</div>
+</section>
+<section class="col" style="padding-top:96px;display:flex;flex-direction:column;gap:20px">
+<h2 class="h2 halo rise">What the data shows</h2>
+<p class="lead halo">Four Tableau dashboards, each built for a manager asking one question.</p>
+<div class="tabs" role="group" aria-label="Dashboard"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button type="button" class="{{t.cls}}" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>
+<div class="frame viz"><div class="shot"><img src="{{dash.src}}" alt="{{dash.alt}}"></div></div>
+<div class="find">
+<div style="display:flex;flex-direction:column;gap:10px"><span class="kicker">{{dash.kicker}}</span><p class="big">{{dash.title}}</p></div>
+<ul class="chk" style="padding-top:28px"><sc-for list="{{dash.points}}" as="p" hint-placeholder-count="2"><li><span>{{p.t}}</span></li></sc-for></ul>
+</div>
+<div class="tags" style="margin-top:12px"><span class="tag">Volume-weighted averages</span><span class="tag">LOD expressions</span><span class="tag">STDEV for volatility</span><span class="tag">Minimum-flights parameter</span><span class="tag">Season and airline filters</span></div>
+
+</section>
+<section class="col" style="padding-top:120px"><span class="kicker" style="display:block;margin-bottom:12px">Next project</span><a class="row halo" href="Amwaj.dc.html"><span class="rname">Amwaj Alkhaleej</span><span class="tag">build</span><span class="arr" aria-hidden="true">→</span></a></section>
+<footer class="col" style="padding-top:80px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid #D4BE9D;padding-top:24px;font-size:14px;color:#67343A"><span>© 2026 Abdullah Alhazmi</span><a href="Main.dc.html" style="color:#67343A">Back to home</a></div></footer>
+</sc-if>
+<sc-if value="{{isAr}}" hint-placeholder-val="{{false}}"><div class="ar" dir="rtl" lang="ar">
+<div class="island-wrap"><nav aria-label="القائمة الرئيسية" class="island"><div class="seg"><a class="on" href="Main.dc.html">أعمالي</a><a href="Main.dc.html">الخدمات</a><a href="Main.dc.html">نبذة</a><a href="Main.dc.html">تواصل</a><button type="button" class="lg" lang="en" onClick="{{toggleLang}}" aria-label="Switch to English">EN</button></div></nav></div>
+<section class="col" style="padding-top:112px;display:flex;flex-direction:column;gap:28px"><a href="Main.dc.html" class="kicker" style="text-decoration:none">→ كل الأعمال</a><span class="kicker">تحليل · مستودع بيانات</span><h1 class="two halo">انضباط مواعيد الرحلات في بريطانيا <span>ثلاث سنوات من التأخيرات، في نموذج بيانات ولوحات تحليلية.</span></h1><dl class="meta halo"><div><dt>السياق</dt><dd>مقرر CI6416 نمذجة البيانات المتقدمة، جامعة كينغستون</dd></div><div><dt>البيانات</dt><dd>مطارات بريطانيا، ٢٠٢٣ إلى ٢٠٢٥</dd></div><div><dt>الأدوات</dt><dd>Tableau Prep, Oracle APEX, Oracle SQL, Tableau</dd></div><div><dt>السنة</dt><dd>٢٠٢٦</dd></div></dl><div class="btns"><a class="btn ink" href="/_blob/f6232fa59d6c50871fdcfda5cc1db6c8" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"></path></svg>اقرأ التقرير (PDF، بالإنجليزية)</a></div></section>
+<section class="col" style="padding-top:72px"><div class="grid4"><div class="stat halo rise"><b>٣٦</b><span>ملفًا شهريًا غير مرتب، نظّفتها في مجموعة بيانات واحدة</span></div><div class="stat halo rise"><b>١٢٠٬٥٥٩</b><span>صفًا في المستودع، دون فقدان أي صف</span></div><div class="stat halo rise"><b>٣٧٥</b><span>شركة طيران، عبر ٦٧٨ مطارًا</span></div><div class="stat halo rise"><b>٤</b><span>لوحات تفاعلية، كل لوحة تجيب عن سؤال</span></div></div></section>
+<section class="col" style="padding-top:88px;display:flex;flex-direction:column;gap:20px">
+<h2 class="h2 halo rise">مسار العمل</h2>
+<div class="flow halo"><div class="step"><span>٠١ · البيانات الخام</span><strong>٣٦ ملف CSV</strong><em>ملف لكل شهر</em></div><div class="step"><span>٠٢ · التنظيف</span><strong>Tableau Prep</strong><em>محفوظ كمسار قابل للتكرار</em></div><div class="step"><span>٠٣ · التجهيز</span><strong>Oracle APEX</strong><em>جدول مرحلي</em></div><div class="step"><span>٠٤ · النمذجة</span><strong>Oracle SQL</strong><em>مخطط نجمي</em></div><div class="step"><span>٠٥ · التحليل</span><strong>مكعب OLAP</strong><em>تقسيم وتصفية وتعمّق</em></div><div class="step"><span>٠٦ · العرض</span><strong>Tableau</strong><em>٤ لوحات</em></div></div>
+</section>
+<section class="col" style="padding-top:96px;display:flex;flex-direction:column;gap:20px">
+<h2 class="h2 halo rise">ما نظّفته</h2>
+<p class="lead halo">قبل أي نمذجة، عالجت ستة أنواع من الفوضى في Tableau Prep.</p>
+<div class="surface halo"><div class="fixes"><div class="fix"><span class="what">التكرار</span><div class="ba"><span class="chip bad">صفوف متطابقة</span><span class="to" aria-hidden="true">←</span><span class="chip good">حُذفت بعد الدمج</span></div></div><div class="fix"><span class="what">المسافات</span><div class="ba"><span class="chip bad">British Airways Cityflyer</span><span class="to" aria-hidden="true">←</span><span class="chip good">British Airways Cityflyer</span></div></div><div class="fix"><span class="what">أسماء الشركات</span><div class="ba"><span class="chip bad">TUI AIRWAYS LTD</span><span class="chip bad">tui airways ltd</span><span class="to" aria-hidden="true">←</span><span class="chip good">Tui Airways Ltd</span></div></div><div class="fix"><span class="what">المطارات</span><div class="ba"><span class="chip bad">LHR</span><span class="to" aria-hidden="true">←</span><span class="chip good">London Heathrow</span></div></div><div class="fix"><span class="what">نوع الرحلة</span><div class="ba"><span class="chip bad">S</span><span class="chip bad">schedule</span><span class="to" aria-hidden="true">←</span><span class="chip good">Scheduled</span></div></div><div class="fix"><span class="what">الصفوف الفارغة</span><div class="ba"><span class="chip bad">٢٥ صفًا فارغًا</span><span class="to" aria-hidden="true">←</span><span class="chip good">استُبعدت</span></div></div></div></div>
+</section>
+<section class="col" style="padding-top:96px;display:flex;flex-direction:column;gap:20px">
+<h2 class="h2 halo rise">النموذج</h2>
+<p class="lead halo">مخطط نجمي: جدول لحقائق الرحلات في المنتصف، وحوله الأبعاد التي تُحلَّل بها.</p>
+<div class="surface halo" style="padding:22px"><div class="schema"><div class="tbl fact" style="grid-area:f"><div class="tn">fact_punctuality<small>١٢٠٬٥٥٩ صفًا</small></div><ul><li><span class="k">PK</span><b>punctuality_key</b></li><li><span class="k">FK</span>date_key</li><li><span class="k">FK</span>reporting_airport_key</li><li><span class="k">FK</span>destination_airport_key</li><li><span class="k">FK</span>airline_key</li><li><span class="k">FK</span>service_type_key</li><li class="sep"></li><li><span class="k"></span>أعداد الرحلات (٣)</li><li><span class="k"></span>فئات الانضباط (٪)</li><li><span class="k"></span>الملغاة وغير المطابقة (٪)</li><li><span class="k"></span>average_delay_mins</li></ul><p class="note" style="color:#D4BE9D">صف لكل شركة، وزوج مطارات، ونوع رحلة، وشهر.</p></div><div class="tbl" style="grid-area:d"><div class="tn">dim_date<small>٣٦ صفًا</small></div><ul><li><span class="k">PK</span><b>date_key</b></li><li><span class="k"></span>reporting_period</li><li><span class="k"></span>year · quarter · month</li><li><span class="k"></span>season</li><li><span class="k"></span>financial_year</li></ul><p class="note">صف لكل شهر.</p></div><div class="tbl" style="grid-area:a"><div class="tn">dim_airport<small>٦٧٨ صفًا</small></div><ul><li><span class="k">PK</span><b>airport_key</b></li><li><span class="k"></span>airport_name</li><li><span class="k"></span>country</li></ul><p class="note">يُستخدم مرتين: المطار المُبلِّغ ومطار الوجهة.</p></div><div class="tbl" style="grid-area:l"><div class="tn">dim_airline<small>٣٧٥ صفًا</small></div><ul><li><span class="k">PK</span><b>airline_key</b></li><li><span class="k"></span>airline_name</li></ul><p class="note">الاسم فريد، فلا تنقسم أي شركة إلى سجلين.</p></div><div class="tbl" style="grid-area:s"><div class="tn">dim_service_type<small>صفّان</small></div><ul><li><span class="k">PK</span><b>service_type_key</b></li><li><span class="k"></span>service_type_name</li></ul><p class="note">مجدولة أو مستأجرة.</p></div></div></div>
+<div class="grid2" style="margin-top:8px">
+<div class="surface halo rise" style="display:flex;flex-direction:column;gap:16px">
+<span class="kicker">قرارات التصميم</span>
+<ul class="chk">
+<li><span><b>جدول مطارات واحد بدورين.</b> لكل صف مطار مُبلِّغ ومطار وجهة، فيشير جدول الحقائق إلى الجدول نفسه مرتين.</span></li>
+<li><span><b>جدول تواريخ واحد بثلاثة مستويات تجميع.</b> التقويم والسنة المالية والموسم في الصف نفسه.</span></li>
+<li><span><b>أبقيت ٨٬٠٥٥ صفًا بلا مطار مُبلِّغ.</b> أي نحو ٧٪ من البيانات، حفظتها باستخدام LEFT JOIN بدل خسارتها.</span></li>
+</ul>
+</div>
+<div class="surface halo rise" style="display:flex;flex-direction:column;gap:14px">
+<span class="kicker">عقبة واجهتها</span>
+<span class="err">ORA-01536: space quota exceeded</span>
+<p style="margin:0;line-height:1.55">نفدت مساحة بيئة العمل في منتصف التحميل، فقسّمته إلى دفعة لكل سنة، وأفرغت كل سنة مكتملة من الجدول المرحلي لتوفير المساحة.</p>
+<div class="stat" style="padding:14px 0 0;border-top-width:1px"><b style="font-size:43.2px">١٢٠٬٥٥٩ / ١٢٠٬٥٥٩</b><span>صف في جدول الحقائق، مطابق للمصدر تمامًا</span></div>
+</div>
+</div>
+</section>
+<section class="col" style="padding-top:96px;display:flex;flex-direction:column;gap:20px">
+<h2 class="h2 halo rise">ماذا تقول البيانات</h2>
+<p class="lead halo">أربع لوحات في Tableau، كل منها لمدير يطرح سؤالًا واحدًا.</p>
+<div class="tabs" role="group" aria-label="اللوحة"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button type="button" class="{{t.cls}}" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>
+<div class="frame viz"><div class="shot"><img src="{{dash.src}}" alt="{{dash.alt}}"></div></div>
+<div class="find">
+<div style="display:flex;flex-direction:column;gap:10px"><span class="kicker">{{dash.kicker}}</span><p class="big">{{dash.title}}</p></div>
+<ul class="chk" style="padding-top:28px"><sc-for list="{{dash.points}}" as="p" hint-placeholder-count="2"><li><span>{{p.t}}</span></li></sc-for></ul>
+</div>
+<div class="tags" style="margin-top:12px"><span class="tag">متوسطات مرجّحة بالحجم</span><span class="tag">تعبيرات LOD</span><span class="tag">STDEV لقياس التذبذب</span><span class="tag">حد أدنى لعدد الرحلات</span><span class="tag">فلاتر الموسم وشركة الطيران</span></div>
+
+</section>
+<section class="col" style="padding-top:120px"><span class="kicker" style="display:block;margin-bottom:12px">المشروع التالي</span><a class="row halo" href="Amwaj.dc.html"><span class="rname">أمواج الخليج</span><span class="tag">تطوير</span><span class="arr" aria-hidden="true">←</span></a></section>
+<footer class="col" style="padding-top:80px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid #D4BE9D;padding-top:24px;font-size:15.12px;color:#67343A"><span>© ٢٠٢٦ عبدالله الحازمي</span><a href="Main.dc.html" style="color:#67343A">العودة للرئيسية</a></div></footer>
+</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4400}}'>
+class Component extends DCLogic {
+  uiLang() {
+    var s = this.state || {};
+    if (s.ui === 'ar' || s.ui === 'en') return s.ui;
+    try { var v = window.localStorage.getItem('pf-lang'); if (v === 'ar' || v === 'en') return v; } catch (e) {}
+    try { var n = (navigator.languages && navigator.languages[0]) || navigator.language || ''; if (/^ar/i.test(n)) return 'ar'; } catch (e) {}
+    return 'en';
+  }
+  toggleUi() {
+    var next = this.uiLang() === 'ar' ? 'en' : 'ar';
+    try { window.localStorage.setItem('pf-lang', next); } catch (e) {}
+    this._pi = 0; this._ci = 0; this._del = false;
+    this.setState({ ui: next, typed: '' });
+  }
+
+  renderVals() {
+    var __ui = this.uiLang();
+    var self = this;
+    var views = [
+      { label: 'Where', src: '/_blob/b883f28164eb7a418ed088b204b74e40', kicker: 'DASHBOARD 1 · DELAY BY DESTINATION',
+        title: 'Kenya averages 34 minutes late, more than double the UK domestic 15.2.',
+        alt: 'World map of UK flight delays by destination country, 2023 to 2025, with year, season and minimum-flights filters',
+        points: [ { t: 'Small samples mislead. Uganda showed 120 minutes, but it disappears once a country needs 550 or more flights.' },
+                  { t: 'Winter has its own worst list: Rwanda at 65 minutes and Bangladesh at 48.' } ] },
+      { label: 'When', src: '/_blob/f76ef54422b8125ba624091771891cca', kicker: 'DASHBOARD 2 · MONTHLY TRENDS',
+        title: 'Average delay fell about 28% in three years, from 21 to 15 minutes.',
+        alt: 'Monthly average delay by season across 2023 to 2025, over grey bars of flight volume, with a 15-minute benchmark line',
+        points: [ { t: 'July peaks every year, but lower each time: 28, then 27, then 22 minutes.' },
+                  { t: 'Traffic doesn\u2019t explain it. July stayed near 180,000 flights while the peak fell.' } ] },
+      { label: 'How reliable', src: '/_blob/752e3ef8ddc650fbb899fa8fa475eeb7', kicker: 'DASHBOARD 3 · DELAY VS VOLATILITY',
+        title: 'Scheduled airlines own the fast and reliable corner.',
+        alt: 'Scatter plot of airlines by average delay and month-to-month volatility, split into four quadrants by median lines',
+        points: [ { t: 'Charter airlines spread higher and more erratic, which comes with how charter flying works.' },
+                  { t: 'One large charter airline averages 29 minutes late with low swings: predictably slow.' } ] },
+      { label: 'Who\u2019s improving', src: '/_blob/ff869399a098be69bd9b431afa54756b', kicker: 'DASHBOARD 4 · AIRLINE TRAJECTORY',
+        title: 'Big airlines are getting better, and the gap between them is closing.',
+        alt: 'Slope chart of average delay for airlines with over 30,000 flights, 2023 to 2025, most lines falling',
+        points: [ { t: 'The spread between best and worst fell from about 19 minutes to 12.' },
+                  { t: 'Royal Dutch Airlines was the only major airline getting worse, from about 14 to 15 minutes.' } ] }
+    ];
+    if (__ui === 'ar') {
+      var arV = [
+        { label: 'أين', kicker: 'اللوحة ١ · التأخير حسب الوجهة', title: 'كينيا بمتوسط تأخير ٣٤ دقيقة، أكثر من ضعف الرحلات الداخلية في بريطانيا (١٥٫٢ دقيقة).',
+          alt: 'خريطة لتأخير الرحلات من بريطانيا حسب دولة الوجهة، ٢٠٢٣ إلى ٢٠٢٥، مع فلاتر السنة والموسم والحد الأدنى للرحلات',
+          points: [ { t: 'العينات الصغيرة مضللة: أوغندا سجلت ١٢٠ دقيقة، لكنها تختفي عند اشتراط ٥٥٠ رحلة فأكثر.' }, { t: 'للشتاء قائمته الخاصة: رواندا ٦٥ دقيقة، وبنغلاديش ٤٨.' } ] },
+        { label: 'متى', kicker: 'اللوحة ٢ · الاتجاه الشهري', title: 'انخفض متوسط التأخير نحو ٢٨٪ خلال ثلاث سنوات، من ٢١ إلى ١٥ دقيقة.',
+          alt: 'متوسط التأخير الشهري حسب الموسم من ٢٠٢٣ إلى ٢٠٢٥، فوق أعمدة رمادية لعدد الرحلات، مع خط مرجعي عند ١٥ دقيقة',
+          points: [ { t: 'تبلغ الذروة في يوليو كل عام، لكنها أقل في كل مرة: ٢٨ ثم ٢٧ ثم ٢٢ دقيقة.' }, { t: 'الحركة لا تفسر ذلك: بقيت رحلات يوليو قرابة ١٨٠ ألفًا بينما انخفضت الذروة.' } ] },
+        { label: 'مدى الموثوقية', kicker: 'اللوحة ٣ · التأخير مقابل التذبذب', title: 'شركات الطيران المجدولة تتصدر زاوية السرعة والموثوقية.',
+          alt: 'مخطط انتشار لشركات الطيران حسب متوسط التأخير والتذبذب الشهري، مقسم إلى أربعة أرباع بخطوط الوسيط',
+          points: [ { t: 'رحلات الطيران المستأجر أكثر تذبذبًا، وهذا من طبيعة عملها.' }, { t: 'شركة طيران مستأجر كبيرة بمتوسط تأخير ٢٩ دقيقة وتذبذب منخفض: متأخرة، لكن يمكن توقعها.' } ] },
+        { label: 'من يتحسن', kicker: 'اللوحة ٤ · مسار شركات الطيران', title: 'شركات الطيران الكبرى تتحسن، والفجوة بينها تضيق.',
+          alt: 'مخطط ميل لمتوسط تأخير الشركات التي تجاوزت ٣٠ ألف رحلة، من ٢٠٢٣ إلى ٢٠٢٥، ومعظم الخطوط تنخفض',
+          points: [ { t: 'تقلص الفارق بين الأفضل والأسوأ من نحو ١٩ دقيقة إلى ١٢.' }, { t: 'الخطوط الملكية الهولندية هي الوحيدة بين الكبرى التي ساء أداؤها، من نحو ١٤ إلى ١٥ دقيقة.' } ] }
+      ];
+      views = views.map(function (v, i) { return Object.assign({}, v, arV[i]); });
+    }
+    var cur = (this.state && this.state.tab) || 0;
+    return {
+      isEn: __ui !== 'ar', isAr: __ui === 'ar', toggleLang: function () { self.toggleUi(); },
+      dash: views[cur],
+      tabs: views.map(function (v, i) {
+        return { label: v.label, cls: i === cur ? 'on' : '', pressed: i === cur ? 'true' : 'false', pick: function () { self.setState({ tab: i }); } };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

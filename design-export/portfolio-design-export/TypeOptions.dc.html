@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Typography options</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400&amp;family=Public+Sans:wght@400;600&amp;family=Red+Hat+Mono:wght@400;500&amp;family=Libre+Caslon+Display&amp;family=Libre+Franklin:wght@400;600&amp;family=Courier+Prime&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&amp;family=Hanken+Grotesk:wght@400;600&amp;family=IBM+Plex+Sans:wght@400;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Geist:wght@400;600;700&amp;family=Geist+Mono&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.opt{padding:56px 64px;border-top:1px solid #D4BE9D;display:flex;flex-direction:column;gap:36px}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px}
+.col{display:flex;flex-direction:column;gap:18px}
+.tag{font-size:12px;border:1px solid #D4BE9D;border-radius:999px;padding:4px 10px;color:#67343A;background:#F6F0E6}
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 4px;border-top:1px solid #D4BE9D;border-bottom:1px solid #D4BE9D}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:#302622;color:#EDE2CF;text-decoration:none;font-size:16px;align-self:flex-start}
+.D .d{font-family:'Literata',serif;font-weight:600;letter-spacing:-.02em}.D .b{font-family:'Public Sans',sans-serif}.D .m{font-family:'Red Hat Mono',monospace}
+.E .d{font-family:'Libre Caslon Display',serif;font-weight:400;letter-spacing:-.01em}.E .b{font-family:'Libre Franklin',sans-serif}.E .m{font-family:'Courier Prime',monospace}
+.F .d{font-family:'Newsreader',serif;font-weight:500;letter-spacing:-.02em}.F .b{font-family:'Hanken Grotesk',sans-serif}.F .m{font-family:'IBM Plex Mono',monospace}
+.C .d{font-family:'Newsreader',serif;font-weight:500;letter-spacing:-.02em}.C .b{font-family:'IBM Plex Sans',sans-serif}.C .m{font-family:'IBM Plex Mono',monospace}
+.Z .d{font-family:'Geist',sans-serif;font-weight:700;letter-spacing:-.03em}.Z .b{font-family:'Geist',sans-serif}.Z .m{font-family:'Geist Mono',monospace}
+</style>
+</helmet>
+<div style="width:1200px;min-height:2940px;background:#EDE2CF;color:#302622;box-sizing:border-box">
+<div style="padding:64px 64px 40px;display:flex;flex-direction:column;gap:12px">
+<h1 style="margin:0;font-family:'Newsreader',serif;font-weight:500;font-size:48px;letter-spacing:-.02em">Typography options, round two</h1>
+<p style="margin:0;font-family:'IBM Plex Sans',sans-serif;font-size:18px;color:#67343A;max-width:760px">Three new sets between your two picks, then your picks for comparison.</p>
+</div>
+<section class="opt D">
+<div class="head"><span class="m" style="font-size:14px;color:#67343A">Option D · Press</span><span class="b" style="font-size:16px;color:#67343A">Literata · Public Sans · Red Hat Mono</span></div>
+<div class="grid">
+<div class="col">
+<h2 class="d" style="margin:0;font-size:64px;line-height:1.02">Abdullah Alhazmi</h2>
+<p style="margin:0;font-size:28px;color:#67343A;font-family:'Literata',serif;font-weight:400;font-style:italic">I build websites for businesses.</p>
+<span class="m" style="font-size:13px;color:#67343A">Saudi Arabia · Arabic and English</span>
+<a class="btn b" href="#" style="font-weight:600">Start a project →</a>
+</div>
+<div class="col">
+<h3 class="d" style="margin:0;font-size:38px;line-height:1.12">What I can do for you, <span style="color:#9A704F">from first idea to launch.</span></h3>
+<p class="b" style="margin:0;font-size:18px;line-height:1.65;color:#67343A">I’m a Computer Science graduate of Kingston University, London, with First Class honours. I build frontends in TypeScript and React, and I like to understand how a system works before I take shortcuts.</p>
+<div class="row"><span class="d" style="font-size:28px">Echo</span><span style="display:flex;gap:6px"><span class="tag m">React · TypeScript</span><span class="tag m">2026</span></span></div>
+</div>
+</div>
+</section>
+<section class="opt E">
+<div class="head"><span class="m" style="font-size:14px;color:#67343A">Option E · Archive</span><span class="b" style="font-size:16px;color:#67343A">Libre Caslon Display · Libre Franklin · Courier Prime</span></div>
+<div class="grid">
+<div class="col">
+<h2 class="d" style="margin:0;font-size:72px;line-height:1.02">Abdullah Alhazmi</h2>
+<p style="margin:0;font-size:28px;color:#67343A;font-family:'Libre Caslon Display',serif;font-weight:400;font-style:italic">I build websites for businesses.</p>
+<span class="m" style="font-size:13px;color:#67343A">Saudi Arabia · Arabic and English</span>
+<a class="btn b" href="#" style="font-weight:600">Start a project →</a>
+</div>
+<div class="col">
+<h3 class="d" style="margin:0;font-size:42px;line-height:1.12">What I can do for you, <span style="color:#9A704F">from first idea to launch.</span></h3>
+<p class="b" style="margin:0;font-size:18px;line-height:1.65;color:#67343A">I’m a Computer Science graduate of Kingston University, London, with First Class honours. I build frontends in TypeScript and React, and I like to understand how a system works before I take shortcuts.</p>
+<div class="row"><span class="d" style="font-size:28px">Echo</span><span style="display:flex;gap:6px"><span class="tag m">React · TypeScript</span><span class="tag m">2026</span></span></div>
+</div>
+</div>
+</section>
+<section class="opt F">
+<div class="head"><span class="m" style="font-size:14px;color:#67343A">Option F · Hybrid</span><span class="b" style="font-size:16px;color:#67343A">Newsreader · Hanken Grotesk · IBM Plex Mono</span></div>
+<div class="grid">
+<div class="col">
+<h2 class="d" style="margin:0;font-size:68px;line-height:1.02">Abdullah Alhazmi</h2>
+<p style="margin:0;font-size:28px;color:#67343A;font-family:'Newsreader',serif;font-weight:400;font-style:italic">I build websites for businesses.</p>
+<span class="m" style="font-size:13px;color:#67343A">Saudi Arabia · Arabic and English</span>
+<a class="btn b" href="#" style="font-weight:600">Start a project →</a>
+</div>
+<div class="col">
+<h3 class="d" style="margin:0;font-size:40px;line-height:1.12">What I can do for you, <span style="color:#9A704F">from first idea to launch.</span></h3>
+<p class="b" style="margin:0;font-size:18px;line-height:1.65;color:#67343A">I’m a Computer Science graduate of Kingston University, London, with First Class honours. I build frontends in TypeScript and React, and I like to understand how a system works before I take shortcuts.</p>
+<div class="row"><span class="d" style="font-size:28px">Echo</span><span style="display:flex;gap:6px"><span class="tag m">React · TypeScript</span><span class="tag m">2026</span></span></div>
+</div>
+</div>
+</section>
+<section class="opt C">
+<div class="head"><span class="m" style="font-size:14px;color:#67343A">Your pick · Option C · Scholar Engineer</span><span class="b" style="font-size:16px;color:#67343A">Newsreader · IBM Plex Sans · IBM Plex Mono</span></div>
+<div class="grid">
+<div class="col">
+<h2 class="d" style="margin:0;font-size:68px;line-height:1.02">Abdullah Alhazmi</h2>
+<p style="margin:0;font-size:28px;color:#67343A;font-family:'Newsreader',serif;font-weight:400;font-style:italic">I build websites for businesses.</p>
+<span class="m" style="font-size:13px;color:#67343A">Saudi Arabia · Arabic and English</span>
+<a class="btn b" href="#" style="font-weight:600">Start a project →</a>
+</div>
+<div class="col">
+<h3 class="d" style="margin:0;font-size:40px;line-height:1.12">What I can do for you, <span style="color:#9A704F">from first idea to launch.</span></h3>
+<p class="b" style="margin:0;font-size:18px;line-height:1.65;color:#67343A">I’m a Computer Science graduate of Kingston University, London, with First Class honours. I build frontends in TypeScript and React, and I like to understand how a system works before I take shortcuts.</p>
+<div class="row"><span class="d" style="font-size:28px">Echo</span><span style="display:flex;gap:6px"><span class="tag m">React · TypeScript</span><span class="tag m">2026</span></span></div>
+</div>
+</div>
+</section>
+<section class="opt Z">
+<div class="head"><span class="m" style="font-size:14px;color:#67343A">Your pick · Current</span><span class="b" style="font-size:16px;color:#67343A">Geist · Geist Mono · Instrument Serif</span></div>
+<div class="grid">
+<div class="col">
+<h2 class="d" style="margin:0;font-size:48px;line-height:1.02">Abdullah Alhazmi</h2>
+<p style="margin:0;font-size:28px;color:#67343A;font-family:'Instrument Serif',serif;font-style:italic;font-weight:400">I build websites for businesses.</p>
+<span class="m" style="font-size:13px;color:#67343A">Saudi Arabia · Arabic and English</span>
+<a class="btn b" href="#" style="font-weight:600">Start a project →</a>
+</div>
+<div class="col">
+<h3 class="d" style="margin:0;font-size:40px;line-height:1.12">What I can do for you, <span style="color:#9A704F">from first idea to launch.</span></h3>
+<p class="b" style="margin:0;font-size:18px;line-height:1.65;color:#67343A">I’m a Computer Science graduate of Kingston University, London, with First Class honours. I build frontends in TypeScript and React, and I like to understand how a system works before I take shortcuts.</p>
+<div class="row"><span class="d" style="font-size:28px">Echo</span><span style="display:flex;gap:6px"><span class="tag m">React · TypeScript</span><span class="tag m">2026</span></span></div>
+</div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":2940}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

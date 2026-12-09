@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Post-quantum key exchange | Case study</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400;1,6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Markazi+Text:wght@400..700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EDE2CF;color:#302622;font-family:'IBM Plex Sans','IBM Plex Sans Arabic',system-ui,sans-serif;font-size:17px;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#302622}a:hover{color:#67343A}
+.col{width:100%;max-width:1040px;margin:0 auto;padding-left:clamp(16px,4vw,32px);padding-right:clamp(16px,4vw,32px)}
+.mono{font-family:'IBM Plex Mono','IBM Plex Sans Arabic',ui-monospace,monospace}
+.serif{font-family:'Newsreader','Markazi Text',serif}
+:focus-visible{outline:2px solid #67343A;outline-offset:3px}
+.island-wrap{position:fixed;top:16px;left:0;right:0;display:flex;justify-content:center;z-index:20;pointer-events:none}
+.island{pointer-events:auto;background:#302622;border-radius:999px;width:440px;height:50px;padding:5px;max-width:calc(100vw - 32px);box-shadow:0 12px 32px rgba(48,38,34,.18)}
+.seg{display:flex;height:100%;gap:2px}
+.seg a{flex:1;display:flex;align-items:center;justify-content:center;border-radius:999px;color:#EDE2CF;text-decoration:none;font-size:15px;font-weight:500;transition:background .25s}
+.seg a:hover{color:#EDE2CF;background:#67343A}
+.seg a.on,.seg a.on:hover{background:#F6F0E6;color:#302622}
+.kicker{font-family:'IBM Plex Mono','IBM Plex Sans Arabic',monospace;font-size:13px;color:#67343A;letter-spacing:.04em}
+.two{margin:0;font-family:'Newsreader','Markazi Text',serif;font-size:clamp(40px,5.6vw,68px);line-height:1.05;letter-spacing:-.02em;font-weight:500}
+.two span{color:#9A704F}
+.h2{margin:0;font-family:'Newsreader','Markazi Text',serif;font-size:clamp(30px,3.6vw,42px);line-height:1.1;letter-spacing:-.015em;font-weight:500}
+.h3{margin:0;font-family:'Newsreader','Markazi Text',serif;font-size:24px;line-height:1.2;font-weight:500}
+.lead{margin:0;color:#67343A;font-size:19px;line-height:1.6;max-width:720px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:24px;border-top:1px solid #D4BE9D;padding-top:24px;margin:0}
+.meta div{display:flex;flex-direction:column;gap:6px}
+.meta dt{font-family:'IBM Plex Mono','IBM Plex Sans Arabic',monospace;font-size:12px;color:#67343A;text-transform:uppercase;letter-spacing:.06em}
+.meta dd{margin:0;font-weight:500;line-height:1.45}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:inherit;font-size:16px;font-weight:600;text-decoration:none;border:0;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s}
+.ink{background:#302622;color:#EDE2CF}.ink:hover{color:#EDE2CF;transform:translateY(-2px);box-shadow:0 8px 20px rgba(48,38,34,.2)}
+.line{background:#F6F0E6;color:#302622;box-shadow:inset 0 0 0 1px #D4BE9D}.line:hover{color:#302622;transform:translateY(-2px);box-shadow:inset 0 0 0 1px #302622}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.frame{display:block;padding:12px;background:#D4BE9D;border-radius:26px}
+.shot{display:flex;flex-direction:column;background:#F6F0E6;border-radius:16px;box-shadow:inset 0 0 0 1px #D4BE9D;overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.frame:hover .shot{transform:scale(1.012)}
+.bar{display:flex;align-items:center;gap:6px;padding:12px 16px;border-bottom:1px solid #D4BE9D}
+.bar i{width:10px;height:10px;border-radius:50%;background:#D4BE9D}
+.url{margin-left:10px;font-family:'IBM Plex Mono','IBM Plex Sans Arabic',monospace;font-size:12px;color:#67343A}
+.ph{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#67343A;font-size:15px}
+.surface{background:#F6F0E6;border:1px solid #D4BE9D;border-radius:20px;padding:28px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}
+.stat{display:flex;flex-direction:column;gap:6px;padding:24px 0;border-top:2px solid #302622}
+.stat b{font-family:'Newsreader','Markazi Text',serif;font-weight:500;font-size:clamp(44px,5vw,64px);line-height:1;letter-spacing:-.02em}
+.stat span{color:#67343A;font-size:15px;line-height:1.45}
+.tag{font-family:'IBM Plex Mono','IBM Plex Sans Arabic',monospace;font-size:12px;border:1px solid #D4BE9D;border-radius:999px;padding:4px 10px;color:#67343A;background:#F6F0E6;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.ic{width:40px;height:40px;border-radius:12px;background:#EDE2CF;display:inline-flex;align-items:center;justify-content:center;color:#67343A}
+.small{margin:0;color:#67343A;font-size:15px;line-height:1.55}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto 22px;align-items:center;gap:16px;padding:26px 16px;border-top:1px solid #D4BE9D;border-bottom:1px solid #D4BE9D;color:#302622;text-decoration:none;border-radius:14px;transition:background .25s}
+.row:hover,.row:focus-visible{background:#F6F0E6;color:#302622}
+.rname{font-family:'Newsreader','Markazi Text',serif;font-size:clamp(27px,3.4vw,38px);font-weight:500;letter-spacing:-.01em;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.row:hover .rname,.row:focus-visible .rname{transform:translateX(8px)}
+.arr{opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s;font-size:18px}
+.row:hover .arr,.row:focus-visible .arr{opacity:1;transform:none}
+.toggle{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#D4BE9D}
+.toggle button{border:0;background:none;font:inherit;font-size:15px;font-weight:500;padding:0 18px;min-height:44px;border-radius:999px;cursor:pointer;color:#302622}
+.toggle button.on{background:#302622;color:#EDE2CF}
+.page{overflow-x:clip}
+.halo{position:relative}
+.halo::before{content:"";position:absolute;z-index:-1;inset:-56px -72px;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(237,226,207,.9) 0%,rgba(237,226,207,.68) 50%,rgba(237,226,207,0) 100%),radial-gradient(closest-side at 50% 60%,rgba(48,38,34,.11) 0%,rgba(48,38,34,.045) 55%,rgba(48,38,34,0) 100%)}
+@media (max-width:640px){.halo::before{inset:-32px -20px}}
+@supports (animation-timeline: view()){
+.rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+
+.hm-wrap{overflow-x:auto;margin:0 -4px;padding:4px}
+.hm{display:grid;grid-template-columns:120px repeat(3,minmax(190px,1fr));gap:8px;min-width:720px}
+.hm .hd{display:flex;flex-direction:column;gap:2px;padding:4px 6px 10px}
+.hm .hd b{font-family:'Newsreader','Markazi Text',serif;font-weight:500;font-size:22px;line-height:1.1}
+.hm .hd span{font-size:14px;color:#67343A}
+.hm .hd.win b{color:#302622}
+.hm .rl{display:flex;align-items:center;font-family:'IBM Plex Mono','IBM Plex Sans Arabic',monospace;font-size:13px;color:#67343A;text-transform:uppercase;letter-spacing:.05em}
+.cell{border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-height:92px}
+.cell b{font-family:'Newsreader','Markazi Text',serif;font-weight:500;font-size:34px;line-height:1}
+.cell span{font-size:14px;line-height:1.4}
+.s-hi{background:#302622;color:#EDE2CF}.s-hi span{color:#D4BE9D}
+.s-mid{background:#D4BE9D;color:#302622}.s-mid span{color:#302622}
+.s-lo{background:#F6F0E6;color:#67343A;box-shadow:inset 0 0 0 1.5px #67343A}.s-lo span{color:#67343A}
+.tot{border-top:2px solid #302622;padding:14px 6px 0;display:flex;flex-direction:column;gap:2px}
+.tot b{font-family:'Newsreader','Markazi Text',serif;font-weight:500;font-size:40px;line-height:1}
+.tot span{font-size:14px;color:#67343A}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:#67343A}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:8px}
+.bars{display:flex;flex-direction:column;gap:16px}
+.brow{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center}
+.brow .lb{font-family:'IBM Plex Mono','IBM Plex Sans Arabic',monospace;font-size:13px;color:#302622}
+.track{display:flex;height:30px;border-radius:8px;overflow:hidden;background:#EDE2CF}
+.seg-c{background:#67343A;min-width:4px}
+.seg-n{background:#D4BE9D}
+.seg-w{background:#302622;border-radius:8px}
+.bval{font-size:14px;color:#67343A;margin-top:4px}
+.code{margin:0;background:#302622;color:#EDE2CF;border-radius:20px;padding:24px 26px;font-family:'IBM Plex Mono','IBM Plex Sans Arabic',monospace;font-size:14px;line-height:1.7;overflow-x:auto;white-space:pre}
+.code .c{color:#D4BE9D}
+.code .k{color:#E9B98F}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:999px;background:#D4BE9D;width:fit-content;max-width:100%}
+.tabs button{border:0;background:none;font:inherit;font-size:15px;font-weight:500;padding:0 18px;min-height:44px;border-radius:999px;cursor:pointer;color:#302622}
+.tabs button.on{background:#302622;color:#EDE2CF}
+.demo img{display:block;width:100%;height:100%;object-fit:contain;background:#F6F0E6}
+.cap{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.chk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.chk li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;line-height:1.5}
+.chk li::before{content:"✦";color:#9A704F}
+.cost{display:flex;flex-direction:column;gap:2px;padding:14px 0;border-top:1px solid #D4BE9D}
+.cost b{font-family:'Newsreader','Markazi Text',serif;font-weight:500;font-size:32px;line-height:1.05}
+.cost span{font-size:14px;color:#67343A}
+.dl{display:flex;flex-direction:column;gap:10px;padding:22px;text-decoration:none;color:#302622;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+a.dl:hover{color:#302622;transform:translateY(-3px);box-shadow:0 10px 24px rgba(48,38,34,.12)}
+.dsg{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:860px){.dsg{grid-template-columns:minmax(0,1fr)}}
+.dl .go{margin-top:auto;font-family:'IBM Plex Mono','IBM Plex Sans Arabic',monospace;font-size:13px;color:#67343A}
+
+.lg{flex:0 0 auto;display:flex;align-items:center;justify-content:center;min-width:54px;padding:0 12px;border:0;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1px rgba(237,226,207,.35);color:#EDE2CF;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .25s}
+.lg:hover{background:#67343A}
+
+/* Arabic sizing: Markazi and Plex Arabic run smaller than Newsreader and Plex Sans */
+.ar .seg a{font-size:16.2px}
+.ar .kicker{font-size:14.04px}
+.ar .two{font-size:clamp(48px,6.72vw,81.6px)}
+.ar .h2{font-size:clamp(36px,4.32vw,50.4px)}
+.ar .h3{font-size:28.8px}
+.ar .lead{font-size:20.52px}
+.ar .meta dt{font-size:12.96px}
+.ar .btn{font-size:17.28px}
+.ar .url{font-size:12.96px}
+.ar .ph{font-size:16.2px}
+.ar .stat b{font-size:clamp(52.8px,6vw,76.8px)}
+.ar .stat span{font-size:16.2px}
+.ar .tag{font-size:12.96px}
+.ar .small{font-size:16.2px}
+.ar .rname{font-size:clamp(32.4px,4.08vw,45.6px)}
+.ar .toggle button{font-size:16.2px}
+.ar .hm .hd b{font-size:26.4px}
+.ar .hm .hd span{font-size:15.12px}
+.ar .hm .rl{font-size:14.04px}
+.ar .cell b{font-size:40.8px}
+.ar .cell span{font-size:15.12px}
+.ar .tot b{font-size:48px}
+.ar .tot span{font-size:15.12px}
+.ar .legend{font-size:15.12px}
+.ar .brow .lb{font-size:14.04px}
+.ar .bval{font-size:15.12px}
+.ar .code{font-size:15.12px}
+.ar .tabs button{font-size:16.2px}
+.ar .cost b{font-size:38.4px}
+.ar .cost span{font-size:15.12px}
+.ar .dl .go{font-size:14.04px}
+.ar .lg{font-size:15.12px}
+.ar{font-size:18.36px}
+.ar *{letter-spacing:0 !important}
+.ar em,.ar i,.ar .typed{font-style:normal !important}
+.ar h2 em{color:#67343A}
+.ar h1,.ar h2,.ar h3,.ar .two,.ar .h2,.ar .h3,.ar .rname,.ar .serif,.ar .big,.ar .pv-name,.ar .stat b,.ar .cell b,.ar .tot b,.ar .cost b{line-height:1.3 !important}
+.ar .row:hover .rname,.ar .row:focus-visible .rname{transform:translateX(-8px)}
+.ar .arr{transform:translateX(6px)}
+.ar .row:hover .arr,.ar .row:focus-visible .arr,.ar .row.on .arr{transform:none}
+.ar .feat:hover .open{transform:translateX(-4px)}
+.ar .flow .step:not(:last-child)::after{content:'←';right:auto;left:-19px}
+.ar .cform{text-align:right}
+.ar input[type=email],.ar .err,.ar code,.ar pre{direction:ltr;text-align:left}
+</style>
+</helmet>
+<div class="page" style="position:relative;z-index:0;width:100%;padding-bottom:40px">
+<dc-import name="StarChart" hint-size="0px,0px"></dc-import>
+<sc-if value="{{isEn}}" hint-placeholder-val="{{true}}">
+<div class="island-wrap"><nav aria-label="Main" class="island"><div class="seg"><a class="on" href="Main.dc.html">Work</a><a href="Main.dc.html">Services</a><a href="Main.dc.html">About</a><a href="Main.dc.html">Contact</a><button type="button" class="lg" lang="ar" onClick="{{toggleLang}}" aria-label="التبديل إلى العربية">عربي</button></div></nav></div>
+<section class="col" style="padding-top:112px;display:flex;flex-direction:column;gap:28px"><a href="Main.dc.html" class="kicker" style="text-decoration:none">← All work</a><span class="kicker">TOOLKIT · CRYPTOGRAPHY REPORT</span><h1 class="two halo">Post-quantum key exchange <span>for secrets that must stay safe for 50 years.</span></h1><dl class="meta halo"><div><dt>Context</dt><dd>CI6015 Cryptography and Network Security, Kingston University</dd></div><div><dt>Format</dt><dd>Policy report and Python simulation</dd></div><div><dt>Standards</dt><dd>NIST FIPS 203, NIST SP 800-131A, NCSC 2024 PQC guidance</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl><div class="btns"><a class="btn ink" href="/_blob/7ec43c2d2bd19ae3b593b1261cdf827a" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"></path></svg>Read the report (PDF)</a><a class="btn line" href="#files"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"></path></svg>Code and data</a></div></section>
+<section class="col" style="padding-top:64px">
+<div class="grid2">
+<div class="surface halo" style="display:flex;flex-direction:column;gap:14px">
+<span class="kicker">THE BRIEF</span>
+<dl style="margin:0;display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px 16px;line-height:1.45">
+<dt class="mono" style="font-size:13px;color:#67343A">Client</dt><dd style="margin:0">Government Agency X (fictional)</dd>
+<dt class="mono" style="font-size:13px;color:#67343A">Must hold</dt><dd style="margin:0">50 years of confidentiality, safe against quantum computers</dd>
+<dt class="mono" style="font-size:13px;color:#67343A">Over</dt><dd style="margin:0">A 500 km fibre and microwave link with up to 30% packet loss</dd>
+<dt class="mono" style="font-size:13px;color:#67343A">Budget</dt><dd style="margin:0">£2M for hardware, £150k a year to run</dd>
+<dt class="mono" style="font-size:13px;color:#67343A">Team</dt><dd style="margin:0">2 senior cryptographers, plus junior engineers</dd>
+</dl>
+</div>
+<div class="halo" style="background:#302622;color:#EDE2CF;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px">
+<span class="mono" style="font-size:13px;color:#D4BE9D;letter-spacing:.04em">MY RECOMMENDATION</span>
+<p class="serif" style="margin:0;font-size:clamp(26px,3vw,34px);line-height:1.15">X25519MLKEM768 hybrid key exchange, on Thales Luna A790 HSMs</p>
+<p style="margin:0;color:#D4BE9D;font-size:15px;line-height:1.55">Hybrid means a classical and a post-quantum key exchange run together, so the link stays safe if either one holds.</p>
+</div>
+</div>
+</section>
+<section class="col" style="padding-top:72px"><div class="grid4"><div class="stat halo rise"><b>4.50<small style="font-size:.45em;color:#9A704F">/5</small></b><span>Weighted score, first of the three options</span></div><div class="stat halo rise"><b>£165k</b><span>Upfront hardware, about 8% of the £2M budget</span></div><div class="stat halo rise"><b>£96k</b><span>To run each year, under the £150k cap</span></div><div class="stat halo rise"><b>300</b><span>Simulated handshakes over the lossy link</span></div></div></section>
+<section class="col" style="padding-top:96px;display:flex;flex-direction:column;gap:20px">
+<h2 class="h2 halo rise">Three options, scored</h2>
+<p class="lead halo">Each option scored 0 to 5 against the four limits, weighted equally.</p>
+<div class="surface halo" style="padding:22px"><div class="hm-wrap"><div class="hm" role="table" aria-label="Three options scored 0 to 5 against four constraints"><div role="row" style="display:contents"><div></div><div class="hd" role="columnheader"><b>Option A</b><span>Classical only</span></div><div class="hd win" role="columnheader"><b>Option B <span class="tag" style="margin-left:4px;vertical-align:3px">pick</span></b><span>Post-quantum hybrid</span></div><div class="hd" role="columnheader"><b>Option C</b><span>Quantum key distribution</span></div></div><div role="row" style="display:contents"><div class="rl" role="rowheader">Cost</div><div class="cell s-hi" role="cell"><b>5</b><span>Commodity hardware only</span></div><div class="cell s-hi" role="cell"><b>4</b><span>£165k upfront, inside the budget</span></div><div class="cell s-lo" role="cell"><b>1</b><span>Near or over the £2M limit</span></div></div><div role="row" style="display:contents"><div class="rl" role="rowheader">Security</div><div class="cell s-lo" role="cell"><b>0</b><span>Broken by Shor’s algorithm</span></div><div class="cell s-hi" role="cell"><b>5</b><span>Safe if either half holds; NCSC-endorsed</span></div><div class="cell s-mid" role="cell"><b>3</b><span>Relay nodes break the end-to-end chain</span></div></div><div role="row" style="display:contents"><div class="rl" role="rowheader">Scale</div><div class="cell s-lo" role="cell"><b>1</b><span>No way to upgrade the algorithm</span></div><div class="cell s-hi" role="cell"><b>5</b><span>New algorithms arrive as firmware</span></div><div class="cell s-mid" role="cell"><b>2</b><span>100 dB of signal lost over 500 km</span></div></div><div role="row" style="display:contents"><div class="rl" role="rowheader">People</div><div class="cell s-hi" role="cell"><b>4</b><span>Junior engineers can run it</span></div><div class="cell s-hi" role="cell"><b>4</b><span>Junior engineers run it day to day</span></div><div class="cell s-lo" role="cell"><b>0</b><span>Needs quantum optics specialists</span></div></div><div role="row" style="display:contents"><div class="rl" role="rowheader">Total</div><div class="tot" role="cell"><b>2.50</b><span>Ranked 2nd</span></div><div class="tot" role="cell"><b>4.50</b><span>Ranked 1st, recommended</span></div><div class="tot" role="cell"><b>1.50</b><span>Ranked 3rd</span></div></div></div></div></div>
+<div class="legend"><span><i style="background:#302622"></i>4 to 5, strong fit</span><span><i style="background:#D4BE9D"></i>2 to 3, some risk</span><span><i style="background:#F6F0E6;box-shadow:inset 0 0 0 1.5px #67343A"></i>0 to 1, fails the limit</span></div>
+</section>
+<section class="col" style="padding-top:96px;display:flex;flex-direction:column;gap:20px">
+<h2 class="h2 halo rise">What the simulation showed</h2>
+<p class="lead halo">I wrote a Python simulation that ran 100 handshakes for each of three classical key exchanges over a model of the agency’s link.</p>
+<div class="grid2">
+<div class="surface halo rise" style="display:flex;flex-direction:column;gap:18px">
+<span class="kicker">FINDING 01</span>
+<h3 class="h3">The network sets the pace, not the maths</h3>
+<div class="bars"><div class="brow"><span class="lb">DH-2048</span><div><div class="track" role="img" aria-label="DH-2048: 1.77 ms crypto, 18.38 ms network"><div class="seg-c" style="width:8.05%"></div><div class="seg-n" style="width:83.55%"></div></div><div class="bval">20.15 ms average · 91% network</div></div></div><div class="brow"><span class="lb">ECDH P-256</span><div><div class="track" role="img" aria-label="ECDH P-256: 0.26 ms crypto, 15.9 ms network"><div class="seg-c" style="width:1.18%"></div><div class="seg-n" style="width:72.27%"></div></div><div class="bval">16.16 ms average · 98% network</div></div></div><div class="brow"><span class="lb">X25519</span><div><div class="track" role="img" aria-label="X25519: 0.18 ms crypto, 16.95 ms network"><div class="seg-c" style="width:0.82%"></div><div class="seg-n" style="width:77.05%"></div></div><div class="bval">17.13 ms average · 99% network</div></div></div></div>
+<div class="legend"><span><i style="background:#67343A"></i>Crypto work</span><span><i style="background:#D4BE9D"></i>Network, with resends</span></div>
+</div>
+<div class="surface halo rise" style="display:flex;flex-direction:column;gap:18px">
+<span class="kicker">FINDING 02</span>
+<h3 class="h3">DH-2048 sends 14× the data of X25519</h3>
+<div class="bars"><div class="brow"><span class="lb">DH-2048</span><div><div class="track" role="img" aria-label="DH-2048: 2385 bytes"><div class="seg-w" style="width:99.38%"></div></div><div class="bval">2,385 bytes per handshake</div></div></div><div class="brow"><span class="lb">ECDH P-256</span><div><div class="track" role="img" aria-label="ECDH P-256: 290 bytes"><div class="seg-w" style="width:12.08%"></div></div><div class="bval">290 bytes per handshake</div></div></div><div class="brow"><span class="lb">X25519</span><div><div class="track" role="img" aria-label="X25519: 170 bytes"><div class="seg-w" style="width:7.08%"></div></div><div class="bval">170 bytes per handshake</div></div></div></div>
+<p class="small">Bigger messages cost more each time a lost packet is resent.</p>
+</div>
+</div>
+<div class="halo" style="background:#302622;color:#EDE2CF;border-radius:20px;padding:22px 28px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline"><span class="mono" style="font-size:13px;color:#D4BE9D;letter-spacing:.04em">SO WHAT</span><span style="font-size:17px;line-height:1.5">The extra 1,184 bytes a post-quantum key adds gets absorbed by the link’s own delay.</span></div>
+
+</section>
+
+<section class="col" style="padding-top:96px;display:flex;flex-direction:column;gap:20px">
+<h2 class="h2 halo rise">The design I proposed</h2>
+<div class="dsg">
+<div class="frame" style="min-width:0"><div class="shot"><img src="/_blob/d057bf77ca616f573a287e59500d1806" alt="Architecture: two data centres, each with a primary and backup Thales Luna A790 HSM, a key management server and the X25519MLKEM768 key exchange, joined by a dedicated fibre VLAN over the 500 km link" style="display:block;width:100%;height:auto"></div></div>
+<div class="surface halo" style="display:flex;flex-direction:column;gap:18px">
+<ul class="chk">
+<li>Keys travel on a dedicated fibre line, away from the lossy microwave link.</li>
+<li>A backup HSM at each site takes over on its own, so a small team isn’t on call for failover.</li>
+<li>New algorithms arrive as firmware, not new hardware.</li>
+</ul>
+<div><div class="cost"><b>£165,000</b><span>Upfront, for 4 HSMs, servers, fibre and setup</span></div><div class="cost"><b>£96,160</b><span>Each year, for support, staff time and audit</span></div><div class="cost"><b>£645,800</b><span>Total over five years</span></div></div>
+</div>
+</div>
+</section>
+
+<section class="col" style="padding-top:120px"><span class="kicker" style="display:block;margin-bottom:12px">Next project</span><a class="row halo" href="FlightPunctuality.dc.html"><span class="rname">UK flight punctuality</span><span class="tag">toolkit</span><span class="arr" aria-hidden="true">→</span></a></section>
+<footer class="col" style="padding-top:80px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid #D4BE9D;padding-top:24px;font-size:14px;color:#67343A"><span>© 2026 Abdullah Alhazmi</span><a href="Main.dc.html" style="color:#67343A">Back to home</a></div></footer>
+</sc-if>
+<sc-if value="{{isAr}}" hint-placeholder-val="{{false}}"><div class="ar" dir="rtl" lang="ar">
+<div class="island-wrap"><nav aria-label="القائمة الرئيسية" class="island"><div class="seg"><a class="on" href="Main.dc.html">أعمالي</a><a href="Main.dc.html">الخدمات</a><a href="Main.dc.html">نبذة</a><a href="Main.dc.html">تواصل</a><button type="button" class="lg" lang="en" onClick="{{toggleLang}}" aria-label="Switch to English">EN</button></div></nav></div>
+<section class="col" style="padding-top:112px;display:flex;flex-direction:column;gap:28px"><a href="Main.dc.html" class="kicker" style="text-decoration:none">→ كل الأعمال</a><span class="kicker">تحليل · تقرير في التشفير</span><h1 class="two halo">تبادل المفاتيح ما بعد الكم <span>لأسرار يجب أن تبقى آمنة ٥٠ عامًا.</span></h1><dl class="meta halo"><div><dt>السياق</dt><dd>مقرر CI6015 التشفير وأمن الشبكات، جامعة كينغستون</dd></div><div><dt>الصيغة</dt><dd>تقرير توصيات ومحاكاة بلغة Python</dd></div><div><dt>المعايير</dt><dd>NIST FIPS 203، وNIST SP 800-131A، وإرشادات NCSC 2024 للتشفير ما بعد الكم</dd></div><div><dt>السنة</dt><dd>٢٠٢٦</dd></div></dl><div class="btns"><a class="btn ink" href="/_blob/7ec43c2d2bd19ae3b593b1261cdf827a" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"></path></svg>اقرأ التقرير (PDF، بالإنجليزية)</a><a class="btn line" href="#files"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"></path></svg>الكود والبيانات</a></div></section>
+<section class="col" style="padding-top:64px">
+<div class="grid2">
+<div class="surface halo" style="display:flex;flex-direction:column;gap:14px">
+<span class="kicker">المهمة</span>
+<dl style="margin:0;display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px 16px;line-height:1.45">
+<dt class="mono" style="font-size:14.04px;color:#67343A">العميل</dt><dd style="margin:0">جهة حكومية افتراضية (X)</dd>
+<dt class="mono" style="font-size:14.04px;color:#67343A">المتطلب</dt><dd style="margin:0">سرية لمدة ٥٠ عامًا، آمنة أمام الحواسيب الكمية</dd>
+<dt class="mono" style="font-size:14.04px;color:#67343A">عبر</dt><dd style="margin:0">رابط ألياف ضوئية وميكروويف بطول ٥٠٠ كم، وفقدان حزم يصل إلى ٣٠٪</dd>
+<dt class="mono" style="font-size:14.04px;color:#67343A">الميزانية</dt><dd style="margin:0">٢ مليون جنيه للأجهزة، و١٥٠ ألفًا سنويًا للتشغيل</dd>
+<dt class="mono" style="font-size:14.04px;color:#67343A">الفريق</dt><dd style="margin:0">خبيرا تشفير، ومعهما مهندسون مبتدئون</dd>
+</dl>
+</div>
+<div class="halo" style="background:#302622;color:#EDE2CF;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px">
+<span class="mono" style="font-size:14.04px;color:#D4BE9D;letter-spacing:.04em">توصيتي</span>
+<p class="serif" style="margin:0;font-size:clamp(31.2px,3.6vw,40.8px);line-height:1.15">تبادل مفاتيح هجين X25519MLKEM768، على وحدات Thales Luna A790</p>
+<p style="margin:0;color:#D4BE9D;font-size:16.2px;line-height:1.55">الهجين يعني تشغيل تبادل مفاتيح تقليدي وآخر ما بعد الكم معًا، فيبقى الرابط آمنًا ما دام أحدهما صامدًا.</p>
+</div>
+</div>
+</section>
+<section class="col" style="padding-top:72px"><div class="grid4"><div class="stat halo rise"><b>٤٫٥٠<small style="font-size:.45em;color:#9A704F">/٥</small></b><span>التقييم المرجّح، الأول بين الخيارات الثلاثة</span></div><div class="stat halo rise"><b>١٦٥ ألف</b><span>جنيه للأجهزة مقدمًا، نحو ٨٪ من ميزانية المليونين</span></div><div class="stat halo rise"><b>٩٦ ألف</b><span>جنيه للتشغيل سنويًا، تحت سقف ١٥٠ ألفًا</span></div><div class="stat halo rise"><b>٣٠٠</b><span>عملية مصافحة محاكاة عبر الرابط المتقطع</span></div></div></section>
+<section class="col" style="padding-top:96px;display:flex;flex-direction:column;gap:20px">
+<h2 class="h2 halo rise">ثلاثة خيارات في الميزان</h2>
+<p class="lead halo">قيّمت كل خيار من ٠ إلى ٥ مقابل القيود الأربعة، بأوزان متساوية.</p>
+<div class="surface halo" style="padding:22px"><div class="hm-wrap"><div class="hm" role="table" aria-label="ثلاثة خيارات مقيّمة من ٠ إلى ٥ مقابل أربعة قيود"><div role="row" style="display:contents"><div></div><div class="hd" role="columnheader"><b>الخيار أ</b><span>تقليدي فقط</span></div><div class="hd win" role="columnheader"><b>الخيار ب <span class="tag" style="margin-left:4px;vertical-align:3px">المختار</span></b><span>هجين ما بعد الكم</span></div><div class="hd" role="columnheader"><b>الخيار ج</b><span>توزيع المفاتيح الكمي</span></div></div><div role="row" style="display:contents"><div class="rl" role="rowheader">التكلفة</div><div class="cell s-hi" role="cell"><b>٥</b><span>أجهزة عادية فقط</span></div><div class="cell s-hi" role="cell"><b>٤</b><span>١٦٥ ألف جنيه مقدمًا، ضمن الميزانية</span></div><div class="cell s-lo" role="cell"><b>١</b><span>يقارب سقف المليونين أو يتجاوزه</span></div></div><div role="row" style="display:contents"><div class="rl" role="rowheader">الأمان</div><div class="cell s-lo" role="cell"><b>٠</b><span>تكسره خوارزمية شور</span></div><div class="cell s-hi" role="cell"><b>٥</b><span>آمن ما دام أحد نصفيه صامدًا، ومعتمد من NCSC</span></div><div class="cell s-mid" role="cell"><b>٣</b><span>نقاط الترحيل تكسر الحماية من طرف لطرف</span></div></div><div role="row" style="display:contents"><div class="rl" role="rowheader">التوسع</div><div class="cell s-lo" role="cell"><b>١</b><span>لا يمكن ترقية الخوارزمية</span></div><div class="cell s-hi" role="cell"><b>٥</b><span>الخوارزميات الجديدة تصل كتحديث برمجي</span></div><div class="cell s-mid" role="cell"><b>٢</b><span>فقدان ١٠٠ ديسيبل من الإشارة عبر ٥٠٠ كم</span></div></div><div role="row" style="display:contents"><div class="rl" role="rowheader">الكوادر</div><div class="cell s-hi" role="cell"><b>٤</b><span>يديره مهندسون مبتدئون</span></div><div class="cell s-hi" role="cell"><b>٤</b><span>يتولى المهندسون المبتدئون تشغيله اليومي</span></div><div class="cell s-lo" role="cell"><b>٠</b><span>يحتاج متخصصين في البصريات الكمية</span></div></div><div role="row" style="display:contents"><div class="rl" role="rowheader">المجموع</div><div class="tot" role="cell"><b>٢٫٥٠</b><span>المركز الثاني</span></div><div class="tot" role="cell"><b>٤٫٥٠</b><span>المركز الأول، الموصى به</span></div><div class="tot" role="cell"><b>١٫٥٠</b><span>المركز الثالث</span></div></div></div></div></div>
+<div class="legend"><span><i style="background:#302622"></i>٤ إلى ٥: ملائم جدًا</span><span><i style="background:#D4BE9D"></i>٢ إلى ٣: مخاطر محدودة</span><span><i style="background:#F6F0E6;box-shadow:inset 0 0 0 1.5px #67343A"></i>٠ إلى ١: يخالف القيد</span></div>
+</section>
+<section class="col" style="padding-top:96px;display:flex;flex-direction:column;gap:20px">
+<h2 class="h2 halo rise">ماذا أظهرت المحاكاة</h2>
+<p class="lead halo">كتبت محاكاة بلغة Python أجرت ١٠٠ عملية مصافحة لكل بروتوكول من ثلاثة بروتوكولات تقليدية لتبادل المفاتيح، على نموذج لرابط الجهة.</p>
+<div class="grid2">
+<div class="surface halo rise" style="display:flex;flex-direction:column;gap:18px">
+<span class="kicker">النتيجة ٠١</span>
+<h3 class="h3">الشبكة تحدد السرعة، لا الرياضيات</h3>
+<div class="bars"><div class="brow"><span class="lb">DH-2048</span><div><div class="track" role="img" aria-label="DH-2048: ١٫٧٧ ملي ثانية للتشفير، و١٨٫٣٨ للشبكة"><div class="seg-c" style="width:8.05%"></div><div class="seg-n" style="width:83.55%"></div></div><div class="bval">متوسط ٢٠٫١٥ ملي ثانية · ٩١٪ للشبكة</div></div></div><div class="brow"><span class="lb">ECDH P-256</span><div><div class="track" role="img" aria-label="ECDH P-256: ٠٫٢٦ ملي ثانية للتشفير، و١٥٫٩ للشبكة"><div class="seg-c" style="width:1.18%"></div><div class="seg-n" style="width:72.27%"></div></div><div class="bval">متوسط ١٦٫١٦ ملي ثانية · ٩٨٪ للشبكة</div></div></div><div class="brow"><span class="lb">X25519</span><div><div class="track" role="img" aria-label="X25519: ٠٫١٨ ملي ثانية للتشفير، و١٦٫٩٥ للشبكة"><div class="seg-c" style="width:0.82%"></div><div class="seg-n" style="width:77.05%"></div></div><div class="bval">متوسط ١٧٫١٣ ملي ثانية · ٩٩٪ للشبكة</div></div></div></div>
+<div class="legend"><span><i style="background:#67343A"></i>عمليات التشفير</span><span><i style="background:#D4BE9D"></i>الشبكة، مع إعادة الإرسال</span></div>
+</div>
+<div class="surface halo rise" style="display:flex;flex-direction:column;gap:18px">
+<span class="kicker">النتيجة ٠٢</span>
+<h3 class="h3">يرسل DH-2048 بيانات أكثر بـ١٤ ضعفًا من X25519</h3>
+<div class="bars"><div class="brow"><span class="lb">DH-2048</span><div><div class="track" role="img" aria-label="DH-2048: ٢٣٨٥ بايت"><div class="seg-w" style="width:99.38%"></div></div><div class="bval">٢٬٣٨٥ بايت لكل مصافحة</div></div></div><div class="brow"><span class="lb">ECDH P-256</span><div><div class="track" role="img" aria-label="ECDH P-256: ٢٩٠ بايت"><div class="seg-w" style="width:12.08%"></div></div><div class="bval">٢٩٠ بايت لكل مصافحة</div></div></div><div class="brow"><span class="lb">X25519</span><div><div class="track" role="img" aria-label="X25519: ١٧٠ بايت"><div class="seg-w" style="width:7.08%"></div></div><div class="bval">١٧٠ بايت لكل مصافحة</div></div></div></div>
+<p class="small">كلما كبرت الرسالة، زادت كلفة إعادة إرسال الحزم المفقودة.</p>
+</div>
+</div>
+<div class="halo" style="background:#302622;color:#EDE2CF;border-radius:20px;padding:22px 28px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline"><span class="mono" style="font-size:14.04px;color:#D4BE9D;letter-spacing:.04em">الخلاصة</span><span style="font-size:18.36px;line-height:1.5">الـ١٬١٨٤ بايت الإضافية التي يضيفها مفتاح ما بعد الكم يمتصها تأخير الرابط نفسه.</span></div>
+
+</section>
+
+<section class="col" style="padding-top:96px;display:flex;flex-direction:column;gap:20px">
+<h2 class="h2 halo rise">التصميم الذي اقترحته</h2>
+<div class="dsg">
+<div class="frame" style="min-width:0"><div class="shot"><img src="/_blob/d057bf77ca616f573a287e59500d1806" alt="المعمارية: مركزا بيانات، في كل منهما وحدة Thales Luna A790 أساسية وأخرى احتياطية، وخادم لإدارة المفاتيح، وتبادل المفاتيح X25519MLKEM768، يربط بينهما خط ألياف مخصص عبر مسافة ٥٠٠ كم" style="display:block;width:100%;height:auto"></div></div>
+<div class="surface halo" style="display:flex;flex-direction:column;gap:18px">
+<ul class="chk">
+<li>تنتقل المفاتيح عبر خط ألياف مخصص، بعيدًا عن رابط الميكروويف المتقطع.</li>
+<li>وحدة HSM احتياطية في كل موقع تتولى المهمة تلقائيًا، فلا يحتاج الفريق الصغير إلى مناوبة.</li>
+<li>الخوارزميات الجديدة تصل كتحديث برمجي، لا كأجهزة جديدة.</li>
+</ul>
+<div><div class="cost"><b>£١٦٥٬٠٠٠</b><span>مقدمًا: ٤ وحدات HSM، وخوادم، وألياف، وتجهيز</span></div><div class="cost"><b>£٩٦٬١٦٠</b><span>سنويًا: الدعم، ووقت الفريق، والتدقيق</span></div><div class="cost"><b>£٦٤٥٬٨٠٠</b><span>الإجمالي خلال خمس سنوات</span></div></div>
+</div>
+</div>
+</section>
+
+<section class="col" style="padding-top:120px"><span class="kicker" style="display:block;margin-bottom:12px">المشروع التالي</span><a class="row halo" href="FlightPunctuality.dc.html"><span class="rname">انضباط مواعيد الرحلات في بريطانيا</span><span class="tag">تحليل</span><span class="arr" aria-hidden="true">←</span></a></section>
+<footer class="col" style="padding-top:80px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid #D4BE9D;padding-top:24px;font-size:15.12px;color:#67343A"><span>© ٢٠٢٦ عبدالله الحازمي</span><a href="Main.dc.html" style="color:#67343A">العودة للرئيسية</a></div></footer>
+</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5800}}'>
+class Component extends DCLogic {
+  uiLang() {
+    var s = this.state || {};
+    if (s.ui === 'ar' || s.ui === 'en') return s.ui;
+    try { var v = window.localStorage.getItem('pf-lang'); if (v === 'ar' || v === 'en') return v; } catch (e) {}
+    try { var n = (navigator.languages && navigator.languages[0]) || navigator.language || ''; if (/^ar/i.test(n)) return 'ar'; } catch (e) {}
+    return 'en';
+  }
+  toggleUi() {
+    var next = this.uiLang() === 'ar' ? 'en' : 'ar';
+    try { window.localStorage.setItem('pf-lang', next); } catch (e) {}
+    this._pi = 0; this._ci = 0; this._del = false;
+    this.setState({ ui: next, typed: '' });
+  }
+
+  renderVals() {
+    var __ui = this.uiLang();
+    var self = this;
+    var demos = [
+      { label: 'Diffie-Hellman', src: '/_blob/7bd68c3666f35924c06017b728c23f63', kicker: 'DIFFIE-HELLMAN', caption: 'With toy numbers (p = 29, g = 2), both sides reach the same key, 17, without ever sending it.', alt: 'CrypTool Diffie-Hellman demo: Alice and Bob both compute session key 17' },
+      { label: 'BB84, clean', src: '/_blob/fe8a002c83a2f948cb4f46789e26c535', kicker: 'BB84 · NO EAVESDROPPER', caption: 'Both sides end with the same key, 01001, and zero errors.', alt: 'CrypTool BB84 run without an eavesdropper: Alice and Bob share key 01001' },
+      { label: 'BB84, Eve listening', src: '/_blob/dc5afdf8f7fa5b5c6d2cab33d2ac0a5c', kicker: 'BB84 · EVE IN THE MIDDLE', caption: 'The keys split (11011 vs 10011) and the error rate hits 25%, over the 11% line, so the session is thrown out.', alt: 'CrypTool BB84 run with Eve intercepting: keys differ and the error detector reports 25%' }
+    ];
+    var cur = (this.state && this.state.d) || 0;
+    return {
+      isEn: __ui !== 'ar', isAr: __ui === 'ar', toggleLang: function () { self.toggleUi(); },
+      demo: demos[cur],
+      tabs: demos.map(function (d, i) {
+        return { label: d.label, cls: i === cur ? 'on' : '', pressed: i === cur ? 'true' : 'false', pick: function () { self.setState({ d: i }); } };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>
