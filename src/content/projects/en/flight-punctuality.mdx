@@ -1,0 +1,214 @@
+---
+title: 'UK flight punctuality'
+summary: '36 messy CSV files turned into an Oracle data warehouse and four Tableau dashboards.'
+section: toolkit
+featured: false
+order: 5
+cover:
+  # TODO(owner): replace the shared placeholder with a real image for this project.
+  src: ../../../assets/placeholders/project-cover.svg
+  alt: 'Tableau map of UK flight delays by destination country'
+tags: ['toolkit', 'data']
+date: 2026-01-01
+# TODO(owner): the design links "Read the report (PDF)" to an uploaded file; add its public URL as a `links` entry (label: "Read the report (PDF)" / "اقرأ التقرير (PDF، بالإنجليزية)").
+kicker: 'TOOLKIT · DATA WAREHOUSE'
+tagline: 'three years of delays, modelled and visualised.'
+meta:
+  - { label: 'Context', value: 'CI6416 Advanced Data Modelling, Kingston University' }
+  - { label: 'Data', value: 'UK airports, 2023 to 2025' }
+  - { label: 'Tools', value: 'Tableau Prep, Oracle APEX, Oracle SQL, Tableau' }
+  - { label: 'Year', value: '2026' }
+---
+
+<Section space="tight">
+
+<Stats>
+<Stat value="36" label="Messy monthly CSV files, cleaned into one dataset" />
+<Stat value="120,559" label="Rows loaded into the warehouse, none dropped" />
+<Stat value="375" label="Airlines, across 678 airports" />
+<Stat value="4" label="Interactive dashboards, each answering one question" />
+</Stats>
+
+</Section>
+
+<Section title="The pipeline">
+
+<Flow steps={[
+  { n: '01 · Raw data', title: '36 CSV files', note: 'One per month' },
+  { n: '02 · Clean', title: 'Tableau Prep', note: 'Saved as a repeatable flow' },
+  { n: '03 · Stage', title: 'Oracle APEX', note: 'Staging table' },
+  { n: '04 · Model', title: 'Oracle SQL', note: 'Star schema' },
+  { n: '05 · Analyse', title: 'OLAP cube', note: 'Slice, dice, drill' },
+  { n: '06 · Show', title: 'Tableau', note: '4 dashboards' },
+]} />
+
+</Section>
+
+<Section title="What I cleaned" lead="Before modelling anything, I fixed six kinds of mess in Tableau Prep.">
+
+<Fixes rows={[
+  { what: 'Duplicates', from: ['identical rows'], to: 'removed after merging' },
+  { what: 'Spacing', from: ['British Airways  Cityflyer'], to: 'British Airways Cityflyer' },
+  { what: 'Airline names', from: ['TUI AIRWAYS LTD', 'tui airways ltd'], to: 'Tui Airways Ltd' },
+  { what: 'Airports', from: ['LHR'], to: 'London Heathrow' },
+  { what: 'Service type', from: ['S', 'schedule'], to: 'Scheduled' },
+  { what: 'Empty rows', from: ['25 blank rows'], to: 'excluded' },
+]} />
+
+</Section>
+
+<Section title="The model" lead="A star schema: one table of flight facts in the middle, and the things you slice it by around it.">
+
+<Schema>
+
+<SchemaTable fact area="f" name="fact_punctuality" count="120,559 rows" note="One row per airline, airport pair, service type and month."
+  cols={[
+    { key: 'PK', name: 'punctuality_key', bold: true },
+    { key: 'FK', name: 'date_key' },
+    { key: 'FK', name: 'reporting_airport_key' },
+    { key: 'FK', name: 'destination_airport_key' },
+    { key: 'FK', name: 'airline_key' },
+    { key: 'FK', name: 'service_type_key' },
+    { sep: true },
+    { name: 'flight counts (3)' },
+    { name: 'punctuality bands (%)' },
+    { name: 'cancelled and unmatched (%)' },
+    { name: 'average_delay_mins' },
+  ]} />
+
+<SchemaTable area="d" name="dim_date" count="36 rows" note="One row per month."
+  cols={[
+    { key: 'PK', name: 'date_key', bold: true },
+    { name: 'reporting_period' },
+    { name: 'year · quarter · month' },
+    { name: 'season' },
+    { name: 'financial_year' },
+  ]} />
+
+<SchemaTable area="a" name="dim_airport" count="678 rows" note="Used twice: reporting and destination."
+  cols={[
+    { key: 'PK', name: 'airport_key', bold: true },
+    { name: 'airport_name' },
+    { name: 'country' },
+  ]} />
+
+<SchemaTable area="l" name="dim_airline" count="375 rows" note="Name is unique, so no airline splits in two."
+  cols={[
+    { key: 'PK', name: 'airline_key', bold: true },
+    { name: 'airline_name' },
+  ]} />
+
+<SchemaTable area="s" name="dim_service_type" count="2 rows" note="Scheduled or Charter."
+  cols={[
+    { key: 'PK', name: 'service_type_key', bold: true },
+    { name: 'service_type_name' },
+  ]} />
+
+</Schema>
+
+<Cards cols="two">
+
+<Card variant="roomy" kicker="DECISIONS">
+
+<Checklist>
+
+- **One airport table, two roles.** Each row has a reporting and a destination airport, so the fact table points at the same table twice.
+- **One date table, three roll-ups.** Calendar, financial year and season all sit in the same row.
+- **Kept 8,055 rows with no reporting airport.** That’s about 7% of the data, kept with a LEFT JOIN instead of lost.
+
+</Checklist>
+
+</Card>
+
+<Card strong kicker="A SNAG I HIT">
+
+<ErrorChip>ORA-01536: space quota exceeded</ErrorChip>
+
+The workspace ran out of space halfway through the load. I split it into one batch per year and cleared each finished year out of staging to free space.
+
+<Stat compact value="120,559 / 120,559" label="Rows in the fact table, matching the source exactly" />
+
+</Card>
+
+</Cards>
+
+</Section>
+
+<Section title="What the data shows" lead="Four Tableau dashboards, each built for a manager asking one question.">
+
+{/* TODO(owner): replace the four dashboard screenshots (Tableau exports, 1410 x 810 each) */}
+<Tabs id="dashboards" label="Dashboard" initial={0}>
+
+<Tab label="Where">
+
+<Figure variant="plain" backdrop="white" src="placeholders/figure.svg" width={1410} height={810} alt="World map of UK flight delays by destination country, 2023 to 2025, with year, season and minimum-flights filters" />
+
+<Finding kicker="DASHBOARD 1 · DELAY BY DESTINATION" title="Kenya averages 34 minutes late, more than double the UK domestic 15.2.">
+
+<Checklist>
+
+- Small samples mislead. Uganda showed 120 minutes, but it disappears once a country needs 550 or more flights.
+- Winter has its own worst list: Rwanda at 65 minutes and Bangladesh at 48.
+
+</Checklist>
+
+</Finding>
+
+</Tab>
+
+<Tab label="When">
+
+<Figure variant="plain" backdrop="white" src="placeholders/figure.svg" width={1410} height={810} alt="Monthly average delay by season across 2023 to 2025, over grey bars of flight volume, with a 15-minute benchmark line" />
+
+<Finding kicker="DASHBOARD 2 · MONTHLY TRENDS" title="Average delay fell about 28% in three years, from 21 to 15 minutes.">
+
+<Checklist>
+
+- July peaks every year, but lower each time: 28, then 27, then 22 minutes.
+- Traffic doesn’t explain it. July stayed near 180,000 flights while the peak fell.
+
+</Checklist>
+
+</Finding>
+
+</Tab>
+
+<Tab label="How reliable">
+
+<Figure variant="plain" backdrop="white" src="placeholders/figure.svg" width={1410} height={810} alt="Scatter plot of airlines by average delay and month-to-month volatility, split into four quadrants by median lines" />
+
+<Finding kicker="DASHBOARD 3 · DELAY VS VOLATILITY" title="Scheduled airlines own the fast and reliable corner.">
+
+<Checklist>
+
+- Charter airlines spread higher and more erratic, which comes with how charter flying works.
+- One large charter airline averages 29 minutes late with low swings: predictably slow.
+
+</Checklist>
+
+</Finding>
+
+</Tab>
+
+<Tab label="Who’s improving">
+
+<Figure variant="plain" backdrop="white" src="placeholders/figure.svg" width={1410} height={810} alt="Slope chart of average delay for airlines with over 30,000 flights, 2023 to 2025, most lines falling" />
+
+<Finding kicker="DASHBOARD 4 · AIRLINE TRAJECTORY" title="Big airlines are getting better, and the gap between them is closing.">
+
+<Checklist>
+
+- The spread between best and worst fell from about 19 minutes to 12.
+- Royal Dutch Airlines was the only major airline getting worse, from about 14 to 15 minutes.
+
+</Checklist>
+
+</Finding>
+
+</Tab>
+
+</Tabs>
+
+<Tags items={['Volume-weighted averages', 'LOD expressions', 'STDEV for volatility', 'Minimum-flights parameter', 'Season and airline filters']} />
+
+</Section>
