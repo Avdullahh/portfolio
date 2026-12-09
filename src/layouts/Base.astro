@@ -15,8 +15,10 @@ interface Props {
   path: string;
   title: string;
   description: string;
+  /** Keep the page out of search results (e.g. the thank-you pages) */
+  noindex?: boolean;
 }
-const { locale, path, title, description } = Astro.props;
+const { locale, path, title, description, noindex = false } = Astro.props;
 const { dir, htmlLang } = localeMeta[locale];
 const t = useTranslations(locale);
 const site = Astro.site!;
@@ -32,6 +34,7 @@ const preload = locale === 'ar' ? [plexArabic, markaziArabic] : [plexSansLatin, 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="ar" href={alt.byLocale.ar} />

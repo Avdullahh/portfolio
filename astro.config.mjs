@@ -13,6 +13,8 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
+      // The thank-you pages are noindex and must not be listed
+      filter: (page) => !new URL(page).pathname.endsWith('/thanks/'),
       i18n: { defaultLocale: 'ar', locales: { ar: 'ar', en: 'en' } },
     }),
   ],
