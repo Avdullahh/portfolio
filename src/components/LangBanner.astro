@@ -1,0 +1,169 @@
+---
+/**
+ * Language suggestion banner. It never redirects; it only offers.
+ *
+ * Rendered on every page with the `hidden` attribute, so without JavaScript it
+ * is simply not there. The script reveals it only after checking the browser's
+ * languages and the stored choice (src/scripts/lang-choice.ts, docs/language-banner.md).
+ *
+ * The banner is written in the language it suggests (English on Arabic pages,
+ * Arabic on English pages), so it carries its own `lang` and `dir`. Its strings
+ * are the `banner.suggestEn.*` / `banner.suggestAr.*` keys: authored per banner
+ * language, so the page's own dictionary already holds the right text.
+ *
+ * It is fixed to the bottom and compact so it never shifts the layout (no CLS)
+ * and stays clear of the island nav at the top.
+ */
+import { localeMeta, useTranslations, type Locale } from '../i18n/ui';
+import { localeUrl, otherLocale } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+  /** Locale-neutral path of the current page, e.g. "/" or "/projects/amwaj/" */
+  path: string;
+}
+const { locale, path } = Astro.props;
+const target = otherLocale(locale);
+const t = useTranslations(locale);
+// English page -> Arabic banner (suggestAr); Arabic page -> English banner (suggestEn)
+const p = target === 'ar' ? 'banner.suggestAr' : 'banner.suggestEn';
+const { dir, htmlLang } = localeMeta[target];
+---
+<div
+  class="lang-banner"
+  role="region"
+  aria-label={t(`${p}.label` as 'banner.suggestEn.label')}
+  lang={htmlLang}
+  dir={dir}
+  hidden
+  data-lang-banner
+  data-page-locale={locale}
+  data-target-locale={target}
+>
+  <p class="lb-msg">{t(`${p}.message` as 'banner.suggestEn.message')}</p>
+  <div class="lb-actions">
+    <a class="lb-btn lb-go" href={localeUrl(target, path)} hreflang={htmlLang} data-lang-banner-go>{t(`${p}.go` as 'banner.suggestEn.go')}</a>
+    <button class="lb-btn lb-stay" type="button" data-lang-banner-stay>{t(`${p}.stay` as 'banner.suggestEn.stay')}</button>
+  </div>
+  <button class="lb-close" type="button" aria-label={t(`${p}.dismiss` as 'banner.suggestEn.dismiss')} data-lang-banner-dismiss>
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" /></svg>
+  </button>
+</div>
+
+<style is:global>
+  .lang-banner {
+    position: fixed;
+    inset-inline: var(--gutter);
+    inset-block-end: max(var(--space-3), env(safe-area-inset-bottom));
+    margin-inline: auto;
+    max-width: 34rem;
+    z-index: var(--z-banner);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: var(--space-2);
+    row-gap: var(--space-2);
+    padding-block: var(--space-3);
+    padding-inline: var(--space-3);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--inset-rule), var(--shadow-float);
+    font-family: var(--font-body);
+    font-size: calc(var(--fs-sm) * var(--script-scale));
+    line-height: var(--lh-snug);
+    /* Entrance: opacity only, so nothing moves; switched off for reduced motion below */
+    animation: lb-in var(--dur-med) var(--ease-out) both;
+  }
+  .lang-banner[hidden] { display: none; }
+  .lang-banner .lb-msg { grid-column: 1; margin: 0; padding-inline-start: var(--space-1); }
+  .lang-banner .lb-actions {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .lang-banner .lb-close { grid-column: 2; grid-row: 1; }
+  .lb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding-inline: var(--space-3);
+    border: 0;
+    border-radius: var(--radius-pill);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background var(--dur-fast), color var(--dur-fast);
+  }
+  .lb-go { background: var(--color-walnut); color: var(--on-dark); }
+  .lb-go:hover { background: var(--accent); color: var(--on-dark); }
+  .lb-stay { background: transparent; color: var(--text); box-shadow: var(--inset-rule); }
+  .lb-stay:hover { background: var(--rule); }
+  .lb-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    transition: background var(--dur-fast);
+  }
+  .lb-close:hover { background: var(--rule); }
+
+  /* Room at the end of the page while the banner is up, so it never covers the last content.
+     Nothing visible moves (it only extends the scrollable area), so it adds no layout shift. */
+  html.has-lang-banner body { padding-block-end: var(--lang-banner-h, 0px); }
+
+  @keyframes lb-in { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .lang-banner { animation: none; } }
+  @media print { .lang-banner { display: none !important; } }
+</style>
+
+<script>
+  import { shouldShowBanner, readChoice, writeChoice, type Lang } from '../scripts/lang-choice';
+
+  const banner = document.querySelector<HTMLElement>('[data-lang-banner]');
+  if (banner) {
+    const page = banner.dataset.pageLocale as Lang;
+    const target = banner.dataset.targetLocale as Lang;
+    // `window.localStorage` itself throws when storage is blocked: the helpers catch that.
+    const storage = () => window.localStorage;
+    const root = document.documentElement;
+
+    const close = (choice: Lang | null) => {
+      if (choice) writeChoice(storage, choice);
+      banner.hidden = true;
+      root.classList.remove('has-lang-banner');
+      root.style.removeProperty('--lang-banner-h');
+    };
+    const show = () => {
+      banner.hidden = false;
+      root.style.setProperty('--lang-banner-h', `${banner.offsetHeight + 16}px`);
+      root.classList.add('has-lang-banner');
+    };
+
+    if (shouldShowBanner(page, navigator, storage)) {
+      show();
+      // The offer is a plain link: record the choice, then let the browser follow it.
+      banner.querySelector('[data-lang-banner-go]')?.addEventListener('click', () => writeChoice(storage, target));
+      banner.querySelector('[data-lang-banner-stay]')?.addEventListener('click', () => close(page));
+      banner.querySelector('[data-lang-banner-dismiss]')?.addEventListener('click', () => close(page));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !banner.hidden && !e.defaultPrevented) close(page);
+      });
+      // Back/forward cache: a choice made on another page must hide a restored banner
+      window.addEventListener('pageshow', (e) => {
+        if (e.persisted && readChoice(storage)) close(null);
+      });
+    }
+  }
+</script>

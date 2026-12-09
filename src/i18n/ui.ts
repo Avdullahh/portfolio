@@ -23,6 +23,19 @@ const en = {
   'nav.contact': 'Contact',
   'lang.switch.short': 'عربي',
   'lang.switch.label': 'التبديل إلى العربية',
+  // Language suggestion banner. Authored per BANNER language, not page language:
+  // suggestEn.* is English (shown on Arabic pages), suggestAr.* is Arabic (shown on English
+  // pages). Both dictionaries carry the same text for these keys.
+  'banner.suggestEn.label': 'Language suggestion',
+  'banner.suggestEn.message': 'This site is also available in English.',
+  'banner.suggestEn.go': 'View this site in English',
+  'banner.suggestEn.stay': 'Stay in Arabic',
+  'banner.suggestEn.dismiss': 'Dismiss',
+  'banner.suggestAr.label': 'اقتراح اللغة',
+  'banner.suggestAr.message': 'الموقع متاح أيضًا باللغة العربية.',
+  'banner.suggestAr.go': 'عرض الموقع بالعربية',
+  'banner.suggestAr.stay': 'المتابعة بالإنجليزية',
+  'banner.suggestAr.dismiss': 'إغلاق',
   'home.heading': 'Abdullah Alhazmi',
   'hero.sr': 'I build websites and online stores for businesses, in Arabic and English, from first idea to launch.',
   'hero.location': 'Saudi Arabia',
@@ -106,6 +119,19 @@ const ar: Record<UIKey, string> = {
   'nav.contact': 'تواصل',
   'lang.switch.short': 'EN',
   'lang.switch.label': 'Switch to English',
+  // Language suggestion banner. Authored per BANNER language, not page language:
+  // suggestEn.* is English (shown on Arabic pages), suggestAr.* is Arabic (shown on English
+  // pages). Both dictionaries carry the same text for these keys.
+  'banner.suggestEn.label': 'Language suggestion',
+  'banner.suggestEn.message': 'This site is also available in English.',
+  'banner.suggestEn.go': 'View this site in English',
+  'banner.suggestEn.stay': 'Stay in Arabic',
+  'banner.suggestEn.dismiss': 'Dismiss',
+  'banner.suggestAr.label': 'اقتراح اللغة',
+  'banner.suggestAr.message': 'الموقع متاح أيضًا باللغة العربية.',
+  'banner.suggestAr.go': 'عرض الموقع بالعربية',
+  'banner.suggestAr.stay': 'المتابعة بالإنجليزية',
+  'banner.suggestAr.dismiss': 'إغلاق',
   'home.heading': 'عبدالله الحازمي',
   'hero.sr': 'أبني مواقع ومتاجر إلكترونية للأعمال بالعربية والإنجليزية، من الفكرة حتى الإطلاق.',
   'hero.location': 'السعودية',

@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { localeMeta, type Locale } from '../i18n/ui';
 import { alternateUrls, localeUrl } from '../i18n/utils';
 import { useTranslations } from '../i18n/ui';
+import LangBanner from '../components/LangBanner.astro';
 
 import plexSansLatin from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url';
 import newsreaderLatin from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url';
@@ -46,6 +47,7 @@ const preload = locale === 'ar' ? [plexArabic, markaziArabic] : [plexSansLatin, 
   <body>
     <a class="skip sr-only" href="#main">{t('a11y.skip')}</a>
     <slot />
+    <LangBanner locale={locale} path={path} />
   </body>
 </html>
 
