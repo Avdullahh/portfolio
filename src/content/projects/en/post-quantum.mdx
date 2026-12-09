@@ -5,8 +5,7 @@ section: toolkit
 featured: false
 order: 4
 cover:
-  # TODO(owner): replace the shared placeholder with a real image for this project.
-  src: ../../../assets/placeholders/project-cover.svg
+  src: ../../../assets/post-quantum/architecture.jpg
   alt: 'Proposed architecture with HSMs at two data centres'
 tags: ['toolkit', 'cryptography']
 date: 2026-01-01
@@ -138,10 +137,9 @@ The extra 1,184 bytes a post-quantum key adds gets absorbed by the link’s own 
 
 <Section title="The design I proposed">
 
-{/* TODO(owner): replace the architecture diagram (two data centres, HSMs, key management servers, dedicated fibre VLAN). The size is a guess; set width/height to the real pixels. */}
 <Split ratio="wide">
 
-<Figure variant="plain" src="placeholders/figure.svg" width={1600} height={1000} alt="Architecture: two data centres, each with a primary and backup Thales Luna A790 HSM, a key management server and the X25519MLKEM768 key exchange, joined by a dedicated fibre VLAN over the 500 km link" />
+<Figure variant="plain" src="post-quantum/architecture.jpg" width={912} height={764} sizes="(max-width: 860px) 94vw, 560px" alt="Architecture: two data centres, each with a primary and backup Thales Luna A790 HSM, a key management server and the X25519MLKEM768 key exchange, joined by a dedicated fibre VLAN over the 500 km link" />
 
 <Card variant="roomy">
 
