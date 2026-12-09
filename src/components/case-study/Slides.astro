@@ -78,8 +78,8 @@ const thumbHeight = Math.round((thumbWidth * height) / width);
   /* Only the current slide is in the grid; its two parts take their own cells */
   .slide { display: contents; }
   .slide[hidden] { display: none; }
-  /* touch-action leaves sideways swipes on the slide to the script */
-  .stage { grid-column: 1 / -1; grid-row: 1; padding: 10px; touch-action: pan-y pinch-zoom; }
+  /* No touch-action here on purpose: restricting it would stop a pinch-zoomed visitor panning across the slide */
+  .stage { grid-column: 1 / -1; grid-row: 1; padding: 10px; }
   .shot { aspect-ratio: 1625 / 1125; border-radius: 12px; }
   .pic { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--color-deck); }
   .cap { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
