@@ -1,0 +1,95 @@
+---
+title: 'أمواج الخليج'
+summary: 'موقع ثنائي اللغة، ونطاق وبريد مؤمّنان، ومتجر على أمازون لمؤسسة عائلية للأدوات الصحية في جدة.'
+section: build
+featured: true
+order: 1
+cover:
+  # TODO(owner): replace the shared placeholder with a real image for this project.
+  src: ../../../assets/placeholders/project-cover.svg
+  alt: 'الصفحة الرئيسية لموقع أمواج الخليج بالعربية'
+tags: ['تطوير', 'Astro']
+date: 2026-01-01
+links:
+  - label: 'زيارة amwajk.com'
+    href: https://www.amwajk.com
+kicker: 'تطوير · مؤسسة عائلية'
+tagline: 'متجرٌ انتقل إلى الإنترنت.'
+meta:
+  - { label: 'دوري', value: 'تأسيس الجانب الرقمي وإدارته' }
+  - { label: 'النشاط', value: 'أدوات صحية، تجزئة وجملة' }
+  - { label: 'التقنيات', value: 'Astro, Tailwind, Netlify, Cloudflare, Microsoft 365, Amazon.sa' }
+  - { label: 'السنة', value: '٢٠٢٦' }
+---
+
+<Section space="tight">
+
+{/* TODO(owner): replace both screenshots (full-page captures of the English and Arabic home pages, about 1440 x 900) */}
+<Tabs id="site-language" label="لغة الموقع" title="موقع واحد بلغتين" initial={1}>
+
+<Tab label="English">
+
+<Figure variant="browser" url="www.amwajk.com" src="placeholders/figure.svg" width={1440} height={900} alt="الصفحة الرئيسية لموقع أمواج الخليج بالإنجليزية" />
+
+</Tab>
+
+<Tab label="العربية">
+
+<Figure variant="browser" url="www.amwajk.com" src="placeholders/figure.svg" width={1440} height={900} alt="الصفحة الرئيسية لمؤسسة أمواج الخليج بالعربية" altLang="ar" />
+
+</Tab>
+
+</Tabs>
+
+</Section>
+
+<Section title="ما أنجزته">
+
+<Cards>
+
+<Card icon="globe" title="الموقع">
+مبني بـ Astro وTailwind على Netlify. العربية أولًا من اليمين لليسار، ثم الإنجليزية. مصمم للجوال أولًا.
+</Card>
+
+<Card icon="shield" title="النطاق والبريد">
+إدارة DNS عبر Cloudflare، وبريد Microsoft 365 على نطاق المؤسسة.
+</Card>
+
+<Card icon="box" title="أمازون السعودية">
+إنشاء حساب البائع، وإدراج المنتجات، وتخزينها في مستودعات أمازون.
+</Card>
+
+</Cards>
+
+</Section>
+
+<Section title="النطاق والبريد" lead="خمس طبقات حماية من انتحال الهوية والاستيلاء على الحسابات، مع التحقق من سلامة SPF وDKIM وDMARC.">
+
+<Chips items={['SPF', 'DKIM', 'DMARC', 'DNSSEC', 'MFA']} />
+
+</Section>
+
+<Section>
+
+<Stats>
+<Stat value="٢" label="لغتان: العربية أولًا، ثم الإنجليزية" />
+<Stat value="٦" label="تصنيفات للمنتجات، مبنية على كتالوجات الموردين" />
+<Stat value="نوفمبر" label="أول عملية بيع على أمازون، ٢٠٢٦" />
+</Stats>
+
+</Section>
+
+<Section title="على الجوال">
+
+{/* TODO(owner): replace the three phone screenshots (1206 x 2142 each). The white bar on the third hides a detail in the Amazon.sa listing; remove redactTop/redactHeight if the image is already redacted. */}
+<FigureGrid>
+
+<Figure variant="phone" src="placeholders/figure.svg" width={1206} height={2142} alt="الصفحة الرئيسية بالعربية على الجوال" />
+
+<Figure variant="phone" src="placeholders/figure.svg" width={1206} height={2142} alt="قسم الخلاطات والمغاسل على الجوال" />
+
+<Figure variant="phone" src="placeholders/figure.svg" width={1206} height={2142} alt="منتج أمواج الخليج على أمازون السعودية" redactTop={11.81} redactHeight={7.94} />
+
+</FigureGrid>
+
+</Section>

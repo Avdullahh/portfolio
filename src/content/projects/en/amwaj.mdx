@@ -1,0 +1,95 @@
+---
+title: 'Amwaj Alkhaleej'
+summary: 'A bilingual website, a secured domain and email, and an Amazon.sa store for a family sanitary ware business in Jeddah.'
+section: build
+featured: true
+order: 1
+cover:
+  # TODO(owner): replace the shared placeholder with a real image for this project.
+  src: ../../../assets/placeholders/project-cover.svg
+  alt: 'Amwaj Alkhaleej homepage'
+tags: ['build', 'Astro']
+date: 2026-01-01
+links:
+  - label: 'Visit amwajk.com'
+    href: https://www.amwajk.com
+kicker: 'BUILD · FAMILY BUSINESS'
+tagline: 'a shop, taken online.'
+meta:
+  - { label: 'Role', value: 'Set up and run the digital side' }
+  - { label: 'Business', value: 'Retail and wholesale sanitary ware' }
+  - { label: 'Stack', value: 'Astro, Tailwind, Netlify, Cloudflare, Microsoft 365, Amazon.sa' }
+  - { label: 'Year', value: '2026' }
+---
+
+<Section space="tight">
+
+{/* TODO(owner): replace both screenshots (full-page captures of the English and Arabic home pages, about 1440 x 900) */}
+<Tabs id="site-language" label="Site language" title="One site, two languages" initial={0}>
+
+<Tab label="English">
+
+<Figure variant="browser" url="www.amwajk.com" src="placeholders/figure.svg" width={1440} height={900} alt="Amwaj Alkhaleej homepage in English" />
+
+</Tab>
+
+<Tab label="العربية">
+
+<Figure variant="browser" url="www.amwajk.com" src="placeholders/figure.svg" width={1440} height={900} alt="الصفحة الرئيسية لمؤسسة أمواج الخليج بالعربية" altLang="ar" />
+
+</Tab>
+
+</Tabs>
+
+</Section>
+
+<Section title="What I set up">
+
+<Cards>
+
+<Card icon="globe" title="Website">
+Astro and Tailwind on Netlify. Arabic first, right to left, with English second. Built mobile first.
+</Card>
+
+<Card icon="shield" title="Domain and email">
+Cloudflare DNS and a Microsoft 365 mailbox on the business domain.
+</Card>
+
+<Card icon="box" title="Amazon.sa">
+Seller account set up, products listed, stock held in Amazon’s warehouses.
+</Card>
+
+</Cards>
+
+</Section>
+
+<Section title="Domain and email" lead="Five protections against spoofing and account takeover. SPF, DKIM and DMARC verified passing.">
+
+<Chips items={['SPF', 'DKIM', 'DMARC', 'DNSSEC', 'MFA']} />
+
+</Section>
+
+<Section>
+
+<Stats>
+<Stat value="2" label="Languages: Arabic first, English second" />
+<Stat value="6" label="Product categories, mapped from supplier catalogues" />
+<Stat value="Nov ’26" label="First sale on Amazon.sa" />
+</Stats>
+
+</Section>
+
+<Section title="On a phone">
+
+{/* TODO(owner): replace the three phone screenshots (1206 x 2142 each). The white bar on the third hides a detail in the Amazon.sa listing; remove redactTop/redactHeight if the image is already redacted. */}
+<FigureGrid>
+
+<Figure variant="phone" src="placeholders/figure.svg" width={1206} height={2142} alt="Arabic homepage on a phone" />
+
+<Figure variant="phone" src="placeholders/figure.svg" width={1206} height={2142} alt="Mixers and basins category on a phone" />
+
+<Figure variant="phone" src="placeholders/figure.svg" width={1206} height={2142} alt="Amwaj product listing on Amazon.sa" redactTop={11.81} redactHeight={7.94} />
+
+</FigureGrid>
+
+</Section>
