@@ -20,10 +20,6 @@ const icons: Record<string, string[]> = {
       </a>
     </li>
   ))}
-  {/* No mailto while site.email is empty (TODO(owner) in site.ts) */}
-  {site.email && (
-    <li><a class="soc" href={`mailto:${site.email}`}>{site.email}</a></li>
-  )}
 </ul>
 
 <style>

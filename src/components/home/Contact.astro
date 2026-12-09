@@ -1,12 +1,11 @@
 ---
 /**
  * Contact section: heading, a one-line intro, the Netlify form (ContactForm.astro)
- * and, only when the owner has published one, a mailto link. Email only: no phone
- * number, WhatsApp link or call booking. Keep `id="contact"`: the nav and the
+ * Contact is the form only: no email address, mailto link, phone number,
+ * WhatsApp link or call booking. Keep `id="contact"`: the nav and the
  * hero and services calls to action link to it. Socials live in the footer.
  */
 import ContactForm from './ContactForm.astro';
-import { site } from '../../config/site';
 import { useTranslations, type Locale } from '../../i18n/ui';
 
 interface Props { locale: Locale }
@@ -18,10 +17,6 @@ const t = useTranslations(locale);
     <h2 id="contact-title">{t('contact.title.a')}<br /><em>{t('contact.title.b')}</em></h2>
     <p class="intro">{t('contact.intro')}</p>
     <ContactForm locale={locale} />
-    {/* Nothing renders while site.email is empty (TODO(owner) in src/config/site.ts) */}
-    {site.email && (
-      <p class="direct">{t('contact.direct')} <a href={`mailto:${site.email}`} dir="ltr">{site.email}</a></p>
-    )}
   </div>
 </section>
 
@@ -40,5 +35,4 @@ const t = useTranslations(locale);
     font-size: calc(var(--fs-md) * var(--script-scale));
     line-height: 1.6;
   }
-  .direct { color: var(--text-muted); font-size: calc(var(--fs-base) * var(--script-scale)); }
 </style>

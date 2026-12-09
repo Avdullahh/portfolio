@@ -18,7 +18,7 @@ Node 24 (`.nvmrc`). Install with `npm ci`.
 
 **Bilingual routing.** Astro i18n with `defaultLocale: 'ar'`, `prefixDefaultLocale: false`, `trailingSlash: 'always'`. Every page is a shared component in `src/components/pages/` taking a `locale` prop, mounted by two thin route files (`src/pages/x.astro` for Arabic and `src/pages/en/x.astro` for English). A page identifies itself with a locale-neutral path (`/`, `/projects/amwaj/`); `localeUrl(locale, path)` and `alternateUrls()` in `src/i18n/utils.ts` derive real URLs, canonical, hreflang (ar, en, x-default pointing to Arabic) and the language toggle from it. `Base.astro` owns `<html lang dir>`, meta, Open Graph, JSON-LD, the language banner and font preloads. Never link to a hard-coded `/en/...`.
 
-**Strings.** Short UI text lives only in `src/i18n/ui.ts`: English defines the key set, Arabic is typed `Record<UIKey, string>`, so a missing translation fails `npm run check`. Long-form home copy is in `src/i18n/home.ts`, packages in `src/data/packages.ts`, site facts (names, email, socials) in `src/config/site.ts`. No visible text hard-coded in components.
+**Strings.** Short UI text lives only in `src/i18n/ui.ts`: English defines the key set, Arabic is typed `Record<UIKey, string>`, so a missing translation fails `npm run check`. Long-form home copy is in `src/i18n/home.ts`, packages in `src/data/packages.ts`, site facts (names, socials) in `src/config/site.ts`. No visible text hard-coded in components.
 
 **Content.** `src/content.config.ts` defines the `projects` collection (schema from the brief; optional extras `kicker`, `tagline`, `meta`). Files are `src/content/projects/{ar,en}/<slug>.mdx`; `src/lib/projects.ts` pairs languages and throws at build if a slug exists in only one. The home rows, filter buttons, "next project" chain, project routes and sitemap all derive from the collection, so adding a project is one file per language and nothing else. Case-study bodies use MDX blocks from `src/components/case-study/`, registered in `index.ts` so content needs no imports (reference: `docs/case-study-blocks.md`). Block image `src` values are paths inside `src/assets/` and fail the build if missing.
 
@@ -42,6 +42,6 @@ Node 24 (`.nvmrc`). Install with `npm ci`.
 ## Working rules for this project
 
 - Never invent facts, numbers, client names, testimonials or an email address. Missing data becomes a `TODO(owner)` comment plus an entry in `docs/open-questions.md`; Arabic you author yourself gets a row in `docs/arabic-review.md`. Both files are append-only logs of decisions the owner has yet to review.
-- Don't display prices, phone numbers, WhatsApp or booking links. Contact is the email only, and nothing renders a `mailto:` while `site.email` is empty.
+- Don't display prices, phone numbers, WhatsApp or booking links. Contact is the Netlify form only: no email address, `mailto:`, phone or booking link anywhere in the source (the owner's address lives only in Netlify's form notification settings).
 - Placeholder images are marked `TODO(owner)`; the owner will supply real ones.
 - Commit in small steps with clear messages; the project's commits end with the `Co-Authored-By` trailer given by the harness. The repo commits as `Avdullahh`. Don't push.

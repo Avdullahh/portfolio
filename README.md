@@ -35,7 +35,7 @@ scripts/                verify-forms / verify-seo / verify-links, make-og-defaul
 tests/                  lang-choice.test.mjs
 docs/                   notes (see "Docs" below)
 src/
-  config/site.ts        site-wide facts: URL, names, contact email, social links
+  config/site.ts        site-wide facts: URL, names, social links
   i18n/ui.ts            every short UI string, both languages (typed); locales, localeMeta, useTranslations
   i18n/home.ts          long-form home copy: typewriter lines, services strips, About
   i18n/utils.ts         localeUrl(), otherLocale(), alternateUrls() (hreflang)
@@ -192,7 +192,7 @@ Other copy:
   contact form's package list both read from it. No price is shown anywhere. To add one later, set
   `price` on a package: `price: { en: 'SAR 1,500', ar: '١٬٥٠٠ ر.س' }`. The card renders it only when set.
   If the form's package values change, update `public/__forms.html` (see Deployment).
-- **Contact email, name, socials:** `src/config/site.ts`.
+- **Name and socials:** `src/config/site.ts`. There is deliberately no email address in the code.
 
 ## Add a language (outline, not tested)
 
@@ -227,8 +227,8 @@ Roughly:
   (`global.css`), and JS animations check it too.
 - **No hard-coded UI text.** Strings come from `ui.ts` via `useTranslations`.
 - **No prices displayed.** Packages show scope and terms only.
-- **Contact is the email only.** No phone, WhatsApp or booking. `site.email` is empty until filled in, and
-  nothing renders a `mailto:` while it is.
+- **Contact is the email only.** No phone, WhatsApp or booking. There is no email address
+  or `mailto:` link in the source; the contact form is the only way in.
 - **The language banner never redirects.** It only suggests, and a stored choice stops it
   ([docs/language-banner.md](docs/language-banner.md)).
 - **Never invent facts.** Missing data is a `TODO(owner)` comment plus an entry in `docs/open-questions.md`.
@@ -272,7 +272,7 @@ No Netlify form submission has been tested yet; only the markup checks run.
 The full list, with reasoning, is "Before launch (owner checklist)" at the end of
 [docs/open-questions.md](docs/open-questions.md). In short:
 
-- [ ] Contact email: set `email` in `src/config/site.ts`.
+- [x] Contact email: intentionally not in the source; the form is the only contact route (set the notification address in Netlify).
 - [ ] Real images: ten project covers and every case-study figure and slide (listed in the step 7a and 7b
       tables in `docs/open-questions.md`), with real `width` and `height`, and alt text that still fits.
 - [ ] Sharing image: replace `public/og-default.png` (1200 x 630).

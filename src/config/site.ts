@@ -2,8 +2,7 @@
 export const site = {
   url: 'https://aoalhazmi.com',
   name: { en: 'Abdullah Alhazmi', ar: 'عبدالله الحازمي' },
-  /** TODO(owner): contact email to publish. Left empty on purpose; nothing renders a mailto while empty. */
-  email: '',
+  // No email address on purpose: contact is the Netlify form only (messages go to the notification address set in the Netlify UI).
   socials: [
     { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/ao-alhazmi' },
     { id: 'github', label: 'GitHub', href: 'https://github.com/Avdullahh' },

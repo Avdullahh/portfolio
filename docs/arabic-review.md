@@ -22,7 +22,6 @@ written or adapted by Claude and need a native check.
 | `contact.honeypot` | اترك هذا الحقل فارغًا | New: hidden anti-spam field label (never seen by visitors). |
 | `contact.err.name` | أدخل اسمك من فضلك. | New error message. |
 | `contact.err.business` | أخبرني بنوع نشاطك. | New error message. |
-| `contact.direct` | أو راسلني على بريدي مباشرة: | New: shown only once an email is set in `site.ts`. |
 | `thanks.home` | العودة إلى الرئيسية | New: link back from the thank-you page. |
 | `contact.err.summary.one` | يوجد حقل واحد يحتاج إلى مراجعتك. | New: screen-reader live announcement after a failed submit (singular). |
 | `contact.err.summary.two` | يوجد حقلان يحتاجان إلى مراجعتك. | New: same announcement, dual form (حقلان / يحتاجان). |
