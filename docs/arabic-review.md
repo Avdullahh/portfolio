@@ -24,3 +24,6 @@ written or adapted by Claude and need a native check.
 | `contact.err.business` | أخبرني بنوع نشاطك. | New error message. |
 | `contact.direct` | أو راسلني على بريدي مباشرة: | New: shown only once an email is set in `site.ts`. |
 | `thanks.home` | العودة إلى الرئيسية | New: link back from the thank-you page. |
+| `contact.err.summary.one` | يوجد حقل واحد يحتاج إلى مراجعتك. | New: screen-reader live announcement after a failed submit (singular). |
+| `contact.err.summary.two` | يوجد حقلان يحتاجان إلى مراجعتك. | New: same announcement, dual form (حقلان / يحتاجان). |
+| `contact.err.summary.many` | يوجد {n} حقول تحتاج إلى مراجعتك. | New: same announcement for 3 or 4 fields (the form has at most 4 required fields, so the 3-10 plural rule is always correct; `{n}` is replaced in the browser). |

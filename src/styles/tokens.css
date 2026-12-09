@@ -16,6 +16,9 @@
   --surface: var(--color-paper);
   --text: var(--color-walnut);
   --text-muted: var(--color-oxblood);
+  /* Form placeholders: tobacco darkened with walnut. Tobacco alone is 3.41:1 on the
+     field fill (parchment); this is about 5.2:1 there and 5.9:1 on the card (paper). */
+  --placeholder: color-mix(in srgb, var(--color-tobacco), var(--color-walnut) 35%);
   --accent: var(--color-oxblood);
   --rule: var(--color-sand);
   --on-dark: var(--color-parchment);

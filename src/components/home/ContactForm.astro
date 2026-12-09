@@ -42,6 +42,16 @@ const emailDir = locale === 'ar' ? 'ltr' : undefined;
   </div>
 
   <p class="hint">{t('contact.form.hint')}</p>
+  <!-- Announces how many fields need attention after a failed submit (filled in by the script below) -->
+  <p
+    class="sr-only"
+    role="status"
+    aria-live="polite"
+    data-error-summary
+    data-one={t('contact.err.summary.one')}
+    data-two={t('contact.err.summary.two')}
+    data-many={t('contact.err.summary.many')}
+  ></p>
 
   <div class="field">
     <label for="cf-name" class="cl">{t('contact.name')}</label>
@@ -118,7 +128,7 @@ const emailDir = locale === 'ar' ? 'ltr' : undefined;
     transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
   }
   textarea { min-height: 140px; resize: vertical; line-height: 1.5; }
-  ::placeholder { color: var(--color-tobacco); opacity: 1; }
+  ::placeholder { color: var(--placeholder); opacity: 1; }
   /* Keep the global focus outline (oxblood ring) and add the design's border and glow on top */
   input:focus, select:focus, textarea:focus { border-color: var(--text); box-shadow: 0 0 0 3px var(--glow-oxblood); }
   [aria-invalid='true'] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
@@ -142,6 +152,17 @@ const emailDir = locale === 'ar' ? 'ltr' : undefined;
   if (form) {
     /* ---------- Inline errors in the page's language ---------- */
     const errorOf = (field: Element) => document.getElementById(`${field.id}-err`);
+    const summary = form.querySelector<HTMLElement>('[data-error-summary]');
+    // Re-announce even when the count is unchanged: clear first, then set on the next tick
+    let summaryTimer = 0;
+    const updateSummary = () => {
+      if (!summary) return;
+      const n = form.querySelectorAll('[data-field][aria-invalid]').length;
+      const text = n === 0 ? '' : n === 1 ? summary.dataset.one : n === 2 ? summary.dataset.two : (summary.dataset.many ?? '').replace('{n}', String(n));
+      window.clearTimeout(summaryTimer);
+      summary.textContent = '';
+      if (text) summaryTimer = window.setTimeout(() => (summary.textContent = text), 50);
+    };
     const showError = (field: HTMLInputElement | HTMLTextAreaElement) => {
       const err = errorOf(field);
       if (!err) return;
@@ -170,14 +191,20 @@ const emailDir = locale === 'ar' ? 'ltr' : undefined;
           focused = true;
           field.focus();
           // Not a microtask: those run between the separate invalid events of one pass
-          window.setTimeout(() => (focused = false), 0);
+          window.setTimeout(() => {
+            focused = false;
+            updateSummary();
+          }, 0);
         }
       },
       true,
     );
     form.addEventListener('input', (e) => {
       const field = e.target as HTMLInputElement | HTMLTextAreaElement;
-      if (field.matches('[data-field][aria-invalid]') && field.checkValidity()) clearError(field);
+      if (field.matches('[data-field][aria-invalid]') && field.checkValidity()) {
+        clearError(field);
+        updateSummary();
+      }
     });
 
     /* ---------- The services section's package links pre-select their package ---------- */
