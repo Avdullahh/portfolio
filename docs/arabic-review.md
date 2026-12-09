@@ -36,3 +36,4 @@ written or adapted by Claude and need a native check.
 | `banner.suggestAr.stay` | المتابعة بالإنجليزية | New: "Stay in English". Chose "المتابعة" (continue) over "البقاء" (stay) as the more natural button wording; check. |
 | `banner.suggestAr.dismiss` | إغلاق | New: accessible name of the banner's close (X) button. |
 | `meta.og.imageAlt` | عبدالله الحازمي، مواقع وتطبيقات واستراتيجية، بجانب نجمة رباعية | New: alt text of the default sharing image (the image itself shows the Latin name, a four-point star and the English line). Check that it reads naturally. |
+| `lang.switch.short` + `lang.switch.label` (English page) | عربي، التبديل إلى العربية | Step 11: the language link's screen-reader name is now the visible word plus the existing label, so voice-control users can say what they see (WCAG 2.5.3). The wording is unchanged; only the Arabic comma joining them is new. |
