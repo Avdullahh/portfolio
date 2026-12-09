@@ -1,0 +1,100 @@
+import type { Locale } from './ui';
+
+/**
+ * Long-form home-page copy (the typewriter lines and the About section).
+ * Short interface strings live in ui.ts. English defines the shape; Arabic must
+ * match it. Both languages are the owner's own wording from the design.
+ */
+export interface Job {
+  when: string;
+  title: string;
+  org: string;
+  text: string;
+}
+
+export interface HomeContent {
+  /** Typewriter lines. The first one is also rendered into the HTML. */
+  phrases: readonly string[];
+  about: {
+    /** Heading in two tones: `a` is ink, `b` is the muted continuation. */
+    heading: { a: string; b: string };
+    intro: string;
+    jobs: readonly Job[];
+  };
+}
+
+const en: HomeContent = {
+  phrases: [
+    'I build websites for businesses.',
+    'I build online stores that are ready to sell.',
+    'I set up your site, domain and email in one go.',
+    'I make websites easy to find and easy to use.',
+    'I design, build and launch, start to finish.',
+    'I turn research into decisions.',
+    'I turn ideas into working products.',
+  ],
+  about: {
+    heading: { a: 'I build software', b: 'and shape strategy.' },
+    intro:
+      'I research what a business needs, make the case for it, and build it myself, in Arabic and English. First Class Computer Science graduate, Kingston University, London.',
+    jobs: [
+      {
+        when: 'Jun 2026 to now',
+        title: 'Sales Representative, Digital and E-commerce',
+        org: 'Amwaj Alkhaleej · Jeddah',
+        text: 'Built the bilingual website, fixed its search indexing, and opened the Amazon.sa store.',
+      },
+      {
+        when: 'Jul to Aug 2026',
+        title: 'Smart City Business Development Intern',
+        org: 'Misk x Hyundai Motor Group · Seoul',
+        text: 'Ten projects in market research, regulation and solution design, each delivered on deadline and presented to Misk and HMG leadership.',
+      },
+      {
+        when: 'May to Jun 2025',
+        title: 'Technical Content Translation',
+        org: 'KM Factory · Jeddah',
+        text: 'Turned engineering documents into bilingual product pages for three product lines.',
+      },
+    ],
+  },
+};
+
+const ar: HomeContent = {
+  phrases: [
+    'أبني مواقع للأعمال.',
+    'أبني متاجر إلكترونية جاهزة للبيع.',
+    'أجهّز موقعك ونطاقك وبريدك دفعة واحدة.',
+    'أجعل موقعك سهل الوصول وسهل الاستخدام.',
+    'أصمّم وأبني وأُطلق، من البداية للنهاية.',
+    'أحوّل البحث إلى قرارات.',
+    'أحوّل الأفكار إلى منتجات تعمل.',
+  ],
+  about: {
+    heading: { a: 'أبني الحلول التقنية', b: 'وأرسم استراتيجيتها.' },
+    intro:
+      'أفهم ما يحتاجه النشاط، وأثبت جدواه، ثم أنفّذه بنفسي، بالعربية والإنجليزية. خريج علوم الحاسب بمرتبة الشرف الأولى من جامعة كينغستون في لندن.',
+    jobs: [
+      {
+        when: 'يونيو ٢٠٢٦ حتى الآن',
+        title: 'مندوب مبيعات، القنوات الرقمية والتجارة الإلكترونية',
+        org: 'مؤسسة أمواج الخليج · جدة',
+        text: 'بنيت الموقع ثنائي اللغة، وعالجت مشاكل أرشفته في محركات البحث، وافتتحت متجر المؤسسة على أمازون.',
+      },
+      {
+        when: 'يوليو إلى أغسطس ٢٠٢٦',
+        title: 'متدرب تطوير أعمال، المدن الذكية',
+        org: 'مسك × مجموعة هيونداي موتور · سيول',
+        text: 'عشرة مشاريع في أبحاث السوق والتنظيمات وتصميم الحلول، سلّمتها جميعها في موعدها وعرضتها على قيادات مسك وهيونداي.',
+      },
+      {
+        when: 'مايو إلى يونيو ٢٠٢٥',
+        title: 'ترجمة المحتوى التقني',
+        org: 'مصنع KM · جدة',
+        text: 'حوّلت الوثائق الهندسية إلى صفحات منتجات باللغتين لثلاثة خطوط إنتاج.',
+      },
+    ],
+  },
+};
+
+export const home: Record<Locale, HomeContent> = { en, ar };

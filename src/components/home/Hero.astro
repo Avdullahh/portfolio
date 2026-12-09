@@ -1,0 +1,191 @@
+---
+/**
+ * Hero: h1, typewriter line, location and availability, calls to action.
+ * The first phrase is rendered into the HTML, so no-JS and reduced-motion
+ * visitors see a complete line; the script types, deletes and cycles from there
+ * (reduced motion: it only swaps phrases on a timer).
+ *
+ * English is typed as one span per character (each fades in with an "ink"
+ * effect). Arabic is a single text node, because wrapping characters in spans
+ * breaks Arabic letter joining.
+ */
+import { useTranslations, type Locale } from '../../i18n/ui';
+import { home } from '../../i18n/home';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const { phrases } = home[locale];
+const first = phrases[0] ?? '';
+const perChar = locale === 'en';
+const arrow = t('arrow.forward');
+---
+<div class="hero halo lift">
+  <h1>{t('home.heading')}</h1>
+  <p class="tw">
+    <span class="sr-only">{t('hero.sr')}</span>
+    <span aria-hidden="true">
+      <span
+        class="typed"
+        data-typewriter
+        data-lang={locale}
+        data-per-char={perChar ? 'true' : 'false'}
+        data-phrases={JSON.stringify(phrases)}
+      >{perChar ? Array.from(first).map((ch) => <span>{ch}</span>) : first}</span><svg class="spark" viewBox="-10 -10 20 20" aria-hidden="true" focusable="false"><path d="M0,-9 C0.9,-2 2,-0.9 9,0 C2,0.9 0.9,2 0,9 C-0.9,2 -2,0.9 -9,0 C-2,-0.9 -0.9,-2 0,-9 Z" fill="currentColor"></path></svg>
+    </span>
+  </p>
+  <div class="meta">
+    <span>{t('hero.location')}</span>
+    <span aria-hidden="true">·</span>
+    <span>{t('hero.languages')}</span>
+    <span class="avail"><i></i>{t('availability.label')}</span>
+  </div>
+  <div class="ctas">
+    <a class="btn btn-ink" href="#contact">{t('cta.start')} <span aria-hidden="true">{arrow}</span></a>
+    <a class="btn btn-line" href="#work">{t('cta.work')}</a>
+  </div>
+</div>
+
+<style>
+  .hero { display: flex; flex-direction: column; gap: 10px; padding: 20px 8px 0; }
+  h1 {
+    font-size: calc(var(--fs-hero) * var(--script-scale-display));
+    letter-spacing: -0.02em;
+    line-height: var(--lh-display);
+  }
+  .tw {
+    font-size: calc(var(--fs-lead) * var(--script-scale-display));
+    font-weight: 500;
+    min-height: 1.4em;
+  }
+  @media (max-width: 640px) {
+    .tw { min-height: 2.8em; }
+  }
+
+  .typed {
+    color: var(--text-muted);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.4em;
+    letter-spacing: 0;
+    white-space: pre-wrap;
+  }
+  :global(:lang(ar)) .typed { font-style: normal; }
+  /* Only characters typed by the script fade in; the server-rendered ones are already there */
+  .typed :global(.ink) { animation: ink 0.7s ease-out both; }
+  @keyframes ink {
+    from { opacity: 0; text-shadow: 0 0 10px color-mix(in srgb, var(--color-oxblood) 70%, transparent); }
+    to { opacity: 1; text-shadow: 0 0 0 color-mix(in srgb, var(--color-oxblood) 0%, transparent); }
+  }
+
+  .spark {
+    display: inline-block;
+    width: 0.8em;
+    height: 0.8em;
+    margin-inline-start: 6px;
+    vertical-align: -0.02em;
+    color: var(--accent);
+    animation: twinkle 1.8s ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { transform: scale(0.65) rotate(0deg); opacity: 0.55; }
+    50% { transform: scale(1.1) rotate(45deg); opacity: 1; }
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-muted);
+    font-size: calc(var(--fs-15) * var(--script-scale));
+  }
+  .ctas { display: flex; flex-wrap: wrap; gap: 10px; padding-block-start: 18px; }
+</style>
+
+<script>
+  const typed = document.querySelector<HTMLElement>('[data-typewriter]');
+
+  if (typed) {
+    const phrases: string[] = JSON.parse(typed.dataset.phrases ?? '[]');
+    const perChar = typed.dataset.perChar === 'true';
+    const segmenter =
+      typeof Intl.Segmenter === 'function' ? new Intl.Segmenter(typed.dataset.lang, { granularity: 'grapheme' }) : null;
+    // Split into user-perceived characters so combining marks (shadda etc.) stay attached
+    const graphemes = (s: string) => (segmenter ? Array.from(segmenter.segment(s), (x) => x.segment) : Array.from(s));
+    const split = phrases.map(graphemes);
+
+    const render = (g: string[], n: number, animate: boolean) => {
+      if (!perChar) {
+        typed.textContent = g.slice(0, n).join('');
+        return;
+      }
+      while (typed.childElementCount > n) typed.lastElementChild?.remove();
+      for (let i = typed.childElementCount; i < n; i++) {
+        const el = document.createElement('span');
+        if (animate) el.className = 'ink';
+        el.textContent = g[i] ?? '';
+        typed.append(el);
+      }
+    };
+
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let timer = 0;
+    let index = 0;
+
+    const stop = () => {
+      window.clearTimeout(timer);
+      window.clearInterval(timer);
+    };
+
+    // Reduced motion: no typing, just swap whole lines
+    const swap = () => {
+      timer = window.setInterval(() => {
+        index = (index + 1) % phrases.length;
+        render(split[index] ?? [], (split[index] ?? []).length, false);
+      }, 2600);
+    };
+
+    // Normal: the server-rendered first line is held, deleted, then each next line is typed
+    const type = () => {
+      let count = (split[index] ?? []).length;
+      let deleting = true;
+      const step = () => {
+        const g = split[index] ?? [];
+        if (deleting) {
+          count -= 1;
+          if (count <= 0) {
+            render(g, 0, true);
+            deleting = false;
+            count = 0;
+            index = (index + 1) % phrases.length;
+            timer = window.setTimeout(step, 350);
+            return;
+          }
+          render(g, count, true);
+          timer = window.setTimeout(step, 35);
+          return;
+        }
+        count += 1;
+        render(g, count, true);
+        if (count >= g.length) {
+          deleting = true;
+          timer = window.setTimeout(step, 1600);
+          return;
+        }
+        timer = window.setTimeout(step, 75);
+      };
+      timer = window.setTimeout(step, 1600);
+    };
+
+    const start = () => {
+      stop();
+      index = 0;
+      render(split[0] ?? [], (split[0] ?? []).length, false);
+      if (phrases.length > 1) (mq.matches ? swap : type)();
+    };
+    mq.addEventListener('change', start);
+    start();
+  }
+</script>

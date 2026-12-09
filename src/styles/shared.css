@@ -1,0 +1,130 @@
+/* Shared building blocks used across home-page sections (and the contact and
+   services sections that build on them). Everything is token-driven. */
+
+/* Buttons: pill, lift on hover, press on active */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding-inline: 22px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-size: calc(var(--fs-base) * var(--script-scale));
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.18s var(--ease-out),
+    box-shadow 0.18s,
+    background var(--dur-fast);
+}
+.btn-ink { background: var(--color-walnut); color: var(--on-dark); }
+.btn-ink:hover { color: var(--on-dark); transform: translateY(-2px); box-shadow: var(--shadow-lift); }
+.btn-line { background: var(--surface); color: var(--text); box-shadow: var(--inset-rule); }
+.btn-line:hover { color: var(--text); transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--color-walnut); }
+.btn:active { transform: scale(0.97); }
+
+/* Availability pill with a pinging dot */
+.avail {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  box-shadow: var(--inset-rule);
+  font-size: calc(var(--fs-sm) * var(--script-scale));
+  font-weight: 500;
+  color: var(--text);
+}
+.avail i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-ok);
+  animation: avail-ping 2s infinite;
+}
+@keyframes avail-ping {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-ok) 50%, transparent); }
+  80%, 100% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--color-ok) 0%, transparent); }
+}
+
+/* Small mono label above a section heading */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: calc(var(--fs-13) * var(--script-scale));
+  color: var(--text-muted);
+}
+
+/* Section heading with a muted second half: <h2 class="section-title">A <span>B</span></h2> */
+.section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: calc(var(--fs-2xl) * var(--script-scale-display));
+  line-height: var(--lh-display);
+  letter-spacing: -0.015em;
+  font-weight: 500;
+}
+.section-title span { color: var(--color-tobacco); }
+
+/* Halo: a soft parchment glow behind text so it stays readable over the star chart.
+   It sits at z-index -1, so a positioned ancestor with its own stacking context
+   (the page wrapper) must exist. */
+.halo { position: relative; }
+.halo::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -56px -72px;
+  pointer-events: none;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--color-parchment) 90%, transparent) 0%,
+      color-mix(in srgb, var(--color-parchment) 68%, transparent) 50%,
+      color-mix(in srgb, var(--color-parchment) 0%, transparent) 100%
+    ),
+    radial-gradient(
+      closest-side at 50% 60%,
+      color-mix(in srgb, var(--color-walnut) 11%, transparent) 0%,
+      color-mix(in srgb, var(--color-walnut) 4.5%, transparent) 55%,
+      color-mix(in srgb, var(--color-walnut) 0%, transparent) 100%
+    );
+}
+@media (max-width: 640px) {
+  .halo::before { inset: -32px -20px; }
+}
+.halo.lift::before {
+  background:
+    radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--color-parchment) 95%, transparent) 0%,
+      color-mix(in srgb, var(--color-parchment) 80%, transparent) 55%,
+      color-mix(in srgb, var(--color-parchment) 0%, transparent) 100%
+    ),
+    radial-gradient(
+      ellipse 50% 32% at 50% 96%,
+      color-mix(in srgb, var(--color-walnut) 10%, transparent) 0%,
+      color-mix(in srgb, var(--color-walnut) 3.5%, transparent) 55%,
+      color-mix(in srgb, var(--color-walnut) 0%, transparent) 100%
+    );
+}
+.halo.lift > * { position: relative; z-index: 1; }
+
+/* Scroll rise: blocks fade and slide up as they enter the viewport. Only where
+   scroll-driven animations exist; reduced motion removes it (global.css). */
+@supports (animation-timeline: view()) {
+  .rise {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: none; }
+  }
+}
