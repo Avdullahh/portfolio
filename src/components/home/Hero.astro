@@ -24,14 +24,17 @@ const arrow = t('arrow.forward');
   <h1>{t('home.heading')}</h1>
   <p class="tw">
     <span class="sr-only">{t('hero.sr')}</span>
-    <span aria-hidden="true">
-      <span
+    <span class="line" aria-hidden="true">
+      <span class="live"><span
         class="typed"
         data-typewriter
         data-lang={locale}
         data-per-char={perChar ? 'true' : 'false'}
         data-phrases={JSON.stringify(phrases)}
-      >{perChar ? Array.from(first).map((ch) => <span>{ch}</span>) : first}</span><svg class="spark" viewBox="-10 -10 20 20" aria-hidden="true" focusable="false"><path d="M0,-9 C0.9,-2 2,-0.9 9,0 C2,0.9 0.9,2 0,9 C-0.9,2 -2,0.9 -9,0 C-2,-0.9 -0.9,-2 0,-9 Z" fill="currentColor"></path></svg>
+      >{perChar ? Array.from(first).map((ch) => <span>{ch}</span>) : first}</span><svg class="spark" viewBox="-10 -10 20 20" aria-hidden="true" focusable="false"><path d="M0,-9 C0.9,-2 2,-0.9 9,0 C2,0.9 0.9,2 0,9 C-0.9,2 -2,0.9 -9,0 C-2,-0.9 -0.9,-2 0,-9 Z" fill="currentColor"></path></svg></span>
+      {/* Invisible copies of every phrase share the live line's grid cell, so the line is always as tall
+          as the longest wrapped phrase and nothing below it moves while the text is typed. */}
+      {phrases.map((phrase) => <span class="ghost"><span class="typed">{phrase}</span><span class="gap"></span></span>)}
     </span>
   </p>
   <div class="meta">
@@ -58,9 +61,11 @@ const arrow = t('arrow.forward');
     font-weight: 500;
     min-height: 1.4em;
   }
-  @media (max-width: 640px) {
-    .tw { min-height: 2.8em; }
-  }
+  .line { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .line > * { grid-area: 1 / 1; }
+  .ghost { visibility: hidden; pointer-events: none; user-select: none; }
+  /* Same room as the spark (0.8em + its 6px margin) so wrapping matches the live line */
+  .gap { display: inline-block; width: calc(0.8em + 6px); }
 
   .typed {
     color: var(--text-muted);
