@@ -3,7 +3,7 @@
  * Hero: h1, typewriter line, location and availability, calls to action.
  * The first phrase is rendered into the HTML, so no-JS and reduced-motion
  * visitors see a complete line; the script types, deletes and cycles from there
- * (reduced motion: it only swaps phrases on a timer).
+ * (reduced motion: the first line stays put, nothing types, deletes or changes).
  *
  * English is typed as one span per character (each fades in with an "ink"
  * effect). Arabic is a single text node, because wrapping characters in spans
@@ -147,14 +147,6 @@ const arrow = t('arrow.forward');
       window.clearInterval(timer);
     };
 
-    // Reduced motion: no typing, just swap whole lines
-    const swap = () => {
-      timer = window.setInterval(() => {
-        index = (index + 1) % phrases.length;
-        render(split[index] ?? [], (split[index] ?? []).length, false);
-      }, 2600);
-    };
-
     // Normal: the server-rendered first line is held, deleted, then each next line is typed
     const type = () => {
       let count = (split[index] ?? []).length;
@@ -191,7 +183,8 @@ const arrow = t('arrow.forward');
       stop();
       index = 0;
       render(split[0] ?? [], (split[0] ?? []).length, false);
-      if (phrases.length > 1) (mq.matches ? swap : type)();
+      // Reduced motion: the first line stays as it is; no typing and no timed changes
+      if (phrases.length > 1 && !mq.matches) type();
     };
     mq.addEventListener('change', start);
     start();
