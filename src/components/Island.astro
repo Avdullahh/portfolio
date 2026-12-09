@@ -79,7 +79,7 @@ const items = [
 
   .seg { display: flex; height: 100%; gap: 2px; }
   .seg[hidden] { display: none; }
-  .seg a:not([data-lang-toggle]) {
+  .seg a {
     flex: 1;
     min-width: 0;
     display: flex;
@@ -93,11 +93,17 @@ const items = [
     transition: background var(--dur-fast), color var(--dur-fast);
   }
   @media (max-width: 360px) {
-    .seg a:not([data-lang-toggle]) { font-size: calc(var(--fs-sm) * var(--script-scale)); }
+    .seg a { font-size: calc(var(--fs-sm) * var(--script-scale)); }
   }
-  .seg a:not([data-lang-toggle]):hover { background: var(--accent); color: var(--on-dark); }
+  .seg a:hover { background: var(--accent); color: var(--on-dark); }
   .seg a.on,
   .seg a.on:hover { background: var(--surface); color: var(--text); }
+
+  /* The default oxblood ring vanishes on walnut and would be clipped by overflow:hidden:
+     draw it inside the item, in the on-dark colour (walnut on the light active item). */
+  .seg a:focus-visible,
+  .seg :global(.lang-toggle):focus-visible { outline-color: var(--on-dark); outline-offset: -3px; }
+  .seg a.on:focus-visible { outline-color: var(--text); }
 
   /* Preview state */
   .pv {
@@ -143,6 +149,7 @@ const items = [
     text-decoration: none;
   }
   .pv-btn:hover { background: var(--rule); color: var(--text); }
+  .pv-btn:focus-visible { outline-color: var(--on-dark); outline-offset: 2px; }
   .pv-tags { display: flex; flex-wrap: wrap; gap: 6px; }
   .pv-tags :global(.ptag) {
     font-family: var(--font-mono);
@@ -257,10 +264,10 @@ const items = [
     document.addEventListener('mouseover', (e) => {
       if (!canHover.matches) return;
       const row = rowOf(e.target);
-      if (row) {
-        cancelLeave();
-        openPreview(row);
-      }
+      if (!row) return;
+      cancelLeave();
+      // Moving between a row's children fires mouseover again: only rewrite the preview for a new row
+      if (row !== current) openPreview(row);
     });
     document.addEventListener('mouseout', (e) => {
       // Only the row being previewed can dismiss it (a scroll under a still pointer must not close a focus preview)
