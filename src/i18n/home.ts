@@ -1,7 +1,7 @@
 import type { Locale } from './ui';
 
 /**
- * Long-form home-page copy (the typewriter lines and the About section).
+ * Long-form home-page copy (the typewriter lines, the services strips and the About section).
  * Short interface strings live in ui.ts. English defines the shape; Arabic must
  * match it. Both languages are the owner's own wording from the design.
  */
@@ -12,9 +12,20 @@ export interface Job {
   text: string;
 }
 
+export interface Step {
+  title: string;
+  text: string;
+}
+
 export interface HomeContent {
   /** Typewriter lines. The first one is also rendered into the HTML. */
   phrases: readonly string[];
+  services: {
+    /** The "not sure which package?" strip under the cards */
+    nudge: { title: string; text: string };
+    /** How a project runs, in order */
+    steps: readonly Step[];
+  };
   about: {
     /** Heading in two tones: `a` is ink, `b` is the muted continuation. */
     heading: { a: string; b: string };
@@ -33,6 +44,17 @@ const en: HomeContent = {
     'I turn research into decisions.',
     'I turn ideas into working products.',
   ],
+  services: {
+    nudge: {
+      title: 'Not sure which fits?',
+      text: 'I can look into your market and competitors first, then recommend what to build.',
+    },
+    steps: [
+      { title: 'First email', text: 'Tell me what you need. I reply with a few questions to check I’m the right fit.' },
+      { title: 'Proposal', text: 'Scope, price and timeline in writing before any work starts.' },
+      { title: 'Build and handover', text: 'Regular check-ins, then everything handed over and explained.' },
+    ],
+  },
   about: {
     heading: { a: 'I build software', b: 'and shape strategy.' },
     intro:
@@ -70,6 +92,17 @@ const ar: HomeContent = {
     'أحوّل البحث إلى قرارات.',
     'أحوّل الأفكار إلى منتجات تعمل.',
   ],
+  services: {
+    nudge: {
+      title: 'محتار أي باقة تناسبك؟',
+      text: 'أدرس سوقك ومنافسيك أولًا، ثم أقترح عليك الأنسب.',
+    },
+    steps: [
+      { title: 'أول رسالة', text: 'أخبرني باحتياجك، وأرد عليك ببعض الأسئلة لنتأكد أنني الشخص المناسب.' },
+      { title: 'العرض', text: 'النطاق والسعر والمدة مكتوبة قبل أن نبدأ.' },
+      { title: 'التنفيذ والتسليم', text: 'متابعة مستمرة، ثم أسلّمك كل شيء مع الشرح.' },
+    ],
+  },
   about: {
     heading: { a: 'أبني الحلول التقنية', b: 'وأرسم استراتيجيتها.' },
     intro:

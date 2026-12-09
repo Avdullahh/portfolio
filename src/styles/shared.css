@@ -58,6 +58,8 @@
   font-size: calc(var(--fs-13) * var(--script-scale));
   color: var(--text-muted);
 }
+/* Plex Mono's wide space makes Arabic phrases look gappy; the body face reads better */
+:lang(ar) .eyebrow { font-family: var(--font-body); }
 
 /* Section heading with a muted second half: <h2 class="section-title">A <span>B</span></h2> */
 .section-title {

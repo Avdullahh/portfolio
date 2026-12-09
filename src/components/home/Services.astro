@@ -1,24 +1,246 @@
 ---
 /**
- * Services section: PLACEHOLDER (step 6 fills it).
- * Keep `id="services"`: the nav links to it. The packages, the "not sure which
- * fits" nudge, the three steps and the CTA from the design go inside this section.
+ * Services: the three packages, the "not sure which fits?" strip, the three
+ * steps and a call to action. Package content comes from src/data/packages.ts,
+ * the strips from src/i18n/home.ts, short labels from ui.ts.
+ *
+ * Prices are NOT displayed. A price renders only if a package sets `price` in
+ * src/data/packages.ts; none does.
+ *
+ * Each card links to #contact with data-package; a small script in
+ * ContactForm.astro pre-selects that package. Without JS the link just scrolls.
  */
-import { useTranslations, type Locale } from '../../i18n/ui';
+import { useTranslations, fmt, type Locale } from '../../i18n/ui';
+import { home } from '../../i18n/home';
+import { packages } from '../../data/packages';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = useTranslations(locale);
+const { nudge, steps } = home[locale].services;
+const arrow = t('arrow.forward');
+// Step numbers as two digits in the page's numerals: 01 / ٠١
+const stepNo = new Intl.NumberFormat(locale === 'ar' ? 'ar-u-nu-arab' : 'en', { minimumIntegerDigits: 2, useGrouping: false });
 ---
 <section id="services" class="services container">
   <div class="head rise halo">
     <span class="eyebrow">{t('nav.services')}</span>
     <h2 class="section-title">{t('services.title.a')} <span>{t('services.title.b')}</span></h2>
   </div>
-  {/* TODO(step 6): packages, nudge, steps and CTA */}
+
+  <ul class="svc halo">
+    {packages.map((p) => {
+      const c = p[locale];
+      return (
+        <li class:list={['pk', { mid: p.highlight }]}>
+          <span class="tier">{c.tier}</span>
+          <h3>{c.name}</h3>
+          {p.price && <p class="amt">{p.price[locale]}</p>}
+          <p class="for">{c.forWhom}</p>
+          <ul class="features">
+            {c.features.map((f) => <li>{f}</li>)}
+          </ul>
+          <div class="terms">
+            <span>{c.terms.turnaround}</span>
+            <span>{c.terms.revisionsAndSupport}</span>
+          </div>
+          <p class="no"><b>{t('services.notIncluded')}</b> {c.notIncluded}</p>
+          <a class="pick" href="#contact" data-package={p.formValue}>{fmt(t('services.pick'), { tier: c.tier })} <span aria-hidden="true">{arrow}</span></a>
+        </li>
+      );
+    })}
+  </ul>
+
+  <div class="nudge halo">
+    <strong>{nudge.title}</strong>
+    <span>{nudge.text}</span>
+  </div>
+
+  <ol class="steps halo">
+    {steps.map((s, i) => (
+      <li>
+        <span class="no-n">{stepNo.format(i + 1)}</span>
+        <strong>{s.title}</strong>
+        <span class="txt">{s.text}</span>
+      </li>
+    ))}
+  </ol>
+
+  <div class="cta">
+    <a class="btn btn-ink" href="#contact">{t('cta.start')} <span aria-hidden="true">{arrow}</span></a>
+  </div>
 </section>
 
 <style>
   .services { padding-block-start: 50px; scroll-margin-top: var(--nav-offset); }
-  .head { display: flex; flex-direction: column; gap: 16px; max-width: 780px; }
+  .head { display: flex; flex-direction: column; gap: 16px; max-width: 780px; margin-block-end: 40px; }
+
+  /* Package cards */
+  .svc {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    align-items: stretch;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pk {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 28px;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--inset-rule);
+  }
+  .tier {
+    font-family: var(--font-mono);
+    font-size: calc(var(--fs-xs) * var(--script-scale));
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .pk h3 {
+    font-size: calc(var(--fs-xl) * var(--script-scale-display));
+    letter-spacing: var(--tracking-display);
+    line-height: var(--lh-display);
+  }
+  .amt {
+    font-family: var(--font-display);
+    font-size: calc(clamp(1.875rem, 3vw, 2.25rem) * var(--script-scale-display));
+    font-weight: 500;
+    line-height: 1;
+  }
+  .for {
+    color: var(--text-muted);
+    font-size: calc(var(--fs-15) * var(--script-scale));
+    line-height: 1.5;
+  }
+  .features {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin: 0;
+    padding: 16px 0 0;
+    list-style: none;
+    border-block-start: 1px solid var(--rule);
+    font-size: calc(var(--fs-15) * var(--script-scale));
+    line-height: 1.45;
+  }
+  .features li {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr);
+    gap: 8px;
+  }
+  .features li::before {
+    content: '✦';
+    content: '✦' / ''; /* decorative: keep it out of the accessible name where supported */
+    color: var(--color-tobacco);
+    font-size: calc(var(--fs-xs) * var(--script-scale));
+    line-height: 1.8;
+  }
+  /* margin-block-start:auto pins terms, "not included" and the button to the card's bottom,
+     so cards of different content length still line up. */
+  .terms {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-block-start: auto;
+    padding-block-start: 16px;
+    border-block-start: 1px solid var(--rule);
+    font-family: var(--font-mono);
+    font-size: calc(var(--fs-13) * var(--script-scale));
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  /* Plex Mono's wide space makes Arabic phrases look gappy; use the body face for Arabic */
+  :global(:lang(ar)) .terms { font-family: var(--font-body); }
+  .no {
+    font-size: calc(var(--fs-13) * var(--script-scale));
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .no b { font-weight: 600; }
+
+  /* The per-card link to the contact form (not in the original design) */
+  .pick {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    padding-inline: var(--space-4);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--text);
+    box-shadow: var(--inset-rule);
+    font-size: calc(var(--fs-15) * var(--script-scale));
+    font-weight: 600;
+    text-decoration: none;
+    transition: background var(--dur-fast), color var(--dur-fast);
+  }
+  .pick:hover { background: var(--color-walnut); color: var(--on-dark); }
+
+  /* The highlighted (middle) card is dark: restate the colours that would otherwise inherit walnut-on-walnut */
+  .mid {
+    background: var(--color-walnut);
+    color: var(--on-dark);
+    box-shadow: var(--shadow-float);
+  }
+  .mid :is(.tier, .for, .terms, .no) { color: var(--on-dark-muted); }
+  .mid :is(.features, .terms) { border-color: var(--ring-on-dark-faint); }
+  .mid .features li::before { color: var(--on-dark-muted); }
+  .mid .pick { color: var(--on-dark); box-shadow: inset 0 0 0 1px var(--ring-on-dark); }
+  .mid .pick:hover { background: var(--on-dark); color: var(--text); }
+  .mid .pick:focus-visible { outline-color: var(--on-dark); }
+
+  /* "Not sure which fits?" strip */
+  .nudge {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 14px;
+    margin-block-start: 20px;
+    padding: 18px 24px;
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow: var(--inset-rule);
+    line-height: 1.55;
+  }
+  .nudge strong {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: calc(var(--fs-lg) * var(--script-scale-display));
+  }
+  .nudge span { color: var(--text-muted); }
+
+  /* How it works */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 24px;
+    margin: 48px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .steps li {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-block-start: 20px;
+    border-block-start: 1px solid var(--rule);
+  }
+  .no-n {
+    font-family: var(--font-mono);
+    font-size: calc(var(--fs-13) * var(--script-scale));
+    color: var(--text-muted);
+  }
+  .steps strong {
+    font-size: calc(var(--fs-md) * var(--script-scale));
+    font-weight: 600;
+  }
+  .txt { color: var(--text-muted); line-height: 1.6; }
+
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: 40px; }
 </style>
