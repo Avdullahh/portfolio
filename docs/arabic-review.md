@@ -36,3 +36,131 @@ written or adapted by Claude and need a native check.
 | `banner.suggestAr.dismiss` | إغلاق | New: accessible name of the banner's close (X) button. |
 | `meta.og.imageAlt` | عبدالله الحازمي، مواقع وتطبيقات واستراتيجية، بجانب نجمة رباعية | New: alt text of the default sharing image (the image itself shows the Latin name, a four-point star and the English line). Check that it reads naturally. |
 | `lang.switch.short` + `lang.switch.label` (English page) | عربي، التبديل إلى العربية | Step 11: the language link's screen-reader name is now the visible word plus the existing label, so voice-control users can say what they see (WCAG 2.5.3). The wording is unchanged; only the Arabic comma joining them is new. |
+
+## Soft Saudi rewrite (2026-12-10), waiting for your review
+
+Reviewed in three rounds between Claude and Codex (gpt-6-astra). 91 lines changed.
+The earlier table above is left as it was; where a key appears below, the "After" column is the current text.
+
+Voice used: conversational Saudi on the home page, services, contact, Amwaj and MindVault; restrained
+interface Arabic for labels and alt text; mostly standard Arabic in the cryptography, data and strategy
+studies. "Old text from design" means it came from your design export.
+
+### Check these first: what is claimed changed, not only the tone
+
+| Where | Before | After | Old text from | Why |
+|---|---|---|---|---|
+| Flight punctuality: `finding 3 title` | شركات الطيران المجدولة تتصدر زاوية السرعة والموثوقية. | شركات الطيران المجدولة تتصدر في قلة التأخير وثبات الأداء. | design | The old "corner of speed and reliability" read as flying speed. |
+| Flight punctuality: `finding 3 bullet 1` | رحلات الطيران المستأجر أكثر تذبذبًا، وهذا من طبيعة عملها. | شركات الطيران المستأجر أكثر تأخيرًا وتذبذبًا، بحكم طبيعة عملها. | design | Restores "higher" delays from the English. |
+| Jeddah last mile: `shuttle body` | احجز رحلتك، فيُجمع الركاب المتجهون إلى الوجهة نفسها، وتصلك المركبة إلى مكانك. | احجز رحلتك، فتصلك المركبة إلى مكانك وتجمع معك المتجهين في الاتجاه نفسه. | design | "same way", not "same destination". |
+| MindVault: `Projects tab` | يحوّل هدف المشروع إلى خطة مهام تنجزها خطوة بخطوة. | يحوّل هدف المشروع لخطة مهام، وتعلّم على كل مهمة إذا خلصتها. | design | Ticking tasks off, as the English does. |
+| Post-quantum: `finding 1 title` | الشبكة تحدد السرعة، لا الرياضيات | تأخير الشبكة هو العامل الأكبر في زمن المصافحة | design | Literal "not the maths" before. |
+| Post-quantum: `finding 2 title` | يرسل DH-2048 بيانات أكثر بـ١٤ ضعفًا من X25519 | يرسل DH-2048 بيانات تعادل ١٤ ضعف ما يرسله X25519 | design | "أكثر بـ١٤ ضعف" could be read as 15 times. |
+| Service packages: `starter feature 2` | أزرار واتساب والاتصال والموقع، مع نموذج تواصل | أزرار واتساب والاتصال والخريطة، مع نموذج تواصل | design | "الموقع" read as "website"; the English says map. |
+| Service packages: `standard feature 4` | ربط أداة الحجز التي تستخدمها، إن وُجدت | رابط لأداة الحجز اللي تستخدمها، إذا عندك | design | A link, as the English does, not an integration. |
+| Home page: `typewriter 2` | أبني متاجر إلكترونية جاهزة للبيع. | أبني متاجر إلكترونية جاهزة تستقبل الطلبات. | design | "جاهزة للبيع" reads as "stores for sale". |
+| Home page: `typewriter 4` | أجعل موقعك سهل الوصول وسهل الاستخدام. | أخلي الناس تلقى موقعك وتستخدمه بسهولة. | design | Says "easy to find", as the English does. |
+| Home page: `services nudge` | أدرس سوقك ومنافسيك أولًا، ثم أقترح عليك الأنسب. | أقدر أدرس سوقك ومنافسيك أول، وبعدها أقترح عليك إيش نبني. | design | Now says "can" and "what to build", as the English does. |
+| Home page: `step 3` | متابعة مستمرة، ثم أسلّمك كل شيء مع الشرح. | نتابع مع بعض بانتظام، وبالأخير أسلمك كل شيء وأشرحه لك. | design | "regular" follow-ups instead of "continuous". |
+| Home page: `about heading` | أبني الحلول التقنية / وأرسم استراتيجيتها. | أبني البرمجيات، / وأشتغل على الاستراتيجية. | design | "software", as the English does. Strategy is no longer tied only to the software. |
+| Home page: `about intro` | أفهم ما يحتاجه النشاط، وأثبت جدواه، ثم أنفّذه بنفسي، بالعربية والإنجليزية. خريج علوم الحاسب بمرتبة الشرف الأولى من جامعة كينغستون في لندن. | أدرس إيش يحتاج النشاط، وأبين ليش الحل يستاهل، وبعدها أنفذه بنفسي بالعربي والإنجليزي. خريج علوم الحاسب بمرتبة الشرف الأولى من جامعة كينغستون في لندن. | design | "make the case" replaces "prove its feasibility". Degree sentence unchanged. |
+
+### Tone, grammar and clarity
+
+| Where | Before | After | Old text from | Why |
+|---|---|---|---|---|
+| Amwaj: `summary` | موقع ثنائي اللغة، ونطاق وبريد مؤمّنان، ومتجر على أمازون لمؤسسة عائلية للأدوات الصحية في جدة. | بنيت موقع باللغتين لمؤسسة عائلية للأدوات الصحية في جدة، وأمّنت النطاق والبريد، وجهزت لها متجر على أمازون. | design | First person. |
+| Amwaj: `tagline` | متجرٌ انتقل إلى الإنترنت. | متجر صار على الإنترنت. | design | Less literary. |
+| Amwaj: `section title` | ما أنجزته | اللي سويته | design | Saudi voice. |
+| Amwaj: `website card` | مبني بـ Astro وTailwind على Netlify. العربية أولًا من اليمين لليسار، ثم الإنجليزية. مصمم للجوال أولًا. | بنيته بـ Astro وTailwind على Netlify. العربية هي الأساس من اليمين لليسار، ومعها الإنجليزية. والتصميم للجوال أولًا. | design | First person. |
+| Amwaj: `domain card` | إدارة DNS عبر Cloudflare، وبريد Microsoft 365 على نطاق المؤسسة. | ضبطت DNS عبر Cloudflare، وجهزت بريد Microsoft 365 على نطاق المؤسسة. | design | Verbs instead of a noun list. |
+| Amwaj: `Amazon card` | إنشاء حساب البائع، وإدراج المنتجات، وتخزينها في مستودعات أمازون. | فتحت حساب البائع، وأضفت المنتجات، وخزنتها في مستودعات أمازون. | design | Verbs instead of a noun list. |
+| Amwaj: `security lead` | خمس طبقات حماية من انتحال الهوية والاستيلاء على الحسابات، مع التحقق من سلامة SPF وDKIM وDMARC. | خمس طبقات حماية من انتحال الهوية والاستيلاء على الحسابات. وتأكدت من سلامة SPF وDKIM وDMARC. | design | Split a long sentence. |
+| Amwaj: `stat 1` | لغتان: العربية أولًا، ثم الإنجليزية | لغتان: العربية هي الأساس، ومعها الإنجليزية | design | Matches the card. |
+| Amwaj: `stat 2` | تصنيفات للمنتجات، مبنية على كتالوجات الموردين | تصنيفات للمنتجات رتبتها حسب كتالوجات الموردين | design | First person. |
+| Flight punctuality: `summary` | ٣٦ ملف CSV غير مرتب، تحوّلت إلى مستودع بيانات على Oracle وأربع لوحات تحليلية في Tableau. | حوّلت ٣٦ ملفًا غير مرتب بصيغة CSV إلى مستودع بيانات على Oracle وأربع لوحات تحليلية في Tableau. | design | First person. |
+| Flight punctuality: `stat 1` | ملفًا شهريًا غير مرتب، نظّفتها في مجموعة بيانات واحدة | ملفًا شهريًا غير مرتب، نظفتها وجمعتها في مجموعة بيانات واحدة | design | Calque before. |
+| Flight punctuality: `cleaning lead` | قبل أي نمذجة، عالجت ستة أنواع من الفوضى في Tableau Prep. | قبل النمذجة، عالجت ستة أنواع من مشكلات البيانات في Tableau Prep. | design | Plainer. |
+| Flight punctuality: `model lead` | مخطط نجمي: جدول لحقائق الرحلات في المنتصف، وحوله الأبعاد التي تُحلَّل بها. | مخطط نجمي: جدول لحقائق الرحلات في المنتصف، تحيط به الأبعاد المستخدمة في التحليل. | design | Clearer, no heavy vowel marks. |
+| Flight punctuality: `fact table note` | صف لكل شركة، وزوج مطارات، ونوع رحلة، وشهر. | صف واحد لكل شركة وزوج مطارات ونوع رحلة في كل شهر. | design | Could read as one row per category. |
+| Flight punctuality: `dim_airline note` | الاسم فريد، فلا تنقسم أي شركة إلى سجلين. | اسم كل شركة فريد، حتى لا تظهر الشركة نفسها في سجلين. | design | Records split, not companies. |
+| Flight punctuality: `loading problem` | نفدت مساحة بيئة العمل في منتصف التحميل، فقسّمته إلى دفعة لكل سنة، وأفرغت كل سنة مكتملة من الجدول المرحلي لتوفير المساحة. | نفدت مساحة بيئة العمل في منتصف التحميل. قسمته إلى دفعة لكل سنة، وحذفت بيانات كل سنة من الجدول المرحلي بعد اكتمال تحميلها لتوفير المساحة. | design | Breaks a comma chain. |
+| Flight punctuality: `row count label` | صف في جدول الحقائق، مطابق للمصدر تمامًا | صفًا في جدول الحقائق، مطابق للمصدر تمامًا | design | Grammar. |
+| Flight punctuality: `dashboards lead` | أربع لوحات في Tableau، كل منها لمدير يطرح سؤالًا واحدًا. | أربع لوحات في Tableau، كل لوحة لمدير عنده سؤال واحد. | design | Natural. |
+| Flight punctuality: `finding 1 title` | كينيا بمتوسط تأخير ٣٤ دقيقة، أكثر من ضعف الرحلات الداخلية في بريطانيا (١٥٫٢ دقيقة). | متوسط التأخير في رحلات كينيا ٣٤ دقيقة، أكثر من ضعف متوسط الرحلات الداخلية في بريطانيا (١٥٫٢ دقيقة). | design | Compares average with average. |
+| Flight punctuality: `finding 2 bullet 1` | تبلغ الذروة في يوليو كل عام، لكنها أقل في كل مرة: ٢٨ ثم ٢٧ ثم ٢٢ دقيقة. | يبلغ التأخير ذروته في يوليو كل عام، وتنخفض هذه الذروة من عام لآخر: ٢٨ ثم ٢٧ ثم ٢٢ دقيقة. | design | Says what peaks. |
+| Flight punctuality: `finding 2 bullet 2` | الحركة لا تفسر ذلك: بقيت رحلات يوليو قرابة ١٨٠ ألفًا بينما انخفضت الذروة. | عدد الرحلات لا يفسر هذا الانخفاض: بقيت رحلات يوليو قرابة ١٨٠ ألفًا بينما انخفضت الذروة. | design | Clearer. |
+| Flight punctuality: `finding 3 bullet 2` | شركة طيران مستأجر كبيرة بمتوسط تأخير ٢٩ دقيقة وتذبذب منخفض: متأخرة، لكن يمكن توقعها. | إحدى شركات الطيران المستأجر الكبيرة متوسط تأخيرها ٢٩ دقيقة مع تذبذب منخفض: تتأخر، لكن تأخيرها يمكن توقعه. | design | Says what is predictable. |
+| Flight punctuality: `method tag` | متوسطات مرجّحة بالحجم | متوسطات مرجّحة بعدد الرحلات | design | "الحجم" was ambiguous. |
+| Jeddah last mile: `summary` | مقترح تجريبي للتنقل الذكي في جدة، مبني على استبيان شمل ٥٠ ساكنًا وثلاث مقابلات مع الجهات المعنية. | اقترحت مشروعًا تجريبيًا للتنقل الذكي في جدة، واعتمدت فيه على استبيان شمل ٥٠ ساكنًا وثلاث مقابلات مع الجهات المعنية. | design | First person. |
+| Jeddah last mile: `problem step` | جميع المشاركين الخمسين يتنقلون بالسيارة، و٣٤ منهم يريدون الاعتماد عليها أقل. ولا يوجد في جدة اليوم ما يلبي الاحتياجات التي ذكروها. | جميع المشاركين الخمسين يتنقلون بالسيارة، و٣٤ منهم يريدون تقليل اعتمادهم عليها. ولا يوجد في جدة اليوم ما يلبي الاحتياجات التي ذكروها. | design | English word order before. |
+| Jeddah last mile: `shuttle bullet 2` | بيانات رحلات تدعم قرارات النقل الأوسع | بيانات الرحلات تدعم قرارات النقل على نطاق أوسع | design | Awkward adjective order before. |
+| Jeddah last mile: `why-both callout` | لو اكتفينا بحل السيارات، سيظل من لا يملك سيارة يمشي إلى المحطات. ولو اكتفينا بالنقل الجماعي، سيظل السائقون بلا مواقف. | لو اكتفينا بحل مواقف السيارات، سيظل من لا يملك سيارة يمشي إلى المحطات. ولو اكتفينا بالنقل الجماعي، سيظل السائقون بلا مواقف. | design | Clearer. |
+| Jeddah last mile: `slide 1 title and caption` | المدينة في حركتها / استبياني لخمسين ساكنًا: جميعهم يتنقلون بالسيارة، و٣٤ منهم يريدون الاعتماد عليها أقل. | حركة المدينة / استبياني لخمسين ساكنًا: جميعهم يتنقلون بالسيارة، و٣٤ منهم يريدون تقليل اعتمادهم عليها. | design | Literal heading before. English word order before. |
+| Jeddah last mile: `slide 2 caption` | تُظهر بيانات المناخ ١٬٠٨٠ ساعة سنويًا عند مستوى حرارة خطر، ولهذا فالظل ضرورة. | تشير بيانات المناخ إلى ١٬٠٨٠ ساعة سنويًا تصل فيها الحرارة إلى مستوى خطر. لذلك الظل ضرورة. | design | Clearer. |
+| Jeddah last mile: `closing note` | ومن أعمالي الأخرى في البرنامج: خريطة لمنظومة الطاقة في الإمارات لدعم دخول السوق، ودراسة تنظيمات روبوتات صف السيارات في السعودية والإمارات. وسلّمت المشاريع العشرة جميعها في مواعيدها. | واشتغلت في البرنامج أيضًا على خريطة لمنظومة الطاقة في الإمارات لدعم دخول السوق، ودراسة تنظيمات روبوتات صف السيارات في السعودية والإمارات. وسلمت مشاريع البرنامج العشرة كلها في مواعيدها. | design | First person. Spoken form. |
+| MindVault: `summary` | تطبيق آيباد متكامل يربط أفكارك وأهدافك ومشاريعك، مع ذكاء اصطناعي يقترح خطوتك التالية. متاح على App Store. | تطبيق آيباد متكامل يربط أفكارك وأهدافك ومشاريعك، وفيه ذكاء اصطناعي يقترح عليك خطوتك الجاية. موجود على App Store. | design | Saudi voice. |
+| MindVault: `tagline` | تطبيق يحوّل الأفكار إلى خطط. | تطبيق تصير فيه الأفكار خطط. | design | Saudi voice. |
+| MindVault: `section title and lead` | ما بنيته / قارنت الأدوات المتاحة فلم أجد أداة تجمع الأفكار والأهداف والمشاريع مع مساعدة الذكاء الاصطناعي في مكان واحد، فبنيتها. | اللي بنيته / قارنت الأدوات المتاحة، وما لقيت أداة تجمع الأفكار والأهداف والمشاريع مع مساعدة الذكاء الاصطناعي في مكان واحد. فبنيتها. | design | Saudi voice. |
+| MindVault: `Home tab` | يقرأ أفكارك وأهدافك ومشاريعك، ثم يختار لك خطوة واحدة تستحق التنفيذ اليوم، مع السبب. | يقرأ أفكارك وأهدافك ومشاريعك، ويختار لك خطوة وحدة تستاهل التنفيذ اليوم، ويقول لك ليش. | design | Saudi voice. |
+| MindVault: `Ideas tab` | التقاط الأفكار / دوّن الفكرة بسرعة، وابحث عنها متى احتجتها. | تدوين الأفكار / دوّن فكرتك بسرعة، وابحث عنها وقت ما تحتاجها. | design | "التقاط" was a calque of "capture". Saudi voice. |
+| MindVault: `Map tab` | تُظهر كيف ترتبط أفكارك ومشاريعك وأهدافك ببعضها. | توضح لك كيف أفكارك ومشاريعك وأهدافك مرتبطة ببعض. | design | Saudi voice. |
+| MindVault: `result callout` | متاح على App Store. بنيته وحدي، من تصميم قاعدة البيانات حتى الإطلاق. | متاح على App Store. بنيته لحالي، من تصميم قاعدة البيانات إلى الإطلاق. | design | Saudi voice. |
+| Post-quantum: `summary` | خطة لتبادل مفاتيح آمن من الحوسبة الكمية لرابط جهة حكومية، مدعومة بمحاكاة كتبتها بلغة Python. | خطة لتبادل مفاتيح يصمد أمام الحوسبة الكمية على خط اتصال لجهة حكومية، ومعها محاكاة كتبتها بلغة Python. | design | Untangles nested phrases. |
+| Post-quantum: `requirement` | سرية لمدة ٥٠ عامًا، آمنة أمام الحواسيب الكمية | الحفاظ على السرية لمدة ٥٠ عامًا، حتى أمام الحواسيب الكمية | design | Clearer. |
+| Post-quantum: `options title` | ثلاثة خيارات في الميزان | تقييم الخيارات الثلاثة | design | Drops a stock metaphor. |
+| Post-quantum: `matrix security C` | نقاط الترحيل تكسر الحماية من طرف لطرف | نقاط الترحيل تقطع سلسلة الحماية من طرف لطرف | design | Clearer. |
+| Service packages: `starter for-whom` | للمحلات والمدربين والصالونات التي لا تملك موقعًا بعد. | للمحلات والمدربين والصالونات اللي ما عندهم موقع إلى الآن. | design | Saudi voice. |
+| Service packages: `starter feature 1` | صفحة واحدة بالعربية والإنجليزية، حتى ٦ أقسام | صفحة وحدة بالعربي والإنجليزي، حتى ٦ أقسام | design | Spoken form. |
+| Service packages: `starter feature 3` | كتابة نصوص مختصرة لموقعك باللغتين | نصوص قصيرة أكتبها لك باللغتين | design | Personal. |
+| Service packages: `standard for-whom` | للأنشطة الجاهزة لتظهر بصورة احترافية. | للأنشطة اللي جاهزة تظهر بصورة احترافية. | design | Saudi voice. |
+| Service packages: `standard feature 1` | كل ما في باقة الحضور الرقمي | كل اللي في باقة الحضور الرقمي | design | Saudi voice. |
+| Service packages: `store for-whom` | للبائعين الجاهزين بمنتجاتهم ووثائقهم. | للبائعين اللي منتجاتهم ووثائقهم جاهزة. | design | Previous phrasing was unnatural. |
+| Service packages: `store feature 2` | قالب مجاني بهوية علامتك | قالب مجاني أضبطه على هوية علامتك | design | Personal. |
+| Service packages: `store feature 6` | مساعدة خطوة بخطوة في توثيق سلة ومنصة الأعمال | أساعدك خطوة بخطوة في التوثيق على سلة ومنصة الأعمال | design | Read as if the platforms were being verified. |
+| Service packages: `store not-included` | اشتراك سلة، والنطاق، ورسوم الدفع، وتصوير المنتجات. وملف Google، لأن المتاجر الإلكترونية فقط غير مؤهلة له. | اشتراك سلة، والنطاق، ورسوم الدفع، وتصوير المنتجات. وملف Google، لأن المتاجر اللي تبيع أونلاين بس ما تتأهل له. | design | Clearer about what "only" refers to. |
+| Home page: `typewriter 1` | أبني مواقع للأعمال. | أسوي مواقع للأعمال. | design | Saudi voice. |
+| Home page: `typewriter 3` | أجهّز موقعك ونطاقك وبريدك دفعة واحدة. | موقعك ونطاقك وبريدك، أضبطها لك مرة وحدة. | design | Saudi voice, breaks the repeated pattern. |
+| Home page: `typewriter 5` | أصمّم وأبني وأُطلق، من البداية للنهاية. | أصمم وأبني وأطلق، من أولها لآخرها. | design | Spoken form. |
+| Home page: `typewriter 6` | أحوّل البحث إلى قرارات. | أحوّل البحث لقرارات. | design | Spoken form. |
+| Home page: `typewriter 7` | أحوّل الأفكار إلى منتجات تعمل. | الأفكار أحوّلها لمنتجات تشتغل. | design | Spoken word order. |
+| Home page: `step 1` | أخبرني باحتياجك، وأرد عليك ببعض الأسئلة لنتأكد أنني الشخص المناسب. | قل لي إيش تحتاج. أرد عليك بكم سؤال عشان نتأكد إني الشخص المناسب. | design | Saudi voice. |
+| Home page: `step 2` | النطاق والسعر والمدة مكتوبة قبل أن نبدأ. | قبل ما نبدأ، يوصلك نطاق العمل والسعر والمدة كتابة. | design | Saudi voice, clearer. |
+| Home page: `job 1 text` | بنيت الموقع ثنائي اللغة، وعالجت مشاكل أرشفته في محركات البحث، وافتتحت متجر المؤسسة على أمازون. | بنيت الموقع باللغتين، وحليت مشاكل أرشفته في محركات البحث، وفتحت متجر المؤسسة على أمازون. | design | Plainer verbs. |
+| Home page: `job 2 text` | عشرة مشاريع في أبحاث السوق والتنظيمات وتصميم الحلول، سلّمتها جميعها في موعدها وعرضتها على قيادات مسك وهيونداي. | اشتغلت على عشرة مشاريع في أبحاث السوق والتنظيمات وتصميم الحلول. سلمتها كلها في موعدها وعرضتها على قيادات مسك وهيونداي. | design | Two short sentences. |
+| Buttons, form and messages: `meta.home.description` | أبني مواقع ومتاجر إلكترونية وتطبيقات للأعمال في السعودية، وأقدّم عملاً استراتيجياً مستقلاً. | أبني مواقع ومتاجر إلكترونية وتطبيقات للأعمال في السعودية، وأقدم خدمات استراتيجية مستقلة. | Claude | Translation-sounding phrase. |
+| Buttons, form and messages: `a11y.skip` | تخطَّ إلى المحتوى | الانتقال إلى المحتوى | Claude | Conventional, no heavy vowel marks. |
+| Buttons, form and messages: `hero.sr` | أبني مواقع ومتاجر إلكترونية للأعمال بالعربية والإنجليزية، من الفكرة حتى الإطلاق. | أسوي مواقع ومتاجر إلكترونية للأعمال بالعربي والإنجليزي، من الفكرة إلى الإطلاق. | design | Saudi voice. |
+| Buttons, form and messages: `availability.label` | متاح لمشاريع جديدة | عندي مجال لمشاريع جديدة | design | How you would say it out loud. |
+| Buttons, form and messages: `cta.work` | تصفّح أعمالي | شوف أعمالي | design | Saudi voice. |
+| Buttons, form and messages: `services.title.a` | حضور رقمي لنشاطك، | نشاطك على الإنترنت، | design | Drops abstract marketing phrase. |
+| Buttons, form and messages: `services.title.b` | بالعربية والإنجليزية. | بالعربي والإنجليزي. | design | Spoken form of the language names. |
+| Buttons, form and messages: `contact.title.b` | لنحوّلها معًا إلى واقع. | نبنيها مع بعض؟ | design | Removes a stock phrase. |
+| Buttons, form and messages: `contact.intro` | أخبرني بما تحتاجه ومتى، وسأرد عليك خلال يوم عمل واحد. | قل لي إيش تحتاج ومتى، وأرد عليك خلال يوم عمل واحد. | design | Saudi voice. |
+| Buttons, form and messages: `contact.message.placeholder` | ما الذي تحتاجه، ومتى؟ | إيش تحتاج، ومتى؟ | design | Very formal before. |
+| Buttons, form and messages: `contact.err.name` | أدخل اسمك من فضلك. | اكتب اسمك لو سمحت. | Claude | Softer, matches the other errors. |
+| Buttons, form and messages: `contact.err.email` | أدخل بريدًا إلكترونيًا صحيحًا. | تأكد إن بريدك مكتوب صح. | design | Matches the other errors. |
+| Buttons, form and messages: `contact.err.business` | أخبرني بنوع نشاطك. | اكتب لي نوع نشاطك. | Claude | Softer. |
+| Buttons, form and messages: `contact.err.message` | أضف رسالة قصيرة عن احتياجك. | اكتب لي باختصار إيش تحتاج. | design | Less abstract. |
+| Buttons, form and messages: `contact.err.summary.one` | يوجد حقل واحد يحتاج إلى مراجعتك. | حقل واحد يحتاج إلى مراجعة. | Claude | Drops filler. |
+| Buttons, form and messages: `contact.err.summary.two` | يوجد حقلان يحتاجان إلى مراجعتك. | حقلان يحتاجان إلى مراجعة. | Claude | Drops filler. |
+| Buttons, form and messages: `contact.err.summary.many` | يوجد {n} حقول تحتاج إلى مراجعتك. | {n} حقول تحتاج إلى مراجعة. | Claude | Drops filler. |
+| Buttons, form and messages: `thanks.title` | شكرًا لك، سأرد عليك خلال يوم عمل واحد. | يعطيك العافية! أرد عليك خلال يوم عمل واحد. | design | Saudi thank-you. Your call. |
+
+### Not changed, needs your decision
+
+| Where | Question |
+|---|---|
+| `availability.label` | English says "freelance projects"; Arabic says "new projects". Which do you mean? |
+| Section filter "تحليل" | English says "Toolkit"; Arabic says "Analysis". Intentional? |
+| About, KM job | "Three product lines" is written as "ثلاثة خطوط إنتاج" (production lines). Which is right? |
+| Packages, turnaround | "After materials arrive" is written as "after receiving the content". Does the clock also wait for products and documents? |
+| Packages, Standard | "Up to 3 mailboxes" is written as "٣ حسابات" (accounts). |
+| Packages, Store | "Card fees" is written as "payment fees"; "product photos" as "product photography". |
+| Packages, Standard "for whom" | "Ready to look established" is written as "ready to look professional". |
+| Post-quantum | "Lossy link" is written as "المتقطع" (intermittent); "firmware" as a general software update; "NCSC-endorsed" as "معتمد" (approved). |
+| Post-quantum brief | "2 senior cryptographers" loses "senior"; "Policy report" is written as a recommendations report. |
+| Post-quantum conclusion | "Absorbed by the link's own delay" reads oddly in both languages, and the simulation covers classical exchanges only. What do you want to claim? |
+| Flight punctuality | "No rows lost" sits beside "duplicates and 25 blank rows removed". Does it mean no rows lost while loading the cleaned data? |
+| Typewriter 6 | "أحوّل البحث لقرارات" still sounds a bit like a slogan. Alternative: "أدرس السوق وأقترح عليك الخطوة الجاية" (narrows "research" to the market). |
+| Thank-you page | "يعطيك العافية!" is the most dialect-heavy choice. Keep it? |
