@@ -164,3 +164,18 @@ studies. "Old text from design" means it came from your design export.
 | Flight punctuality | "No rows lost" sits beside "duplicates and 25 blank rows removed". Does it mean no rows lost while loading the cleaned data? |
 | Typewriter 6 | "أحوّل البحث لقرارات" still sounds a bit like a slogan. Alternative: "أدرس السوق وأقترح عليك الخطوة الجاية" (narrows "research" to the market). |
 | Thank-you page | "يعطيك العافية!" is the most dialect-heavy choice. Keep it? |
+
+### Smaller differences, not changed
+
+| Where | Arabic compared with English |
+|---|---|
+| Post-quantum, backup HSM bullet | Arabic says the small team needs no on-call at all; English says "for failover" only. Arabic claims more. |
+| Flight punctuality, map alt text | The body alt says flights "from Britain" (outbound only) and drops "world"; the cover alt drops "UK". |
+| Flight punctuality, winter bullet | "Winter has its own worst list" loses "worst". |
+| Post-quantum, technical details | The recommendation title drops "HSMs", the diagram alt drops "VLAN", and some prose says "جنيه" without "إسترليني" or £. |
+| Jeddah, wording | "Same floor" became "same area"; slide alt texts drop "outdoor" (work ban) and "autonomous" (robot). |
+| Jeddah, claims in both languages | "Nothing in Jeddah meets these needs" and "no new agreement needed" are broad. Please confirm you want to claim them. |
+| MindVault | "Picks your next move" is "suggests" in the summary; the home screen alt drops "with counts". |
+| Home and Amwaj | "Amazon.sa" is written as "أمازون" in the job entry and the Amwaj summary. |
+| Home | "First email" is written as "first message". |
+| `meta.home.title` | Drops "freelance". |
