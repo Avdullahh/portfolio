@@ -73,7 +73,7 @@ export const packages: readonly ServicePackage[] = [
         'إعداد Google Search Console',
       ],
       terms: {
-        turnaround: '٥ أيام عمل بعد استلام المحتوى',
+        turnaround: '٥ أيام عمل بعد استلام المواد',
         revisionsAndSupport: 'جولتا تعديل، ودعم لمدة ٧ أيام',
       },
       notIncluded: 'الشعار، والتصوير، ونظام الحجوزات، والإعلانات.',
@@ -114,7 +114,7 @@ export const packages: readonly ServicePackage[] = [
         'تعديلات مجانية على النصوص والصور لمدة ٣٠ يومًا',
       ],
       terms: {
-        turnaround: '١٠ أيام عمل بعد استلام المحتوى',
+        turnaround: '١٠ أيام عمل بعد استلام المواد',
         revisionsAndSupport: 'جولتا تعديل، ودعم لمدة ١٤ يومًا',
       },
       notIncluded: 'الدفع الإلكتروني، وتسجيل الدخول، وكتابة المدونة.',
@@ -154,7 +154,7 @@ export const packages: readonly ServicePackage[] = [
         'أساعدك خطوة بخطوة في التوثيق على سلة ومنصة الأعمال',
       ],
       terms: {
-        turnaround: '٥ أيام عمل بعد استلام المحتوى',
+        turnaround: '٥ أيام عمل بعد استلام المواد',
         revisionsAndSupport: 'جولتا تعديل، ودعم لمدة ٧ أيام',
       },
       notIncluded: 'اشتراك سلة، والنطاق، ورسوم الدفع، وتصوير المنتجات. وملف Google، لأن المتاجر اللي تبيع أونلاين بس ما تتأهل له.',

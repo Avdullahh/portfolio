@@ -179,3 +179,33 @@ studies. "Old text from design" means it came from your design export.
 | Home and Amwaj | "Amazon.sa" is written as "أمازون" in the job entry and the Amwaj summary. |
 | Home | "First email" is written as "first message". |
 | `meta.home.title` | Drops "freelance". |
+
+## After your feedback (2026-12-10)
+
+You ticked review lines 1, 3, 38, 42, 65, 69 and 77 to be redone (a fresh Claude agent wrote the new
+versions) and answered the decision questions. Q5 to Q9 and Q13 stay as they were. These supersede the
+"After" column above. Check Q10: the conclusion is now worded as an expectation, in both languages.
+
+| From | Where | Before | After |
+|---|---|---|---|
+| #1 | Redone line | شركات الطيران المجدولة تتصدر في قلة التأخير وثبات الأداء. | شركات الطيران المجدولة هي الأقل تأخيرًا والأكثر ثباتًا. |
+| #3 | Redone line | احجز رحلتك، فتصلك المركبة إلى مكانك وتجمع معك المتجهين في الاتجاه نفسه. | احجز رحلتك، فيُجمع الركاب الذين يسلكون الطريق نفسه، وتصلك المركبة إلى مكانك. |
+| #38 | Redone line | اقترحت مشروعًا تجريبيًا للتنقل الذكي في جدة، واعتمدت فيه على استبيان شمل ٥٠ ساكنًا وثلاث مقابلات مع الجهات المعنية. | مقترح مشروع تجريبي للتنقل الذكي في جدة، يستند إلى استبيان شمل ٥٠ مشاركًا وثلاث مقابلات مع الجهات المعنية. |
+| #42 title | Redone line | حركة المدينة | كيف تتنقل جدة |
+| #42 caption | Redone line | استبياني لخمسين ساكنًا: جميعهم يتنقلون بالسيارة، و٣٤ منهم يريدون تقليل اعتمادهم عليها. | أجريت استبيانًا شمل خمسين مشاركًا: جميعهم يتنقلون بالسيارة، و٣٤ منهم يريدون أن يقل اعتمادهم عليها. |
+| #65 | Redone line | أسوي مواقع للأعمال. | أبني موقع لنشاطك التجاري. |
+| #65 screen reader | Redone line | أسوي مواقع ومتاجر إلكترونية للأعمال | أبني مواقع ومتاجر إلكترونية للأعمال |
+| #69 | Redone line | الأفكار أحوّلها لمنتجات تشتغل. | أحوّل فكرتك لمنتج يشتغل. |
+| #77 | Redone line | عندي مجال لمشاريع جديدة | أستقبل مشاريع جديدة |
+| Q1 | Availability (English) | Available for freelance projects | Available for new projects |
+| Q2 | Filter, tags and headers (English) | Toolkit | Analysis |
+| Q3 | About, KM job | لثلاثة خطوط إنتاج | لثلاثة خطوط منتجات |
+| Q4 | All three packages | بعد استلام المحتوى | بعد استلام المواد |
+| Q10 | Post-quantum conclusion | الـ١٬١٨٤ بايت الإضافية التي يضيفها مفتاح ما بعد الكم يمتصها تأخير الرابط نفسه. | من المتوقع أن يكون أثر الـ١٬١٨٤ بايت الإضافية في مفتاح ما بعد الكم محدودًا مقارنةً بتأخير الرابط نفسه. |
+| Q10 | Post-quantum conclusion (English) | The extra 1,184 bytes a post-quantum key adds gets absorbed by the link’s own delay. | The extra 1,184 bytes a post-quantum key adds should matter little next to the link’s own delay. |
+| Q11 | Flights, warehouse figure | صفًا في المستودع، دون فقدان أي صف | صفًا في المستودع، دون فقدان أي بيانات بعد تنظيفها |
+| Q11 | Flights, warehouse figure (English) | Rows loaded into the warehouse, none dropped | Rows loaded into the warehouse, no clean data lost |
+| Q12 | Typewriter 6 | أحوّل البحث لقرارات. | أدرس السوق وأقترح عليك الخطوة الجاية. |
+| Participant | Jeddah, survey figure | ساكنًا شاركوا في الاستبيان | مشاركًا في الاستبيان |
+| Participant | Jeddah, needs figure | احتياجات حددها السكان | احتياجات حددها المشاركون |
+| Participant | Jeddah, slide 1 alt text | الاحتياجات الأربعة التي حددها السكان | الاحتياجات الأربعة التي حددها المشاركون |
