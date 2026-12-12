@@ -39,7 +39,7 @@ const icons: Record<string, string[]> = {
     font-weight: 500;
     transition: transform var(--dur-fast);
   }
-  .soc:hover { color: var(--text); animation: soc-bounce 0.5s; }
+  @media (hover: hover) { .soc:hover { color: var(--text); animation: soc-bounce 0.5s; } }
   @keyframes soc-bounce {
     0%, 100% { transform: translateY(0); }
     40% { transform: translateY(-5px); }

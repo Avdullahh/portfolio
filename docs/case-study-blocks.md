@@ -63,10 +63,10 @@ counter, button labels, "Before:/After:") live in `src/i18n/ui.ts`.
 | Block | Props | Use |
 |---|---|---|
 | `<Steps>` + `<Step n title>` | `n` is the printed numeral (`01` / `٠١`) | Numbered rows; renders an `<ol>`, the numeral is `aria-hidden` |
-| `<Slides width height slides>` | `slides: { src, title, caption, alt }[]` | Slide viewer: prev/next, thumbnails (`aria-pressed`), live caption. No JS: every slide stacked with its caption, controls hidden |
+| `<Slides width height slides>` | `slides: { src, title, caption, alt }[]` | Slide viewer: prev/next, thumbnails (`aria-pressed`), live caption, swipe on touch screens (mirrored in Arabic). No JS: every slide stacked with its caption, controls hidden |
 | `<Brief label items>` | `items: { term, value }[]` | Labelled term/value panel |
 | `<Recommendation label title>` | body = Markdown | Dark card with a big serif sentence |
-| `<Matrix label cols rows total legend>` | see the block's header comment | Scored table: a real `<table>` in its own focusable scroll box (`role=region`), a colour key below |
+| `<Matrix label cols rows total legend>` | see the block's header comment | Scored table: a real `<table>` in its own focusable scroll box (`role=region`), a colour key below. On phones the next column peeks in, row labels stay pinned and columns snap |
 | `<Legend items>` | `{ tone: hi\|mid\|lo\|crypto\|network, label }[]` | Colour key (also usable under `Bars`) |
 | `<Bars rows>` | `{ label, aria, segs: { w, k: crypto\|network\|total }[], value }[]` | CSS bars; each track is `role=img` with `aria`, the value line is real text |
 | `<Costs items>` | `{ value, label }[]` | Big figure + one-line explanation, divided by rules |

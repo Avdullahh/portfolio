@@ -102,7 +102,7 @@ const emailDir = locale === 'ar' ? 'ltr' : undefined;
     border-radius: var(--radius-lg);
     box-shadow: var(--inset-rule), var(--shadow-card);
   }
-  .field { display: flex; flex-direction: column; gap: 8px; }
+  .field { display: flex; flex-direction: column; gap: 8px; scroll-margin-top: var(--nav-offset); }
   .hint { color: var(--text-muted); font-size: calc(var(--fs-sm) * var(--script-scale)); }
   .cl {
     font-family: var(--font-mono);
@@ -177,6 +177,13 @@ const emailDir = locale === 'ar' ? 'ltr' : undefined;
       field.removeAttribute('aria-describedby');
     };
 
+    // Bring a field (label, input, error) fully into view below the nav, only if it is not already.
+    // Smooth or instant follows the page's CSS scroll-behavior, so reduced motion is covered.
+    const reveal = (box: HTMLElement | null) => {
+      if (!box) return;
+      const { top, bottom } = box.getBoundingClientRect();
+      if (top < parseFloat(getComputedStyle(box).scrollMarginTop) || bottom > window.innerHeight) box.scrollIntoView();
+    };
     // `invalid` does not bubble, so listen in the capture phase. Cancelling it replaces the browser's own bubble.
     let focused = false;
     form.addEventListener(
@@ -189,11 +196,13 @@ const emailDir = locale === 'ar' ? 'ltr' : undefined;
         // Invalid events fire in page order within one pass: focus the first one only
         if (!focused) {
           focused = true;
-          field.focus();
+          // Scroll ourselves: Safari's own focus scroll can leave the field under the fixed nav
+          field.focus({ preventScroll: true });
           // Not a microtask: those run between the separate invalid events of one pass
           window.setTimeout(() => {
             focused = false;
             updateSummary();
+            reveal(field.closest<HTMLElement>('.field'));
           }, 0);
         }
       },

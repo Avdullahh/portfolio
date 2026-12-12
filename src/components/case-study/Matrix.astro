@@ -30,7 +30,7 @@ const t = useTranslations((Astro.currentLocale ?? 'ar') as Locale);
 <div class="matrix">
   <div class="cs-surface halo box">
     <div class="scroll" role="region" aria-label={label} tabindex="0">
-      <table>
+      <table style={`--cols:${cols.length}`}>
         <colgroup><col class="first" />{cols.map(() => <col />)}</colgroup>
         <thead>
           <tr>
@@ -66,8 +66,9 @@ const t = useTranslations((Astro.currentLocale ?? 'ar') as Locale);
 <style>
   .matrix { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
   .box { padding: 22px; min-width: 0; }
-  /* The scroll box: the table keeps its width and the box scrolls, never the page */
-  .scroll { overflow-x: auto; border-radius: var(--radius-sm); }
+  /* The scroll box: the table keeps its width and the box scrolls, never the page.
+     overscroll-behavior stops a swipe at the table's end from going "back" in the browser. */
+  .scroll { overflow-x: auto; overscroll-behavior-x: contain; border-radius: var(--radius-sm); container-type: inline-size; }
   table {
     border-collapse: separate;
     border-spacing: 8px;
@@ -118,4 +119,30 @@ const t = useTranslations((Astro.currentLocale ?? 'ar') as Locale);
   .tot { padding: 14px 6px 0; border-block-start: 2px solid var(--color-walnut); vertical-align: top; }
   .tot b { font-size: calc(var(--fs-stat-sm) * var(--script-scale-display)); }
   .tot span { color: var(--text-muted); margin-block-start: 2px; }
+
+  /* Phones: size each option so the next one peeks in (a cue to swipe), and pin the row labels */
+  @media (max-width: 640px) {
+    .box { padding-inline: 14px; }
+    /* a swipe comes to rest with an option flush against the pinned labels, not under them */
+    .scroll { scroll-snap-type: x mandatory; scroll-padding-inline-start: 96px; }
+    thead .hd { scroll-snap-align: start; }
+    table {
+      --first: 88px;
+      /* box minus the label column, two gaps and a 40px peek */
+      --option: calc(100cqi - var(--first) - 56px);
+      width: calc(var(--first) + var(--cols) * var(--option) + (var(--cols) + 2) * 8px);
+      min-width: 0;
+    }
+    col.first { width: 88px; }
+    .cell { padding-inline: 10px; }
+    thead th:first-child,
+    .rl {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      background: var(--surface);
+      /* also covers the border-spacing gaps, so cells don't show through while scrolling */
+      box-shadow: 0 0 0 8px var(--surface);
+    }
+  }
 </style>

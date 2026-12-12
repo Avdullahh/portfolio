@@ -12,7 +12,8 @@
  * buttons and thumbnails are hidden (ProjectPage's <noscript> style). With JavaScript one slide
  * shows at a time; the buttons wrap round, the thumbnails are toggle buttons (aria-pressed) and
  * the new slide's number, title and caption are announced politely. Buttons are labelled
- * from i18n, and the arrows turn with the page direction.
+ * from i18n, and the arrows turn with the page direction. On touch screens the slide can also
+ * be swiped (mirrored in Arabic).
  */
 import { Image } from 'astro:assets';
 import { resolveAsset } from '../../lib/assets';
@@ -77,6 +78,7 @@ const thumbHeight = Math.round((thumbWidth * height) / width);
   /* Only the current slide is in the grid; its two parts take their own cells */
   .slide { display: contents; }
   .slide[hidden] { display: none; }
+  /* No touch-action here on purpose: restricting it would stop a pinch-zoomed visitor panning across the slide */
   .stage { grid-column: 1 / -1; grid-row: 1; padding: 10px; }
   .shot { aspect-ratio: 1625 / 1125; border-radius: 12px; }
   .pic { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--color-deck); }
@@ -110,7 +112,7 @@ const thumbHeight = Math.round((thumbWidth * height) / width);
     cursor: pointer;
     transition: opacity var(--dur-fast), border-color var(--dur-fast);
   }
-  .thumb:hover { opacity: 0.85; }
+  @media (hover: hover) { .thumb:hover { opacity: 0.85; } }
   .thumb[aria-pressed='true'] { border-color: var(--color-walnut); opacity: 1; }
   .tpic { display: block; width: 100%; height: 100%; object-fit: cover; }
   @media (max-width: 640px) {
@@ -136,7 +138,43 @@ const thumbHeight = Math.round((thumbWidth * height) / width);
         const parts = Array.from(slides[current].querySelectorAll('.cap > *'), (el) => el.textContent?.trim() ?? '');
         announce.textContent = parts.join('. ');
       }
+      preload();
     };
+
+    // Fetch the slides either side ahead of time (hidden lazy images would otherwise load on arrival)
+    const preload = () => {
+      for (const step of [1, -1]) {
+        const img = slides[(current + step + slides.length) % slides.length].querySelector('img');
+        if (img) img.loading = 'eager';
+      }
+    };
+
+    // Swipe on the slide itself: towards the start of the line goes on, so it mirrors in Arabic
+    const rtl = getComputedStyle(root).direction === 'rtl';
+    let from: { x: number; y: number } | null = null;
+    root.addEventListener(
+      'touchstart',
+      (e) => {
+        const onStage = e.target instanceof Element && e.target.closest('.stage');
+        // One finger only, and not while pinch-zoomed (the visitor is panning then)
+        const single = e.touches.length === 1 && (window.visualViewport?.scale ?? 1) <= 1.01;
+        from = onStage && single ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+        if (from) preload();
+      },
+      { passive: true },
+    );
+    root.addEventListener(
+      'touchend',
+      (e) => {
+        if (!from) return;
+        const dx = e.changedTouches[0].clientX - from.x;
+        const dy = e.changedTouches[0].clientY - from.y;
+        from = null;
+        if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+        show(current + (dx < 0 !== rtl ? 1 : -1));
+      },
+      { passive: true },
+    );
 
     root.querySelector('[data-prev]')?.addEventListener('click', () => show(current - 1));
     root.querySelector('[data-next]')?.addEventListener('click', () => show(current + 1));

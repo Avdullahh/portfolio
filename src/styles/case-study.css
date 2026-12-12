@@ -60,7 +60,7 @@
   overflow: hidden;
   transition: transform 0.5s var(--ease-out);
 }
-.cs-frame:hover .cs-shot { transform: scale(1.012); }
+@media (hover: hover) { .cs-frame:hover .cs-shot { transform: scale(1.012); } }
 
 /* Outlined pill label */
 .cs-tag {
@@ -81,7 +81,7 @@
 .cs-section > ul:not([class]),
 .cs-section > ol:not([class]) { padding-inline-start: 1.25em; margin: 0; }
 .cs-section a { color: var(--text-muted); }
-.cs-section a:hover { color: var(--text); }
+@media (hover: hover) { .cs-section a:hover { color: var(--text); } }
 .cs-section :not(pre) > code {
   font-family: var(--font-mono);
   font-size: 0.9em;
