@@ -167,3 +167,9 @@ All 19 images from `portfolio-images/` are in place: every placeholder in the st
 
 - Small tobacco text: About's organisation labels and Stat's unit suffix now use the existing --text-faint token. Other tobacco text uses remain large (section headings, case-study titles and step numerals); decorative stars, arrows and chart numerals keep tobacco.
 - Form controls now use --control-border, an alias of --color-tobacco, for their default border. Focus retains the walnut border and oxblood glow/outline; invalid fields retain the oxblood border and ring. Card borders stay sand. No copy or Arabic strings changed.
+
+## Design fixes, step 2: section links
+
+- Moved the Work anchor to the gallery heading with the existing nav-offset scroll margin; the hero remains inside the work section. The island already defaults to its first (Work) item above the gallery, so its tracking needs no change.
+- Home language toggles carry only #work, #services, #about or #contact. Until the first scrollend or user interaction (excluding interaction with the toggle and Tab, Shift or Enter key presses), the URL hash is carried as is. After that, the island's current section is carried at click time, and the hash is dropped above the gallery heading's scroll landing point. URLs without a hash stay hash-free; other hashes are dropped, and non-home toggles keep their equivalent-page destination. Plain links remain the no-JS fallback and language-choice recording is unchanged. The Work heading's children retain the rise animation while the anchor block stays untransformed. No form contents are persisted and no copy or Arabic strings changed.
+- Known, accepted timing gaps: (a) using the toggle within about 200ms of clicking a nav link can drop the hash; (b) after reloading a page scrolled away from its hash, the old hash can occasionally be carried.

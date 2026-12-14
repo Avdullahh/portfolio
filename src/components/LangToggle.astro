@@ -24,6 +24,7 @@ const accessibleName = `${t('lang.switch.short')}${target === 'ar' ? '،' : ','}
   hreflang={target}
   aria-label={accessibleName}
   data-lang-toggle={target}
+  data-home-toggle={path === '/' ? '' : undefined}
 >{t('lang.switch.short')}</a>
 
 <style>
@@ -58,11 +59,45 @@ const accessibleName = `${t('lang.switch.short')}${target === 'ar' ? '،' : ','}
 
 <script>
   // Using the toggle is a choice: remember it so the suggestion banner stays away.
-  // The toggle itself stays a plain link; this only records, then the browser navigates.
+  // Keep native navigation, carrying only home-section hashes at click time.
   import { writeChoice, type Lang } from '../scripts/lang-choice';
 
+  let settled = false;
+  if (document.querySelector('[data-home-toggle]')) {
+    document.addEventListener('scrollend', () => { settled = true; }, { once: true, passive: true });
+    const settleOnInteraction = (event: Event) => {
+      if (event.target instanceof Element && event.target.closest('[data-lang-toggle]')) return;
+      if (event instanceof KeyboardEvent && ['Tab', 'Shift', 'Enter'].includes(event.key)) return;
+      settled = true;
+    };
+    for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+      document.addEventListener(type, settleOnInteraction, { passive: true });
+    }
+  }
+
   document.addEventListener('click', (e) => {
-    const link = e.target instanceof Element ? e.target.closest<HTMLElement>('[data-lang-toggle]') : null;
+    const link = e.target instanceof Element ? e.target.closest<HTMLAnchorElement>('[data-lang-toggle]') : null;
+    if (link?.hasAttribute('data-home-toggle')) {
+      const destination = new URL(link.href);
+      const hash = window.location.hash;
+      destination.hash = '';
+      if (['#work', '#services', '#about', '#contact'].includes(hash)) {
+        if (!settled) {
+          // Preserve the destination throughout the initial smooth hash scroll.
+          destination.hash = hash;
+        } else {
+          const work = document.getElementById('work');
+          const active = document.querySelector<HTMLAnchorElement>('[data-island] a.on')?.dataset.nav;
+          const offset = work ? parseFloat(getComputedStyle(work).scrollMarginBlockStart) || 0 : 0;
+          // Work is also active in the hero; only carry it once the gallery is reached.
+          if (work && work.getBoundingClientRect().top <= offset + 1 &&
+            active && ['work', 'services', 'about', 'contact'].includes(active)) {
+            destination.hash = active;
+          }
+        }
+      }
+      link.href = destination.href;
+    }
     const lang = link?.dataset.langToggle;
     if (lang === 'ar' || lang === 'en') writeChoice(() => window.localStorage, lang as Lang);
   });

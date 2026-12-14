@@ -63,7 +63,6 @@ const filters = [
 const arrow = t('arrow.forward');
 ---
 <section
-  id="work"
   class="work container"
   data-work
   data-numerals={numerals}
@@ -76,9 +75,9 @@ const arrow = t('arrow.forward');
 >
   <Hero locale={locale} />
 
-  <div class="head rise halo">
-    <h2>{t('work.heading')}</h2>
-    <span class="count" data-count aria-live="polite">{countLabel(rows.length)}</span>
+  <div id="work" class="head halo">
+    <h2 class="rise">{t('work.heading')}</h2>
+    <span class="count rise" data-count aria-live="polite">{countLabel(rows.length)}</span>
   </div>
 
   <div class="fseg" role="group" aria-label={t('work.filter.label')} data-filters>
@@ -148,6 +147,7 @@ const arrow = t('arrow.forward');
   .work { padding-block-start: 140px; }
 
   .head {
+    scroll-margin-block-start: var(--nav-offset);
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
