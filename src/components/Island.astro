@@ -55,7 +55,7 @@ const items = [
 <style>
   .island-wrap {
     position: fixed;
-    inset-block-start: 16px;
+    inset-block-start: var(--space-4);
     inset-inline: 0;
     display: flex;
     justify-content: center;
@@ -73,6 +73,9 @@ const items = [
     height: 54px;
     padding: 5px;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    max-block-size: calc(100dvh - var(--space-6));
     max-width: calc(100vw - 32px);
     box-shadow: var(--shadow-float);
     transition:
@@ -84,12 +87,10 @@ const items = [
   .island.open {
     width: min(460px, calc(100vw - 32px));
     height: auto;
-    border-radius: 24px;
-    padding: 18px 20px 20px;
+    border-radius: var(--radius-xl);
   }
 
-  .seg { display: flex; height: 100%; gap: 2px; }
-  .seg[hidden] { display: none; }
+  .seg { display: flex; flex: none; block-size: var(--control-target); gap: 2px; }
   .seg a {
     flex: 1;
     min-width: 0;
@@ -109,8 +110,8 @@ const items = [
     .seg :global(.lang-toggle.is-island) { min-width: 46px; }
   }
   @media (hover: hover) { .seg a:hover { background: var(--accent); color: var(--on-dark); } }
-  .seg a.on,
-  .seg a.on:hover { background: var(--surface); color: var(--text); }
+  .seg a.on { background: var(--surface); color: var(--text); }
+  @media (hover: hover) { .seg a.on:hover { background: var(--surface); color: var(--text); } }
 
   /* The default oxblood ring vanishes on walnut and would be clipped by overflow:hidden:
      draw it inside the item, in the on-dark colour (walnut on the light active item). */
@@ -122,9 +123,15 @@ const items = [
   .pv {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    width: 100%;
-    min-width: 0;
+    gap: var(--space-3);
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin-block-start: var(--space-2);
+    padding: var(--space-4) var(--space-3);
+    border-block-start: 1px solid var(--ring-on-dark-faint);
     animation: pv-fade var(--dur-med) 0.12s both;
   }
   .pv[hidden] { display: none; }
@@ -141,6 +148,7 @@ const items = [
   .pv-name {
     flex: 1;
     min-width: 0;
+    overflow-wrap: anywhere;
     font-family: var(--font-display);
     font-size: calc(var(--fs-24) * var(--script-scale-display));
     font-weight: 500;
@@ -171,7 +179,11 @@ const items = [
     border-radius: var(--radius-pill);
     padding: 3px 9px;
     color: var(--on-dark);
-    white-space: nowrap;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 360px) {
+    .pv-top { flex-direction: column; gap: var(--space-2); }
   }
   @keyframes pv-fade {
     from { opacity: 0; transform: translateY(4px); }
@@ -239,7 +251,15 @@ const items = [
     const part = (name: string) => preview.querySelector<HTMLElement>(`[data-pv="${name}"]`)!;
 
     let current: HTMLElement | null = null; // the row the preview is showing
+    let hoverPaused = false;
+    let pointerX = 0;
+    let pointerY = 0;
+    let dismissed: HTMLElement | null = null;
     const openPreview = (row: HTMLElement) => {
+      if (row === dismissed) {
+        closePreview();
+        return;
+      }
       current = row;
       part('kicker').textContent = row.dataset.kicker ?? '';
       part('name').textContent = row.dataset.name ?? '';
@@ -257,7 +277,6 @@ const items = [
             return el;
           }),
       );
-      nav.hidden = true;
       preview.hidden = false;
       island.classList.add('open');
     };
@@ -266,19 +285,32 @@ const items = [
       current = null;
       island.classList.remove('open');
       preview.hidden = true;
-      nav.hidden = false;
     };
     const scheduleClose = () => {
       cancelLeave();
-      leaveTimer = window.setTimeout(closePreview, 150);
+      leaveTimer = window.setTimeout(() => {
+        const focus = document.activeElement;
+        if (island.matches(':hover') || (focus?.matches(':focus-visible') && (island.contains(focus) || current?.contains(focus)))) return;
+        closePreview();
+      }, 350);
     };
     const rowOf = (target: EventTarget | null) =>
       target instanceof Element ? target.closest<HTMLElement>('[data-project-row]') : null;
 
     // Pointer hover only on devices that really hover; a tap should just follow the link
     const canHover = window.matchMedia('(hover: hover)');
+    document.addEventListener('pointermove', (e) => {
+      if (!e.isTrusted || (e.clientX === pointerX && e.clientY === pointerY)) return;
+      pointerX = e.clientX;
+      pointerY = e.clientY;
+      const row = rowOf(e.target);
+      if (dismissed && row !== dismissed) dismissed = null;
+      if (!hoverPaused) return;
+      hoverPaused = false;
+      if (canHover.matches && row) openPreview(row);
+    });
     document.addEventListener('mouseover', (e) => {
-      if (!canHover.matches) return;
+      if (!canHover.matches || hoverPaused) return;
       const row = rowOf(e.target);
       if (!row) return;
       cancelLeave();
@@ -286,6 +318,8 @@ const items = [
       if (row !== current) openPreview(row);
     });
     document.addEventListener('mouseout', (e) => {
+      const row = rowOf(e.target);
+      if (!row || row === rowOf(e.relatedTarget)) return;
       // Only the row being previewed can dismiss it (a scroll under a still pointer must not close a focus preview)
       if (canHover.matches && rowOf(e.target) === current) scheduleClose();
     });
@@ -298,9 +332,25 @@ const items = [
       }
     });
     document.addEventListener('focusout', (e) => {
+      const row = rowOf(e.target);
+      if (dismissed && row === dismissed && row !== rowOf(e.relatedTarget) && !dismissed.matches(':hover')) dismissed = null;
       if (rowOf(e.target) === current) scheduleClose();
     });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !current) return;
+      const row = current;
+      const returnFocus = preview.contains(document.activeElement);
+      // Shrinking the island can expose any row under a stationary pointer.
+      hoverPaused = true;
+      dismissed = row;
+      closePreview();
+      if (returnFocus) row.focus({ preventScroll: true });
+    });
     island.addEventListener('mouseenter', cancelLeave);
+    island.addEventListener('focusin', cancelLeave);
+    island.addEventListener('focusout', (e) => {
+      if (!(e.relatedTarget instanceof Node) || !island.contains(e.relatedTarget)) scheduleClose();
+    });
     island.addEventListener('mouseleave', () => {
       if (!preview.hidden) scheduleClose();
     });
