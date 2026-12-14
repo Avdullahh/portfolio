@@ -197,3 +197,7 @@ All 19 images from `portfolio-images/` are in place: every placeholder in the st
 
 - Each case study has an invitation panel before Next project, linking to the contact form in the current language. Its heading uses the same typography as case-study section headings.
 - The services panel's "Ask me which fits" link leads to the contact form and preselects "Not sure" using the existing package-selection mechanism.
+
+## Design fixes, step 7: full-size images
+
+- Figure (all variants, including figures inside tabs and grids) and every Slides slide share a quiet, underlined full-size link. Astro generates the linked image at its native dimensions into dist; links navigate normally and include the image alt text in their accessible names. Slide links sit in the caption area outside the swipe surface and thumbnail buttons. No client script or animation was added. TODO(owner): review the link treatment and exact Arabic label.

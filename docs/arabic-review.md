@@ -225,3 +225,9 @@ versions) and answered the decision questions. Q5 to Q9 and Q13 stay as they wer
 | `project.cta.title` | عندك مشروع في بالك؟ | Exact plan wording; owner to review the soft Saudi voice. |
 | `project.cta.button` | اكتب لي عنه | Exact plan wording; owner to review the soft Saudi voice. |
 | `services.ask` | اسألني أيها يناسبك | Exact plan wording; owner to review the soft Saudi voice. |
+
+## Design fixes, step 7: full-size images
+
+| Key | Arabic | Why unsure |
+|---|---|---|
+| `figure.full` | افتح الصورة بالحجم الكامل | Exact plan wording; owner to review the soft Saudi voice. |

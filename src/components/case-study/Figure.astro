@@ -22,6 +22,7 @@
  */
 import { Image } from 'astro:assets';
 import { resolveAsset } from '../../lib/assets';
+import FullSizeLink from './FullSizeLink.astro';
 
 interface Props {
   src: string;
@@ -60,6 +61,7 @@ const widths = [480, 800, 1200, 1600];
     )}
   </div>
   {caption && <figcaption class="cs-small">{caption}</figcaption>}
+  <FullSizeLink src={src} alt={alt} altLang={altLang} />
 </figure>
 
 <style>

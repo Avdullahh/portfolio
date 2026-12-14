@@ -17,6 +17,7 @@
  */
 import { Image } from 'astro:assets';
 import { resolveAsset } from '../../lib/assets';
+import FullSizeLink from './FullSizeLink.astro';
 import { fmt, useTranslations, type Locale } from '../../i18n/ui';
 
 interface Props {
@@ -45,6 +46,7 @@ const thumbHeight = Math.round((thumbWidth * height) / width);
         <span class="cs-kicker">{fmt(t('slides.counter'), { n: nf.format(i + 1), total })}</span>
         <strong>{s.title}</strong>
         <span class="text">{s.caption}</span>
+        <FullSizeLink src={s.src} alt={s.alt} />
       </div>
     </div>
   ))}
@@ -135,7 +137,7 @@ const thumbHeight = Math.round((thumbWidth * height) / width);
       thumbs.forEach((thumb, i) => thumb.setAttribute('aria-pressed', String(i === current)));
       // Say the new slide's number, title and caption (the shown slide's own text)
       if (announce) {
-        const parts = Array.from(slides[current].querySelectorAll('.cap > *'), (el) => el.textContent?.trim() ?? '');
+        const parts = Array.from(slides[current].querySelectorAll('.cap > :not(.full-size)'), (el) => el.textContent?.trim() ?? '');
         announce.textContent = parts.join('. ');
       }
       preload();
