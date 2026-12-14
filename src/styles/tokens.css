@@ -100,6 +100,10 @@
   --gutter: clamp(16px, 4vw, 32px);
   --container: 1040px;
 
+  /* Hero animation control and local name fade */
+  --control-target: 44px;
+  --hero-name-halo: radial-gradient(ellipse, var(--bg) 55%, transparent 75%);
+
   /* Radii */
   --radius-sm: 14px;
   --radius-md: 16px;

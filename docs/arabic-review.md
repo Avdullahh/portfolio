@@ -209,3 +209,11 @@ versions) and answered the decision questions. Q5 to Q9 and Q13 stay as they wer
 | Participant | Jeddah, survey figure | ساكنًا شاركوا في الاستبيان | مشاركًا في الاستبيان |
 | Participant | Jeddah, needs figure | احتياجات حددها السكان | احتياجات حددها المشاركون |
 | Participant | Jeddah, slide 1 alt text | الاحتياجات الأربعة التي حددها السكان | الاحتياجات الأربعة التي حددها المشاركون |
+
+
+## Design fixes, step 3: hero animation control
+
+| Key | Arabic | Why unsure |
+|---|---|---|
+| `hero.pause` | أوقف الحركة | Exact plan wording; owner to review the soft Saudi voice. |
+| `hero.resume` | شغّل الحركة | Exact plan wording; owner to review the soft Saudi voice. |
