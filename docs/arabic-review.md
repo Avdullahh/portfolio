@@ -217,3 +217,11 @@ versions) and answered the decision questions. Q5 to Q9 and Q13 stay as they wer
 |---|---|---|
 | `hero.pause` | أوقف الحركة | Exact plan wording; owner to review the soft Saudi voice. |
 | `hero.resume` | شغّل الحركة | Exact plan wording; owner to review the soft Saudi voice. |
+
+## Design fixes, step 6: routes to the contact form
+
+| Key | Arabic | Why unsure |
+|---|---|---|
+| `project.cta.title` | عندك مشروع في بالك؟ | Exact plan wording; owner to review the soft Saudi voice. |
+| `project.cta.button` | اكتب لي عنه | Exact plan wording; owner to review the soft Saudi voice. |
+| `services.ask` | اسألني أيها يناسبك | Exact plan wording; owner to review the soft Saudi voice. |

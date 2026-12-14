@@ -192,3 +192,8 @@ All 19 images from `portfolio-images/` are in place: every placeholder in the st
 - Metadata uses two equal columns below 64rem. Values over 40 characters span both columns; dense placement pairs short fields where a full-width field leaves a gap, while preserving the definition-list source order. At 64rem and above, the existing three or four fields share one row, avoiding the former tablet three-plus-one layout. TODO(owner): review this length-based layout for future metadata values.
 - TODO(owner): Jeddah Last Mile repeats the smart-mobility pilot proposition in the tagline and opening summary in both languages (especially the Arabic opening). The other summaries expand on their taglines rather than directly repeating them. Copy remains unchanged.
 - Validation: npm run qa passed (Astro check: 0 errors, 0 warnings, 0 hints; 7 tests passed). Chromium checked all five projects in both languages at 390, 768 and 1440px, with JavaScript disabled and reduced motion: all 30 summaries visible, taglines smaller than titles, no horizontal overflow; header screenshots reviewed.
+
+## Design fixes, step 6: routes to the contact form
+
+- Each case study has an invitation panel before Next project, linking to the contact form in the current language. Its heading uses the same typography as case-study section headings.
+- The services panel's "Ask me which fits" link leads to the contact form and preselects "Not sure" using the existing package-selection mechanism.
