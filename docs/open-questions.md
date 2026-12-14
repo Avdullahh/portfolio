@@ -161,3 +161,9 @@ All 19 images from `portfolio-images/` are in place: every placeholder in the st
 8. **Search Console.** Submit `https://aoalhazmi.com/sitemap-index.xml`.
 9. **Re-run Lighthouse on the deployed site** (`docs/lighthouse.md` has the method). Real network and the real images may change the numbers.
 10. **Missing details I did not invent:** Twitter/X handle (no `twitter:site`), job title and employer for the structured data.
+
+
+## Design fixes, step 1: contrast
+
+- Small tobacco text: About's organisation labels and Stat's unit suffix now use the existing --text-faint token. Other tobacco text uses remain large (section headings, case-study titles and step numerals); decorative stars, arrows and chart numerals keep tobacco.
+- Form controls now use --control-border, an alias of --color-tobacco, for their default border. Focus retains the walnut border and oxblood glow/outline; invalid fields retain the oxblood border and ring. Card borders stay sand. No copy or Arabic strings changed.

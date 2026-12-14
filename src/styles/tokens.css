@@ -24,6 +24,7 @@
   --text-faint: var(--placeholder);
   --accent: var(--color-oxblood);
   --rule: var(--color-sand);
+  --control-border: var(--color-tobacco);
   --on-dark: var(--color-parchment);
   --on-dark-muted: var(--color-sand);
 
