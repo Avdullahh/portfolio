@@ -43,7 +43,7 @@
 .avail i {
   width: 8px;
   height: 8px;
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
   background: var(--color-ok);
   animation: avail-ping 2s infinite;
 }
@@ -82,7 +82,7 @@
   z-index: -1;
   inset: -56px -72px;
   pointer-events: none;
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
   background:
     radial-gradient(
       closest-side,

@@ -193,7 +193,7 @@ const arrow = t('arrow.forward');
   .fseg button.on { background: var(--color-walnut); color: var(--on-dark); }
 
   /* Showcase */
-  .showcase { margin-block-end: 40px; scroll-margin-top: var(--nav-offset); }
+  .showcase { margin-block-end: 40px; scroll-margin-block-start: var(--nav-offset); }
   .feat { display: block; color: var(--text); text-decoration: none; }
   .feat[hidden] { display: none; }
   @media (hover: hover) { .feat:hover { color: var(--text); } }
@@ -218,8 +218,8 @@ const arrow = t('arrow.forward');
     transition: transform 0.5s var(--ease-out);
   }
   @media (hover: hover) { .feat:hover .shot { transform: scale(1.012); } }
-  .bar { display: flex; gap: 6px; padding: 14px 16px; border-block-end: 1px solid var(--rule); }
-  .bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--rule); }
+  .bar { display: flex; gap: var(--gap-tight); padding: 14px 16px; border-block-end: 1px solid var(--rule); }
+  .bar i { width: 10px; height: 10px; border-radius: var(--radius-circle); background: var(--rule); }
   .url {
     margin-inline-start: 10px;
     font-family: var(--font-mono);
@@ -240,7 +240,7 @@ const arrow = t('arrow.forward');
     gap: 16px;
     padding: 20px 8px 0;
   }
-  .info-text { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: min(100%, 320px); }
+  .info-text { display: flex; flex-direction: column; gap: var(--gap-tight); flex: 1; min-width: min(100%, 320px); }
   .sk {
     font-family: var(--font-mono);
     font-size: calc(var(--fs-xs) * var(--script-scale));
@@ -311,7 +311,7 @@ const arrow = t('arrow.forward');
   }
   @media (hover: hover) { .row:hover .rname { transform: translateX(calc(8px * var(--dir))); } }
   .row:focus-visible .rname { transform: translateX(calc(8px * var(--dir))); }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+  .tags { display: flex; flex-wrap: wrap; gap: var(--gap-tight); justify-content: flex-end; }
   .tag {
     font-family: var(--font-mono);
     font-size: calc(var(--fs-xs) * var(--script-scale));

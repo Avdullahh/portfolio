@@ -82,9 +82,9 @@ const thumbHeight = Math.round((thumbWidth * height) / width);
   .slide[hidden] { display: none; }
   /* No touch-action here on purpose: restricting it would stop a pinch-zoomed visitor panning across the slide */
   .stage { grid-column: 1 / -1; grid-row: 1; padding: 10px; }
-  .shot { aspect-ratio: 1625 / 1125; border-radius: 12px; }
+  .shot { aspect-ratio: 1625 / 1125; border-radius: var(--radius-tile); }
   .pic { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--color-deck); }
-  .cap { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .cap { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; gap: var(--gap-tight); min-width: 0; }
   .cap strong {
     font-family: var(--font-display);
     font-size: calc(var(--fs-28) * var(--script-scale-display));

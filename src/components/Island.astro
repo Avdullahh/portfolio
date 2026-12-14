@@ -158,7 +158,7 @@ const items = [
   .pv-btn {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: var(--gap-tight);
     flex: none;
     min-height: 44px;
     padding-inline: 16px;
@@ -171,7 +171,7 @@ const items = [
   }
   @media (hover: hover) { .pv-btn:hover { background: var(--rule); color: var(--text); } }
   .pv-btn:focus-visible { outline-color: var(--on-dark); outline-offset: 2px; }
-  .pv-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pv-tags { display: flex; flex-wrap: wrap; gap: var(--gap-tight); }
   .pv-tags :global(.ptag) {
     font-family: var(--font-mono);
     font-size: calc(var(--fs-xs) * var(--script-scale));

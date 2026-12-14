@@ -208,3 +208,9 @@ All 19 images from `portfolio-images/` are in place: every placeholder in the st
 - Error documents omit canonical, head hreflang and og:url because they serve arbitrary missing URLs. Both the language toggle and suggestion banner lead to the other language's home page; the toggle does not carry a failed URL's hash. Ordinary pages retain their existing metadata and toggle behavior.
 - Confirmed build paths: dist/404.html (Arabic) and dist/en/404/index.html (English). Netlify's unforced /en/* fallback targets the latter with status 404. Both errors are noindex, excluded from the sitemap and disallowed in robots.txt.
 - The SEO verifier now includes root 404.html, requires noindex and absent URL identity metadata for error documents, and checks sitemap/robots against actual page paths rather than requiring a canonical. The link verifier needs no exception.
+
+## Design fixes, step 9: design-system cleanup
+
+- Replaced block-axis top/scroll-margin properties with logical equivalents; StarChart remains untouched. Removed unused .mono/.serif utilities and --shade-line after checking source, scripts and MDX.
+- Added exact 8px/12px/50% radius tokens (--radius-xs/--radius-tile/--radius-circle), with --radius-tile used for the icon tile and slide image, and a fixed --gap-tight: 6px token after the spacing scale for every 6px gap, including compound gap values; reused existing 1rem/2rem spacing tokens in the no-JS project layout. Kept fixed px units rather than substituting rem tokens. No copy, price data or renderer changes.
+- Deliberately left other literal spacing, one-off radii and animation timing alone to keep this pass modest. In particular, CSS ease-out is not the same curve as --ease-out.

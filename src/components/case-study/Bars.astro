@@ -45,10 +45,10 @@ const { rows } = Astro.props;
     text-align: start;
     unicode-bidi: isolate;
   }
-  .track { display: flex; height: 30px; border-radius: 8px; overflow: hidden; background: var(--bg); }
+  .track { display: flex; height: 30px; border-radius: var(--radius-xs); overflow: hidden; background: var(--bg); }
   .seg { min-width: 4px; }
   .crypto { background: var(--color-oxblood); }
   .network { background: var(--color-sand); }
-  .total { background: var(--color-walnut); border-radius: 8px; min-width: 0; }
+  .total { background: var(--color-walnut); border-radius: var(--radius-xs); min-width: 0; }
   .bval { margin-block-start: 4px; font-size: calc(var(--fs-sm) * var(--script-scale)); color: var(--text-muted); }
 </style>

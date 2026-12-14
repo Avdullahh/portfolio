@@ -29,7 +29,6 @@
   --on-dark-muted: var(--color-sand);
 
   /* Translucent shades (derived, so they follow the palette) */
-  --shade-line: color-mix(in srgb, var(--color-walnut) 18%, transparent);
   --shade-1: color-mix(in srgb, var(--color-walnut) 10%, transparent);
   --shade-2: color-mix(in srgb, var(--color-walnut) 18%, transparent);
   --shade-3: color-mix(in srgb, var(--color-walnut) 20%, transparent);
@@ -97,6 +96,9 @@
   --space-7: 3rem;
   --space-8: 4rem;
   --space-9: 6rem;
+
+  --gap-tight: 6px; /* fixed gap; retain px independently of the root font size */
+
   --gutter: clamp(16px, 4vw, 32px);
   --container: 1040px;
 
@@ -105,6 +107,9 @@
   --hero-name-halo: radial-gradient(ellipse, var(--bg) 55%, transparent 75%);
 
   /* Radii */
+  --radius-xs: 8px;
+  --radius-tile: 12px;
+  --radius-circle: 50%;
   --radius-sm: 14px;
   --radius-md: 16px;
   --radius-lg: 22px;

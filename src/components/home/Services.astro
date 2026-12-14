@@ -73,7 +73,7 @@ const stepNo = new Intl.NumberFormat(locale === 'ar' ? 'ar-u-nu-arab' : 'en', { 
 </section>
 
 <style>
-  .services { padding-block-start: 50px; scroll-margin-top: var(--nav-offset); }
+  .services { padding-block-start: 50px; scroll-margin-block-start: var(--nav-offset); }
   .head { display: flex; flex-direction: column; gap: 16px; max-width: 780px; margin-block-end: 40px; }
 
   /* Package cards */
@@ -201,7 +201,7 @@ const stepNo = new Intl.NumberFormat(locale === 'ar' ? 'ar-u-nu-arab' : 'en', { 
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 6px 14px;
+    gap: var(--gap-tight) 14px;
     margin-block-start: 20px;
     padding: 18px 24px;
     border-radius: 18px;
@@ -228,7 +228,7 @@ const stepNo = new Intl.NumberFormat(locale === 'ar' ? 'ar-u-nu-arab' : 'en', { 
   .steps li {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: var(--gap-tight);
     padding-block-start: 20px;
     border-block-start: 1px solid var(--rule);
   }

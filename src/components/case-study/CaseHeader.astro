@@ -75,7 +75,7 @@ const { title, tagline, summary, kicker, meta, links } = project.data;
     padding-block-start: var(--space-5);
     border-block-start: 1px solid var(--rule);
   }
-  .meta div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .meta div { display: flex; flex-direction: column; gap: var(--gap-tight); min-width: 0; }
   .meta .meta-long { grid-column: 1 / -1; }
   @media (min-width: 64rem) {
     .meta { grid-template-columns: repeat(var(--meta-columns), minmax(0, 1fr)); }
