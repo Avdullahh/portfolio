@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import LangToggle from '../LangToggle.astro';
+import { site } from '../../config/site';
+import { useTranslations, type Locale } from '../../i18n/ui';
+import { localeUrl } from '../../i18n/utils';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+<Base locale={locale} path="/404/" title={`${t('notfound.title')} | ${site.name[locale]}`} description={t('notfound.text')} noindex errorPage>
+  <header class="container bar">
+    <LangToggle locale={locale} path="/" preserveHomeHash={false} />
+  </header>
+  <main id="main" class="container">
+    <div class="note">
+      <h1>{t('notfound.title')}</h1>
+      <p>{t('notfound.text')}</p>
+      <div class="actions">
+        <a class="btn btn-ink" href={localeUrl(locale, '/')}>{t('notfound.home')}</a>
+        <a class="btn btn-line" href={`${localeUrl(locale, '/')}#work`}>{t('cta.work')}</a>
+      </div>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .bar { display: flex; justify-content: flex-end; padding-block: var(--space-4); }
+  main { padding-block: var(--space-8) var(--space-9); }
+  .note {
+    display: grid;
+    gap: var(--space-5);
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--inset-rule);
+  }
+  h1 { font-size: calc(var(--fs-h2) * var(--script-scale-display)); line-height: var(--lh-display); }
+  p { color: var(--text-muted); font-size: calc(var(--fs-body) * var(--script-scale)); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+</style>

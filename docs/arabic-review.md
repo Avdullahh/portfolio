@@ -231,3 +231,11 @@ versions) and answered the decision questions. Q5 to Q9 and Q13 stay as they wer
 | Key | Arabic | Why unsure |
 |---|---|---|
 | `figure.full` | افتح الصورة بالحجم الكامل | Exact plan wording; owner to review the soft Saudi voice. |
+
+## Design fixes, step 8: designed 404 pages
+
+| Key | Arabic | Why unsure |
+|---|---|---|
+| `notfound.title` | ما لقينا الصفحة | Exact plan wording; owner to review the soft Saudi voice. |
+| `notfound.text` | يمكن الصفحة انتقلت، أو فيه خطأ في العنوان. | Exact plan wording; owner to review the soft Saudi voice. |
+| `notfound.home` | ارجع للرئيسية | Exact plan wording; owner to review the soft Saudi voice. |

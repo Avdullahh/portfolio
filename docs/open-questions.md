@@ -201,3 +201,10 @@ All 19 images from `portfolio-images/` are in place: every placeholder in the st
 ## Design fixes, step 7: full-size images
 
 - Figure (all variants, including figures inside tabs and grids) and every Slides slide share a quiet, underlined full-size link. Astro generates the linked image at its native dimensions into dist; links navigate normally and include the image alt text in their accessible names. Slide links sit in the caption area outside the swipe surface and thumbnail buttons. No client script or animation was added. TODO(owner): review the link treatment and exact Arabic label.
+
+## Design fixes, step 8: designed 404 pages
+
+- Shared bilingual error page uses a paper panel, display heading and wrapping home/work links with existing design tokens. TODO(owner): review the treatment and exact Arabic strings.
+- Error documents omit canonical, head hreflang and og:url because they serve arbitrary missing URLs. Both the language toggle and suggestion banner lead to the other language's home page; the toggle does not carry a failed URL's hash. Ordinary pages retain their existing metadata and toggle behavior.
+- Confirmed build paths: dist/404.html (Arabic) and dist/en/404/index.html (English). Netlify's unforced /en/* fallback targets the latter with status 404. Both errors are noindex, excluded from the sitemap and disallowed in robots.txt.
+- The SEO verifier now includes root 404.html, requires noindex and absent URL identity metadata for error documents, and checks sitemap/robots against actual page paths rather than requiring a canonical. The link verifier needs no exception.

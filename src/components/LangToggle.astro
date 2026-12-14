@@ -6,10 +6,12 @@ interface Props {
   locale: Locale;
   /** Locale-neutral path of the current page, e.g. "/" or "/projects/amwaj/" */
   path: string;
+  /** Error-page recovery links go home without carrying the failed URL's hash. */
+  preserveHomeHash?: boolean;
   /** "island" restyles the link to sit inside the dark nav pill. It stays a plain link. */
   variant?: 'solid' | 'island';
 }
-const { locale, path, variant = 'solid' } = Astro.props;
+const { locale, path, variant = 'solid', preserveHomeHash = true } = Astro.props;
 const target = otherLocale(locale);
 // Labels are written in the language being switched TO.
 const t = useTranslations(locale);
@@ -24,7 +26,7 @@ const accessibleName = `${t('lang.switch.short')}${target === 'ar' ? '،' : ','}
   hreflang={target}
   aria-label={accessibleName}
   data-lang-toggle={target}
-  data-home-toggle={path === '/' ? '' : undefined}
+  data-home-toggle={path === '/' && preserveHomeHash ? '' : undefined}
 >{t('lang.switch.short')}</a>
 
 <style>

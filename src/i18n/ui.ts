@@ -13,6 +13,9 @@ export const localeMeta: Record<Locale, { dir: 'rtl' | 'ltr'; htmlLang: string; 
 };
 
 const en = {
+  'notfound.title': 'Page not found',
+  'notfound.text': 'The page may have moved, or the address has a typo.',
+  'notfound.home': 'Back to home',
   'meta.home.title': 'Abdullah Alhazmi | Freelance websites, apps and strategy',
   'meta.home.description': 'Freelance websites, online stores, apps and strategy work for businesses in Saudi Arabia.',
   'meta.og.imageAlt': 'Abdullah Alhazmi, websites, apps and strategy, beside a four-point star',
@@ -115,6 +118,9 @@ const en = {
 export type UIKey = keyof typeof en;
 
 const ar: Record<UIKey, string> = {
+  'notfound.title': 'ما لقينا الصفحة',
+  'notfound.text': 'يمكن الصفحة انتقلت، أو فيه خطأ في العنوان.',
+  'notfound.home': 'ارجع للرئيسية',
   'meta.home.title': 'عبدالله الحازمي | مواقع وتطبيقات واستراتيجية للأعمال',
   'meta.home.description': 'أبني مواقع ومتاجر إلكترونية وتطبيقات للأعمال في السعودية، وأقدم خدمات استراتيجية مستقلة.',
   'meta.og.imageAlt': 'عبدالله الحازمي، مواقع وتطبيقات واستراتيجية، بجانب نجمة رباعية',
