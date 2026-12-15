@@ -156,6 +156,32 @@ const arrow = t('arrow.forward');
     margin-block: clamp(72px, 9vw, 112px) 24px;
     padding-inline: 8px;
   }
+  /* A full-bleed horizon grounds Showcase; the page clips the viewport bleed.
+     The ellipse is centred in both directions and its veil fades back to the chart. */
+  .head::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset-inline: calc(50% - 50vw);
+    inset-block-start: var(--horizon-offset);
+    block-size: var(--horizon-depth);
+    background: radial-gradient(
+      ellipse var(--horizon-span) var(--horizon-rise) at 50% var(--horizon-rise),
+      var(--horizon-ground) calc(100% - 4px),
+      var(--horizon-rim) calc(100% - 1.5px),
+      var(--horizon-clear) 100%
+    );
+    /* Gradient coordinates are physical: the ground always fades downward. */
+    mask-image: linear-gradient(to bottom, var(--color-walnut) 0%, transparent 100%);
+  }
+  @media (max-width: 640px) {
+    .head {
+      --horizon-span: 160vw;
+      --horizon-depth: 720px;
+      --horizon-offset: -32px;
+    }
+  }
   h2 {
     font-size: calc(var(--fs-h2) * var(--script-scale-display));
     line-height: var(--lh-display);

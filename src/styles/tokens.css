@@ -37,6 +37,15 @@
   --ring-island: color-mix(in srgb, var(--color-parchment) 35%, transparent);
   --ring-on-dark-faint: color-mix(in srgb, var(--color-sand) 30%, transparent);
 
+  /* Work horizon: parchment ground with a feathered, paper-lit edge. */
+  --horizon-ground: color-mix(in srgb, var(--color-parchment) 52%, transparent);
+  --horizon-rim: color-mix(in srgb, var(--color-paper) 42%, transparent);
+  --horizon-clear: color-mix(in srgb, var(--color-parchment) 0%, transparent);
+  --horizon-depth: 840px;
+  --horizon-rise: 600px;
+  --horizon-span: 100vw;
+  --horizon-offset: -48px;
+
   /* Fonts. The Latin face comes first; the Arabic face supplies Arabic glyphs
      through unicode-range, so one stack works in both languages. */
   --font-display: 'Newsreader Variable', 'Markazi Text Variable', 'Newsreader Fallback', 'Markazi Text Fallback', Georgia, serif;
