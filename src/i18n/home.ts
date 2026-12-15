@@ -23,6 +23,9 @@ export interface HomeContent {
   services: {
     /** The "not sure which package?" strip under the cards */
     nudge: { title: string; text: string };
+    /** Owner-authored shared scope; confirm commitments in docs/open-questions.md. */
+    inclusions: readonly string[];
+    addons: readonly { label?: string; text: string }[];
     /** How a project runs, in order */
     steps: readonly Step[];
   };
@@ -49,6 +52,29 @@ const en: HomeContent = {
       title: 'Not sure which fits?',
       text: 'I can look into your market and competitors first, then recommend what to build.',
     },
+    // TODO(owner): Confirm the shared scope and add-ons in the review log.
+    inclusions: [
+      'Arabic and English, right to left',
+      'Designed for phones first',
+      '2 revision rounds',
+      'Free hosting in your name',
+      'Your current domain and email stay'
+    ],
+    addons: [
+      {
+        label: 'Care plan:',
+        text: 'up to 4 content updates a month, plus regular checks that the site and form work. Cancel anytime.'
+      },
+      {
+        text: 'Extra pages, beyond what your package covers'
+      },
+      {
+        text: '10 more products for your store'
+      },
+      {
+        text: 'Google listing on its own, set up or fixed'
+      }
+    ],
     steps: [
       { title: 'First email', text: 'Tell me what you need. I reply with a few questions to check I’m the right fit.' },
       { title: 'Proposal', text: 'Scope, price and timeline in writing before any work starts.' },
@@ -97,6 +123,29 @@ const ar: HomeContent = {
       title: 'محتار أي باقة تناسبك؟',
       text: 'أقدر أدرس سوقك ومنافسيك أول، وبعدها أقترح عليك إيش نبني.',
     },
+    // TODO(owner): Confirm the shared scope and add-ons in the review log.
+    inclusions: [
+      'عربي وإنجليزي، من اليمين لليسار',
+      'تصميم للجوال أولًا',
+      'جولتين تعديل',
+      'استضافة مجانية باسمك',
+      'دومينك وبريدك الحالي يبقون مثل ما هم'
+    ],
+    addons: [
+      {
+        label: 'باقة المتابعة الشهرية:',
+        text: 'حتى ٤ تحديثات للمحتوى في الشهر، وأتأكد إن الموقع والنموذج شغالين. توقفها متى ما تبغى.'
+      },
+      {
+        text: 'صفحات إضافية فوق اللي في باقتك'
+      },
+      {
+        text: '١٠ منتجات إضافية لمتجرك'
+      },
+      {
+        text: 'ملف Google لحاله، أجهزه أو أصححه'
+      }
+    ],
     steps: [
       { title: 'أول رسالة', text: 'قل لي إيش تحتاج. أرد عليك بكم سؤال عشان نتأكد إني الشخص المناسب.' },
       { title: 'العرض', text: 'قبل ما نبدأ، يوصلك نطاق العمل والسعر والمدة كتابة.' },

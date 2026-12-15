@@ -20,7 +20,7 @@ npm run dev      # dev server with hot reload (http://localhost:4321)
 | `npm run build` | Static build into `dist/` (what Netlify runs). Fails on invalid content. |
 | `npm run preview` | Serves `dist/` locally. Run `build` first. |
 | `npm run check` | `astro check`: TypeScript and Astro diagnostics. Must be 0 errors, 0 warnings, 0 hints. |
-| `npm test` | Node's built-in test runner on `tests/*.test.mjs` (language-banner logic). |
+| `npm test` | Node's built-in test runner on `tests/*.test.mjs` (language-banner logic and Services content contracts). |
 | `npm run verify` | After a build: `verify:forms` (Netlify form identical in both pages and `public/__forms.html`), `verify:seo` (titles, descriptions, h1, canonical, hreflang, sitemap, robots, og tags), `verify:links` (every internal href, src, anchor, sitemap URL and ARIA reference resolves in `dist/`). |
 | `npm run qa` | Everything in order: build, check, verify, test. Run this before pushing. |
 
@@ -32,14 +32,14 @@ netlify.toml            build command, Node version, cache and security headers
 BUILD_BRIEF.md          the original requirements
 public/                 served as-is: favicon.svg, og-default.png, robots.txt, __forms.html
 scripts/                verify-forms / verify-seo / verify-links, make-og-default (placeholder sharing image)
-tests/                  lang-choice.test.mjs
+tests/                  language-banner logic and Services content contracts
 docs/                   notes (see "Docs" below)
 src/
   config/site.ts        site-wide facts: URL, names, social links
   i18n/ui.ts            every short UI string, both languages (typed); locales, localeMeta, useTranslations
   i18n/home.ts          long-form home copy: typewriter lines, services strips, About
   i18n/utils.ts         localeUrl(), otherLocale(), alternateUrls() (hreflang)
-  data/packages.ts      the three service packages (both languages; optional price)
+  data/packages.ts      the three service packages (both languages; stable form values)
   content.config.ts     the `projects` collection and its frontmatter schema
   content/projects/
     ar/<slug>.mdx       one case study per language,
@@ -189,10 +189,17 @@ Other copy:
 
 - **Long-form home copy** (typewriter lines, "how a project runs" steps, About text) is in
   `src/i18n/home.ts`; English defines the shape, Arabic must match it.
-- **Packages** (Starter, Standard, Store) are in `src/data/packages.ts` only; the services cards and the
-  contact form's package list both read from it. No price is shown anywhere. To add one later, set
-  `price` on a package: `price: { en: 'SAR 1,500', ar: '١٬٥٠٠ ر.س' }`. The card renders it only when set.
-  If the form's package values change, update `public/__forms.html` (see Deployment).
+- **Packages** (Starter, Standard, Store) are in `src/data/packages.ts`; the Services cards and the
+  contact form's package list both read from it. Edit both languages together. Each card has a tier,
+  name, `forWhom`, features, `terms.turnaround`, `terms.support` and exclusions. Revision rounds are
+  in the shared `services.inclusions` array in `src/i18n/home.ts`, alongside `services.addons` and
+  the unchanged nudge/process copy. Short Services labels live in `src/i18n/ui.ts`.
+  No prices are supported or displayed. Keep submission values `Starter`, `Standard`, `Store` and
+  `Not sure` stable; any form value change must be mirrored in `public/__forms.html` (see Deployment).
+  Record changed commitments in `docs/open-questions.md` and Arabic copy in `docs/arabic-review.md`.
+  Cards reveal on desktop hover/keyboard focus. Touch uses disclosure buttons, one open card at a
+  time; Choose stays above details and uses the existing contact preselection script. No-JS touch
+  shows all details. See [Services browser checks](docs/services-redesign.md) when changing this interaction.
 - **Name and socials:** `src/config/site.ts`. There is deliberately no email address in the code.
 
 ## Add a language (outline, not tested)

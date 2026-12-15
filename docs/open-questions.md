@@ -161,6 +161,32 @@ All 19 images from `portfolio-images/` are in place: every placeholder in the st
 9. **Re-run Lighthouse on the deployed site** (`docs/lighthouse.md` has the method). Real network and the real images may change the numbers.
 10. **Missing details I did not invent:** Twitter/X handle (no `twitter:site`), job title and employer for the structured data.
 
+
+## Services redesign — 15 December 2026 (owner confirmation)
+
+The owner-authored prototype has been implemented verbatim. These are confirmations
+of its new or changed commitments, not invented scope. Earlier log entries remain
+as history; this prototype supersedes the old package presentation.
+
+- **Starter audience and outcome:** a one-page Arabic/English site that gets people calling, messaging or visiting replaces the shops/coaches/salons audience restriction. Confirm that outcome wording.
+- **Starter consolidated delivery:** up to six sections with short copy written for the client; domain connection and Google Search Console are now one feature. Arabic uses “الدومين”. Confirm that the consolidation preserves the intended scope.
+- **Standard audience and pages:** up to five pages explaining the offering and team, with matching business email; example pages now include team instead of about. Confirm these examples and the new introductory wording.
+- **Standard booking/consultation intake:** a form for bookings or consultations is now included as an alternative to linking an existing booking tool. Confirm this additional form scope.
+- **Store audience and readiness:** products on Salla ready to take orders and payments in both languages replaces the prerequisite that products/documents are ready. Confirm the promise and whether prerequisites need separate communication.
+- **Store theme:** a theme styled to the brand replaces the explicit “free theme” limitation. Confirm who covers any paid theme; no extra promise or price has been added.
+- **Store consolidated setup:** payment and shipping setup includes step-by-step Salla and Business Platform verification help. Confirm this combined wording.
+- **Store exclusions:** now only Salla plan, domain, card fees and product photos; the Google-listing exclusion and eligibility explanation have been removed as requested. Confirm that removal without assuming Google listing is now included.
+- **Shared bilingual scope:** every package now explicitly includes Arabic and English, right to left. Confirm this applies across all package deliverables.
+- **Shared phone-first design:** every package now explicitly promises design for phones first. Confirm this commitment.
+- **Shared revisions:** two revision rounds moved from individual terms to a chip applying to all packages. Support remains seven/fourteen/seven days; turnaround remains five/ten/five work days after materials arrive.
+- **Shared free hosting:** “Free hosting in your name” now applies to every package, including Store (previously only Starter and inherited Standard). Confirm its meaning alongside the excluded Salla subscription.
+- **Shared existing domain/email:** every package promises that the current domain and email stay. Confirm preservation and migration boundaries, including Store's domain exclusion.
+- **Care plan add-on:** up to four content updates a month, regular site/form checks, cancellable anytime. Confirm scope, frequency of checks and cancellation terms; none have been invented.
+- **Extra-page add-on:** additional pages beyond the package scope are offered. Confirm availability.
+- **Store-product add-on:** ten more products are offered. Confirm availability and what product materials are required.
+- **Standalone Google-listing add-on:** setup or fixes are offered separately. Confirm availability and eligibility handling.
+- **Not-sure entry point:** the new “Ask me which fits” link selects the existing “Not sure” form value; the existing market/competitor research nudge is unchanged. No new contact route, prices, addresses or booking links were added.
+
 ## Design fixes, step 1: contrast
 
 - Small tobacco text: About's organisation labels and Stat's unit suffix now use the existing --text-faint token. Other tobacco text uses remain large (section headings, case-study titles and step numerals); decorative stars, arrows and chart numerals keep tobacco.

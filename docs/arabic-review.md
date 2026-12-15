@@ -210,6 +210,68 @@ versions) and answered the decision questions. Q5 to Q9 and Q13 stay as they wer
 | Participant | Jeddah, needs figure | احتياجات حددها السكان | احتياجات حددها المشاركون |
 | Participant | Jeddah, slide 1 alt text | الاحتياجات الأربعة التي حددها السكان | الاحتياجات الأربعة التي حددها المشاركون |
 
+
+## Services prototype port — 15 December 2026
+
+Owner-authored prototype wording, retained verbatim for review as requested. No new Arabic translation was authored.
+
+| Location | Arabic line | Review note |
+|---|---|---|
+| Services prototype 1 | الخدمات | Owner prototype; confirm wording and scope. |
+| Services prototype 2 | نشاطك على الإنترنت، | Owner prototype; confirm wording and scope. |
+| Services prototype 3 | بالعربي والإنجليزي. | Owner prototype; confirm wording and scope. |
+| Services prototype 4 | ابدأ مشروعك | Owner prototype; confirm wording and scope. |
+| Services prototype 5 | أساسية | Owner prototype; confirm wording and scope. |
+| Services prototype 6 | حضور رقمي | Owner prototype; confirm wording and scope. |
+| Services prototype 7 | صفحة وحدة بالعربي والإنجليزي، تخلي الناس يتصلون فيك أو يراسلونك أو يزورونك. | Owner prototype; confirm wording and scope. |
+| Services prototype 8 | حتى ٦ أقسام، ونصوص قصيرة أكتبها لك | Owner prototype; confirm wording and scope. |
+| Services prototype 9 | أزرار واتساب والاتصال والخريطة، مع نموذج تواصل | Owner prototype; confirm wording and scope. |
+| Services prototype 10 | مراجعة ملف نشاطك على Google وتصحيحه | Owner prototype; confirm wording and scope. |
+| Services prototype 11 | ربط الدومين وإعداد Google Search Console | Owner prototype; confirm wording and scope. |
+| Services prototype 12 | ٥ أيام عمل بعد استلام المواد | Owner prototype; confirm wording and scope. |
+| Services prototype 13 | دعم لمدة ٧ أيام | Owner prototype; confirm wording and scope. |
+| Services prototype 14 | غير مشمول: | Owner prototype; confirm wording and scope. |
+| Services prototype 15 | الشعار، والتصوير، ونظام الحجوزات، والإعلانات. | Owner prototype; confirm wording and scope. |
+| Services prototype 16 | اختر باقة أساسية | Owner prototype; confirm wording and scope. |
+| Services prototype 17 | متكاملة | Owner prototype; confirm wording and scope. |
+| Services prototype 18 | موقع تعريفي | Owner prototype; confirm wording and scope. |
+| Services prototype 19 | حتى ٥ صفحات توضح إيش تقدم ومين وراه، ومعها بريد رسمي باسم نشاطك. | Owner prototype; confirm wording and scope. |
+| Services prototype 20 | كل اللي في باقة الحضور الرقمي | Owner prototype; confirm wording and scope. |
+| Services prototype 21 | صفحات مثل: الرئيسية، والخدمات، والفريق، والمعرض، وتواصل معنا | Owner prototype; confirm wording and scope. |
+| Services prototype 22 | نموذج لطلب الحجز أو الاستشارة، أو رابط لأداة الحجز اللي تستخدمها | Owner prototype; confirm wording and scope. |
+| Services prototype 23 | بريد إلكتروني رسمي، حتى ٣ حسابات | Owner prototype; confirm wording and scope. |
+| Services prototype 24 | ترتيب كامل لملف نشاطك على Google: أوقات العمل، والخدمات، والصور | Owner prototype; confirm wording and scope. |
+| Services prototype 25 | تعديلات مجانية على النصوص والصور لمدة ٣٠ يومًا | Owner prototype; confirm wording and scope. |
+| Services prototype 26 | ١٠ أيام عمل بعد استلام المواد | Owner prototype; confirm wording and scope. |
+| Services prototype 27 | دعم لمدة ١٤ يومًا | Owner prototype; confirm wording and scope. |
+| Services prototype 28 | الدفع الإلكتروني، وتسجيل الدخول، وكتابة المدونة. | Owner prototype; confirm wording and scope. |
+| Services prototype 29 | اختر باقة متكاملة | Owner prototype; confirm wording and scope. |
+| Services prototype 30 | متجر | Owner prototype; confirm wording and scope. |
+| Services prototype 31 | متجر إلكتروني | Owner prototype; confirm wording and scope. |
+| Services prototype 32 | منتجاتك على سلة، جاهزة تستقبل الطلبات والمدفوعات باللغتين. | Owner prototype; confirm wording and scope. |
+| Services prototype 33 | بناء المتجر على حسابك في سلة، بقالب أضبطه على هوية علامتك | Owner prototype; confirm wording and scope. |
+| Services prototype 34 | ٢٠ منتجًا مع التصنيفات والعناوين باللغتين | Owner prototype; confirm wording and scope. |
+| Services prototype 35 | ٣ بنرات، وصفحات السياسات، وزر واتساب | Owner prototype; confirm wording and scope. |
+| Services prototype 36 | إعداد الدفع والشحن، وأساعدك خطوة بخطوة في التوثيق على سلة ومنصة الأعمال | Owner prototype; confirm wording and scope. |
+| Services prototype 37 | اشتراك سلة، والدومين، ورسوم الدفع، وتصوير المنتجات. | Owner prototype; confirm wording and scope. |
+| Services prototype 38 | اختر باقة متجر | Owner prototype; confirm wording and scope. |
+| Services prototype 39 | مرّر أو اضغط على الباقة عشان تشوف التفاصيل. | Owner prototype; confirm wording and scope. |
+| Services prototype 40 | كل الباقات فيها | Owner prototype; confirm wording and scope. |
+| Services prototype 41 | عربي وإنجليزي، من اليمين لليسار | Owner prototype; confirm wording and scope. |
+| Services prototype 42 | تصميم للجوال أولًا | Owner prototype; confirm wording and scope. |
+| Services prototype 43 | جولتين تعديل | Owner prototype; confirm wording and scope. |
+| Services prototype 44 | استضافة مجانية باسمك | Owner prototype; confirm wording and scope. |
+| Services prototype 45 | دومينك وبريدك الحالي يبقون مثل ما هم | Owner prototype; confirm wording and scope. |
+| Services prototype 46 | إضافات | Owner prototype; confirm wording and scope. |
+| Services prototype 47 | باقة المتابعة الشهرية: | Owner prototype; confirm wording and scope. |
+| Services prototype 48 | حتى ٤ تحديثات للمحتوى في الشهر، وأتأكد إن الموقع والنموذج شغالين. توقفها متى ما تبغى. | Owner prototype; confirm wording and scope. |
+| Services prototype 49 | صفحات إضافية فوق اللي في باقتك | Owner prototype; confirm wording and scope. |
+| Services prototype 50 | ١٠ منتجات إضافية لمتجرك | Owner prototype; confirm wording and scope. |
+| Services prototype 51 | ملف Google لحاله، أجهزه أو أصححه | Owner prototype; confirm wording and scope. |
+| Services prototype 52 | محتار أي باقة تناسبك؟ | Owner prototype; confirm wording and scope. |
+| Services prototype 53 | أقدر أدرس سوقك ومنافسيك أول، وبعدها أقترح عليك إيش نبني. | Owner prototype; confirm wording and scope. |
+| Services prototype 54 | اسألني أيها يناسبك | Owner prototype; confirm wording and scope. |
+
 ## Design fixes, step 3: hero animation control
 
 | Key | Arabic | Why unsure |
