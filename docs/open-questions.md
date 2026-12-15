@@ -111,7 +111,6 @@ Decisions Claude could not settle without you. Each is marked `TODO(owner)` in t
 - **Sitemap.** `dist/sitemap-0.xml` lists the 12 indexable URLs (home and five projects, each in both languages) with ar, en and x-default alternates; the thank-you pages are excluded in the config and disallowed in `robots.txt`. Note that a Disallow in `robots.txt` stops crawlers reading the pages, while the `noindex` meta tag on them is what keeps them out of results; both are present.
 - **Checks.** `npm run build && npm run verify:seo` fails on a missing or duplicate title or description, an h1 count other than one, a missing canonical, hreflang or Open Graph/Twitter tag, a relative `og:image`, an `<img>` without `alt`, a noindex page in the sitemap, a sitemap URL with no built file, or a sitemap entry without x-default.
 
-
 ## Step 10: reduced motion, RTL, 375px, layout shift
 
 - **Reduced motion now means a still hero line.** Before, the typewriter line swapped to the next phrase every 2.6 seconds under `prefers-reduced-motion`. A line that changes by itself is still movement for these visitors (and WCAG 2.2.2 wants a way to pause anything that updates on its own for more than five seconds), so the first phrase now simply stays. The other phrases are not shown to them; the screen-reader summary (`hero.sr`) and the rest of the page carry the same message. To go back, restore the `swap` timer in `src/components/home/Hero.astro` (see git history, commit "Hero: under reduced motion keep the first line still").
@@ -161,3 +160,54 @@ All 19 images from `portfolio-images/` are in place: every placeholder in the st
 8. **Search Console.** Submit `https://aoalhazmi.com/sitemap-index.xml`.
 9. **Re-run Lighthouse on the deployed site** (`docs/lighthouse.md` has the method). Real network and the real images may change the numbers.
 10. **Missing details I did not invent:** Twitter/X handle (no `twitter:site`), job title and employer for the structured data.
+
+## Design fixes, step 1: contrast
+
+- Small tobacco text: About's organisation labels and Stat's unit suffix now use the existing --text-faint token. Other tobacco text uses remain large (section headings, case-study titles and step numerals); decorative stars, arrows and chart numerals keep tobacco.
+- Form controls now use --control-border, an alias of --color-tobacco, for their default border. Focus retains the walnut border and oxblood glow/outline; invalid fields retain the oxblood border and ring. Card borders stay sand. No copy or Arabic strings changed.
+
+## Design fixes, step 2: section links
+
+- Moved the Work anchor to the gallery heading with the existing nav-offset scroll margin; the hero remains inside the work section. The island already defaults to its first (Work) item above the gallery, so its tracking needs no change.
+- Home language toggles carry only #work, #services, #about or #contact. Until the first scrollend or user interaction (excluding interaction with the toggle and Tab, Shift or Enter key presses), the URL hash is carried as is. After that, the island's current section is carried at click time, and the hash is dropped above the gallery heading's scroll landing point. URLs without a hash stay hash-free; other hashes are dropped, and non-home toggles keep their equivalent-page destination. Plain links remain the no-JS fallback and language-choice recording is unchanged. The Work heading's children retain the rise animation while the anchor block stays untransformed. No form contents are persisted and no copy or Arabic strings changed.
+- Known, accepted timing gaps: (a) using the toggle within about 200ms of clicking a nav link can drop the hash; (b) after reloading a page scrolled away from its hash, the old hash can occasionally be carried.
+
+## Design fixes, step 3: hero
+
+- The static first phrase uses a compact layout. A synchronous inline typewriter initializer enables sizing copies and the 44px icon button before first paint only when motion is allowed and phrases can cycle. Reduced motion hides both; pausing completes the current phrase and stops its spark, while resuming holds that phrase before continuing. The button uses the plan’s translated action labels and the global visible focus ring.
+- A local parchment fade behind the hero name strengthens the existing halo, including in the fully drawn reduced-motion state. The star chart’s position, drawing and unmirrored composition are unchanged. TODO(owner): review the name fade and the two Arabic control labels.
+- Placement follow-up: at every width, the pause button follows the availability pill in one nowrap flex group at the end of the meta row. Its 44px hit area uses negative block margins to preserve the row height, with a quiet pill-style circle around the icon; the separator stays grouped with the language text when wrapping. The name fade now hugs the name while retaining its language-specific alignment.
+
+## Design fixes, step 4: island project preview
+
+- The island keeps its four section links and language toggle in a fixed-height top row while the preview expands beneath a subtle divider. At narrow widths the project title and open link stack; on short screens only the preview scrolls, keeping the nav available. Existing palette, spacing and radius tokens style the added layout. TODO(owner): review the open island at 1440px and 320px in both directions.
+- Escape dismisses the previewed row, focused or not, and returns focus to it only when focus was inside the preview. Hover stays paused until a real pointer move changes coordinates. Dismissal is released on a real pointer move outside that row even while it still has focus, or on focus leaving it while it is not hovered. A 1px move within the dismissed row keeps it closed; entering it while another preview is open closes that preview. After release, normal hover or keyboard focus can reopen it. The pointer leave grace period is 350ms, and island hover or keyboard focus keeps the preview open. No visible copy or Arabic strings were added.
+
+## Design fixes, step 5: case-study header
+
+- The summary always renders as the lead. The optional tagline stays inside the h1 on its own smaller line, using the existing --fs-lg and --text-faint tokens so the 22px English text retains passing contrast. No content or Arabic strings changed.
+- Metadata uses two equal columns below 64rem. Values over 40 characters span both columns; dense placement pairs short fields where a full-width field leaves a gap, while preserving the definition-list source order. At 64rem and above, the existing three or four fields share one row, avoiding the former tablet three-plus-one layout. TODO(owner): review this length-based layout for future metadata values.
+- TODO(owner): Jeddah Last Mile repeats the smart-mobility pilot proposition in the tagline and opening summary in both languages (especially the Arabic opening). The other summaries expand on their taglines rather than directly repeating them. Copy remains unchanged.
+- Validation: npm run qa passed (Astro check: 0 errors, 0 warnings, 0 hints; 7 tests passed). Chromium checked all five projects in both languages at 390, 768 and 1440px, with JavaScript disabled and reduced motion: all 30 summaries visible, taglines smaller than titles, no horizontal overflow; header screenshots reviewed.
+
+## Design fixes, step 6: routes to the contact form
+
+- Each case study has an invitation panel before Next project, linking to the contact form in the current language. Its heading uses the same typography as case-study section headings.
+- The services panel's "Ask me which fits" link leads to the contact form and preselects "Not sure" using the existing package-selection mechanism.
+
+## Design fixes, step 8: designed 404 pages
+
+- Shared bilingual error page uses a paper panel, display heading and wrapping home/work links with existing design tokens. TODO(owner): review the treatment and exact Arabic strings.
+- Error documents omit canonical, head hreflang and og:url because they serve arbitrary missing URLs. Both the language toggle and suggestion banner lead to the other language's home page; the toggle does not carry a failed URL's hash. Ordinary pages retain their existing metadata and toggle behavior.
+- Confirmed build paths: dist/404.html (Arabic) and dist/en/404/index.html (English). Netlify's unforced /en/* fallback targets the latter with status 404. Both errors are noindex, excluded from the sitemap and disallowed in robots.txt.
+- The SEO verifier now includes root 404.html, requires noindex and absent URL identity metadata for error documents, and checks sitemap/robots against actual page paths rather than requiring a canonical. The link verifier needs no exception.
+
+## Design fixes, step 9: design-system cleanup
+
+- Replaced block-axis top/scroll-margin properties with logical equivalents; StarChart remains untouched. Removed unused .mono/.serif utilities and --shade-line after checking source, scripts and MDX.
+- Added exact 8px/12px/50% radius tokens (--radius-xs/--radius-tile/--radius-circle), with --radius-tile used for the icon tile and slide image, and a fixed --gap-tight: 6px token after the spacing scale for every 6px gap, including compound gap values; reused existing 1rem/2rem spacing tokens in the no-JS project layout. Kept fixed px units rather than substituting rem tokens. No copy, price data or renderer changes.
+- Deliberately left other literal spacing, one-off radii and animation timing alone to keep this pass modest. In particular, CSS ease-out is not the same curve as --ease-out.
+
+## Full-size image links: removed for now
+
+- The owner does not want visitors to open screenshots and slides at full size for the time being, so the links added in step 7 are reverted (the commit "Revert \"Case studies: open any screenshot or slide at full size\"" undoes `e650038`). The Arabic string `figure.full` and the notes on this feature in `docs/case-study-blocks.md` and `docs/arabic-review.md` are gone with it. To bring the feature back, revert that revert.

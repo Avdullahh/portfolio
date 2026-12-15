@@ -2,5 +2,9 @@ User-agent: *
 Allow: /
 Disallow: /thanks/
 Disallow: /en/thanks/
+Disallow: /404/
+Disallow: /404.html
+Disallow: /en/404/
+Disallow: /en/404.html
 
 Sitemap: https://aoalhazmi.com/sitemap-index.xml

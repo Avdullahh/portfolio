@@ -13,6 +13,9 @@ export const localeMeta: Record<Locale, { dir: 'rtl' | 'ltr'; htmlLang: string; 
 };
 
 const en = {
+  'notfound.title': 'Page not found',
+  'notfound.text': 'The page may have moved, or the address has a typo.',
+  'notfound.home': 'Back to home',
   'meta.home.title': 'Abdullah Alhazmi | Freelance websites, apps and strategy',
   'meta.home.description': 'Freelance websites, online stores, apps and strategy work for businesses in Saudi Arabia.',
   'meta.og.imageAlt': 'Abdullah Alhazmi, websites, apps and strategy, beside a four-point star',
@@ -39,6 +42,8 @@ const en = {
   'banner.suggestAr.dismiss': 'إغلاق',
   'home.heading': 'Abdullah Alhazmi',
   'hero.sr': 'I build websites and online stores for businesses, in Arabic and English, from first idea to launch.',
+  'hero.pause': 'Pause the typing',
+  'hero.resume': 'Resume the typing',
   'hero.location': 'Saudi Arabia',
   'hero.languages': 'Arabic and English',
   'availability.label': 'Available for new projects',
@@ -62,6 +67,7 @@ const en = {
   'services.title.b': 'in Arabic and English.',
   'services.notIncluded': 'Not included:',
   'services.pick': 'Choose {tier}',
+  'services.ask': 'Ask me which fits',
   'about.eyebrow': 'About',
   'contact.title.a': 'Have an idea?',
   'contact.title.b': 'Let’s build something together.',
@@ -92,6 +98,8 @@ const en = {
   'thanks.home': 'Back to home',
   'project.back': 'All work',
   'project.next': 'Next project',
+  'project.cta.title': 'Have a project in mind?',
+  'project.cta.button': 'Tell me about it',
   'project.home': 'Back to home',
   'arrow.back': '←',
   'project.tags.label': 'Tags',
@@ -109,6 +117,9 @@ const en = {
 export type UIKey = keyof typeof en;
 
 const ar: Record<UIKey, string> = {
+  'notfound.title': 'ما لقينا الصفحة',
+  'notfound.text': 'يمكن الصفحة انتقلت، أو فيه خطأ في العنوان.',
+  'notfound.home': 'ارجع للرئيسية',
   'meta.home.title': 'عبدالله الحازمي | مواقع وتطبيقات واستراتيجية للأعمال',
   'meta.home.description': 'أبني مواقع ومتاجر إلكترونية وتطبيقات للأعمال في السعودية، وأقدم خدمات استراتيجية مستقلة.',
   'meta.og.imageAlt': 'عبدالله الحازمي، مواقع وتطبيقات واستراتيجية، بجانب نجمة رباعية',
@@ -135,6 +146,8 @@ const ar: Record<UIKey, string> = {
   'banner.suggestAr.dismiss': 'إغلاق',
   'home.heading': 'عبدالله الحازمي',
   'hero.sr': 'أبني مواقع ومتاجر إلكترونية للأعمال بالعربي والإنجليزي، من الفكرة إلى الإطلاق.',
+  'hero.pause': 'أوقف الحركة',
+  'hero.resume': 'شغّل الحركة',
   'hero.location': 'السعودية',
   'hero.languages': 'العربية والإنجليزية',
   'availability.label': 'أستقبل مشاريع جديدة',
@@ -158,6 +171,7 @@ const ar: Record<UIKey, string> = {
   'services.title.b': 'بالعربي والإنجليزي.',
   'services.notIncluded': 'غير مشمول:',
   'services.pick': 'اختر باقة {tier}',
+  'services.ask': 'اسألني أيها يناسبك',
   'about.eyebrow': 'نبذة',
   'contact.title.a': 'عندك فكرة؟',
   'contact.title.b': 'نبنيها مع بعض؟',
@@ -188,6 +202,8 @@ const ar: Record<UIKey, string> = {
   'thanks.home': 'العودة إلى الرئيسية',
   'project.back': 'كل الأعمال',
   'project.next': 'المشروع التالي',
+  'project.cta.title': 'عندك مشروع في بالك؟',
+  'project.cta.button': 'اكتب لي عنه',
   'project.home': 'العودة للرئيسية',
   'arrow.back': '→',
   'project.tags.label': 'الوسوم',

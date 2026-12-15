@@ -39,9 +39,20 @@ const arrow = t('arrow.forward');
   </p>
   <div class="meta">
     <span>{t('hero.location')}</span>
-    <span aria-hidden="true">·</span>
-    <span>{t('hero.languages')}</span>
-    <span class="avail"><i></i>{t('availability.label')}</span>
+    <span class="meta-languages">
+      <span aria-hidden="true">·</span>
+      <span>{t('hero.languages')}</span>
+    </span>
+    <span class="meta-availability">
+      <span class="avail"><i></i>{t('availability.label')}</span>
+      <button class="tw-control" type="button" hidden data-tw-control
+        aria-label={t('hero.pause')} data-pause={t('hero.pause')} data-resume={t('hero.resume')}>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path class="pause-icon" d="M8 6v12M16 6v12" fill="none" stroke="currentColor" stroke-width="2"></path>
+          <path class="resume-icon" d="m8 5 11 7-11 7Z" fill="currentColor"></path>
+        </svg>
+      </button>
+    </span>
   </div>
   <div class="ctas">
     <a class="btn btn-ink" href="#contact">{t('cta.start')} <span aria-hidden="true">{arrow}</span></a>
@@ -52,9 +63,21 @@ const arrow = t('arrow.forward');
 <style>
   .hero { display: flex; flex-direction: column; gap: 10px; padding: 20px 8px 0; }
   h1 {
+    align-self: start;
+    inline-size: fit-content;
     font-size: calc(var(--fs-hero) * var(--script-scale-display));
     letter-spacing: -0.02em;
     line-height: var(--lh-display);
+  }
+  /* An opaque centre clears the name while the edge blends into the existing halo. */
+  h1::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset-block: calc(-1 * var(--space-4));
+    inset-inline: calc(-1 * var(--space-6));
+    background: var(--hero-name-halo);
+    pointer-events: none;
   }
   .tw {
     font-size: calc(var(--fs-lead) * var(--script-scale-display));
@@ -63,11 +86,42 @@ const arrow = t('arrow.forward');
   }
   .line { display: grid; grid-template-columns: minmax(0, 1fr); }
   .line > * { grid-area: 1 / 1; }
-  .ghost { visibility: hidden; pointer-events: none; user-select: none; }
-  /* Reduced motion: the line never changes, so only the first phrase (the one on screen) needs room;
-     the other ghosts would leave a gap under it when a longer phrase wraps to more lines. */
+  .ghost { display: none; visibility: hidden; pointer-events: none; user-select: none; }
+  .tw-active .ghost { display: block; }
+  .tw-control {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    font-size: inherit;
+    inline-size: var(--control-target);
+    block-size: var(--control-target);
+    margin-block: calc(-1 * var(--space-2));
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--text-faint);
+    cursor: pointer;
+  }
+  .tw-control::before {
+    content: '';
+    grid-area: 1 / 1;
+    inline-size: var(--space-6);
+    block-size: var(--space-6);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    box-shadow: var(--inset-rule);
+  }
+  .tw-control[hidden], .resume-icon { display: none; }
+  .tw-control svg { grid-area: 1 / 1; z-index: 1; inline-size: var(--space-4); block-size: var(--space-4); }
+  .tw-paused + .meta .pause-icon { display: none; }
+  .tw-paused + .meta .resume-icon { display: block; }
+  .tw-paused .spark { animation-play-state: paused; }
+  @media (hover: hover) {
+    .tw-control:hover { color: var(--accent); }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .ghost:nth-child(n + 3) { display: none; }
+    .tw-active .ghost, .tw-control { display: none; }
   }
   /* Same room as the spark (0.8em + its 6px margin) so wrapping matches the live line */
   .gap { display: inline-block; width: calc(0.8em + 6px); }
@@ -111,22 +165,34 @@ const arrow = t('arrow.forward');
     color: var(--text-muted);
     font-size: calc(var(--fs-15) * var(--script-scale));
   }
+  .meta-languages, .meta-availability {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    white-space: nowrap;
+  }
+  .meta-availability { gap: var(--space-1); }
   .ctas { display: flex; flex-wrap: wrap; gap: 10px; padding-block-start: 18px; }
 </style>
 
-<script>
-  const typed = document.querySelector<HTMLElement>('[data-typewriter]');
+<!-- Run synchronously after the hero is parsed: reserve animated layout before first paint. -->
+<script is:inline>
+(() => {
+  const typed = document.querySelector('[data-typewriter]');
 
   if (typed) {
-    const phrases: string[] = JSON.parse(typed.dataset.phrases ?? '[]');
+    const phrases = JSON.parse(typed.dataset.phrases ?? '[]');
+    const line = typed.closest('.tw');
+    const control = typed.closest('.hero').querySelector('[data-tw-control]');
+    let paused = false;
     const perChar = typed.dataset.perChar === 'true';
     const segmenter =
       typeof Intl.Segmenter === 'function' ? new Intl.Segmenter(typed.dataset.lang, { granularity: 'grapheme' }) : null;
     // Split into user-perceived characters so combining marks (shadda etc.) stay attached
-    const graphemes = (s: string) => (segmenter ? Array.from(segmenter.segment(s), (x) => x.segment) : Array.from(s));
+    const graphemes = (s) => (segmenter ? Array.from(segmenter.segment(s), (x) => x.segment) : Array.from(s));
     const split = phrases.map(graphemes);
 
-    const render = (g: string[], n: number, animate: boolean) => {
+    const render = (g, n, animate) => {
       if (!perChar) {
         typed.textContent = g.slice(0, n).join('');
         return;
@@ -149,7 +215,6 @@ const arrow = t('arrow.forward');
 
     const stop = () => {
       window.clearTimeout(timer);
-      window.clearInterval(timer);
     };
 
     // Normal: the server-rendered first line is held, deleted, then each next line is typed
@@ -188,10 +253,25 @@ const arrow = t('arrow.forward');
       stop();
       index = 0;
       render(split[0] ?? [], (split[0] ?? []).length, false);
-      // Reduced motion: the first line stays as it is; no typing and no timed changes
-      if (phrases.length > 1 && !mq.matches) type();
+      const active = phrases.length > 1 && !mq.matches;
+      line.classList.toggle('tw-active', active);
+      line.classList.toggle('tw-paused', paused);
+      control.hidden = !active;
+      control.setAttribute('aria-label', paused ? control.dataset.resume : control.dataset.pause);
+      if (active && !paused) type();
     };
+    control.addEventListener('click', () => {
+      paused = !paused;
+      stop();
+      const g = split[index] ?? [];
+      render(g, g.length, false);
+      if (paused) typed.querySelectorAll('.ink').forEach((span) => span.classList.remove('ink'));
+      line.classList.toggle('tw-paused', paused);
+      control.setAttribute('aria-label', paused ? control.dataset.resume : control.dataset.pause);
+      if (!paused && !mq.matches) type();
+    });
     mq.addEventListener('change', start);
     start();
   }
+})();
 </script>

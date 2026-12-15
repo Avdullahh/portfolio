@@ -56,7 +56,7 @@ const widths = [480, 800, 1200, 1600];
     )}
     <Image src={image} alt={alt} lang={altLang} width={width} height={height} widths={widths} sizes={sizes} class="pic" />
     {redactTop !== undefined && redactHeight !== undefined && (
-      <span class="redact" aria-hidden="true" style={`top:${redactTop}%;height:${redactHeight}%`}></span>
+      <span class="redact" aria-hidden="true" style={`inset-block-start:${redactTop}%;height:${redactHeight}%`}></span>
     )}
   </div>
   {caption && <figcaption class="cs-small">{caption}</figcaption>}
@@ -69,8 +69,8 @@ const widths = [480, 800, 1200, 1600];
 
   /* At most 540px tall: a taller screenshot is cropped from the bottom, a wide one on a narrow screen is shown whole */
   .browser .shot { max-height: 540px; }
-  .bar { display: flex; align-items: center; gap: 6px; padding: 12px 16px; border-block-end: 1px solid var(--rule); }
-  .bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--rule); }
+  .bar { display: flex; align-items: center; gap: var(--gap-tight); padding: 12px 16px; border-block-end: 1px solid var(--rule); }
+  .bar i { width: 10px; height: 10px; border-radius: var(--radius-circle); background: var(--rule); }
   .url {
     margin-inline-start: 10px;
     font-family: var(--font-mono);

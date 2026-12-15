@@ -63,7 +63,6 @@ const filters = [
 const arrow = t('arrow.forward');
 ---
 <section
-  id="work"
   class="work container"
   data-work
   data-numerals={numerals}
@@ -76,9 +75,9 @@ const arrow = t('arrow.forward');
 >
   <Hero locale={locale} />
 
-  <div class="head rise halo">
-    <h2>{t('work.heading')}</h2>
-    <span class="count" data-count aria-live="polite">{countLabel(rows.length)}</span>
+  <div id="work" class="head halo">
+    <h2 class="rise">{t('work.heading')}</h2>
+    <span class="count rise" data-count aria-live="polite">{countLabel(rows.length)}</span>
   </div>
 
   <div class="fseg" role="group" aria-label={t('work.filter.label')} data-filters>
@@ -148,6 +147,7 @@ const arrow = t('arrow.forward');
   .work { padding-block-start: 140px; }
 
   .head {
+    scroll-margin-block-start: var(--nav-offset);
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
@@ -155,6 +155,32 @@ const arrow = t('arrow.forward');
     gap: 16px;
     margin-block: clamp(72px, 9vw, 112px) 24px;
     padding-inline: 8px;
+  }
+  /* A full-bleed horizon grounds Showcase; the page clips the viewport bleed.
+     The ellipse is centred in both directions and its veil fades back to the chart. */
+  .head::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset-inline: calc(50% - 50vw);
+    inset-block-start: var(--horizon-offset);
+    block-size: var(--horizon-depth);
+    background: radial-gradient(
+      ellipse var(--horizon-span) var(--horizon-rise) at 50% var(--horizon-rise),
+      var(--horizon-ground) calc(100% - 4px),
+      var(--horizon-rim) calc(100% - 1.5px),
+      var(--horizon-clear) 100%
+    );
+    /* Gradient coordinates are physical: the ground always fades downward. */
+    mask-image: linear-gradient(to bottom, var(--color-walnut) 0%, transparent 100%);
+  }
+  @media (max-width: 640px) {
+    .head {
+      --horizon-span: 160vw;
+      --horizon-depth: 720px;
+      --horizon-offset: -32px;
+    }
   }
   h2 {
     font-size: calc(var(--fs-h2) * var(--script-scale-display));
@@ -193,7 +219,7 @@ const arrow = t('arrow.forward');
   .fseg button.on { background: var(--color-walnut); color: var(--on-dark); }
 
   /* Showcase */
-  .showcase { margin-block-end: 40px; scroll-margin-top: var(--nav-offset); }
+  .showcase { margin-block-end: 40px; scroll-margin-block-start: var(--nav-offset); }
   .feat { display: block; color: var(--text); text-decoration: none; }
   .feat[hidden] { display: none; }
   @media (hover: hover) { .feat:hover { color: var(--text); } }
@@ -218,8 +244,8 @@ const arrow = t('arrow.forward');
     transition: transform 0.5s var(--ease-out);
   }
   @media (hover: hover) { .feat:hover .shot { transform: scale(1.012); } }
-  .bar { display: flex; gap: 6px; padding: 14px 16px; border-block-end: 1px solid var(--rule); }
-  .bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--rule); }
+  .bar { display: flex; gap: var(--gap-tight); padding: 14px 16px; border-block-end: 1px solid var(--rule); }
+  .bar i { width: 10px; height: 10px; border-radius: var(--radius-circle); background: var(--rule); }
   .url {
     margin-inline-start: 10px;
     font-family: var(--font-mono);
@@ -240,7 +266,7 @@ const arrow = t('arrow.forward');
     gap: 16px;
     padding: 20px 8px 0;
   }
-  .info-text { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: min(100%, 320px); }
+  .info-text { display: flex; flex-direction: column; gap: var(--gap-tight); flex: 1; min-width: min(100%, 320px); }
   .sk {
     font-family: var(--font-mono);
     font-size: calc(var(--fs-xs) * var(--script-scale));
@@ -311,7 +337,7 @@ const arrow = t('arrow.forward');
   }
   @media (hover: hover) { .row:hover .rname { transform: translateX(calc(8px * var(--dir))); } }
   .row:focus-visible .rname { transform: translateX(calc(8px * var(--dir))); }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+  .tags { display: flex; flex-wrap: wrap; gap: var(--gap-tight); justify-content: flex-end; }
   .tag {
     font-family: var(--font-mono);
     font-size: calc(var(--fs-xs) * var(--script-scale));

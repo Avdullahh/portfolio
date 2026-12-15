@@ -2,7 +2,7 @@
 /**
  * The top of a case study, from the project's frontmatter: back link, kicker,
  * title with a muted tagline, the meta list and the link buttons.
- * `kicker`, `tagline` and `meta` are optional; the summary stands in for a missing tagline.
+ * `kicker`, `tagline` and `meta` are optional; the summary always provides the lead.
  */
 import { useTranslations, type Locale } from '../../i18n/ui';
 import { localeUrl } from '../../i18n/utils';
@@ -20,10 +20,10 @@ const { title, tagline, summary, kicker, meta, links } = project.data;
   <a class="back cs-kicker" href={`${localeUrl(locale, '/')}#work`}><span aria-hidden="true">{t('arrow.back')}</span> {t('project.back')}</a>
   {kicker && <span class="cs-kicker">{kicker}</span>}
   <h1 class="halo">{title}{tagline && <> <span>{tagline}</span></>}</h1>
-  {!tagline && <p class="cs-lead halo">{summary}</p>}
+  <p class="cs-lead halo">{summary}</p>
   {meta && meta.length > 0 && (
-    <dl class="meta halo">
-      {meta.map((m) => <div><dt>{m.label}</dt><dd>{m.value}</dd></div>)}
+    <dl class="meta halo" style={`--meta-columns: ${meta.length}`}>
+      {meta.map((m) => <div class:list={{ 'meta-long': m.value.length > 40 }}><dt>{m.label}</dt><dd>{m.value}</dd></div>)}
     </dl>
   )}
   {links && links.length > 0 && (
@@ -57,16 +57,30 @@ const { title, tagline, summary, kicker, meta, links } = project.data;
     line-height: var(--lh-display);
     letter-spacing: calc(var(--tracking-display) * 2);
   }
-  h1 span { color: var(--color-tobacco); }
+  h1 span {
+    display: block;
+    margin-block-start: var(--space-2);
+    font-size: calc(var(--fs-lg) * var(--script-scale-display));
+    line-height: var(--lh-snug);
+    letter-spacing: var(--tracking-display);
+    color: var(--text-faint);
+  }
   .meta {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Fill gaps beside short fields without changing the definition-list reading order. */
+    grid-auto-flow: dense;
     gap: var(--space-5);
     margin: 0;
     padding-block-start: var(--space-5);
     border-block-start: 1px solid var(--rule);
   }
-  .meta div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .meta div { display: flex; flex-direction: column; gap: var(--gap-tight); min-width: 0; }
+  .meta .meta-long { grid-column: 1 / -1; }
+  @media (min-width: 64rem) {
+    .meta { grid-template-columns: repeat(var(--meta-columns), minmax(0, 1fr)); }
+    .meta .meta-long { grid-column: auto; }
+  }
   dt {
     font-family: var(--font-mono);
     font-size: calc(var(--fs-xs) * var(--script-scale));
