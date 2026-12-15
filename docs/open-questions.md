@@ -111,7 +111,6 @@ Decisions Claude could not settle without you. Each is marked `TODO(owner)` in t
 - **Sitemap.** `dist/sitemap-0.xml` lists the 12 indexable URLs (home and five projects, each in both languages) with ar, en and x-default alternates; the thank-you pages are excluded in the config and disallowed in `robots.txt`. Note that a Disallow in `robots.txt` stops crawlers reading the pages, while the `noindex` meta tag on them is what keeps them out of results; both are present.
 - **Checks.** `npm run build && npm run verify:seo` fails on a missing or duplicate title or description, an h1 count other than one, a missing canonical, hreflang or Open Graph/Twitter tag, a relative `og:image`, an `<img>` without `alt`, a noindex page in the sitemap, a sitemap URL with no built file, or a sitemap entry without x-default.
 
-
 ## Step 10: reduced motion, RTL, 375px, layout shift
 
 - **Reduced motion now means a still hero line.** Before, the typewriter line swapped to the next phrase every 2.6 seconds under `prefers-reduced-motion`. A line that changes by itself is still movement for these visitors (and WCAG 2.2.2 wants a way to pause anything that updates on its own for more than five seconds), so the first phrase now simply stays. The other phrases are not shown to them; the screen-reader summary (`hero.sr`) and the rest of the page carry the same message. To go back, restore the `swap` timer in `src/components/home/Hero.astro` (see git history, commit "Hero: under reduced motion keep the first line still").
@@ -162,7 +161,6 @@ All 19 images from `portfolio-images/` are in place: every placeholder in the st
 9. **Re-run Lighthouse on the deployed site** (`docs/lighthouse.md` has the method). Real network and the real images may change the numbers.
 10. **Missing details I did not invent:** Twitter/X handle (no `twitter:site`), job title and employer for the structured data.
 
-
 ## Design fixes, step 1: contrast
 
 - Small tobacco text: About's organisation labels and Stat's unit suffix now use the existing --text-faint token. Other tobacco text uses remain large (section headings, case-study titles and step numerals); decorative stars, arrows and chart numerals keep tobacco.
@@ -173,7 +171,6 @@ All 19 images from `portfolio-images/` are in place: every placeholder in the st
 - Moved the Work anchor to the gallery heading with the existing nav-offset scroll margin; the hero remains inside the work section. The island already defaults to its first (Work) item above the gallery, so its tracking needs no change.
 - Home language toggles carry only #work, #services, #about or #contact. Until the first scrollend or user interaction (excluding interaction with the toggle and Tab, Shift or Enter key presses), the URL hash is carried as is. After that, the island's current section is carried at click time, and the hash is dropped above the gallery heading's scroll landing point. URLs without a hash stay hash-free; other hashes are dropped, and non-home toggles keep their equivalent-page destination. Plain links remain the no-JS fallback and language-choice recording is unchanged. The Work heading's children retain the rise animation while the anchor block stays untransformed. No form contents are persisted and no copy or Arabic strings changed.
 - Known, accepted timing gaps: (a) using the toggle within about 200ms of clicking a nav link can drop the hash; (b) after reloading a page scrolled away from its hash, the old hash can occasionally be carried.
-
 
 ## Design fixes, step 3: hero
 
@@ -198,10 +195,6 @@ All 19 images from `portfolio-images/` are in place: every placeholder in the st
 - Each case study has an invitation panel before Next project, linking to the contact form in the current language. Its heading uses the same typography as case-study section headings.
 - The services panel's "Ask me which fits" link leads to the contact form and preselects "Not sure" using the existing package-selection mechanism.
 
-## Design fixes, step 7: full-size images
-
-- Figure (all variants, including figures inside tabs and grids) and every Slides slide share a quiet, underlined full-size link. Astro generates the linked image at its native dimensions into dist; links navigate normally and include the image alt text in their accessible names. Slide links sit in the caption area outside the swipe surface and thumbnail buttons. No client script or animation was added. TODO(owner): review the link treatment and exact Arabic label.
-
 ## Design fixes, step 8: designed 404 pages
 
 - Shared bilingual error page uses a paper panel, display heading and wrapping home/work links with existing design tokens. TODO(owner): review the treatment and exact Arabic strings.
@@ -214,3 +207,7 @@ All 19 images from `portfolio-images/` are in place: every placeholder in the st
 - Replaced block-axis top/scroll-margin properties with logical equivalents; StarChart remains untouched. Removed unused .mono/.serif utilities and --shade-line after checking source, scripts and MDX.
 - Added exact 8px/12px/50% radius tokens (--radius-xs/--radius-tile/--radius-circle), with --radius-tile used for the icon tile and slide image, and a fixed --gap-tight: 6px token after the spacing scale for every 6px gap, including compound gap values; reused existing 1rem/2rem spacing tokens in the no-JS project layout. Kept fixed px units rather than substituting rem tokens. No copy, price data or renderer changes.
 - Deliberately left other literal spacing, one-off radii and animation timing alone to keep this pass modest. In particular, CSS ease-out is not the same curve as --ease-out.
+
+## Full-size image links: removed for now
+
+- The owner does not want visitors to open screenshots and slides at full size for the time being, so the links added in step 7 are reverted (the commit "Revert \"Case studies: open any screenshot or slide at full size\"" undoes `e650038`). The Arabic string `figure.full` and the notes on this feature in `docs/case-study-blocks.md` and `docs/arabic-review.md` are gone with it. To bring the feature back, revert that revert.

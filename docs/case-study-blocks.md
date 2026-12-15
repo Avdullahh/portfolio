@@ -92,9 +92,3 @@ to 4.5:1), `--fs-stat-sm`, `--fs-step`, `--fs-big`.
 - **Jeddah Last Mile**: `Stats`, `Steps`, `Cards cols="two"` of `Card variant="feature"` with `Checklist rule small`, `Callout title muted`, `Slides`, `Note`.
 - **Post-quantum**: `Cards cols="two"` holding `Brief` and `Recommendation`, `Stats` with `unit`, `Matrix`, two `Card variant="roomy"` with `Bars` + `Legend`, `Callout label`, `Split ratio="wide"` with a `Figure variant="plain"` and a `Card` of `Checklist` + `Costs`. The header has no buttons until the owner supplies the PDF and code URLs (see open-questions).
 - **UK flight punctuality**: `Stats`, `Flow`, `Fixes`, `Schema`, `Cards` (`Checklist` with bold lead-ins; `ErrorChip` + `Stat compact`), `Tabs` of `Figure variant="plain" backdrop="white"` + `Finding`, `Tags`.
-
-## Full-size evidence images
-
-Every `Figure` variant and each `Slides` slide includes an "Open full size" link (translated for the page language). The shared `FullSizeLink` component uses Astro's `getImage` to emit the same source image at its native dimensions into `dist/`; no extra content props are required. The link opens normally in the same tab and works without JavaScript. Its accessible name includes the alt text, preserving `altLang` for figures.
-
-Figure links remain available inside grids and tab panels. Slide links appear below the caption, outside the swipe surface and thumbnail buttons; changing slides also changes the available link. Without JavaScript, every stacked slide has its own link. Native HTML/CSS diagrams (`Flow`, `Schema`, `Bars`, `Matrix`) have no source image to open.
