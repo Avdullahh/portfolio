@@ -239,3 +239,15 @@ versions) and answered the decision questions. Q5 to Q9 and Q13 stay as they wer
 | `notfound.title` | ما لقينا الصفحة | Exact plan wording; owner to review the soft Saudi voice. |
 | `notfound.text` | يمكن الصفحة انتقلت، أو فيه خطأ في العنوان. | Exact plan wording; owner to review the soft Saudi voice. |
 | `notfound.home` | ارجع للرئيسية | Exact plan wording; owner to review the soft Saudi voice. |
+
+## Owner wording: domain
+
+| Key/place | New Arabic | Note |
+|---|---|---|
+| `src/content/projects/ar/amwaj.mdx:3` summary | بنيت موقع باللغتين لمؤسسة عائلية للأدوات الصحية في جدة، وأمّنت الدومين والبريد، وجهزت لها متجر على أمازون. | Owner asked for دومين instead of النطاق |
+| `src/content/projects/ar/amwaj.mdx:52` card title | الدومين والبريد | Owner asked for دومين instead of النطاق |
+| `src/content/projects/ar/amwaj.mdx:53` card text | ضبطت DNS عبر Cloudflare، وجهزت بريد Microsoft 365 على دومين المؤسسة. | Owner asked for دومين instead of النطاق |
+| `src/content/projects/ar/amwaj.mdx:64` section title | الدومين والبريد | Owner asked for دومين instead of النطاق |
+| `src/data/packages.ts:72` starter feature | ربط الدومين، واستضافة مجانية باسمك | Owner asked for دومين instead of النطاق |
+| `src/data/packages.ts:160` store notIncluded | اشتراك سلة، والدومين، ورسوم الدفع، وتصوير المنتجات. وملف Google، لأن المتاجر اللي تبيع أونلاين بس ما تتأهل له. | Owner asked for دومين instead of النطاق |
+| `src/i18n/home.ts:89` typewriter phrase 3 | موقعك ودومينك وبريدك، أضبطها لك مرة وحدة. | Owner asked for دومين instead of النطاق |
