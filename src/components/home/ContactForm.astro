@@ -102,7 +102,7 @@ const emailDir = locale === 'ar' ? 'ltr' : undefined;
     border-radius: var(--radius-lg);
     box-shadow: var(--inset-rule), var(--shadow-card);
   }
-  .field { display: flex; flex-direction: column; gap: 8px; scroll-margin-top: var(--nav-offset); }
+  .field { display: flex; flex-direction: column; gap: 8px; scroll-margin-block-start: var(--nav-offset); }
   .hint { color: var(--text-muted); font-size: calc(var(--fs-sm) * var(--script-scale)); }
   .cl {
     font-family: var(--font-mono);
@@ -121,7 +121,7 @@ const emailDir = locale === 'ar' ? 'ltr' : undefined;
     font-size: calc(var(--fs-base) * var(--script-scale));
     color: var(--text);
     background: var(--bg);
-    border: 1px solid var(--rule);
+    border: 1px solid var(--control-border);
     border-radius: var(--radius-sm);
     padding: 12px 14px;
     min-height: 48px;

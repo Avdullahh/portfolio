@@ -5,6 +5,12 @@
 [build.environment]
   NODE_VERSION = "24"
 
+# Existing English files take precedence; unmatched English URLs retain a 404 status.
+[[redirects]]
+  from = "/en/*"
+  to = "/en/404/index.html"
+  status = 404
+
 # Hashed build output never changes under the same name, so browsers may keep it for a year.
 [[headers]]
   for = "/_astro/*"

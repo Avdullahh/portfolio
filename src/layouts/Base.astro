@@ -19,6 +19,8 @@ interface Props {
   description: string;
   /** Keep the page out of search results (e.g. the thank-you pages) */
   noindex?: boolean;
+  /** Error documents have no stable URL; language suggestions lead home. */
+  errorPage?: boolean;
   /** Open Graph type: "website" for most pages, "article" for case studies */
   ogType?: 'website' | 'article';
   /** Absolute URL, or a path on this site, of the sharing image. Defaults to the replaceable public/og-default.png */
@@ -34,6 +36,7 @@ const {
   title,
   description,
   noindex = false,
+  errorPage = false,
   ogType = 'website',
   image,
   imageAlt,
@@ -59,15 +62,17 @@ const preload = locale === 'ar' ? [plexArabic, markaziArabic] : [plexSansLatin, 
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {!errorPage && <>
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="ar" href={alt.byLocale.ar} />
     <link rel="alternate" hreflang="en" href={alt.byLocale.en} />
     <link rel="alternate" hreflang="x-default" href={alt.xDefault} />
+    </>}
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={siteConfig.name[locale]} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!errorPage && <meta property="og:url" content={canonical} />}
     <meta property="og:locale" content={localeMeta[locale].ogLocale} />
     <meta property="og:locale:alternate" content={localeMeta[otherLocale(locale)].ogLocale} />
     <meta property="og:image" content={ogImage} />
@@ -85,7 +90,7 @@ const preload = locale === 'ar' ? [plexArabic, markaziArabic] : [plexSansLatin, 
   <body>
     <a class="skip sr-only" href="#main">{t('a11y.skip')}</a>
     <slot />
-    <LangBanner locale={locale} path={path} />
+    <LangBanner locale={locale} path={errorPage ? '/' : path} />
   </body>
 </html>
 

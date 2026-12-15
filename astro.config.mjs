@@ -20,8 +20,8 @@ export default defineConfig({
     // Case studies are MDX: Markdown prose plus the block components in src/components/case-study/
     mdx(),
     sitemap({
-      // The thank-you pages are noindex and must not be listed
-      filter: (page) => !new URL(page).pathname.endsWith('/thanks/'),
+      // Thank-you and error pages are noindex and must not be listed.
+      filter: (page) => !/\/(?:thanks\/|404(?:\/|\.html)?)$/.test(new URL(page).pathname),
       i18n: { defaultLocale: 'ar', locales: { ar: 'ar', en: 'en' } },
       // The i18n option emits ar and en alternates but no x-default. Add one to
       // every entry, pointing at the Arabic (default-language) version.

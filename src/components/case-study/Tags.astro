@@ -10,6 +10,6 @@ const { items } = Astro.props;
 </ul>
 
 <style>
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .tags { display: flex; flex-wrap: wrap; gap: var(--gap-tight); margin: 0; padding: 0; list-style: none; }
   .tags :global(.cs-tag) { white-space: normal; }
 </style>

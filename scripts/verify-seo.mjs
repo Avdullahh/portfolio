@@ -70,14 +70,16 @@ if (!existsSync(dist)) {
   process.exit(1);
 }
 
-// Every built page is a folder with an index.html (public/__forms.html is the Netlify detection copy, not a page)
-const pageFiles = walk(dist).filter((f) => f.endsWith(`${sep}index.html`));
+// Astro's root error document is 404.html, unlike ordinary folder/index.html pages.
+// public/__forms.html remains a Netlify detection copy, not a page.
+const pageFiles = walk(dist).filter((f) => f.endsWith(`${sep}index.html`) || f.endsWith(`${sep}404.html`));
 const pages = [];
 const REQUIRED_OG = ['og:type', 'og:title', 'og:description', 'og:url', 'og:site_name', 'og:locale', 'og:locale:alternate', 'og:image', 'og:image:width', 'og:image:height', 'og:image:alt'];
 const REQUIRED_TWITTER = ['twitter:card', 'twitter:title', 'twitter:description', 'twitter:image', 'twitter:image:alt'];
 
 for (const file of pageFiles) {
   const where = relative(dist, file).split(sep).join('/');
+  const isErrorPage = /^(?:en\/)?404(?:\.html|\/index\.html)$/.test(where);
   const html = readFileSync(file, 'utf8');
   const markup = visibleMarkup(html);
   const headMatch = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i);
@@ -86,7 +88,7 @@ for (const file of pageFiles) {
   const links = tags(head, 'link').map(attrs);
   const htmlAttrs = attrs(html.match(/<html\b[^>]*>/i)?.[0] ?? '<html>');
   const lang = htmlAttrs.lang;
-  const page = { where, lang, noindex: false };
+  const page = { where, lang, noindex: false, url: new URL('/' + where.replace(/index\.html$/, ''), origin).href };
 
   if (!lang) fail(where, 'the <html> tag has no lang attribute');
   if (!htmlAttrs.dir) fail(where, 'the <html> tag has no dir attribute');
@@ -121,10 +123,11 @@ for (const file of pageFiles) {
 
   // Robots
   page.noindex = metas.some((m) => m.name === 'robots' && /noindex/i.test(m.content ?? ''));
+  if (isErrorPage && !page.noindex) fail(where, 'error page must be noindex');
 
   // Canonical
   const canon = links.filter((l) => l.rel === 'canonical');
-  if (canon.length !== 1) fail(where, `expected exactly one canonical link, found ${canon.length}`);
+  if (canon.length !== (isErrorPage ? 0 : 1)) fail(where, `expected ${isErrorPage ? 'no' : 'exactly one'} canonical link, found ${canon.length}`);
   page.canonical = canon[0]?.href;
   if (page.canonical) {
     if (!isAbsolute(page.canonical)) fail(where, `canonical is not absolute: ${page.canonical}`);
@@ -133,8 +136,9 @@ for (const file of pageFiles) {
 
   // hreflang
   const alternates = links.filter((l) => l.rel === 'alternate' && l.hreflang);
+  if (isErrorPage && alternates.length) fail(where, 'error page must not emit hreflang links');
   page.alternates = {};
-  for (const code of ['ar', 'en', 'x-default']) {
+  for (const code of isErrorPage ? [] : ['ar', 'en', 'x-default']) {
     const found = alternates.filter((l) => l.hreflang === code);
     if (found.length !== 1) {
       fail(where, `expected exactly one hreflang="${code}" link, found ${found.length}`);
@@ -158,6 +162,10 @@ for (const file of pageFiles) {
     return hit.length === 1 ? hit[0].content : hit.length === 0 ? undefined : null;
   };
   for (const key of [...REQUIRED_OG, ...REQUIRED_TWITTER]) {
+    if (isErrorPage && key === 'og:url') {
+      if (content(key) !== undefined) fail(where, 'error page must not emit og:url');
+      continue;
+    }
     const v = content(key);
     if (v === undefined || v === '') fail(where, `missing <meta> ${key}`);
     else if (v === null) fail(where, `duplicate <meta> ${key}`);
@@ -243,7 +251,7 @@ if (!existsSync(sitemapIndex)) {
   }
 }
 
-const noindexUrls = new Set(pages.filter((p) => p.noindex).map((p) => p.canonical));
+const noindexUrls = new Set(pages.filter((p) => p.noindex).map((p) => p.url));
 const listed = new Set();
 for (const entry of sitemapUrls) {
   const where = `sitemap ${entry.loc}`;
@@ -283,7 +291,7 @@ if (!existsSync(robotsFile)) {
   const lines = robots.split(/\r?\n/).map((l) => l.trim());
   if (!lines.some((l) => /^allow:\s*\/\s*$/i.test(l))) fail('robots.txt', 'should contain "Allow: /"');
   for (const p of pages.filter((p) => p.noindex)) {
-    const path = new URL(p.canonical).pathname;
+    const path = new URL(p.url).pathname;
     if (!lines.some((l) => l.toLowerCase() === `disallow: ${path}`.toLowerCase())) fail('robots.txt', `should disallow the noindex page ${path}`);
   }
   const sm = lines.find((l) => /^sitemap:/i.test(l))?.replace(/^sitemap:\s*/i, '');

@@ -271,3 +271,38 @@ Owner-authored prototype wording, retained verbatim for review as requested. No 
 | Services prototype 52 | محتار أي باقة تناسبك؟ | Owner prototype; confirm wording and scope. |
 | Services prototype 53 | أقدر أدرس سوقك ومنافسيك أول، وبعدها أقترح عليك إيش نبني. | Owner prototype; confirm wording and scope. |
 | Services prototype 54 | اسألني أيها يناسبك | Owner prototype; confirm wording and scope. |
+
+## Design fixes, step 3: hero animation control
+
+| Key | Arabic | Why unsure |
+|---|---|---|
+| `hero.pause` | أوقف الحركة | Exact plan wording; owner to review the soft Saudi voice. |
+| `hero.resume` | شغّل الحركة | Exact plan wording; owner to review the soft Saudi voice. |
+
+## Design fixes, step 6: routes to the contact form
+
+| Key | Arabic | Why unsure |
+|---|---|---|
+| `project.cta.title` | عندك مشروع في بالك؟ | Exact plan wording; owner to review the soft Saudi voice. |
+| `project.cta.button` | اكتب لي عنه | Exact plan wording; owner to review the soft Saudi voice. |
+| `services.ask` | اسألني أيها يناسبك | Exact plan wording; owner to review the soft Saudi voice. |
+
+## Design fixes, step 8: designed 404 pages
+
+| Key | Arabic | Why unsure |
+|---|---|---|
+| `notfound.title` | ما لقينا الصفحة | Exact plan wording; owner to review the soft Saudi voice. |
+| `notfound.text` | يمكن الصفحة انتقلت، أو فيه خطأ في العنوان. | Exact plan wording; owner to review the soft Saudi voice. |
+| `notfound.home` | ارجع للرئيسية | Exact plan wording; owner to review the soft Saudi voice. |
+
+## Owner wording: domain
+
+| Key/place | New Arabic | Note |
+|---|---|---|
+| `src/content/projects/ar/amwaj.mdx:3` summary | بنيت موقع باللغتين لمؤسسة عائلية للأدوات الصحية في جدة، وأمّنت الدومين والبريد، وجهزت لها متجر على أمازون. | Owner asked for دومين instead of النطاق |
+| `src/content/projects/ar/amwaj.mdx:52` card title | الدومين والبريد | Owner asked for دومين instead of النطاق |
+| `src/content/projects/ar/amwaj.mdx:53` card text | ضبطت DNS عبر Cloudflare، وجهزت بريد Microsoft 365 على دومين المؤسسة. | Owner asked for دومين instead of النطاق |
+| `src/content/projects/ar/amwaj.mdx:64` section title | الدومين والبريد | Owner asked for دومين instead of النطاق |
+| `src/data/packages.ts:72` starter feature | ربط الدومين، واستضافة مجانية باسمك | Owner asked for دومين instead of النطاق |
+| `src/data/packages.ts:160` store notIncluded | اشتراك سلة، والدومين، ورسوم الدفع، وتصوير المنتجات. وملف Google، لأن المتاجر اللي تبيع أونلاين بس ما تتأهل له. | Owner asked for دومين instead of النطاق |
+| `src/i18n/home.ts:89` typewriter phrase 3 | موقعك ودومينك وبريدك، أضبطها لك مرة وحدة. | Owner asked for دومين instead of النطاق |
