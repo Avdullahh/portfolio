@@ -98,6 +98,13 @@
   --space-9: 6rem;
   --gutter: clamp(16px, 4vw, 32px);
   --container: 1040px;
+  /* Services: compact cards and accessible icon/disclosure targets. */
+  --tap-target: 44px;
+  --service-icon: 46px;
+  --service-glyph: 22px;
+  --service-card-min: 340px;
+  --measure-heading: 780px;
+  --service-step-min: 240px;
 
   /* Radii */
   --radius-sm: 14px;

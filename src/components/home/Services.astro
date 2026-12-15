@@ -1,59 +1,76 @@
 ---
-/**
- * Services: the three packages, the "not sure which fits?" strip, the three
- * steps and a call to action. Package content comes from src/data/packages.ts,
- * the strips from src/i18n/home.ts, short labels from ui.ts.
- *
- * Prices are NOT displayed. A price renders only if a package sets `price` in
- * src/data/packages.ts; none does.
- *
- * Each card links to #contact with data-package; a small script in
- * ContactForm.astro pre-selects that package. Without JS the link just scrolls.
+/** Owner prototype, adapted to token styling and progressive disclosure.
+ * ContactForm.astro owns all data-package preselection; links always navigate.
  */
 import { useTranslations, fmt, type Locale } from '../../i18n/ui';
 import { home } from '../../i18n/home';
-import { packages } from '../../data/packages';
+import { packages, notSureFormValue } from '../../data/packages';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = useTranslations(locale);
-const { nudge, steps } = home[locale].services;
+const { nudge, steps, inclusions, addons } = home[locale].services;
 const arrow = t('arrow.forward');
-// Step numbers as two digits in the page's numerals: 01 / ٠١
 const stepNo = new Intl.NumberFormat(locale === 'ar' ? 'ar-u-nu-arab' : 'en', { minimumIntegerDigits: 2, useGrouping: false });
 ---
 <section id="services" class="services container">
-  <div class="head rise halo">
-    <span class="eyebrow">{t('nav.services')}</span>
-    <h2 class="section-title">{t('services.title.a')} <span>{t('services.title.b')}</span></h2>
+  <div class="svc-head">
+    <div class="head rise halo">
+      <span class="eyebrow">{t('nav.services')}</span>
+      <h2 class="section-title">{t('services.title.a')} <span>{t('services.title.b')}</span></h2>
+    </div>
+    <a class="btn btn-ink" href="#contact">{t('cta.start')} <span aria-hidden="true">{arrow}</span></a>
   </div>
 
   <ul class="svc halo">
     {packages.map((p) => {
       const c = p[locale];
       return (
-        <li class:list={['pk', { mid: p.highlight }]}>
-          <span class="tier">{c.tier}</span>
-          <h3>{c.name}</h3>
-          {p.price && <p class="amt">{p.price[locale]}</p>}
-          <p class="for">{c.forWhom}</p>
-          <ul class="features">
-            {c.features.map((f) => <li>{f}</li>)}
-          </ul>
-          <div class="terms">
-            <span>{c.terms.turnaround}</span>
-            <span>{c.terms.revisionsAndSupport}</span>
+        <li class="pk">
+          <div class="pk-in">
+            <h3>
+              <button class="pk-toggle" type="button" disabled aria-controls={`package-${p.id}`}>
+                <span class="pk-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    {p.id === 'starter' && <><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M8.5 8h7M8.5 12h7M8.5 16h4" /></>}
+                    {p.id === 'standard' && <><rect x="7" y="3" width="13" height="15" rx="2" /><path d="M4 7v12a2 2 0 0 0 2 2h10M10.5 8h6M10.5 12h6" /></>}
+                    {p.id === 'store' && <><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z" /><path d="M9 8V6.5a3 3 0 0 1 6 0V8" /></>}
+                  </svg>
+                </span>
+                <span class="tier">{c.tier}</span>
+                <span class="pk-name">{c.name}</span>
+              </button>
+            </h3>
+            <p class="for">{c.forWhom}</p>
+            <div class="pk-more" id={`package-${p.id}`}>
+              <div class="pk-details">
+                <ul class="features">{c.features.map((f) => <li>{f}</li>)}</ul>
+                <div class="terms"><span>{c.terms.turnaround}</span><span>{c.terms.support}</span></div>
+                <p class="no"><b>{t('services.notIncluded')}</b> {c.notIncluded}</p>
+              </div>
+            </div>
+            <a class="pick" href="#contact" data-package={p.formValue}>{fmt(t('services.pick'), { tier: c.tier })} <span aria-hidden="true">{arrow}</span></a>
           </div>
-          <p class="no"><b>{t('services.notIncluded')}</b> {c.notIncluded}</p>
-          <a class="pick" href="#contact" data-package={p.formValue}>{fmt(t('services.pick'), { tier: c.tier })} <span aria-hidden="true">{arrow}</span></a>
         </li>
       );
     })}
   </ul>
 
-  <div class="nudge halo">
-    <strong>{nudge.title}</strong>
-    <span>{nudge.text}</span>
+  <p class="pk-hint">{t('services.hint')}</p>
+  <div class="incl halo">
+    <span class="incl-label">{t('services.includes')}</span>
+    {inclusions.map((item) => <span class="incl-chip">{item}</span>)}
+  </div>
+  <div class="extras halo">
+    <div class="addons">
+      <h3>{t('services.addons')}</h3>
+      <ul>{addons.map((item) => <li><span>{item.label && <b>{item.label} </b>}{item.text}</span></li>)}</ul>
+    </div>
+    <div class="nudge">
+      <h3>{nudge.title}</h3>
+      <p>{nudge.text}</p>
+      <a class="pick" href="#contact" data-package={notSureFormValue}>{t('services.ask')}</a>
+    </div>
   </div>
 
   <ol class="steps halo">
@@ -65,182 +82,210 @@ const stepNo = new Intl.NumberFormat(locale === 'ar' ? 'ar-u-nu-arab' : 'en', { 
       </li>
     ))}
   </ol>
-
-  <div class="cta">
-    <a class="btn btn-ink" href="#contact">{t('cta.start')} <span aria-hidden="true">{arrow}</span></a>
-  </div>
 </section>
 
 <style>
-  .services { padding-block-start: 50px; scroll-margin-top: var(--nav-offset); }
-  .head { display: flex; flex-direction: column; gap: 16px; max-width: 780px; margin-block-end: 40px; }
+  .services { padding-block-start: var(--space-7); scroll-margin-block-start: var(--nav-offset); }
+  .svc-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-5); margin-block-end: calc(var(--space-5) + var(--space-4)); }
+  .head { display: flex; flex: 1 1 60%; flex-direction: column; gap: var(--space-4); max-inline-size: var(--measure-heading); }
+  .svc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); align-items: start; margin: 0; padding: 0; list-style: none; }
+  .pk { position: relative; min-block-size: max(var(--service-card-min), var(--service-card-block-size, 0px)); }
+  .pk-in { position: relative; min-block-size: 100%; display: flex; flex-direction: column; gap: var(--space-3); padding-block: var(--space-5); padding-inline: var(--space-5); border-radius: var(--radius-lg); background: var(--surface); color: var(--text); box-shadow: var(--inset-rule); transition: background var(--dur-med) var(--ease-out), color var(--dur-med) var(--ease-out), box-shadow var(--dur-med) var(--ease-out); }
+  /* Only overlay after JS has reserved the intrinsic summary size. Without JS,
+     focus/hover expands in flow, including when the visitor enlarges text. */
+  .services.is-enhanced .pk-in { position: absolute; inset-block-start: 0; inset-inline: 0; }
+  .pk-toggle { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); inline-size: 100%; min-block-size: var(--tap-target); padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+  .pk-toggle:disabled { cursor: default; opacity: 1; }
+  .pk-icon { display: inline-grid; place-items: center; inline-size: var(--service-icon); block-size: var(--service-icon); border-radius: var(--radius-sm); color: var(--color-tobacco); box-shadow: var(--inset-rule); }
+  .pk-icon svg { inline-size: var(--service-glyph); block-size: var(--service-glyph); }
+  .tier, .incl-label { font-family: var(--font-mono); font-size: calc(var(--fs-xs) * var(--script-scale)); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--text-muted); line-height: var(--lh-body); }
+  .pk-name { font-size: calc(var(--fs-30) * var(--script-scale)); font-weight: 500; letter-spacing: var(--tracking-display); line-height: var(--lh-display); }
+  .for { color: var(--text-muted); font-size: calc(var(--fs-15) * var(--script-scale)); line-height: var(--lh-body); }
+  .pk-more { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--dur-slow) var(--ease-out), visibility var(--dur-slow); }
+  .pk-details { overflow: hidden; min-block-size: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+  .features { list-style: none; margin: 0; padding-block-start: var(--space-3); padding-inline: 0; border-block-start: 1px solid var(--ring-on-dark-faint); display: flex; flex-direction: column; gap: var(--space-2); font-size: calc(var(--fs-15) * var(--script-scale)); line-height: var(--lh-body); }
+  .features li, .addons li { display: grid; grid-template-columns: var(--space-4) minmax(0, 1fr); gap: var(--space-2); }
+  .features li::before { content: '✦'; content: '✦' / ''; color: var(--on-dark-muted); font-size: calc(var(--fs-11) * var(--script-scale)); line-height: 1.9; }
+  .terms { display: flex; flex-direction: column; gap: var(--space-1); padding-block-start: var(--space-3); border-block-start: 1px solid var(--ring-on-dark-faint); font-family: var(--font-mono); font-size: calc(var(--fs-13) * var(--script-scale)); line-height: var(--lh-body); color: var(--on-dark-muted); }
+  .no { font-size: calc(var(--fs-13) * var(--script-scale)); line-height: var(--lh-body); color: var(--on-dark-muted); }
+  .no b, .addons b { font-weight: 600; }
+  :global(:lang(ar)) :is(.tier, .incl-label, .terms) { font-family: var(--font-body); text-transform: none; letter-spacing: 0; }
+  .pick { align-self: flex-start; display: inline-flex; align-items: center; gap: var(--space-2); min-block-size: var(--tap-target); padding-inline: var(--space-4); border-radius: var(--radius-pill); background: transparent; color: var(--text); box-shadow: var(--inset-rule); font-size: calc(var(--fs-15) * var(--script-scale)); font-weight: 600; text-decoration: none; transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+  .pk .pick { margin-block-start: auto; }
 
-  /* Package cards */
-  .svc {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-    align-items: stretch;
-    gap: 16px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+  /* State classes also work with a keyboard on a device whose primary input is touch. */
+  .pk.is-open .pk-in, .services:not(.is-enhanced) .pk:focus-within .pk-in { z-index: 5; background: var(--color-walnut); color: var(--on-dark); box-shadow: var(--shadow-float); }
+  .pk.is-open .pk-more, .services:not(.is-enhanced) .pk:focus-within .pk-more { grid-template-rows: 1fr; visibility: visible; }
+  .pk.is-open :is(.tier, .for), .services:not(.is-enhanced) .pk:focus-within :is(.tier, .for) { color: var(--on-dark-muted); }
+  .pk.is-open :is(.pk-icon, .pick), .services:not(.is-enhanced) .pk:focus-within :is(.pk-icon, .pick) { color: var(--on-dark); box-shadow: inset 0 0 0 1px var(--ring-on-dark); }
+  .pk.is-open :is(.pk-toggle, .pick):focus-visible, .services:not(.is-enhanced) .pk:focus-within .pick:focus-visible { outline-color: var(--on-dark); }
+  @media (hover: hover) {
+    .pk:not(.is-dismissed):hover .pk-in { z-index: 5; background: var(--color-walnut); color: var(--on-dark); box-shadow: var(--shadow-float); }
+    .pk:not(.is-dismissed):hover .pk-more { grid-template-rows: 1fr; visibility: visible; }
+    .pk:not(.is-dismissed):hover :is(.tier, .for) { color: var(--on-dark-muted); }
+    .pk:not(.is-dismissed):hover :is(.pk-icon, .pick) { color: var(--on-dark); box-shadow: inset 0 0 0 1px var(--ring-on-dark); }
+    .pick:hover { background: var(--color-walnut); color: var(--on-dark); }
+    .pk:not(.is-dismissed):hover .pick:hover, .pk.is-open .pick:hover { background: var(--on-dark); color: var(--text); }
   }
-  .pk {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    padding: 28px;
-    background: var(--surface);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--inset-rule);
-  }
-  .tier {
-    font-family: var(--font-mono);
-    font-size: calc(var(--fs-xs) * var(--script-scale));
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-    color: var(--text-muted);
-  }
-  .pk h3 {
-    font-size: calc(var(--fs-xl) * var(--script-scale-display));
-    letter-spacing: var(--tracking-display);
-    line-height: var(--lh-display);
-  }
-  .amt {
-    font-family: var(--font-display);
-    font-size: calc(clamp(1.875rem, 3vw, 2.25rem) * var(--script-scale-display));
-    font-weight: 500;
-    line-height: 1;
-  }
-  .for {
-    color: var(--text-muted);
-    font-size: calc(var(--fs-15) * var(--script-scale));
-    line-height: 1.5;
-  }
-  .features {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    margin: 0;
-    padding: 16px 0 0;
-    list-style: none;
-    border-block-start: 1px solid var(--rule);
-    font-size: calc(var(--fs-15) * var(--script-scale));
-    line-height: 1.45;
-  }
-  .features li {
-    display: grid;
-    grid-template-columns: 18px minmax(0, 1fr);
-    gap: 8px;
-  }
-  .features li::before {
-    content: '✦';
-    content: '✦' / ''; /* decorative: keep it out of the accessible name where supported */
-    color: var(--color-tobacco);
-    font-size: calc(var(--fs-xs) * var(--script-scale));
-    line-height: 1.8;
-  }
-  /* margin-block-start:auto pins terms, "not included" and the button to the card's bottom,
-     so cards of different content length still line up. */
-  .terms {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    margin-block-start: auto;
-    padding-block-start: 16px;
-    border-block-start: 1px solid var(--rule);
-    font-family: var(--font-mono);
-    font-size: calc(var(--fs-13) * var(--script-scale));
-    color: var(--text-muted);
-    line-height: 1.5;
-  }
-  /* Plex Mono's wide space makes Arabic phrases look gappy; use the body face for Arabic */
-  :global(:lang(ar)) .terms { font-family: var(--font-body); }
-  .no {
-    font-size: calc(var(--fs-13) * var(--script-scale));
-    color: var(--text-muted);
-    line-height: 1.5;
-  }
-  .no b { font-weight: 600; }
 
-  /* The per-card link to the contact form (not in the original design) */
-  .pick {
-    align-self: flex-start;
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    min-height: 44px;
-    padding-inline: var(--space-4);
-    border-radius: var(--radius-pill);
-    background: transparent;
-    color: var(--text);
-    box-shadow: var(--inset-rule);
-    font-size: calc(var(--fs-15) * var(--script-scale));
-    font-weight: 600;
-    text-decoration: none;
-    transition: background var(--dur-fast), color var(--dur-fast);
-  }
-  @media (hover: hover) { .pick:hover { background: var(--color-walnut); color: var(--on-dark); } }
+  .pk-hint { margin-block-start: var(--space-3); font-size: calc(var(--fs-13) * var(--script-scale)); color: var(--text-faint); }
+  .incl { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+  .incl { margin-block-start: var(--space-4); }
+  .incl-label { margin-inline-end: var(--space-1); }
+  .incl-chip { display: inline-flex; align-items: center; gap: var(--space-1); padding-block: var(--space-1); padding-inline: var(--space-3); border-radius: var(--radius-pill); background: var(--surface); box-shadow: var(--inset-rule); font-size: calc(var(--fs-sm) * var(--script-scale)); }
+  .incl-chip::before { content: '✦'; content: '✦' / ''; font-size: calc(var(--fs-11) * var(--script-scale)); color: var(--color-tobacco); }
+  .extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin-block-start: var(--space-5); }
+  .addons, .nudge { padding-block: var(--space-5); padding-inline: var(--space-5); border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--inset-rule); }
+  .extras h3 { font-size: calc(var(--fs-lg) * var(--script-scale)); line-height: var(--lh-display); }
+  .addons ul { display: flex; flex-direction: column; gap: var(--space-2); margin-block: var(--space-3) 0; padding: 0; list-style: none; font-size: calc(var(--fs-15) * var(--script-scale)); line-height: var(--lh-body); color: var(--text-muted); }
+  .addons li::before { content: '+'; content: '+' / ''; color: var(--color-tobacco); font-weight: 600; }
+  .addons b { color: var(--text); }
+  .nudge { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); }
+  .nudge p { color: var(--text-muted); }
+  .nudge .pick { margin-block-start: auto; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--service-step-min)), 1fr)); gap: var(--space-5); margin-block: var(--space-7) 0; padding: 0; list-style: none; }
+  .steps li { display: flex; flex-direction: column; gap: var(--space-1); padding-block-start: var(--space-5); border-block-start: 1px solid var(--rule); }
+  .no-n { font-family: var(--font-mono); font-size: calc(var(--fs-13) * var(--script-scale)); color: var(--text-muted); }
+  .steps strong { font-size: calc(var(--fs-md) * var(--script-scale)); font-weight: 600; }
+  .txt { color: var(--text-muted); line-height: var(--lh-body); }
 
-  /* The highlighted (middle) card is dark: restate the colours that would otherwise inherit walnut-on-walnut */
-  .mid {
-    background: var(--color-walnut);
-    color: var(--on-dark);
-    box-shadow: var(--shadow-float);
+  @media (max-width: 900px), (hover: none) {
+    .svc, .extras { grid-template-columns: minmax(0, 1fr); }
+    .pk { min-block-size: 0; }
+    .pk-in, .services.is-enhanced .pk-in { position: relative; }
+    /* Keep Choose above the expanding region; it remains the next keyboard stop. */
+    .pk-more { order: 1; transition: none; }
   }
-  .mid :is(.tier, .for, .terms, .no) { color: var(--on-dark-muted); }
-  .mid :is(.features, .terms) { border-color: var(--ring-on-dark-faint); }
-  .mid .features li::before { color: var(--on-dark-muted); }
-  .mid .pick { color: var(--on-dark); box-shadow: inset 0 0 0 1px var(--ring-on-dark); }
-  @media (hover: hover) { .mid .pick:hover { background: var(--on-dark); color: var(--text); } }
-  .mid .pick:focus-visible { outline-color: var(--on-dark); }
-
-  /* "Not sure which fits?" strip */
-  .nudge {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 6px 14px;
-    margin-block-start: 20px;
-    padding: 18px 24px;
-    border-radius: 18px;
-    background: var(--surface);
-    box-shadow: var(--inset-rule);
-    line-height: 1.55;
+  @media (hover: none) {
+    /* Progressive enhancement: only a successfully initialized section may collapse. */
+    .services:not(.is-enhanced) .pk-more { grid-template-rows: 1fr; visibility: visible; }
+    .services:not(.is-enhanced) .pk:not(:focus-within) :is(.terms, .no) { color: var(--text-muted); }
+    .services:not(.is-enhanced) :is(.features, .terms) { border-color: var(--rule); }
+    .services:not(.is-enhanced) .features li::before { color: var(--color-tobacco); }
+    .services:not(.is-enhanced) .pk-hint { display: none; }
   }
-  .nudge strong {
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-size: calc(var(--fs-lg) * var(--script-scale-display));
+  @media (prefers-reduced-motion: reduce) {
+    .pk-in, .pk-more, .pick { transition: none; }
   }
-  .nudge span { color: var(--text-muted); }
-
-  /* How it works */
-  .steps {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-    gap: 24px;
-    margin: 48px 0 0;
-    padding: 0;
-    list-style: none;
+  @media print {
+    .svc { grid-template-columns: minmax(0, 1fr); }
+    .pk { min-block-size: 0; }
+    .pk-in, .services.is-enhanced .pk-in { position: relative; }
+    .pk-more { grid-template-rows: 1fr; visibility: visible; }
+    .pk :is(.terms, .no) { color: var(--text-muted); }
+    .pk-hint { display: none; }
   }
-  .steps li {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding-block-start: 20px;
-    border-block-start: 1px solid var(--rule);
-  }
-  .no-n {
-    font-family: var(--font-mono);
-    font-size: calc(var(--fs-13) * var(--script-scale));
-    color: var(--text-muted);
-  }
-  .steps strong {
-    font-size: calc(var(--fs-md) * var(--script-scale));
-    font-weight: 600;
-  }
-  .txt { color: var(--text-muted); line-height: 1.6; }
-
-  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: 40px; }
 </style>
+
+<script>
+  const section = document.querySelector<HTMLElement>('#services');
+  if (section) {
+    const hover = window.matchMedia('(hover: hover)');
+    const cards = Array.from(section.querySelectorAll<HTMLElement>('.pk'));
+    const entries = cards.flatMap((card) => {
+      const button = card.querySelector<HTMLButtonElement>('.pk-toggle');
+      const inner = card.querySelector<HTMLElement>('.pk-in');
+      const summary = card.querySelector<HTMLElement>('.for');
+      const pick = card.querySelector<HTMLAnchorElement>('.pick');
+      return button && inner && summary && pick
+        ? [{ card, button, inner, summary, pick, hovered: false, focused: false, pinned: false, dismissed: false }]
+        : [];
+    });
+    type Entry = (typeof entries)[number];
+    // Observe only the always-visible content, never the animated details. This
+    // also covers font loading, text enlargement and viewport/input changes.
+    const reserveSummary = (entry: Entry) => {
+      const style = getComputedStyle(entry.inner);
+      const height = [entry.button, entry.summary, entry.pick]
+        .reduce((sum, element) => sum + element.getBoundingClientRect().height, 0)
+        + parseFloat(style.paddingBlockStart) + parseFloat(style.paddingBlockEnd)
+        + 3 * parseFloat(style.rowGap);
+      entry.card.style.setProperty('--service-card-block-size', `${Math.ceil(height)}px`);
+    };
+    const render = (entry: Entry) => {
+      const open = !entry.dismissed && (entry.pinned || (hover.matches && (entry.hovered || entry.focused)));
+      entry.card.classList.toggle('is-open', open);
+      entry.card.classList.toggle('is-dismissed', entry.dismissed);
+      entry.button.setAttribute('aria-expanded', String(open));
+    };
+    const close = (entry: Entry) => {
+      entry.pinned = false;
+      entry.dismissed = true;
+      render(entry);
+    };
+    const toggle = (entry: Entry) => {
+      const open = entry.button.getAttribute('aria-expanded') !== 'true';
+      const before = entry.button.getBoundingClientRect().top;
+      if (!hover.matches) entries.forEach((other) => { if (other !== entry) close(other); });
+      entry.dismissed = !open;
+      entry.pinned = open;
+      render(entry);
+      // Closing a preceding card must not move the tapped header out from under the
+      // finger. This is instant layout compensation, never an animation (also for RM).
+      if (!hover.matches) {
+        const delta = entry.button.getBoundingClientRect().top - before;
+        if (delta) window.scrollBy({ top: delta, behavior: 'instant' });
+      }
+    };
+    entries.forEach((entry) => {
+      const { card, button } = entry;
+      button.disabled = false;
+      render(entry);
+      reserveSummary(entry);
+      const resize = new ResizeObserver(() => reserveSummary(entry));
+      [button, entry.summary, entry.pick].forEach((element) => resize.observe(element));
+      card.addEventListener('pointerenter', (event) => {
+        if (!hover.matches || event.pointerType === 'touch') return;
+        entry.hovered = true;
+        entry.dismissed = false;
+        render(entry);
+      });
+      card.addEventListener('pointerleave', () => {
+        entry.hovered = false;
+        if (!entry.focused) entry.dismissed = false;
+        render(entry);
+      });
+      card.addEventListener('focusin', () => {
+        entry.focused = true;
+        render(entry);
+      });
+      card.addEventListener('focusout', (event) => {
+        if (event.relatedTarget instanceof Node && card.contains(event.relatedTarget)) return;
+        entry.focused = false;
+        // Touch focus changes during pointerdown, before a link's click. Keep the
+        // open card in place so another card's Choose link cannot move mid-tap.
+        if (hover.matches) {
+          entry.pinned = false;
+          entry.dismissed = false;
+        }
+        render(entry);
+      });
+      card.addEventListener('click', (event) => {
+        if (!(event.target instanceof Element) || event.target.closest('a')) return;
+        if (event.target.closest('button') === button || !hover.matches) toggle(entry);
+      });
+    });
+    // A hover overlay can obscure content even when focus is elsewhere on the page.
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      const open = entries.filter((entry) => entry.button.getAttribute('aria-expanded') === 'true');
+      if (!open.length) return;
+      const focused = open.find((entry) => entry.card.contains(document.activeElement));
+      open.forEach(close);
+      if (focused) {
+        event.preventDefault();
+        focused.button.focus({ preventScroll: true });
+      }
+    });
+    hover.addEventListener('change', () => {
+      entries.forEach((entry) => {
+        entry.hovered = false;
+        entry.focused = entry.card.contains(document.activeElement);
+        entry.pinned = false;
+        entry.dismissed = false;
+        render(entry);
+      });
+    });
+    section.classList.add('is-enhanced');
+  }
+</script>
