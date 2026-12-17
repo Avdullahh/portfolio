@@ -40,10 +40,11 @@ const [sourceBefore, sourceAfter] = t('dashboard.source').split('{source}');
         ))}
       </div>
     </div>}
-    <div class="board">
+    <div class="board" data-dashboard-board>
       {views.map(({ id, label, caption, model, notes }, i) => (
         <figure class="view" id={id} hidden={i > 0}>
           <p class="view-label">{label}</p>
+          <div class="chart-area">
           {model.legend.length > 0 && <ul class="legend" role="list">
             {model.legend.map((item) => <li><i class={`key ${item.tone}`} aria-hidden="true"></i>{item.label}</li>)}
           </ul>}
@@ -57,8 +58,9 @@ const [sourceBefore, sourceAfter] = t('dashboard.source').split('{source}');
             </div>
             {model.ticks && <span class="x-ticks" aria-hidden="true"><span>{model.ticks.xStart}</span><span>{model.ticks.xEnd}</span></span>}
           </div>
-          <figcaption>{caption}</figcaption>
           {showcase && <ShowcaseCallouts notes={notes} locale={locale} idPrefix={id} />}
+          </div>
+          <figcaption>{caption}</figcaption>
           {model.table ? <div class="sr-only">
             <table>
               <caption>{t('dashboard.table')}: {label}</caption>
@@ -159,6 +161,7 @@ const [sourceBefore, sourceAfter] = t('dashboard.source').split('{source}');
      caption/source space keeps their wrapping independent of data coordinates. */
   .fill .board { position: relative; }
   .fill .view { display: contents; }
+  .chart-area { display: contents; }
   .fill .view[hidden] { display: none; }
   .fill .legend { position: absolute; inset-block-start: var(--dashboard-edge); inset-inline: var(--dashboard-edge); }
   .fill .plot { display: contents; }
@@ -228,6 +231,17 @@ const [sourceBefore, sourceAfter] = t('dashboard.source').split('{source}');
   @media (max-width: 560px) {
     .board { padding: var(--space-3); gap: var(--space-2); }
     .switch button { padding-inline: var(--space-2); }
+    /* Keep plot and marker percentages relative to the media box; prose flows
+       below it inside the same window, independently of caption/source length. */
+    .fill .board { block-size: auto; padding: 0; }
+    .fill .view { display: block; }
+    .fill .view[hidden] { display: none; }
+    .fill .chart-area { display: block; position: relative; aspect-ratio: var(--stage-ratio-phone); }
+    .fill .canvas, .fill .y-ticks { block-size: calc(var(--plot-height) * var(--dashboard-phone-plot-scale)); }
+    .fill .x-ticks { inset-block-start: calc(var(--plot-y) + var(--plot-height) * var(--dashboard-phone-plot-scale) + var(--dashboard-tick-gap)); }
+    .fill .chart-area :global(.marker) { inset-block-start: calc(var(--plot-y) + (var(--callout-y) - var(--plot-y)) * var(--dashboard-phone-plot-scale)); }
+    .fill figcaption { position: static; padding-inline: var(--space-3); margin-block: var(--space-3); }
+    .fill .foot { position: static; margin: var(--space-3); }
   }
   @media (prefers-reduced-motion: reduce) {
     .switch button { transition: none; }

@@ -40,9 +40,12 @@ test('transition snapshots never defer live DOM updates; rapid selection cancels
   select();
   assert.equal(updates, 1);
   assert.equal(f.copies.size, 1);
+  assert.equal(f.stage.current.classList.contains('panel-pending'), true);
+  const firstIncoming = f.stage.current;
   select();
   assert.equal(updates, 2);
   assert.equal(f.transitions[0].skipped, true);
+  assert.equal(firstIncoming.classList.contains('panel-pending'), false);
   assert.equal(f.copies.size, 1);
   // A skipped transition's delayed callback cannot remove the latest visual copy.
   f.transitions[0].complete();
@@ -50,9 +53,20 @@ test('transition snapshots never defer live DOM updates; rapid selection cancels
   assert.equal(f.copies.size, 1);
   assert.equal(f.stage.style.viewTransitionName, 'showcase-panel');
   f.transitions[1].complete();
+  assert.equal(f.stage.current.classList.contains('panel-pending'), false);
   await new Promise(resolve => setTimeout(resolve, 10));
   assert.equal(f.copies.size, 0);
   assert.equal(f.stage.style.viewTransitionName, undefined);
+});
+
+test('skipping a snapshot for reduced motion reveals the incoming panel immediately', () => {
+  const f = fixture(true);
+  f.animate(() => { f.stage.current = f.element(); });
+  assert.equal(f.stage.current.classList.contains('panel-pending'), true);
+  f.reduced.matches = true;
+  f.reduced.change();
+  assert.equal(f.stage.current.classList.contains('panel-pending'), false);
+  assert.equal(f.copies.size, 0);
 });
 
 test('class fallback finishes, and reduced motion immediately cancels or skips all motion', async () => {

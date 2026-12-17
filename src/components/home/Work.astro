@@ -95,6 +95,7 @@ const arrow = t('arrow.forward');
   <div id="showcase" class="showcase">
     {rows.map((r) => {
       const { title, summary, cover, links, featured, notes, artifact, showcase } = r.project.data;
+      const numberNotes = !(showcase?.media?.kind === 'dashboard' && showcase.media.dataKind === 'hidden');
       const host = featured && links?.[0] ? new URL(links[0].href).hostname : undefined;
       return (
         <article class="feat halo" data-showcase-item={r.slug} hidden={!r.isSelected}>
@@ -117,8 +118,8 @@ const arrow = t('arrow.forward');
             </VideoFrame>}
           {(notes || artifact) && <aside class="showcase-side">
             {showcase?.media?.kind === 'dashboard' && showcase.media.views.some((view) => view.notes) ?
-              showcase.media.views.map((view, i) => <ShowcaseNotes notes={view.notes ?? notes ?? []} locale={locale} idPrefix={`showcase-${locale}-${r.slug}-view-${i}`} viewId={`showcase-${locale}-${r.slug}-view-${i}`} hidden={i > 0} />) :
-              notes && <ShowcaseNotes notes={notes} locale={locale} idPrefix={`showcase-${locale}-${r.slug}`} />}
+              showcase.media.views.map((view, i) => <ShowcaseNotes notes={view.notes ?? notes ?? []} locale={locale} idPrefix={`showcase-${locale}-${r.slug}-view-${i}`} viewId={`showcase-${locale}-${r.slug}-view-${i}`} hidden={i > 0} numbered={numberNotes} />) :
+              notes && <ShowcaseNotes notes={notes} locale={locale} idPrefix={`showcase-${locale}-${r.slug}`} numbered={numberNotes} />}
             {artifact && <div class="paper-entry"><ShowcaseArtifact artifact={artifact} links={links} locale={locale} descriptionId={`${r.slug}-artifact-description`} dataKind={showcase?.media?.kind === 'dashboard' ? showcase.media.dataKind : undefined} /></div>}
           </aside>}
           </div>
@@ -249,6 +250,7 @@ const arrow = t('arrow.forward');
      keeping hidden attributes preserves the video-player activation contract. */
   .feat[hidden] { display: flex; visibility: hidden; pointer-events: none; }
   .showcase :global(.panel-copy) { pointer-events: none; z-index: 2; }
+  .showcase :global(.panel-pending) { visibility: hidden; }
   @media (prefers-reduced-motion: no-preference) {
     .showcase :global(.panel-enter) { animation: showcase-enter var(--dur-showcase) var(--ease-out) both; }
     .showcase :global(.panel-leave) { animation: showcase-leave var(--dur-showcase) var(--ease-out) both; }

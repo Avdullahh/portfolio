@@ -32,17 +32,22 @@ export function showcaseMotion(stage: HTMLElement, reduced: MediaQueryList) {
       stopped = true;
       clearTimeout(timer);
       copy.remove();
-      incoming.classList.remove('panel-enter', 'paper-settle');
+      incoming.classList.remove('panel-pending', 'panel-enter', 'paper-settle');
       stage.style.removeProperty('view-transition-name');
     };
     cancel = () => { transition?.skipTransition(); finish(); };
     incoming.classList.add('paper-settle');
     if (document.startViewTransition) {
+      // update() stays synchronous; the old snapshot contains only the copy.
+      incoming.classList.add('panel-pending');
       stage.style.viewTransitionName = 'showcase-panel';
-      transition = document.startViewTransition(() => { copy.remove(); });
+      transition = document.startViewTransition(() => {
+        copy.remove();
+        incoming.classList.remove('panel-pending');
+      });
       // skipTransition rejects ready even though finished resolves normally.
       // Rapid selections are expected cancellation, not an unhandled page error.
-      void transition.ready.catch(() => {});
+      void transition.ready.catch(() => { if (!stopped) finish(); });
       void transition.finished.catch(() => {}).then(() => {
         // Keep the paper class through its delayed settle after the crossfade.
         if (!stopped) timer = setTimeout(finish, ms('--delay-showcase-paper'));

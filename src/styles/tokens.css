@@ -197,10 +197,11 @@
   --work-size-3: 3px;
   --showcase-aside-size: 280px;
   --stage-ratio: 16 / 10;
-  --stage-ratio-phone: 4 / 5;
+  --stage-ratio-phone: 4 / 3;
   --dashboard-edge: 4%;
   --dashboard-tick-gap: 2%;
   --dashboard-caption-start: 65%;
+  --dashboard-phone-plot-scale: 1.7;
   --callout-ring: 0 0 0 2px var(--surface);
   --dur-showcase: 250ms;
   --delay-showcase-paper: 80ms;

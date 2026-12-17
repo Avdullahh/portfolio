@@ -59,7 +59,7 @@ export const dashboardMedia = z.object({
     const texts = [media.title, media.source.label, ...media.views.flatMap((view) => [view.label, view.caption,
       ...(view.notes ?? []).map((note) => typeof note === 'string' ? note : note.text)])];
     if (texts.some(hasDigits)) {
-      ctx.addIssue({ code: 'custom', path: ['dataKind'], message: 'A hidden dashboard cannot carry numbers in its title, source, labels or captions.' });
+      ctx.addIssue({ code: 'custom', path: ['dataKind'], message: 'A hidden dashboard cannot carry numbers in its title, source, labels, captions or notes.' });
     }
   }
 });
@@ -77,6 +77,15 @@ export const showcaseMedia = z.discriminatedUnion('kind', [
 
 export type ShowcaseMedia = z.infer<typeof showcaseMedia>;
 export type DashboardMedia = z.infer<typeof dashboardMedia>;
+
+/** Hidden dashboard notes must remain shape-only, including project-level fallbacks. */
+export function assertHiddenNotes(slug: string, media: ShowcaseMedia | undefined, notes: ShowcaseNote[] = []): void {
+  if (media?.kind !== 'dashboard' || media.dataKind !== 'hidden') return;
+  const allNotes = [...notes, ...media.views.flatMap((view) => view.notes ?? [])];
+  if (allNotes.some((note) => typeof note !== 'string' || hasDigits(note))) {
+    throw new Error(`Project "${slug}" hides its dashboard values, so its notes cannot carry numbers or positions.`);
+  }
+}
 
 export function assertMatchingMedia(slug: string, media: (ShowcaseMedia | undefined)[]): void {
   if (new Set(media.map((item) => item?.kind ?? 'image')).size > 1) {

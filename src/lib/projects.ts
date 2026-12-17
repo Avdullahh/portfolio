@@ -2,7 +2,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import { sectionIds, type Section } from './sections';
 import { isLocale } from '../i18n/utils';
 import { locales, type Locale } from '../i18n/ui';
-import { assertHiddenModelCard, assertMatchingMedia } from './showcase-media';
+import { assertHiddenModelCard, assertHiddenNotes, assertMatchingMedia } from './showcase-media';
 
 export type { Section };
 /** Home-page section order: Build first, then Strategy, then Toolkit. */
@@ -52,6 +52,7 @@ function loadAll(): Promise<Project[]> {
         throw new Error(`Project "${slug}" uses a modelcard artifact, which needs showcase.media of kind "dashboard".`);
       }
       for (const p of pair) {
+        assertHiddenNotes(p.id, p.data.showcase?.media, p.data.notes);
         const card = p.data.artifact;
         if (card?.kind === 'modelcard') {
           assertHiddenModelCard(slug, p.data.showcase?.media, [card.ariaLabel, card.model, card.data, card.task, card.intendedUse, card.caveats]);

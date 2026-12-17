@@ -42,7 +42,7 @@ export function buildChart(chart: ChartId, seriesId: string, locale: Locale, dat
     return {
       chart,
       layers: stackedBarPaths(values, yMax).map((d, i) => ({ tone: `z${i + 1}`, d })),
-      legend: zones.map((_, i) => ({ tone: `z${i + 1}`, label: zoneLabel(i) })),
+      legend: hidden ? [] : zones.map((_, i) => ({ tone: `z${i + 1}`, label: zoneLabel(i) })),
       ticks: hidden ? null : {
         xStart: formatDay(locale, first),
         xEnd: formatDay(locale, last, true),

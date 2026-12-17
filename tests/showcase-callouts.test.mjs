@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { showcaseNote, showcaseMedia } from '../src/lib/showcase-media.ts';
+import { showcaseNote, showcaseMedia, assertHiddenNotes } from '../src/lib/showcase-media.ts';
 import { dashboardCallout } from '../src/lib/dashboard-callouts.ts';
 import { readFileSync } from 'node:fs';
 
@@ -20,6 +20,19 @@ test('shape-only dashboards cannot acquire numeric labels through callout marker
   assert.equal(showcaseMedia.safeParse(hidden).success, false);
   hidden.views[0].notes = ['Plain', 'Plain', 'Plain'];
   assert.equal(showcaseMedia.safeParse(hidden).success, true);
+});
+
+test('hidden dashboards reject digits and positioned project or view notes at build time', () => {
+  const hidden = {
+    kind: 'dashboard', dataKind: 'hidden',
+    views: [{ notes: ['Shape only'] }],
+  };
+  for (const note of ['37 runs', '\u0663\u0667 runs', { text: 'Peak', at: { x: 50, y: 20 } }]) {
+    assert.throws(() => assertHiddenNotes('private-project', hidden, [note]), /private-project.*notes.*(numbers|position)/);
+    assert.throws(() => assertHiddenNotes('private-project', { ...hidden, views: [{ notes: [note] }] }), /private-project.*notes.*(numbers|position)/);
+  }
+  assert.doesNotThrow(() => assertHiddenNotes('private-project', hidden, ['Shape only']));
+  assert.doesNotThrow(() => assertHiddenNotes('running', { ...hidden, dataKind: 'personal' }, ['37 runs']));
 });
 
 test('authored callout positions still match the series and the shared plot geometry', () => {

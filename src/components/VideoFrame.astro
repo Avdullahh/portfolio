@@ -62,6 +62,7 @@ const { url, compact = false, showcase = false } = Astro.props;
   }
   @media (max-width: 560px) {
     .stage { aspect-ratio: var(--stage-ratio-phone); }
+    .stage:has(> [data-dashboard-board]) { aspect-ratio: auto; }
     .compact .url { display: none; }
   }
 </style>

@@ -124,6 +124,7 @@ test('a hidden dashboard keeps the shape but serialises no values', async () => 
       assert.equal(model.ticks, null);
       assert.equal(model.table, null);
       assert.equal(hasDigits(model.aria), false, model.aria);
+      assert.ok(model.legend.every((item) => !hasDigits(item.label)));
       assert.ok(model.layers.every((layer) => layer.d.length > 0));
     }
   }
