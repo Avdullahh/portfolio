@@ -1,15 +1,16 @@
 ---
-interface Props { url?: string; compact?: boolean }
-const { url, compact = false } = Astro.props;
+interface Props { url?: string; compact?: boolean; showcase?: boolean }
+const { url, compact = false, showcase = false } = Astro.props;
 ---
-<div class:list={['video-frame', { compact }]}>
+<div class:list={['video-frame', { compact, showcase }]}>
   <div class="video-shot">
     <div class="bar">
       <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-      {url && <span class="url" dir="ltr">{url}</span>}
+      {url && <span class="url"><bdi>{url}</bdi></span>}
+      <slot name="title" />
       <slot name="controls" />
     </div>
-    <slot />
+    {showcase ? <div class="stage" data-frame-stage><slot /></div> : <slot />}
   </div>
 </div>
 
@@ -27,6 +28,13 @@ const { url, compact = false } = Astro.props;
     box-shadow: var(--inset-rule);
     overflow: hidden;
   }
+  .showcase .video-shot { box-shadow: var(--shadow-stage); }
+  .showcase .bar { min-block-size: var(--showcase-bar-size); }
+  .showcase .url { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-inline-size: 0; }
+  .stage { aspect-ratio: var(--stage-ratio); background: var(--surface); }
+  .stage :global(.image-link), .stage :global(.language-panel) { display: block; inline-size: 100%; block-size: 100%; }
+  .stage :global(.language-panel[hidden]) { display: none; }
+  .stage :global(img), .stage :global(video) { display: block; inline-size: 100%; block-size: 100%; object-fit: contain; }
   .bar {
     display: flex;
     align-items: center;

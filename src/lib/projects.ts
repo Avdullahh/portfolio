@@ -2,6 +2,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import { sectionIds, type Section } from './sections';
 import { isLocale } from '../i18n/utils';
 import { locales, type Locale } from '../i18n/ui';
+import { assertMatchingMedia } from './showcase-media';
 
 export type { Section };
 /** Home-page section order: Build first, then Strategy, then Toolkit. */
@@ -36,6 +37,7 @@ function loadAll(): Promise<Project[]> {
         throw new Error(`Project "${slug}" has no ${missing.join(', ')} version; add src/content/projects/<locale>/${slug}.mdx`);
       }
       const pair = all.filter((p) => p.slug === slug);
+      assertMatchingMedia(slug, pair.map((p) => p.data.showcase?.media));
       for (const field of ['notes', 'artifact'] as const) {
         const present = pair.filter((p) => p.data[field] !== undefined);
         if (present.length && present.length !== pair.length) {

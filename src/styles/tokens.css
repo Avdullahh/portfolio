@@ -183,8 +183,13 @@
   --work-size-26: 26px;
   --work-size-22: 22px;
   --work-size-3: 3px;
-  --showcase-aside-size: 240px;
-  --showcase-aside-stacked-size: 220px;
+  --showcase-aside-size: 280px;
+  --stage-ratio: 16 / 10;
+  --showcase-bar-size: 56px;
+  --showcase-info-min: 140px;
+  --fs-paper-min: 0.75rem; /* 12px floor before script scaling */
+  --shadow-stage: 0 14px 26px var(--paper-shadow), var(--inset-rule);
+  --showcase-aside-stacked-size: 280px;
   --shadow-receipt: 0 14px 26px var(--paper-shadow),inset 0 0 0 1px var(--receipt-edge);
   --shadow-artifact: 0 14px 26px var(--paper-shadow),inset 0 0 0 1px var(--artifact-edge);
   --shadow-seal: 0 4px 10px var(--paper-shade);

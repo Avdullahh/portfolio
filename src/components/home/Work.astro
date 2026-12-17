@@ -15,7 +15,8 @@
 import { Image } from 'astro:assets';
 import Hero from './Hero.astro';
 import ShowcaseArtifact from './ShowcaseArtifact.astro';
-import AmwajVideo from './AmwajVideo.astro';
+import ShowcaseVideo from './ShowcaseVideo.astro';
+import VideoFrame from '../VideoFrame.astro';
 import { fmt, useTranslations, type Locale } from '../../i18n/ui';
 import { localeUrl } from '../../i18n/utils';
 import { getFeatured, getProjects, sections, type Section } from '../../lib/projects';
@@ -90,27 +91,10 @@ const arrow = t('arrow.forward');
 
   <div id="showcase" class="showcase">
     {rows.map((r) => {
-      const { title, summary, cover, links, featured, notes, artifact } = r.project.data;
+      const { title, summary, cover, links, featured, notes, artifact, showcase } = r.project.data;
       const host = featured && links?.[0] ? new URL(links[0].href).hostname : undefined;
       return (
         <article class="feat halo" data-showcase-item={r.slug} hidden={!r.isSelected}>
-          <div class:list={["showcase-grid", { "image-only": !notes && !artifact }]}>
-          {r.slug === 'amwaj' ? <AmwajVideo locale={locale} /> : <a class="frame" href={r.href} aria-label={r.openLabel} style={`--w:${cover.src.width};--h:${cover.src.height}`}>
-            <span class="shot">
-              {host && <span class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">{host}</span></span>}
-              <Image class="sc-img" src={cover.src} alt={cover.alt} widths={[640, 960, 1280]} sizes="(max-width: 900px) 94vw, 680px" loading={r.isSelected ? 'eager' : 'lazy'} fetchpriority={r.isSelected ? 'high' : undefined} />
-            </span>
-          </a>}
-          {(notes || artifact) && <aside class="showcase-side">
-            {notes && <>
-              <span class="sk">{t('work.notes')}</span>
-              <ol class="showcase-notes" role="list">
-                {notes.map((note, i) => <li><b aria-hidden="true">{digits(i + 1)}</b><span>{note}</span></li>)}
-              </ol>
-            </>}
-            {artifact && <ShowcaseArtifact artifact={artifact} links={links} locale={locale} descriptionId={`${r.slug}-artifact-description`} />}
-          </aside>}
-          </div>
           <div class="info">
             <span class="info-text">
               <span class="sk" data-kicker>{r.kicker}</span>
@@ -118,6 +102,23 @@ const arrow = t('arrow.forward');
               <span class="pline">{summary}</span>
             </span>
             <a class="open" href={r.href} aria-label={r.openLabel}>{t('work.open')} <span aria-hidden="true">{arrow}</span></a>
+          </div>
+          <div class="showcase-grid">
+          {showcase?.media?.kind === 'video' ? <ShowcaseVideo locale={locale} media={showcase.media} panelId={`showcase-${locale}-${r.slug}`} /> :
+            <VideoFrame url={host ?? title} compact showcase>
+              <a class="image-link" href={r.href} aria-label={r.openLabel}>
+                <Image src={cover.src} alt={cover.alt} widths={[640, 960, 1280]} sizes="(max-width: 900px) 94vw, 680px" loading={r.isSelected ? 'eager' : 'lazy'} fetchpriority={r.isSelected ? 'high' : undefined} />
+              </a>
+            </VideoFrame>}
+          {(notes || artifact) && <aside class="showcase-side">
+            {notes && <div class="notes-group">
+              <span class="sk">{t('work.notes')}</span>
+              <ol class="showcase-notes" role="list">
+                {notes.map((note, i) => <li><b aria-hidden="true">{digits(i + 1)}</b><span>{note}</span></li>)}
+              </ol>
+            </div>}
+            {artifact && <ShowcaseArtifact artifact={artifact} links={links} locale={locale} descriptionId={`${r.slug}-artifact-description`} />}
+          </aside>}
           </div>
         </article>
       );
@@ -237,47 +238,16 @@ const arrow = t('arrow.forward');
   .fseg button.on { background: var(--color-walnut); color: var(--on-dark); }
 
   /* Showcase */
-  .showcase { margin-block-end: var(--work-size-40); scroll-margin-block-start: var(--nav-offset); }
-  .feat { display: block; color: var(--text); text-decoration: none; }
-  .feat[hidden] { display: none; }
+  .showcase { display: grid; margin-block-end: var(--work-size-40); scroll-margin-block-start: var(--nav-offset); }
+  .feat { grid-area: 1 / 1; display: flex; flex-direction: column; color: var(--text); text-decoration: none; }
+  /* Every panel contributes its intrinsic minimum to the same grid cell.
+     Visibility also removes inactive links/controls from focus and accessibility;
+     keeping hidden attributes preserves the video-player activation contract. */
+  .feat[hidden] { display: flex; visibility: hidden; pointer-events: none; }
   @media (hover: hover) { .feat:hover{ color: var(--text); } }
-  /* Intrinsic cover dimensions reserve image space in the responsive frame. */
-  .frame {
-    display: block;
-    inline-size: 100%;
-    margin-inline: auto;
-    padding: var(--space-3);
-    border-radius: var(--radius-xl);
-    background: var(--rule);
-    transition: background var(--dur-med);
-  }
-  @media (hover: hover) { .frame:hover{ background: var(--color-tobacco); } }
-  .shot {
-    display: block;
-    border-radius: var(--radius-md);
-    background: var(--surface);
-    box-shadow: var(--inset-rule);
-    overflow: hidden;
-    transition: transform var(--dur-image) var(--ease-out);
-  }
-  @media (hover: hover) { .frame:hover .shot{ transform: scale(1.012); } }
-  .bar { display: flex; gap: var(--gap-tight); padding: var(--work-size-14) var(--space-4); border-block-end: var(--work-size-1) solid var(--rule); }
-  .bar i { inline-size: var(--work-size-10); block-size: var(--work-size-10); border-radius: var(--radius-circle); background: var(--rule); }
-  .url {
-    margin-inline-start: var(--work-size-10);
-    font-family: var(--font-mono);
-    font-size: calc(var(--fs-xs) * var(--script-scale));
-    color: var(--text-muted);
-  }
-  .showcase :global(.sc-img) {
-    display: block;
-    inline-size: 100%;
-    block-size: auto;
-    aspect-ratio: var(--w) / var(--h);
-    max-block-size: min(var(--work-size-560), 64vh);
-    object-fit: contain;
-  }
   .info {
+    order: 1;
+    min-block-size: var(--showcase-info-min);
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
@@ -400,25 +370,22 @@ const arrow = t('arrow.forward');
   }
 
   .showcase-grid { display: grid; grid-template-columns: minmax(0,1fr) var(--showcase-aside-size); gap: var(--space-6); align-items: start; }
-  .showcase-grid.image-only { grid-template-columns: minmax(0,1fr); }
-  .showcase-side { display: flex; flex-direction: column; gap: var(--space-4); padding-block-start: var(--work-size-14); min-inline-size: 0; }
+  .showcase-side { display: flex; flex-direction: column; gap: var(--space-4); padding-block-start: 0; min-inline-size: 0; }
+  .notes-group { display: flex; flex-direction: column; gap: var(--space-4); min-inline-size: 0; }
   .showcase-notes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--work-size-14); }
   .showcase-notes li { display: grid; grid-template-columns: var(--space-5) minmax(0,1fr); gap: var(--work-size-10); font-size: calc(var(--fs-sm) * var(--script-scale)); line-height: 1.45; }
   .showcase-notes b { display: inline-grid; place-items: center; inline-size: var(--space-5); block-size: var(--space-5); border-radius: var(--radius-circle); background: var(--accent); color: var(--on-dark); font-family: var(--font-mono); font-size: calc(var(--fs-11-5) * var(--script-scale)); font-weight: 600; }
   .ccard[hidden] { display: none; }
-  .frame { text-decoration: none; }
-  .bar { align-items: center; padding-block: var(--work-size-10); padding-inline: var(--space-4) var(--space-3); }
   @media(max-width: 900px) {
     .showcase-grid { grid-template-columns: minmax(0,1fr); }
     .showcase-side { display: grid; grid-template-columns: minmax(0,1fr) var(--showcase-aside-stacked-size); gap: var(--space-4); align-items: start; }
-    .showcase-side > .sk { grid-column: 1/-1; }
   }
   @media(max-width: 560px) {
     .showcase-side { grid-template-columns: minmax(0,1fr); }
-    .url { display: none; }
+    .info { order: 0; padding-block: 0 var(--space-5); }
   }
   @media(prefers-reduced-motion: reduce) {
-    .ccard, .rname, .arr, .frame, .shot, .open { transition: none; }
+    .ccard, .rname, .arr, .open { transition: none; }
   }
 
 </style>

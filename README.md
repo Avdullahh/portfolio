@@ -98,7 +98,15 @@ meta:
 ```
 
    Required: `title`, `summary`, `section`, `featured`, `order`, `cover.src`, `cover.alt`, `tags`, `date`.
-   Optional: `links`, `kicker`, `tagline`, `meta`. Write both files in their own language (title,
+   Optional: `links`, `kicker`, `tagline`, `meta`, `notes`, `artifact`, `showcase.media`.
+   Omit `showcase.media` (or set `kind: image`) to use the cover in the shared home frame.
+   For video, use `kind: video`, `title` (host or project name), and `recordings.en` plus
+   `recordings.ar`, each with `webm`, `mp4` (public paths), `poster` (relative to `src/assets/`)
+   and `labelKey` (an existing translated key in `src/i18n/ui.ts`). See Amwaj for a full example.
+   The page locale selects the initial recording; native controls and both recordings remain
+   available without JS. Both languages must use the same effective media kind (omission means
+   image). Dashboard media is reserved for Stage B.
+   Write both files in their own language (title,
    summary, alt, tags, body); `section`, `featured`, `order`, `date` and the slug should match.
 4. Write the body below the frontmatter: Markdown prose plus the blocks in
    [docs/case-study-blocks.md](docs/case-study-blocks.md). They need no imports; wrap everything in

@@ -3,17 +3,18 @@ import ScreenRecording from '../ScreenRecording.astro';
 import VideoFrame from '../VideoFrame.astro';
 import VideoPlayback from '../VideoPlayback.astro';
 import { useTranslations, type Locale } from '../../i18n/ui';
-interface Props { locale: Locale }
-const { locale } = Astro.props;
+import type { ShowcaseMedia } from '../../lib/showcase-media';
+interface Props { locale: Locale; media: Extract<ShowcaseMedia, { kind: 'video' }>; panelId: string }
+const { locale, media, panelId } = Astro.props;
 const t = useTranslations(locale);
 const languages = ['en', 'ar'] as const;
 ---
-<div data-video-player class="amwaj-video">
-  <VideoFrame url={t('video.amwaj.url')} compact>
+<div data-video-player class="showcase-video">
+  <VideoFrame url={media.title} compact showcase>
     <div slot="controls" class="controls">
       <div class="switch" data-video-switch hidden role="group" aria-label={t('video.language')}>
         {languages.map((language) => (
-          <button type="button" data-video-select aria-controls={`showcase-amwaj-${language}`}
+          <button type="button" data-video-select aria-controls={`${panelId}-${language}`}
             aria-pressed={locale === language ? 'true' : 'false'} lang={language}>
             {t(`video.language.${language}`)}
           </button>
@@ -22,21 +23,23 @@ const languages = ['en', 'ar'] as const;
       <VideoPlayback locale={locale} compact />
     </div>
     {languages.map((language) => (
-      <div class="language-panel" id={`showcase-amwaj-${language}`} hidden={locale !== language}>
+      <div class="language-panel" id={`${panelId}-${language}`} hidden={locale !== language}>
         <p class="language-label" lang={language}>{t(`video.language.${language}`)}</p>
-        <ScreenRecording webm={`/media/amwaj/scroll-${language}.webm`} mp4={`/media/amwaj/scroll-${language}.mp4`}
-          poster={`amwaj/video-poster-${language}.jpg`} label={t(`video.amwaj.${language}`)} />
+        <ScreenRecording {...media.recordings[language]} label={t(media.recordings[language].labelKey)} />
       </div>
     ))}
   </VideoFrame>
 </div>
 <noscript><style is:inline>
-  .amwaj-video .language-panel[hidden] { display: block !important; }
-  .amwaj-video .language-label { display: block !important; }
+  .showcase-video [data-frame-stage] { aspect-ratio: auto; }
+  .showcase-video .language-panel[hidden] { display: block !important; }
+  .showcase-video .language-panel { block-size: auto !important; }
+  .showcase-video video { aspect-ratio: var(--stage-ratio) !important; block-size: auto !important; }
+  .showcase-video .language-label { display: block !important; }
 </style></noscript>
 
 <style>
-  .amwaj-video { min-inline-size: 0; }
+  .showcase-video { min-inline-size: 0; }
   .controls { display: flex; align-items: center; gap: var(--space-2); margin-inline-start: auto; }
   .switch {
     display: inline-flex;
