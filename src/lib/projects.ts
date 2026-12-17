@@ -47,6 +47,10 @@ function loadAll(): Promise<Project[]> {
       if (new Set(pair.map((p) => p.data.artifact?.kind)).size > 1) {
         throw new Error(`Project "${slug}" must use the same artifact kind in both languages.`);
       }
+      // The model card's stamp reads the dashboard's dataKind: no dashboard, no card.
+      if (pair.some((p) => p.data.artifact?.kind === 'modelcard' && p.data.showcase?.media?.kind !== 'dashboard')) {
+        throw new Error(`Project "${slug}" uses a modelcard artifact, which needs showcase.media of kind "dashboard".`);
+      }
     }
     return all;
   })();

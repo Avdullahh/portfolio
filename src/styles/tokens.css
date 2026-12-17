@@ -157,6 +157,18 @@
   --receipt-edge: color-mix(in srgb, var(--rule) 60%, transparent);
   --artifact-edge: color-mix(in srgb, var(--rule) 70%, transparent);
   --envelope-fold: color-mix(in srgb, var(--color-tobacco) 35%, transparent);
+  /* Charts (DashboardFrame): a sand → oxblood → walnut ramp for heart-rate zones,
+     mixed from the palette so the charts sit with the paper objects. */
+  --chart-grid: color-mix(in srgb, var(--color-sand) 80%, transparent);
+  --chart-axis: var(--color-tobacco);
+  --chart-dot: color-mix(in srgb, var(--color-oxblood) 70%, transparent);
+  --chart-z1: color-mix(in srgb, var(--color-sand), var(--color-tobacco) 30%);
+  --chart-z2: color-mix(in srgb, var(--color-sand), var(--color-tobacco) 75%);
+  --chart-z3: color-mix(in srgb, var(--color-tobacco), var(--color-oxblood) 45%);
+  --chart-z4: var(--color-oxblood);
+  --chart-z5: color-mix(in srgb, var(--color-oxblood), var(--color-walnut) 60%);
+  --chart-dot-size: 10px;    /* dot diameter (a non-scaling round-capped stroke) */
+  --chart-ratio: 16 / 9;     /* plot box outside the fixed showcase stage */
   --fs-10-5: 0.65625rem;
   --fs-11-5: 0.71875rem;
   --fs-20: 1.25rem;

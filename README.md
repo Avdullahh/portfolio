@@ -105,7 +105,15 @@ meta:
    and `labelKey` (an existing translated key in `src/i18n/ui.ts`). See Amwaj for a full example.
    The page locale selects the initial recording; native controls and both recordings remain
    available without JS. Both languages must use the same effective media kind (omission means
-   image). Dashboard media is reserved for Stage B.
+   image). For a dashboard, use `kind: dashboard` with `title`, `dataKind`
+   (`sample | public | personal | hidden`), `source.label` (plus `source.href`, required for
+   public data) and 1 to 4 `views`, each `{ chart, series, label, caption }`. Charts: `zones`
+   (stacked weekly heart-rate-zone minutes, needs a weekly series) and `pace-hr` (one dot per run,
+   needs a runs series). Series are JSON files in `src/data/series/`, validated and registered in
+   `src/lib/series.ts`; a missing series, a chart/series mismatch, a `dataKind` that differs from
+   the series (other than `hidden`) or numbers in a hidden dashboard's text fail the build. Both
+   languages must use the same `dataKind`, charts and series. A `modelcard` artifact needs a
+   dashboard (its stamp reads `dataKind`). See `running` for a full example.
    Write both files in their own language (title,
    summary, alt, tags, body); `section`, `featured`, `order`, `date` and the slug should match.
 4. Write the body below the frontmatter: Markdown prose plus the blocks in

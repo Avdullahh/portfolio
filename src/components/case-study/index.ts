@@ -34,6 +34,7 @@ import ErrorChip from './ErrorChip.astro';
 import Tags from './Tags.astro';
 import Finding from './Finding.astro';
 import Note from './Note.astro';
+import Dashboard from './Dashboard.astro';
 
 export const caseStudyComponents = {
   Section,
@@ -67,4 +68,5 @@ export const caseStudyComponents = {
   Tags,
   Finding,
   Note,
+  Dashboard,
 };

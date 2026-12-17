@@ -79,6 +79,7 @@ counter, button labels, "Before:/After:") live in `src/i18n/ui.ts`.
 | `<Tags items>` | | Row of outlined pills |
 | `<Finding kicker title>` | body = a `<Checklist>` | Kicker and big sentence beside the supporting points |
 | `<Note>` | body = Markdown paragraph | Small muted closing note with a halo |
+| `<Dashboard media id?>` | `media` = a dashboard descriptor, normally `{frontmatter.showcase.media}` | The home showcase dashboard in its window frame: build-time SVG charts from `src/data/series/`, `role=img` + `aria-label`, a visually hidden data table, an always-visible caption, source line and data stamp (`sample \| public \| personal \| hidden`). Views switch with `aria-pressed` buttons; no JS: every view stacked with its label. Plot area is always left to right; `hidden` draws shape only (no tick values, no table). Re-validated with the `showcase.media` schema, so a bad descriptor fails the build. `id` prefixes the view ids (default `case-dashboard`) |
 
 Changes to older blocks (all optional props, nothing existing changed): `Section space="snug"`;
 `Card variant="feature\|roomy"` and `strong`; `Checklist rule small` (and bold lead-ins render);

@@ -1,15 +1,27 @@
 ---
 import PaperText from './PaperText.astro';
 import type { Project } from '../../lib/projects';
-import type { Locale } from '../../i18n/ui';
+import type { DataKind } from '../../lib/series';
+import { useTranslations, type Locale } from '../../i18n/ui';
 
 interface Props {
   artifact: NonNullable<Project['data']['artifact']>;
   links?: Project['data']['links'];
   locale: Locale;
   descriptionId: string;
+  /** The dashboard's disclosure level; the model card's stamp mirrors it. */
+  dataKind?: DataKind;
 }
-const { artifact: a, links, locale, descriptionId } = Astro.props;
+const { artifact: a, links, locale, descriptionId, dataKind } = Astro.props;
+const t = useTranslations(locale);
+const stamp = dataKind ? t(`dashboard.stamp.${dataKind}`) : undefined;
+const modelRows = a.kind === 'modelcard' ? [
+  { label: t('modelcard.model'), value: a.model },
+  { label: t('modelcard.data'), value: a.data },
+  { label: t('modelcard.task'), value: a.task },
+  { label: t('modelcard.use'), value: a.intendedUse },
+  { label: t('modelcard.caveats'), value: a.caveats },
+] : [];
 const appStore = links?.find((link) => new URL(link.href).hostname === 'apps.apple.com');
 // role=img makes descendants presentational. Describe the same localized detail
 // separately so the paper's information remains available to screen readers.
@@ -18,9 +30,11 @@ const textValues = (value: unknown): string[] => {
   if (value && typeof value === 'object') return Object.values(value).flatMap(textValues);
   return [];
 };
-const description = Object.entries(a)
-  .filter(([key]) => !['kind', 'ariaLabel', 'linkLabel'].includes(key))
-  .flatMap(([, value]) => textValues(value)).join(' · ');
+const description = a.kind === 'modelcard'
+  ? [t('modelcard.title'), stamp, ...modelRows.map((row) => `${row.label}: ${row.value}`)].filter(Boolean).join(' · ')
+  : Object.entries(a)
+    .filter(([key]) => !['kind', 'ariaLabel', 'linkLabel'].includes(key))
+    .flatMap(([, value]) => textValues(value)).join(' · ');
 ---
 
 <span id={descriptionId} hidden>{description}</span>
@@ -73,6 +87,11 @@ const description = Object.entries(a)
   </span>
   <span class="bp-grid">{a.stats.map((stat) => <span><i>{stat.label}</i><PaperText text={stat.value} /></span>)}</span>
   <span class="bp-stub"><i>{a.delay.label}</i><b>{a.delay.value}</b><span>{a.years}</span></span>
+</div>}
+
+{a.kind === 'modelcard' && <div class="obj mc" role="img" aria-label={a.ariaLabel} aria-describedby={descriptionId}>
+  <span class="mc-top"><b>{t('modelcard.title')}</b>{stamp && <span class="mc-stamp">{stamp}</span>}</span>
+  {modelRows.map((row) => <span class="mc-row"><i>{row.label}</i><span><PaperText text={row.value} /></span></span>)}
 </div>}
 
 <style>
@@ -147,6 +166,16 @@ const description = Object.entries(a)
 .tkt-row:lang(ar){grid-template-columns: var(--work-size-60) minmax(0,1fr)}
 .bp-plane:lang(ar){transform: scaleX(-1)}
 
+/* Data and AI projects: a model card, a spec sheet with a perforated edge */
+.mc{background: var(--artifact-paper); border-radius: var(--radius-paper-4); border-inline-start: var(--work-size-2) dashed var(--color-tobacco); transform: rotate(-1deg)}
+.mc-top{display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); padding-block-end: var(--space-2); margin-block-end: var(--work-size-2); border-block-end: var(--work-size-2) solid var(--text)}
+.mc-top b{letter-spacing: var(--tracking-paper-wide); text-transform: uppercase}
+.mc-stamp{padding: var(--work-size-2) var(--space-2); border: var(--work-size-2) solid var(--text-muted); border-radius: var(--radius-paper-4); color: var(--text-muted); font-weight: 600; letter-spacing: var(--tracking-stamp); text-transform: uppercase; font-size: calc(var(--fs-paper-min) * var(--script-scale)); transform: rotate(-4deg); white-space: nowrap}
+.mc-row{display: grid; grid-template-columns: var(--work-size-70) minmax(0,1fr); gap: var(--space-2); padding: var(--work-size-2) 0; border-block-end: var(--work-size-1) dashed var(--rule)}
+.mc-row:last-child{border-block-end: 0}
+.mc:lang(ar){transform: rotate(1deg)}
+.mc-top:lang(ar) b,.mc-stamp:lang(ar){letter-spacing: 0; text-transform: none}
+.mc-stamp:lang(ar){transform: rotate(4deg)}
 .lbl-image{display: flex; flex-direction: column; gap: var(--gap-tight)}
 .lbl-link{min-block-size: var(--control-target); display: inline-flex; align-items: center; gap: var(--gap-tight)}
 

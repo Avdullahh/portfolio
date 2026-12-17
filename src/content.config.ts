@@ -28,6 +28,12 @@ const artifact = z.discriminatedUnion('kind', [
     route: z.array(artifactRow).length(2), stats: z.array(artifactRow).length(4),
     delay: artifactRow, years: text,
   }),
+  // Model card (data and AI projects). Row labels come from ui.ts; the stamp mirrors
+  // the dashboard's dataKind. Deliberately no metrics field: strict() rejects one.
+  z.object({
+    kind: z.literal('modelcard'), ariaLabel: text,
+    model: text, data: text, task: text, intendedUse: text, caveats: text,
+  }).strict(),
 ]);
 
 /**
