@@ -1,7 +1,7 @@
 ---
 /**
  * Work section: the hero, then "Showcase": heading and count, filter,
- * the showcase frame (featured project by default) and numbered project rows.
+ * the showcase frame (featured project by default) and library catalogue cards.
  *
  * Everything is rendered from the projects collection. Without JS every row is
  * a plain link to its project page and the featured project is shown. With JS:
@@ -14,6 +14,7 @@
  */
 import { Image } from 'astro:assets';
 import Hero from './Hero.astro';
+import ShowcaseArtifact from './ShowcaseArtifact.astro';
 import { fmt, useTranslations, type Locale } from '../../i18n/ui';
 import { localeUrl } from '../../i18n/utils';
 import { getFeatured, getProjects, sections, type Section } from '../../lib/projects';
@@ -88,37 +89,51 @@ const arrow = t('arrow.forward');
 
   <div id="showcase" class="showcase">
     {rows.map((r) => {
-      const { title, summary, cover, links, featured } = r.project.data;
+      const { title, summary, cover, links, featured, notes, artifact } = r.project.data;
       const host = featured && links?.[0] ? new URL(links[0].href).hostname : undefined;
       return (
-        <a class="feat halo" href={r.href} aria-description={r.openLabel} data-showcase-item={r.slug} hidden={!r.isSelected}>
-          <span class="frame" style={`--w:${cover.src.width};--h:${cover.src.height}`}>
+        <article class="feat halo" data-showcase-item={r.slug} hidden={!r.isSelected}>
+          <div class:list={["showcase-grid", { "image-only": !notes && !artifact }]}>
+          <a class="frame" href={r.href} aria-label={r.openLabel} style={`--w:${cover.src.width};--h:${cover.src.height}`}>
             <span class="shot">
               {host && <span class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">{host}</span></span>}
-              <Image class="sc-img" src={cover.src} alt={cover.alt} widths={[640, 960, 1280]} sizes="(max-width: 1040px) 94vw, 976px" loading={r.isSelected ? 'eager' : 'lazy'} fetchpriority={r.isSelected ? 'high' : undefined} />
+              <Image class="sc-img" src={cover.src} alt={cover.alt} widths={[640, 960, 1280]} sizes="(max-width: 900px) 94vw, 680px" loading={r.isSelected ? 'eager' : 'lazy'} fetchpriority={r.isSelected ? 'high' : undefined} />
             </span>
-          </span>
-          <span class="info">
+          </a>
+          {(notes || artifact) && <aside class="showcase-side">
+            {notes && <>
+              <span class="sk">{t('work.notes')}</span>
+              <ol class="showcase-notes" role="list">
+                {notes.map((note, i) => <li><b aria-hidden="true">{digits(i + 1)}</b><span>{note}</span></li>)}
+              </ol>
+            </>}
+            {artifact && <ShowcaseArtifact artifact={artifact} links={links} locale={locale} descriptionId={`${r.slug}-artifact-description`} />}
+          </aside>}
+          </div>
+          <div class="info">
             <span class="info-text">
               <span class="sk" data-kicker>{r.kicker}</span>
               <span class="pname">{title}</span>
               <span class="pline">{summary}</span>
             </span>
-            <span class="open">{t('work.open')} <span aria-hidden="true">{arrow}</span></span>
-          </span>
-        </a>
+            <a class="open" href={r.href} aria-label={r.openLabel}>{t('work.open')} <span aria-hidden="true">{arrow}</span></a>
+          </div>
+        </article>
       );
     })}
   </div>
 
-  <div class="rows halo" data-rows>
+  <div class="drawer halo">
+    <div class="drawer-k"><span>{t('work.catalogue')}</span><span data-count>{countLabel(rows.length)}</span></div>
+    <div class="drawer-in" data-rows>
     {rows.map((r) => {
-      const { title, summary, tags, section } = r.project.data;
+      const { title, summary, tags, section, catalogue } = r.project.data;
       return (
         <a
-          class:list={['row', { on: r.isSelected }]}
+          class:list={['ccard', { on: r.isSelected, 'no-catalogue': !catalogue }]}
           href={r.href}
-          aria-description={r.openLabel}
+          aria-label={r.openLabel}
+          data-href={r.href}
           data-project-row
           data-slug={r.slug}
           data-section={section}
@@ -129,14 +144,29 @@ const arrow = t('arrow.forward');
           data-line={summary}
           data-tags={tags.join('|')}
         >
+          <span class="cc-head">
           <span class="num">{r.num}</span>
           <span class="rname">{title}</span>
           <span class="tags">{tags.map((tag) => <span class="tag">{tag}</span>)}</span>
           <span class="yr">{r.year}</span>
           <span class="arr" aria-hidden="true"><span class="a-open">{arrow}</span><span class="a-show">↑</span></span>
+          </span>
+          {catalogue && <>
+            <span class="cc-body" aria-hidden={!r.isSelected}>
+              <span class="cc-call"><bdi>{catalogue.call}</bdi></span>
+              <span class="cc-text">
+                <span>{catalogue.title}</span>
+                <span class="cc-ind">{catalogue.imprint}</span>
+                <span class="cc-ind">{catalogue.collation}</span>
+                <span class="cc-subj">{catalogue.subjects}</span>
+              </span>
+            </span>
+            <span class="cc-hole" aria-hidden="true"></span>
+          </>}
         </a>
       );
     })}
+    </div>
   </div>
 </section>
 
@@ -144,7 +174,8 @@ const arrow = t('arrow.forward');
 <noscript><style is:inline>[data-filters]{display:none !important}</style></noscript>
 
 <style>
-  .work { padding-block-start: 140px; }
+
+  .work { padding-block-start: var(--work-size-140); }
 
   .head {
     scroll-margin-block-start: var(--nav-offset);
@@ -152,9 +183,9 @@ const arrow = t('arrow.forward');
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 16px;
-    margin-block: clamp(72px, 9vw, 112px) 24px;
-    padding-inline: 8px;
+    gap: var(--space-4);
+    margin-block: var(--work-head-space) var(--space-5);
+    padding-inline: var(--space-2);
   }
   /* A full-bleed horizon grounds Showcase; the page clips the viewport bleed.
      The ellipse is centred in both directions and its veil fades back to the chart. */
@@ -168,8 +199,8 @@ const arrow = t('arrow.forward');
     block-size: var(--horizon-depth);
     background: radial-gradient(
       ellipse var(--horizon-span) var(--horizon-rise) at 50% var(--horizon-rise),
-      var(--horizon-ground) calc(100% - 4px),
-      var(--horizon-rim) calc(100% - 1.5px),
+      var(--horizon-ground) calc(100% - var(--space-1)),
+      var(--horizon-rim) calc(100% - var(--work-size-1-5)),
       var(--horizon-clear) 100%
     );
     /* Gradient coordinates are physical: the ground always fades downward. */
@@ -178,14 +209,14 @@ const arrow = t('arrow.forward');
   @media (max-width: 640px) {
     .head {
       --horizon-span: 160vw;
-      --horizon-depth: 720px;
-      --horizon-offset: -32px;
+      --horizon-depth: var(--work-size-720);
+      --horizon-offset: calc(-1 * var(--space-6));
     }
   }
   h2 {
-    font-size: calc(var(--fs-h2) * var(--script-scale-display));
+    font-size: calc(var(--fs-h2) * var(--script-scale));
     line-height: var(--lh-display);
-    letter-spacing: -0.02em;
+    letter-spacing: var(--tracking-work-heading);
   }
   .count {
     font-family: var(--font-mono);
@@ -197,15 +228,15 @@ const arrow = t('arrow.forward');
   .fseg {
     display: inline-flex;
     flex-wrap: wrap;
-    gap: 4px;
-    padding: 4px;
-    margin-block-end: 32px;
+    gap: var(--space-1);
+    padding: var(--space-1);
+    margin-block-end: var(--space-6);
     border-radius: var(--radius-pill);
     background: var(--rule);
   }
   .fseg button {
-    min-height: 44px;
-    padding-inline: 18px;
+    min-block-size: var(--control-target);
+    padding-inline: var(--work-size-18);
     border: 0;
     border-radius: var(--radius-pill);
     background: none;
@@ -219,54 +250,55 @@ const arrow = t('arrow.forward');
   .fseg button.on { background: var(--color-walnut); color: var(--on-dark); }
 
   /* Showcase */
-  .showcase { margin-block-end: 40px; scroll-margin-block-start: var(--nav-offset); }
+  .showcase { margin-block-end: var(--work-size-40); scroll-margin-block-start: var(--nav-offset); }
   .feat { display: block; color: var(--text); text-decoration: none; }
   .feat[hidden] { display: none; }
-  @media (hover: hover) { .feat:hover { color: var(--text); } }
-  /* Frame width comes from the cover's intrinsic size (--w/--h, set inline): the image is capped at its
-     natural width and at the max height, so nothing moves while it loads. */
+  @media (hover: hover) { .feat:hover{ color: var(--text); } }
+  /* Intrinsic cover dimensions reserve image space in the responsive frame. */
   .frame {
     display: block;
-    width: min(100%, calc(var(--w) * 1px + 24px), calc(min(620px, 70vh) * var(--w) / var(--h) + 24px));
+    inline-size: 100%;
     margin-inline: auto;
-    padding: 12px;
+    padding: var(--space-3);
     border-radius: var(--radius-xl);
     background: var(--rule);
     transition: background var(--dur-med);
   }
-  @media (hover: hover) { .feat:hover .frame { background: var(--color-tobacco); } }
+  @media (hover: hover) { .frame:hover{ background: var(--color-tobacco); } }
   .shot {
     display: block;
     border-radius: var(--radius-md);
     background: var(--surface);
     box-shadow: var(--inset-rule);
     overflow: hidden;
-    transition: transform 0.5s var(--ease-out);
+    transition: transform var(--dur-image) var(--ease-out);
   }
-  @media (hover: hover) { .feat:hover .shot { transform: scale(1.012); } }
-  .bar { display: flex; gap: var(--gap-tight); padding: 14px 16px; border-block-end: 1px solid var(--rule); }
-  .bar i { width: 10px; height: 10px; border-radius: var(--radius-circle); background: var(--rule); }
+  @media (hover: hover) { .frame:hover .shot{ transform: scale(1.012); } }
+  .bar { display: flex; gap: var(--gap-tight); padding: var(--work-size-14) var(--space-4); border-block-end: var(--work-size-1) solid var(--rule); }
+  .bar i { inline-size: var(--work-size-10); block-size: var(--work-size-10); border-radius: var(--radius-circle); background: var(--rule); }
   .url {
-    margin-inline-start: 10px;
+    margin-inline-start: var(--work-size-10);
     font-family: var(--font-mono);
     font-size: calc(var(--fs-xs) * var(--script-scale));
     color: var(--text-muted);
   }
   .showcase :global(.sc-img) {
     display: block;
-    width: 100%;
-    height: auto;
+    inline-size: 100%;
+    block-size: auto;
     aspect-ratio: var(--w) / var(--h);
+    max-block-size: min(var(--work-size-560), 64vh);
+    object-fit: contain;
   }
   .info {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 16px;
-    padding: 20px 8px 0;
+    gap: var(--space-4);
+    padding: var(--work-size-20) var(--space-2) 0;
   }
-  .info-text { display: flex; flex-direction: column; gap: var(--gap-tight); flex: 1; min-width: min(100%, 320px); }
+  .info-text { display: flex; flex-direction: column; gap: var(--gap-tight); flex: 1; min-inline-size: min(100%, var(--work-size-320)); }
   .sk {
     font-family: var(--font-mono);
     font-size: calc(var(--fs-xs) * var(--script-scale));
@@ -276,107 +308,153 @@ const arrow = t('arrow.forward');
   }
   .pname {
     font-family: var(--font-display);
-    font-size: calc(var(--fs-30) * var(--script-scale-display));
+    font-size: calc(var(--fs-30) * var(--script-scale));
     font-weight: 500;
     letter-spacing: var(--tracking-display);
     line-height: var(--lh-display);
   }
-  .pline { color: var(--text-muted); line-height: 1.5; max-width: 640px; }
+  .pline { color: var(--text-muted); line-height: 1.5; max-inline-size: var(--work-size-640); }
   .open {
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
-    min-height: 44px;
-    padding-inline: 18px;
+    min-block-size: var(--control-target);
+    padding-inline: var(--work-size-18);
     border-radius: var(--radius-pill);
     background: var(--color-walnut);
     color: var(--on-dark);
     font-size: calc(var(--fs-15) * var(--script-scale));
     font-weight: 600;
-    white-space: nowrap;
-    transition: transform 0.18s var(--ease-out);
-  }
-  @media (hover: hover) { .feat:hover .open { transform: translateX(calc(4px * var(--dir))); } }
-
-  /* Numbered rows */
-  .rows { display: flex; flex-direction: column; border-block-end: 1px solid var(--rule); }
-  .row {
-    display: grid;
-    grid-template-columns: 44px minmax(0, 1fr) auto auto 22px;
-    align-items: center;
-    gap: 16px;
-    padding: 22px 16px;
-    border-block-start: 1px solid var(--rule);
-    border-radius: var(--radius-sm);
-    color: var(--text);
     text-decoration: none;
-    transition: background var(--dur-med);
+    white-space: nowrap;
+    transition: transform var(--dur-open) var(--ease-out);
   }
-  .row[hidden] { display: none; }
-  @media (hover: hover) { .row:hover { background: var(--surface); color: var(--text); } }
-  .row:focus-visible, .row.on { background: var(--surface); color: var(--text); }
+  @media (hover: hover) { .open:hover{ color: var(--on-dark); transform: translateX(calc(var(--space-1) * var(--dir))); } }
+
   .num, .yr {
     font-family: var(--font-mono);
     font-size: calc(var(--fs-13) * var(--script-scale));
     color: var(--text-muted);
   }
-  .row.on .num {
-    color: var(--surface);
-    background: var(--color-walnut);
-    border-radius: var(--radius-pill);
-    text-align: center;
-    padding-block: 3px;
-  }
+
   .rname {
     font-family: var(--font-display);
-    font-size: calc(var(--fs-row) * var(--script-scale-display));
+    font-size: calc(var(--fs-row) * var(--script-scale));
     font-weight: 500;
     letter-spacing: var(--tracking-display);
     line-height: var(--lh-display);
     transition: transform var(--dur-med) var(--ease-out);
   }
-  @media (hover: hover) { .row:hover .rname { transform: translateX(calc(8px * var(--dir))); } }
-  .row:focus-visible .rname { transform: translateX(calc(8px * var(--dir))); }
+  @media (hover: hover) { .ccard:hover .rname{ transform: translateX(calc(var(--space-2) * var(--dir))); } }
+  .ccard:focus-visible .rname { transform: translateX(calc(var(--space-2) * var(--dir))); }
   .tags { display: flex; flex-wrap: wrap; gap: var(--gap-tight); justify-content: flex-end; }
   .tag {
     font-family: var(--font-mono);
     font-size: calc(var(--fs-xs) * var(--script-scale));
-    border: 1px solid var(--rule);
+    border: var(--work-size-1) solid var(--rule);
     border-radius: var(--radius-pill);
-    padding: 4px 10px;
+    padding: var(--space-1) var(--work-size-10);
     color: var(--text-muted);
     background: var(--surface);
   }
   .arr {
     opacity: 0;
-    transform: translateX(calc(-6px * var(--dir)));
+    transform: translateX(calc(-1 * var(--gap-tight) * var(--dir)));
     transition: opacity var(--dur-fast), transform var(--dur-fast);
-    font-size: 18px;
+    font-size: calc(var(--fs-md) * var(--script-scale));
   }
-  @media (hover: hover) { .row:hover .arr { opacity: 1; transform: none; } }
-  .row:focus-visible .arr, .row.on .arr { opacity: 1; transform: none; }
+  @media (hover: hover) { .ccard:hover .arr{ opacity: 1; transform: none; } }
+  .ccard:focus-visible .arr, .ccard.on .arr { opacity: 1; transform: none; }
   /* Without JS every row opens its page; with JS a row outside the showcase shows an up arrow */
   .a-show { display: none; }
-  .is-live .row:not(.on) .a-open { display: none; }
-  .is-live .row:not(.on) .a-show { display: inline; }
+  .is-live .ccard:not(.on) .a-open { display: none; }
+  .is-live .ccard:not(.on) .a-show { display: inline; }
 
-  @media (max-width: 640px) {
-    .row { grid-template-columns: 32px minmax(0, 1fr) 20px; }
-    .row .tags, .row .yr { display: none; }
+
+.drawer{display: block; padding: var(--space-3); background: var(--rule); border-radius: var(--radius-xl)}
+.drawer-k{display: flex; justify-content: space-between; gap: var(--space-3); padding: var(--gap-tight) var(--space-3) var(--work-size-14); font-family: var(--font-mono); font-size: calc(var(--fs-13) * var(--script-scale)); color: var(--text-muted)}
+.drawer-in{display: flex; flex-direction: column; gap: var(--gap-tight)}
+.ccard{position: relative; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; flex: none; inline-size: 100%; block-size: var(--catalogue-head-size); margin: 0; padding: 0; border: 0; border-radius: var(--radius-sm); font: inherit; text-align: start; color: var(--text); text-decoration: none; cursor: pointer; overflow: hidden;
+  background: linear-gradient(to bottom,transparent var(--work-size-75),var(--catalogue-rule) var(--work-size-75),var(--catalogue-rule) var(--catalogue-head-size),transparent var(--catalogue-head-size)),repeating-linear-gradient(to bottom,transparent 0 var(--work-size-25),var(--catalogue-lines) var(--work-size-25) var(--work-size-26)) 0 var(--work-size-82)/100% 100% no-repeat,var(--surface);
+  box-shadow: var(--shadow-catalogue); transition: block-size var(--dur-slow) var(--ease-out),box-shadow var(--dur-card-shadow)}
+@media (hover: hover){.ccard:hover{color: var(--text); box-shadow: var(--shadow-catalogue-active)}}
+.ccard:focus-visible{color: var(--text); box-shadow: var(--shadow-catalogue-active)}
+.ccard.on{block-size: auto; min-block-size: var(--catalogue-expanded-size); box-shadow: var(--shadow-catalogue-active)}
+.cc-head{display: grid; grid-template-columns: var(--control-target) minmax(0,1fr) auto auto var(--work-size-22); align-items: center; gap: var(--space-4); flex: none; block-size: var(--catalogue-head-size); padding: 0 var(--space-4)}
+.ccard .rname{min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap}
+@media (hover: hover){.ccard:hover .rname{transform: translateX(calc(var(--space-2) * var(--dir)))}}
+.ccard:focus-visible .rname{transform: translateX(calc(var(--space-2) * var(--dir)))}
+@media (hover: hover){.ccard:hover .arr{opacity: 1; transform: none}}
+.ccard:focus-visible .arr,.ccard.on .arr{opacity: 1; transform: none}
+.ccard.on .num{color: var(--surface); background: var(--text); border-radius: var(--radius-pill); text-align: center; padding: var(--work-size-3) 0}
+.cc-body{display: grid; grid-template-columns: var(--work-size-92) minmax(0,1fr); gap: var(--work-size-18); padding-block: var(--gap-tight) var(--work-size-40); padding-inline: var(--catalogue-head-size); font-family: var(--font-mono); font-size: calc(var(--fs-12-5) * var(--script-scale)); line-height: var(--work-size-26); color: var(--text); opacity: 0; transition: opacity var(--dur-med)}
+.ccard.on .cc-body{opacity: 1; transition-delay: var(--dur-paper-delay)}
+.cc-call{display: flex; flex-direction: column; color: var(--text-muted)}
+.cc-text{display: flex; flex-direction: column; min-inline-size: 0}
+.cc-ind{padding-inline-start: var(--catalogue-indent)}
+.cc-subj{margin-block-start: var(--work-size-26); padding-inline-start: var(--catalogue-indent); color: var(--text-muted)}
+.cc-hole{position: absolute; inset-inline-start: 50%; inset-block-end: var(--work-size-10); inline-size: var(--work-size-14); block-size: var(--work-size-14); margin-inline-start: calc(-1 * var(--work-size-7)); border-radius: var(--radius-circle); background: var(--rule); box-shadow: var(--shadow-catalogue-hole); opacity: 0; transition: opacity var(--dur-med)}
+.ccard.on .cc-hole{opacity: 1}
+@media (max-width: 640px){
+  .cc-head{grid-template-columns: var(--space-6) minmax(0,1fr) var(--work-size-20); gap: var(--space-3)}
+  .cc-head .tags,.cc-head .yr{display: none}
+  .ccard,.ccard.on{block-size: auto; min-block-size: 0; background: var(--surface)}
+  .cc-head{block-size: auto; min-block-size: var(--catalogue-head-size); padding: var(--work-size-14) var(--space-4)}
+  .ccard .rname{white-space: normal; overflow: visible}
+  .cc-body{display: none; grid-template-columns: minmax(0,1fr); gap: 0; padding: var(--space-2) var(--space-4) var(--work-size-40); font-size: calc(var(--fs-11-5) * var(--script-scale)); border-block-start: var(--work-size-1) solid var(--catalogue-rule); background: repeating-linear-gradient(to bottom,transparent 0 var(--work-size-25),var(--catalogue-lines) var(--work-size-25) var(--work-size-26)) 0 var(--space-2)/100% 100% no-repeat}
+  .ccard.on .cc-body{display: grid}
+  .cc-call{flex-direction: row; gap: var(--space-2)}
+}
+:lang(ar) .drawer-k,:lang(ar) .cc-body{font-family: var(--font-body)}
+
+
+@media (prefers-reduced-motion: reduce){.ccard,.cc-body,.cc-hole{transition: none}}
+
+  .showcase-grid { display: grid; grid-template-columns: minmax(0,1fr) var(--showcase-aside-size); gap: var(--space-6); align-items: start; }
+  .showcase-grid.image-only { grid-template-columns: minmax(0,1fr); }
+  .showcase-side { display: flex; flex-direction: column; gap: var(--space-4); padding-block-start: var(--work-size-14); min-inline-size: 0; }
+  .showcase-notes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--work-size-14); }
+  .showcase-notes li { display: grid; grid-template-columns: var(--space-5) minmax(0,1fr); gap: var(--work-size-10); font-size: calc(var(--fs-sm) * var(--script-scale)); line-height: 1.45; }
+  .showcase-notes b { display: inline-grid; place-items: center; inline-size: var(--space-5); block-size: var(--space-5); border-radius: var(--radius-circle); background: var(--accent); color: var(--on-dark); font-family: var(--font-mono); font-size: calc(var(--fs-11-5) * var(--script-scale)); font-weight: 600; }
+  .ccard[hidden] { display: none; }
+  .ccard.no-catalogue.on { block-size: auto; min-block-size: var(--catalogue-head-size); }
+  .frame { text-decoration: none; }
+  .bar { align-items: center; padding-block: var(--work-size-10); padding-inline: var(--space-4) var(--space-3); }
+  @media(max-width: 900px) {
+    .showcase-grid { grid-template-columns: minmax(0,1fr); }
+    .showcase-side { display: grid; grid-template-columns: minmax(0,1fr) var(--showcase-aside-stacked-size); gap: var(--space-4); align-items: start; }
+    .showcase-side > .sk { grid-column: 1/-1; }
   }
+  /* Preserve the paper height without clipping longer entries between breakpoints. */
+  @media (min-width: 641px) and (max-width: 900px) {
+    .cc-body { padding-inline: var(--space-4); grid-template-columns: var(--space-8) minmax(0,1fr); gap: var(--space-3); }
+  }
+  @media(max-width: 560px) {
+    .showcase-side { grid-template-columns: minmax(0,1fr); }
+    .url { display: none; }
+  }
+  @media(prefers-reduced-motion: reduce) {
+    .ccard, .cc-body, .cc-hole, .rname, .arr, .frame, .shot, .open { transition: none; }
+  }
+
 </style>
 
 <script>
   const root = document.querySelector<HTMLElement>('[data-work]');
 
   if (root) {
-    const rows = Array.from(root.querySelectorAll<HTMLAnchorElement>('[data-project-row]'));
+    const rows = Array.from(root.querySelectorAll<HTMLElement>('[data-project-row]'));
     const panels = new Map(
       Array.from(root.querySelectorAll<HTMLElement>('[data-showcase-item]')).map((el) => [el.dataset.showcaseItem ?? '', el]),
     );
     const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter]'));
-    const countEl = root.querySelector<HTMLElement>('[data-count]');
+    const countEls = root.querySelectorAll<HTMLElement>('[data-count]');
     const showcase = root.querySelector<HTMLElement>('#showcase');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const motion = getComputedStyle(root);
+    const cardDuration = Number.parseFloat(motion.getPropertyValue('--dur-slow')) * 1000;
+    const cardEasing = motion.getPropertyValue('--ease-out').trim();
+    let enhanced = false;
 
     // Numerals and the kicker format come from the server-rendered data-* so both sides agree
     const numerals = root.dataset.numerals ?? '0123456789';
@@ -394,15 +472,52 @@ const arrow = t('arrow.forward');
       rows.forEach((r) => {
         r.hidden = !visible.includes(r);
       });
-      visible.forEach((r, i) => {
+      visible.forEach((card, i) => {
+        let r = card;
         const on = r.dataset.slug === selected;
+        const changed = r.classList.contains('on') !== on;
+        const previousSize = changed ? r.getBoundingClientRect().height : 0;
+        let restoreFocus = false;
         const n = digits(String(i + 1).padStart(2, '0'));
         const kicker = fill(template('kickerFormat'), { n, section: r.dataset.sectionLabel ?? '', year: r.dataset.year ?? '' });
         const num = r.querySelector('.num');
         if (num) num.textContent = n;
         r.dataset.kicker = kicker;
         r.classList.toggle('on', on);
-        r.setAttribute('aria-description', fill(template(on ? 'openLabel' : 'showLabel'), { name: r.dataset.name ?? '' }));
+        // Real native controls: no-JS anchors become selection buttons, and the
+        // selected card remains a link. Transfer focus without scrolling on swap.
+        const tag = on ? 'A' : 'BUTTON';
+        if (r.tagName !== tag) {
+          const next = document.createElement(on ? 'a' : 'button');
+          for (const attr of r.attributes) next.setAttribute(attr.name, attr.value);
+          restoreFocus = r === document.activeElement;
+          next.append(...r.childNodes);
+          r.replaceWith(next);
+          rows[rows.indexOf(r)] = next;
+          r = next;
+        }
+        if (r instanceof HTMLAnchorElement) {
+          r.href = r.dataset.href ?? '';
+          r.removeAttribute('type');
+          r.removeAttribute('aria-controls');
+          r.setAttribute('aria-current', 'true');
+        } else {
+          r.removeAttribute('href');
+          r.removeAttribute('aria-current');
+          r.setAttribute('type', 'button');
+          r.setAttribute('aria-controls', 'showcase');
+        }
+        r.setAttribute('aria-label', fill(template(on ? 'openLabel' : 'showLabel'), { name: r.dataset.name ?? '' }));
+        r.querySelector('.cc-body')?.setAttribute('aria-hidden', String(!on));
+        if (restoreFocus) r.focus({ preventScroll: true });
+        // Replacing the native control would otherwise restart at its final size.
+        // Animate the new control from the old size, using the same CSS motion tokens.
+        if (enhanced && changed && !reduced.matches && previousSize) {
+          r.animate(
+            [{ blockSize: `${previousSize}px`, minBlockSize: 0 }, { blockSize: `${r.getBoundingClientRect().height}px`, minBlockSize: 0 }],
+            { duration: cardDuration, easing: cardEasing },
+          );
+        }
         const panelKicker = panels.get(r.dataset.slug ?? '')?.querySelector('[data-kicker]');
         if (panelKicker) panelKicker.textContent = kicker;
       });
@@ -414,10 +529,10 @@ const arrow = t('arrow.forward');
         b.classList.toggle('on', on);
         b.setAttribute('aria-pressed', String(on));
       });
-      if (countEl) {
+      countEls.forEach((countEl) => {
         const n = visible.length;
         countEl.textContent = fill(template(n === 1 ? 'countOne' : n === 2 ? 'countTwo' : 'countOther'), { n: digits(String(n)) });
-      }
+      });
     };
 
     buttons.forEach((b) =>
@@ -428,23 +543,23 @@ const arrow = t('arrow.forward');
       }),
     );
 
-    // A row outside the showcase puts its project there; the current one follows its link
-    rows.forEach((row) =>
-      row.addEventListener('click', (e) => {
-        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        if (row.classList.contains('on')) return;
-        e.preventDefault();
-        selected = row.dataset.slug;
-        render();
-        document.dispatchEvent(new CustomEvent('work:change'));
-        if (showcase && showcase.getBoundingClientRect().top < 0) {
-          const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          showcase.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
-        }
-      }),
-    );
+    // Delegation survives replacing a selection button with its project link.
+    root.addEventListener('click', (e) => {
+      const row = e.target instanceof Element ? e.target.closest<HTMLElement>('[data-project-row]') : null;
+      if (!row || row.tagName !== 'BUTTON') return;
+      selected = row.dataset.slug;
+      render();
+      document.dispatchEvent(new CustomEvent('work:change'));
+      if (showcase && showcase.getBoundingClientRect().top < 0) {
+        showcase.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
+      }
+    });
 
     root.classList.add('is-live');
     render();
+    enhanced = true;
+    reduced.addEventListener('change', () => {
+      if (reduced.matches) rows.forEach((row) => row.getAnimations().forEach((animation) => animation.cancel()));
+    });
   }
 </script>

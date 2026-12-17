@@ -264,7 +264,7 @@ const items = [
       part('kicker').textContent = row.dataset.kicker ?? '';
       part('name').textContent = row.dataset.name ?? '';
       part('line').textContent = row.dataset.line ?? '';
-      (part('href') as HTMLAnchorElement).href = (row as HTMLAnchorElement).href;
+      (part('href') as HTMLAnchorElement).href = row.dataset.href ?? (row instanceof HTMLAnchorElement ? row.href : '');
       const tags = part('tags');
       tags.replaceChildren(
         ...(row.dataset.tags ?? '')

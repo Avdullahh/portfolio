@@ -35,6 +35,16 @@ function loadAll(): Promise<Project[]> {
       if (missing.length) {
         throw new Error(`Project "${slug}" has no ${missing.join(', ')} version; add src/content/projects/<locale>/${slug}.mdx`);
       }
+      const pair = all.filter((p) => p.slug === slug);
+      for (const field of ['notes', 'catalogue', 'artifact'] as const) {
+        const present = pair.filter((p) => p.data[field] !== undefined);
+        if (present.length && present.length !== pair.length) {
+          throw new Error(`Project "${slug}" must supply "${field}" in both languages or neither.`);
+        }
+      }
+      if (new Set(pair.map((p) => p.data.artifact?.kind)).size > 1) {
+        throw new Error(`Project "${slug}" must use the same artifact kind in both languages.`);
+      }
     }
     return all;
   })();

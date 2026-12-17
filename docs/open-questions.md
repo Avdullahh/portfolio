@@ -237,3 +237,9 @@ as history; this prototype supersedes the old package presentation.
 ## Full-size image links: removed for now
 
 - The owner does not want visitors to open screenshots and slides at full size for the time being, so the links added in step 7 are reverted (the commit "Revert \"Case studies: open any screenshot or slide at full size\"" undoes `e650038`). The Arabic string `figure.full` and the notes on this feature in `docs/case-study-blocks.md` and `docs/arabic-review.md` are gone with it. To bring the feature back, revert that revert.
+
+
+## Catalogue and showcase objects — owner decisions, 17 Dec 2026
+
+- Receipt shown without price per owner decision, 17 Dec: retain item and quantity; omit both SAR amounts and the entire Item subtotal row.
+- Envelope uses “50 years” / “٥٠ سنة” instead of 2076 per owner decision, 17 Dec; row labels are “Keep secret for” / “يبقى سرًا”.

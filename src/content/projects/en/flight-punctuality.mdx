@@ -17,6 +17,44 @@ meta:
   - { label: 'Data', value: 'UK airports, 2023 to 2025' }
   - { label: 'Tools', value: 'Tableau Prep, Oracle APEX, Oracle SQL, Tableau' }
   - { label: 'Year', value: '2026' }
+notes:
+  - "Six kinds of messy data fixed before any modelling"
+  - "Star schema: one fact table and four dimensions"
+  - "July delays peak every year, but lower each time: 28, 27, then 22 minutes"
+catalogue:
+  call: "387.7"
+  title: "UK flight punctuality : three years of delays, modelled and visualised."
+  imprint: "London : Kingston University, 2026."
+  collation: "36 CSV files ; 1 Oracle warehouse ; 4 Tableau dashboards."
+  subjects: "1. Air travel. 2. Data warehousing. 3. Data visualisation."
+artifact:
+  kind: "pass"
+  ariaLabel: "Boarding pass: UK flight punctuality, from 36 CSV files to an Oracle warehouse"
+  kicker: "Boarding pass"
+  route:
+    -
+      value: "CSV"
+      label: "36 files"
+    -
+      value: "DWH"
+      label: "Oracle"
+  stats:
+    -
+      label: "Rows"
+      value: "120,559"
+    -
+      label: "Gate"
+      value: "Tableau"
+    -
+      label: "Airlines"
+      value: "375"
+    -
+      label: "Airports"
+      value: "678"
+  delay:
+    label: "July peak delay"
+    value: "28 → 27 → 22 min"
+  years: "2023 · 2024 · 2025"
 ---
 
 <Section space="tight">

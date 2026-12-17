@@ -3,6 +3,32 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { sectionIds } from './lib/sections';
 
+const text = z.string().min(1);
+const artifactRow = z.object({ label: text, value: text });
+const artifact = z.discriminatedUnion('kind', [
+  z.object({
+    kind: z.literal('receipt'), ariaLabel: text, header: text, subtitle: text,
+    date: text, time: text, item: text, quantity: text, footer: text,
+  }),
+  z.object({
+    kind: z.literal('label'), ariaLabel: text, stamp: text, year: text,
+    rows: z.array(artifactRow).length(3), linkLabel: text,
+  }),
+  z.object({
+    kind: z.literal('ticket'), ariaLabel: text, kicker: text, title: text,
+    rows: z.array(artifactRow).length(3), stats: z.array(artifactRow).length(2), footer: text,
+  }),
+  z.object({
+    kind: z.literal('envelope'), ariaLabel: text, kicker: text,
+    duration: artifactRow, recommendation: artifactRow, score: artifactRow, cost: artifactRow,
+  }),
+  z.object({
+    kind: z.literal('pass'), ariaLabel: text, kicker: text,
+    route: z.array(artifactRow).length(2), stats: z.array(artifactRow).length(4),
+    delay: artifactRow, years: text,
+  }),
+]);
+
 /**
  * One content file per project per language (.md, or .mdx for case studies with rich blocks):
  *   src/content/projects/<locale>/<slug>.mdx   (entry id = "<locale>/<slug>")
@@ -24,6 +50,10 @@ const projects = defineCollection({
       tags: z.array(z.string().min(1)),
       date: z.coerce.date(),
       links: z.array(z.object({ label: z.string().min(1), href: z.url() })).optional(),
+      // Home catalogue/showcase extras. A new project can omit all three.
+      notes: z.array(text).length(3).optional(),
+      catalogue: z.object({ call: text, title: text, imprint: text, collation: text, subjects: text }).optional(),
+      artifact: artifact.optional(),
       // Optional case-study header details (see docs/case-study-blocks.md); a project without them still renders
       kicker: z.string().min(1).optional(),
       tagline: z.string().min(1).optional(),
