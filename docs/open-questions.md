@@ -243,3 +243,4 @@ as history; this prototype supersedes the old package presentation.
 
 - Receipt shown without price per owner decision, 17 Dec: retain item and quantity; omit both SAR amounts and the entire Item subtotal row.
 - Envelope uses “50 years” / “٥٠ سنة” instead of 2076 per owner decision, 17 Dec; row labels are “Keep secret for” / “يبقى سرًا”.
+- Amwaj videos (home showcase and case study) start paused per owner decision, 17 Dec; they replace the two homepage screenshots on the Amwaj case study (owner decision). Video files are the prototype's recordings, served from `public/media/amwaj/`.

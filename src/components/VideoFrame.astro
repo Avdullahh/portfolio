@@ -1,0 +1,56 @@
+---
+interface Props { url?: string; compact?: boolean }
+const { url, compact = false } = Astro.props;
+---
+<div class:list={['video-frame', { compact }]}>
+  <div class="video-shot">
+    <div class="bar">
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      {url && <span class="url" dir="ltr">{url}</span>}
+      <slot name="controls" />
+    </div>
+    <slot />
+  </div>
+</div>
+
+<style>
+  .video-frame {
+    min-inline-size: 0;
+    inline-size: 100%;
+    padding: var(--space-3);
+    border-radius: var(--radius-xl);
+    background: var(--rule);
+  }
+  .video-shot {
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    box-shadow: var(--inset-rule);
+    overflow: hidden;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-tight);
+    padding-block: var(--space-3);
+    padding-inline: var(--space-4);
+    border-block-end: var(--work-size-1) solid var(--rule);
+  }
+  .compact .bar {
+    padding-block: var(--work-size-10);
+    padding-inline-end: var(--space-3);
+  }
+  .dots { display: flex; flex-shrink: 0; gap: var(--gap-tight); }
+  .dots i {
+    inline-size: var(--work-size-10);
+    block-size: var(--work-size-10);
+    border-radius: var(--radius-circle);
+    background: var(--rule);
+  }
+  .url {
+    margin-inline-start: var(--work-size-10);
+    font-family: var(--font-mono);
+    font-size: calc(var(--fs-xs) * var(--script-scale));
+    color: var(--text-muted);
+  }
+  @media (max-width: 560px) { .compact .url { display: none; } }
+</style>

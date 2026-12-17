@@ -1,0 +1,41 @@
+---
+import { useTranslations, type Locale } from '../i18n/ui';
+interface Props { locale: Locale; compact?: boolean }
+const { locale, compact = false } = Astro.props;
+const t = useTranslations(locale);
+---
+<button class:list={['video-playback', { compact }]} data-video-toggle type="button" hidden
+  aria-label={t('video.play')} data-play-label={t('video.play')} data-pause-label={t('video.pause')}>
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path class="play" d="m8 5 11 7-11 7Z" fill="currentColor" />
+    <path class="pause" d="M8 6v12M16 6v12" fill="none" stroke="currentColor" stroke-width="2.2" />
+  </svg>
+</button>
+
+<style>
+  .video-playback {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    inline-size: var(--tap-target);
+    block-size: var(--tap-target);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-circle);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--inset-rule);
+    cursor: pointer;
+  }
+  .video-playback[hidden] { display: none; }
+  .compact { inline-size: var(--video-control-size); block-size: var(--video-control-size); background: var(--bg); }
+  svg { inline-size: var(--work-size-14); block-size: var(--work-size-14); }
+  .pause, [data-playing] .play { display: none; }
+  [data-playing] .pause { display: initial; }
+  @media (hover: hover) { .video-playback:hover { box-shadow: var(--video-control-hover); } }
+</style>
+
+<script>
+  import { enhanceVideoPlayers } from '../scripts/video-player';
+  enhanceVideoPlayers();
+</script>

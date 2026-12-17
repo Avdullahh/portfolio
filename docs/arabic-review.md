@@ -409,3 +409,6 @@ Owner-authored prototype wording, retained verbatim for review as requested. No 
 | `flight-punctuality.artifact.years` | ٢٠٢٣ · ٢٠٢٤ · ٢٠٢٥ | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
 | `post-quantum.artifact.duration.label` | يبقى سرًا | Owner decision, 17 Dec 2026: 50-year duration instead of 2076; review wording. |
 | `post-quantum.artifact.duration.value` | ٥٠ سنة | Owner decision, 17 Dec 2026: 50-year duration instead of 2076; review wording. |
+| `ui.video.play` / `ui.video.pause` | شغّل الفيديو / أوقف الفيديو | Prototype copy, 17 Dec 2026 (Amwaj video). |
+| `ui.video.language` | لغة الموقع | Prototype copy, 17 Dec 2026. |
+| `ui.video.amwaj.en` / `ui.video.amwaj.ar`, `amwaj.mdx` Video labels | تصفح موقع أمواج الخليج بالإنجليزي / بالعربي | Prototype copy, 17 Dec 2026. |

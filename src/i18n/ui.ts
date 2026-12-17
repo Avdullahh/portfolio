@@ -13,6 +13,14 @@ export const localeMeta: Record<Locale, { dir: 'rtl' | 'ltr'; htmlLang: string; 
 };
 
 const en = {
+  'video.play': 'Play the video',
+  'video.pause': 'Pause the video',
+  'video.language': 'Site language',
+  'video.language.en': 'English',
+  'video.language.ar': 'العربية',
+  'video.amwaj.url': 'www.amwajk.com',
+  'video.amwaj.en': 'Scrolling through the English Amwaj Alkhaleej site',
+  'video.amwaj.ar': 'Scrolling through the Arabic Amwaj Alkhaleej site',
   'notfound.title': 'Page not found',
   'notfound.text': 'The page may have moved, or the address has a typo.',
   'notfound.home': 'Back to home',
@@ -122,6 +130,14 @@ const en = {
 export type UIKey = keyof typeof en;
 
 const ar: Record<UIKey, string> = {
+  'video.play': 'شغّل الفيديو',
+  'video.pause': 'أوقف الفيديو',
+  'video.language': 'لغة الموقع',
+  'video.language.en': 'English',
+  'video.language.ar': 'العربية',
+  'video.amwaj.url': 'www.amwajk.com',
+  'video.amwaj.en': 'تصفح موقع أمواج الخليج بالإنجليزي',
+  'video.amwaj.ar': 'تصفح موقع أمواج الخليج بالعربي',
   'notfound.title': 'ما لقينا الصفحة',
   'notfound.text': 'يمكن الصفحة انتقلت، أو فيه خطأ في العنوان.',
   'notfound.home': 'ارجع للرئيسية',

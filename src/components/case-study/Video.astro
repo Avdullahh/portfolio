@@ -1,0 +1,16 @@
+---
+/** A browser-framed recording; Tabs videoControls supplies shared playback. */
+import ScreenRecording from '../ScreenRecording.astro';
+import VideoFrame from '../VideoFrame.astro';
+interface Props {
+  webm: string;
+  mp4: string;
+  poster: string;
+  label: string;
+  url?: string;
+  width?: number;
+  height?: number;
+}
+const { url, ...recording } = Astro.props;
+---
+<VideoFrame url={url}><ScreenRecording {...recording} /></VideoFrame>

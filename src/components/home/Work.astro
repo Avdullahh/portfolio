@@ -15,6 +15,7 @@
 import { Image } from 'astro:assets';
 import Hero from './Hero.astro';
 import ShowcaseArtifact from './ShowcaseArtifact.astro';
+import AmwajVideo from './AmwajVideo.astro';
 import { fmt, useTranslations, type Locale } from '../../i18n/ui';
 import { localeUrl } from '../../i18n/utils';
 import { getFeatured, getProjects, sections, type Section } from '../../lib/projects';
@@ -94,12 +95,12 @@ const arrow = t('arrow.forward');
       return (
         <article class="feat halo" data-showcase-item={r.slug} hidden={!r.isSelected}>
           <div class:list={["showcase-grid", { "image-only": !notes && !artifact }]}>
-          <a class="frame" href={r.href} aria-label={r.openLabel} style={`--w:${cover.src.width};--h:${cover.src.height}`}>
+          {r.slug === 'amwaj' ? <AmwajVideo locale={locale} /> : <a class="frame" href={r.href} aria-label={r.openLabel} style={`--w:${cover.src.width};--h:${cover.src.height}`}>
             <span class="shot">
               {host && <span class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">{host}</span></span>}
               <Image class="sc-img" src={cover.src} alt={cover.alt} widths={[640, 960, 1280]} sizes="(max-width: 900px) 94vw, 680px" loading={r.isSelected ? 'eager' : 'lazy'} fetchpriority={r.isSelected ? 'high' : undefined} />
             </span>
-          </a>
+          </a>}
           {(notes || artifact) && <aside class="showcase-side">
             {notes && <>
               <span class="sk">{t('work.notes')}</span>

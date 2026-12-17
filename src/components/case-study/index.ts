@@ -12,6 +12,7 @@ import Card from './Card.astro';
 import Checklist from './Checklist.astro';
 import Callout from './Callout.astro';
 import Figure from './Figure.astro';
+import Video from './Video.astro';
 import FigureGrid from './FigureGrid.astro';
 import Tabs from './Tabs.astro';
 import Tab from './Tab.astro';
@@ -44,6 +45,7 @@ export const caseStudyComponents = {
   Checklist,
   Callout,
   Figure,
+  Video,
   FigureGrid,
   Tabs,
   Tab,

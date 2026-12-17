@@ -42,7 +42,8 @@ Without `tagline` the summary is shown under the title instead.
 | `<Callout label? title? muted?>` | | Dark takeaway band |
 | `<Figure>` | `src alt width height variant url caption redactTop redactHeight altLang backdrop sizes` | Framed image. `variant`: `browser` (URL bar, at most 540px tall), `phone`, `tablet`, `plain`. `sizes` only for a figure narrower than the column (a Split) |
 | `<FigureGrid min?>` | | Figures side by side (phones) |
-| `<Tabs id label title? initial?>` + `<Tab label title? line?>` | | Switch between panels. `initial` = index shown first (Amwaj's Arabic page starts on the Arabic screenshot) |
+| `<Tabs id label title? initial? videoControls? locale?>` + `<Tab label title? line?>` | | Switch between panels. `initial` = index shown first (Amwaj's Arabic page starts on the Arabic screenshot). `videoControls` adds one play/pause button beside the switch for the `Video` panels (pass the page `locale`) |
+| `<Video url? webm mp4 poster label>` | | Screen recording in the browser frame, full 1280×726 frame (no crop). `webm`/`mp4` are paths under `public/`, `poster` is a path inside `src/assets/`. Starts paused; without JS it shows native controls |
 
 Icons for `Card`/`Chips` are in `icons.ts` (globe, shield, box, check, walk, car, download, code).
 Shared primitives for building new blocks are global classes in `src/styles/case-study.css`

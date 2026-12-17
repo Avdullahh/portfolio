@@ -120,6 +120,8 @@
 
   /* Hero animation control and local name fade */
   --control-target: 44px;
+  --video-control-size: 36px;
+  --video-control-hover: inset 0 0 0 1px var(--text);
   --hero-name-halo: radial-gradient(ellipse, var(--bg) 55%, transparent 75%);
 
   /* Radii */
