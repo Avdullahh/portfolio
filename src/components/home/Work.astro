@@ -15,6 +15,8 @@
 import { Image } from 'astro:assets';
 import Hero from './Hero.astro';
 import ShowcaseArtifact from './ShowcaseArtifact.astro';
+import ShowcaseNotes from './ShowcaseNotes.astro';
+import ShowcaseCallouts from '../ShowcaseCallouts.astro';
 import ShowcaseVideo from './ShowcaseVideo.astro';
 import DashboardFrame from '../DashboardFrame.astro';
 import VideoFrame from '../VideoFrame.astro';
@@ -105,21 +107,19 @@ const arrow = t('arrow.forward');
             <a class="open" href={r.href} aria-label={r.openLabel}>{t('work.open')} <span aria-hidden="true">{arrow}</span></a>
           </div>
           <div class="showcase-grid">
-          {showcase?.media?.kind === 'video' ? <ShowcaseVideo locale={locale} media={showcase.media} panelId={`showcase-${locale}-${r.slug}`} /> :
+          {showcase?.media?.kind === 'video' ? <ShowcaseVideo locale={locale} media={showcase.media} panelId={`showcase-${locale}-${r.slug}`} notes={notes} /> :
             showcase?.media?.kind === 'dashboard' ? <DashboardFrame locale={locale} media={showcase.media} idPrefix={`showcase-${locale}-${r.slug}`} showcase /> :
             <VideoFrame url={host ?? title} compact showcase>
               <a class="image-link" href={r.href} aria-label={r.openLabel}>
                 <Image src={cover.src} alt={cover.alt} widths={[640, 960, 1280]} sizes="(max-width: 900px) 94vw, 680px" loading={r.isSelected ? 'eager' : 'lazy'} fetchpriority={r.isSelected ? 'high' : undefined} />
               </a>
+              <ShowcaseCallouts notes={notes} locale={locale} idPrefix={`showcase-${locale}-${r.slug}`} />
             </VideoFrame>}
           {(notes || artifact) && <aside class="showcase-side">
-            {notes && <div class="notes-group">
-              <span class="sk">{t('work.notes')}</span>
-              <ol class="showcase-notes" role="list">
-                {notes.map((note, i) => <li><b aria-hidden="true">{digits(i + 1)}</b><span>{note}</span></li>)}
-              </ol>
-            </div>}
-            {artifact && <ShowcaseArtifact artifact={artifact} links={links} locale={locale} descriptionId={`${r.slug}-artifact-description`} dataKind={showcase?.media?.kind === 'dashboard' ? showcase.media.dataKind : undefined} />}
+            {showcase?.media?.kind === 'dashboard' && showcase.media.views.some((view) => view.notes) ?
+              showcase.media.views.map((view, i) => <ShowcaseNotes notes={view.notes ?? notes ?? []} locale={locale} idPrefix={`showcase-${locale}-${r.slug}-view-${i}`} viewId={`showcase-${locale}-${r.slug}-view-${i}`} hidden={i > 0} />) :
+              notes && <ShowcaseNotes notes={notes} locale={locale} idPrefix={`showcase-${locale}-${r.slug}`} />}
+            {artifact && <div class="paper-entry"><ShowcaseArtifact artifact={artifact} links={links} locale={locale} descriptionId={`${r.slug}-artifact-description`} dataKind={showcase?.media?.kind === 'dashboard' ? showcase.media.dataKind : undefined} /></div>}
           </aside>}
           </div>
         </article>
@@ -163,7 +163,7 @@ const arrow = t('arrow.forward');
 {/* !important: the scoped .fseg rule below is more specific than a bare attribute selector.
     Without JS nothing switches panels, so hidden panels need not reserve their height
     (a dashboard stacks all its views without JS). */}
-<noscript><style is:inline>[data-filters]{display:none !important}[data-showcase-item][hidden]{display:none !important}</style></noscript>
+<noscript><style is:inline>[data-filters]{display:none !important}[data-showcase-item][hidden]{display:none !important}[data-notes-view][hidden]{display:flex !important}</style></noscript>
 
 <style>
 
@@ -248,6 +248,32 @@ const arrow = t('arrow.forward');
      Visibility also removes inactive links/controls from focus and accessibility;
      keeping hidden attributes preserves the video-player activation contract. */
   .feat[hidden] { display: flex; visibility: hidden; pointer-events: none; }
+  .showcase :global(.panel-copy) { pointer-events: none; z-index: 2; }
+  @media (prefers-reduced-motion: no-preference) {
+    .showcase :global(.panel-enter) { animation: showcase-enter var(--dur-showcase) var(--ease-out) both; }
+    .showcase :global(.panel-leave) { animation: showcase-leave var(--dur-showcase) var(--ease-out) both; }
+    .paper-settle .paper-entry { animation: showcase-paper var(--dur-showcase) var(--ease-out) var(--delay-showcase-paper) both; }
+    @supports (animation-timeline: view()) {
+      .showcase:not([data-revealed]) {
+        animation-name: showcase-reveal;
+        animation-duration: auto;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 100%;
+      }
+    }
+  }
+  @keyframes showcase-enter { from { opacity: 0; transform: translateY(var(--showcase-lift)); } to { opacity: 1; transform: none; } }
+  @keyframes showcase-leave { to { opacity: 0; } }
+  @keyframes showcase-paper { from { opacity: 0; transform: translateY(var(--showcase-lift)) rotate(calc(var(--showcase-paper-turn) * var(--dir))); } to { opacity: 1; transform: none; } }
+  @keyframes showcase-reveal { from { opacity: 0.65; transform: translateY(var(--showcase-lift)); } to { opacity: 1; transform: none; } }
+  :global(::view-transition-old(showcase-panel)), :global(::view-transition-new(showcase-panel)) { animation-duration: var(--dur-showcase); animation-timing-function: var(--ease-out); }
+  :global(::view-transition-new(showcase-panel)) { animation-name: showcase-enter; }
+  :global(::view-transition-old(root)), :global(::view-transition-new(root)) { animation: none; }
+  @media (prefers-reduced-motion: reduce) {
+    :global(::view-transition-group(*)), :global(::view-transition-old(*)), :global(::view-transition-new(*)) { animation: none; }
+  }
   @media (hover: hover) { .feat:hover{ color: var(--text); } }
   .info {
     order: 1;
@@ -375,10 +401,6 @@ const arrow = t('arrow.forward');
 
   .showcase-grid { display: grid; grid-template-columns: minmax(0,1fr) var(--showcase-aside-size); gap: var(--space-6); align-items: start; }
   .showcase-side { display: flex; flex-direction: column; gap: var(--space-4); padding-block-start: 0; min-inline-size: 0; }
-  .notes-group { display: flex; flex-direction: column; gap: var(--space-4); min-inline-size: 0; }
-  .showcase-notes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--work-size-14); }
-  .showcase-notes li { display: grid; grid-template-columns: var(--space-5) minmax(0,1fr); gap: var(--work-size-10); font-size: calc(var(--fs-sm) * var(--script-scale)); line-height: 1.45; }
-  .showcase-notes b { display: inline-grid; place-items: center; inline-size: var(--space-5); block-size: var(--space-5); border-radius: var(--radius-circle); background: var(--accent); color: var(--on-dark); font-family: var(--font-mono); font-size: calc(var(--fs-11-5) * var(--script-scale)); font-weight: 600; }
   .ccard[hidden] { display: none; }
   @media(max-width: 900px) {
     .showcase-grid { grid-template-columns: minmax(0,1fr); }
@@ -395,6 +417,7 @@ const arrow = t('arrow.forward');
 </style>
 
 <script>
+  import { showcaseMotion } from '../../scripts/showcase-motion';
   const root = document.querySelector<HTMLElement>('[data-work]');
 
   if (root) {
@@ -406,6 +429,30 @@ const arrow = t('arrow.forward');
     const countEls = root.querySelectorAll<HTMLElement>('[data-count]');
     const showcase = root.querySelector<HTMLElement>('#showcase');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const animate = showcase ? showcaseMotion(showcase, reduced) : (update: () => void) => update();
+    showcase?.addEventListener('animationend', (event) => {
+      if (event.target === showcase && event.animationName === 'showcase-reveal') showcase.dataset.revealed = '';
+    });
+    // Focusable positioned notes do something real: focus/hover identifies the
+    // corresponding marker. Plain notes never add keyboard stops.
+    root.querySelectorAll<HTMLElement>('[data-callout-note]').forEach((note) => {
+      let hovered = false;
+      let markerHovered = false;
+      const markers = Array.from(root.querySelectorAll<HTMLElement>('[data-callout-marker]')).filter((marker) => marker.dataset.calloutMarker === note.dataset.calloutNote);
+      const sync = () => {
+        const active = hovered || markerHovered || document.activeElement === note;
+        note.toggleAttribute('data-active', active);
+        markers.forEach((marker) => marker.toggleAttribute('data-active', active));
+      };
+      note.addEventListener('pointerenter', (event) => { hovered = event.pointerType === 'mouse' && matchMedia('(hover: hover)').matches; sync(); });
+      note.addEventListener('pointerleave', () => { hovered = false; sync(); });
+      note.addEventListener('focus', sync);
+      note.addEventListener('blur', sync);
+      markers.forEach((marker) => {
+        marker.addEventListener('pointerenter', (event) => { markerHovered = event.pointerType === 'mouse' && matchMedia('(hover: hover)').matches; sync(); });
+        marker.addEventListener('pointerleave', () => { markerHovered = false; sync(); });
+      });
+    });
 
     // Numerals and the kicker format come from the server-rendered data-* so both sides agree
     const numerals = root.dataset.numerals ?? '0123456789';
@@ -478,8 +525,7 @@ const arrow = t('arrow.forward');
     buttons.forEach((b) =>
       b.addEventListener('click', () => {
         filter = b.dataset.filter ?? 'all';
-        render();
-        document.dispatchEvent(new CustomEvent('work:change'));
+        animate(() => { render(); document.dispatchEvent(new CustomEvent('work:change')); });
       }),
     );
 
@@ -488,8 +534,7 @@ const arrow = t('arrow.forward');
       const row = e.target instanceof Element ? e.target.closest<HTMLElement>('[data-project-row]') : null;
       if (!row || row.tagName !== 'BUTTON') return;
       selected = row.dataset.slug;
-      render();
-      document.dispatchEvent(new CustomEvent('work:change'));
+      animate(() => { render(); document.dispatchEvent(new CustomEvent('work:change')); });
       if (showcase && showcase.getBoundingClientRect().top < 0) {
         showcase.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
       }

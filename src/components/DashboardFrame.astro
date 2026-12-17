@@ -14,6 +14,8 @@
  *   (case studies) each plot keeps its own aspect ratio.
  */
 import VideoFrame from './VideoFrame.astro';
+import ShowcaseCallouts from './ShowcaseCallouts.astro';
+import { dashboardPlot } from '../lib/dashboard-callouts';
 import { useTranslations, type Locale } from '../i18n/ui';
 import { buildChart } from '../lib/dashboard';
 import type { DashboardMedia } from '../lib/showcase-media';
@@ -29,7 +31,7 @@ const views = media.views.map((view, i) => ({
 const source = media.source;
 const [sourceBefore, sourceAfter] = t('dashboard.source').split('{source}');
 ---
-<div class:list={['dash', { fill: showcase }]} data-dashboard>
+<div class:list={['dash', { fill: showcase }]} data-dashboard style={`--plot-x:${dashboardPlot.x}%;--plot-y:${dashboardPlot.y}%;--plot-width:${dashboardPlot.width}%;--plot-height:${dashboardPlot.height}%`}>
   <VideoFrame url={media.title} compact showcase={showcase}>
     {views.length > 1 && <div slot="controls" class="controls">
       <div class="switch" data-dash-switch hidden role="group" aria-label={t('dashboard.views')}>
@@ -39,7 +41,7 @@ const [sourceBefore, sourceAfter] = t('dashboard.source').split('{source}');
       </div>
     </div>}
     <div class="board">
-      {views.map(({ id, label, caption, model }, i) => (
+      {views.map(({ id, label, caption, model, notes }, i) => (
         <figure class="view" id={id} hidden={i > 0}>
           <p class="view-label">{label}</p>
           {model.legend.length > 0 && <ul class="legend" role="list">
@@ -56,6 +58,7 @@ const [sourceBefore, sourceAfter] = t('dashboard.source').split('{source}');
             {model.ticks && <span class="x-ticks" aria-hidden="true"><span>{model.ticks.xStart}</span><span>{model.ticks.xEnd}</span></span>}
           </div>
           <figcaption>{caption}</figcaption>
+          {showcase && <ShowcaseCallouts notes={notes} locale={locale} idPrefix={id} />}
           {model.table ? <div class="sr-only">
             <table>
               <caption>{t('dashboard.table')}: {label}</caption>
@@ -78,6 +81,11 @@ const [sourceBefore, sourceAfter] = t('dashboard.source').split('{source}');
   [data-dashboard] .view { flex: none !important; }
   [data-dashboard] .canvas { aspect-ratio: var(--chart-ratio) !important; }
   [data-dashboard] .view-label { display: block !important; }
+  [data-dashboard].fill .board, [data-dashboard].fill .foot { position: static !important; block-size: auto !important; }
+  [data-dashboard].fill .view { display: block !important; position: relative; aspect-ratio: var(--stage-ratio); }
+  [data-dashboard].fill .view-label { display: none !important; }
+  [data-dashboard].fill .canvas { aspect-ratio: auto !important; }
+  @media (max-width: 560px) { [data-dashboard].fill .view { aspect-ratio: var(--stage-ratio-phone); } }
 </style></noscript>
 
 <style>
@@ -146,6 +154,19 @@ const [sourceBefore, sourceAfter] = t('dashboard.source').split('{source}');
   .fill .plot { flex: 1; }
   .canvas { position: relative; min-block-size: 0; aspect-ratio: var(--chart-ratio); }
   .fill .canvas { aspect-ratio: auto; }
+  /* Fixed media-box geometry shared with dashboard-callouts.ts. The plot stays
+     LTR even when the caption and source follow the page direction. Reserving
+     caption/source space keeps their wrapping independent of data coordinates. */
+  .fill .board { position: relative; }
+  .fill .view { display: contents; }
+  .fill .view[hidden] { display: none; }
+  .fill .legend { position: absolute; inset-block-start: var(--dashboard-edge); inset-inline: var(--dashboard-edge); }
+  .fill .plot { display: contents; }
+  .fill .canvas { position: absolute; inset-inline-start: var(--plot-x); inset-block-start: var(--plot-y); inline-size: var(--plot-width); block-size: var(--plot-height); }
+  .fill .y-ticks { position: absolute; inset-inline-start: var(--dashboard-edge); inset-block-start: var(--plot-y); block-size: var(--plot-height); margin: 0; }
+  .fill .x-ticks { position: absolute; inset-inline-start: var(--plot-x); inset-inline-end: var(--dashboard-edge); inset-block-start: calc(var(--plot-y) + var(--plot-height) + var(--dashboard-tick-gap)); }
+  .fill figcaption { position: absolute; inset-inline: var(--dashboard-edge); inset-block-start: var(--dashboard-caption-start); margin: 0; }
+  .fill .foot { position: absolute; inset-inline: var(--dashboard-edge); inset-block-end: var(--dashboard-edge); }
   .canvas svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }
   .y-ticks, .x-ticks {
     display: flex;
@@ -198,16 +219,15 @@ const [sourceBefore, sourceAfter] = t('dashboard.source').split('{source}');
     transform: rotate(-2deg);
   }
   .stamp:lang(ar) { font-family: var(--font-body); letter-spacing: 0; transform: rotate(2deg); }
+  @media (min-width: 561px) {
+    .fill .foot { flex-wrap: nowrap; }
+    .fill .source { flex: 1; min-inline-size: 0; }
+    .fill .stamp { flex-shrink: 0; }
+  }
 
   @media (max-width: 560px) {
     .board { padding: var(--space-3); gap: var(--space-2); }
     .switch button { padding-inline: var(--space-2); }
-    /* A phone-width 16:10 box cannot hold a legible plot plus its caption, source
-       and stamp: here the stage grows and the plot keeps its own ratio instead. */
-    .fill :global([data-frame-stage]) { aspect-ratio: auto; }
-    .fill .board { block-size: auto; }
-    .fill .view, .fill .plot { flex: none; }
-    .fill .canvas { aspect-ratio: var(--chart-ratio); }
   }
   @media (prefers-reduced-motion: reduce) {
     .switch button { transition: none; }
@@ -223,6 +243,9 @@ const [sourceBefore, sourceAfter] = t('dashboard.source').split('{source}');
         item.setAttribute('aria-pressed', String(selected));
         const view = document.getElementById(item.getAttribute('aria-controls') ?? '');
         if (view) view.hidden = !selected;
+        document.querySelectorAll<HTMLElement>('[data-notes-view]').forEach((notes) => {
+          if (notes.dataset.notesView === item.getAttribute('aria-controls')) notes.hidden = !selected;
+        });
       });
     }));
     root.querySelectorAll<HTMLElement>('[data-dash-switch]').forEach((group) => { group.hidden = false; });

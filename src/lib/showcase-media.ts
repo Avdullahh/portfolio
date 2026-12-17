@@ -4,6 +4,12 @@ import { hasDigits } from './chart.ts';
 import { dataKinds, getSeries, seriesIds, type SeriesShape } from './series.ts';
 
 const text = z.string().min(1);
+/** Percentages measured from the media box's logical start, not the window bar. */
+export const showcaseNote = z.union([text, z.object({
+  text,
+  at: z.object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100) }),
+})]);
+export type ShowcaseNote = z.infer<typeof showcaseNote>;
 const recording = z.object({
   webm: text,
   mp4: text,
@@ -21,6 +27,7 @@ const dashboardView = z.object({
   series: z.enum(seriesIds),
   label: text,
   caption: text,
+  notes: z.array(showcaseNote).length(3).optional(),
 });
 
 export const dashboardMedia = z.object({
@@ -46,7 +53,11 @@ export const dashboardMedia = z.object({
   });
   // Hidden means shape only: no number may reach the page through the text either.
   if (media.dataKind === 'hidden') {
-    const texts = [media.title, media.source.label, ...media.views.flatMap((view) => [view.label, view.caption])];
+    if (media.views.some((view) => view.notes?.some((note) => typeof note !== 'string'))) {
+      ctx.addIssue({ code: 'custom', path: ['views'], message: 'A hidden dashboard cannot show numbered callout markers.' });
+    }
+    const texts = [media.title, media.source.label, ...media.views.flatMap((view) => [view.label, view.caption,
+      ...(view.notes ?? []).map((note) => typeof note === 'string' ? note : note.text)])];
     if (texts.some(hasDigits)) {
       ctx.addIssue({ code: 'custom', path: ['dataKind'], message: 'A hidden dashboard cannot carry numbers in its title, source, labels or captions.' });
     }

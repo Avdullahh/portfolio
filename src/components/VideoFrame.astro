@@ -31,7 +31,7 @@ const { url, compact = false, showcase = false } = Astro.props;
   .showcase .video-shot { box-shadow: var(--shadow-stage); }
   .showcase .bar { min-block-size: var(--showcase-bar-size); }
   .showcase .url { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-inline-size: 0; }
-  .stage { aspect-ratio: var(--stage-ratio); background: var(--surface); }
+  .stage { position: relative; aspect-ratio: var(--stage-ratio); background: var(--surface); }
   .stage :global(.image-link), .stage :global(.language-panel) { display: block; inline-size: 100%; block-size: 100%; }
   .stage :global(.language-panel[hidden]) { display: none; }
   .stage :global(img), .stage :global(video) { display: block; inline-size: 100%; block-size: 100%; object-fit: contain; }
@@ -60,5 +60,8 @@ const { url, compact = false, showcase = false } = Astro.props;
     font-size: calc(var(--fs-xs) * var(--script-scale));
     color: var(--text-muted);
   }
-  @media (max-width: 560px) { .compact .url { display: none; } }
+  @media (max-width: 560px) {
+    .stage { aspect-ratio: var(--stage-ratio-phone); }
+    .compact .url { display: none; }
+  }
 </style>

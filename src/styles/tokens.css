@@ -197,6 +197,15 @@
   --work-size-3: 3px;
   --showcase-aside-size: 280px;
   --stage-ratio: 16 / 10;
+  --stage-ratio-phone: 4 / 5;
+  --dashboard-edge: 4%;
+  --dashboard-tick-gap: 2%;
+  --dashboard-caption-start: 65%;
+  --callout-ring: 0 0 0 2px var(--surface);
+  --dur-showcase: 250ms;
+  --delay-showcase-paper: 80ms;
+  --showcase-lift: 8px;
+  --showcase-paper-turn: 1deg;
   --showcase-bar-size: 56px;
   --showcase-info-min: 140px;
   --fs-paper-min: 0.75rem; /* 12px floor before script scaling */

@@ -433,3 +433,5 @@ Owner-authored prototype wording, retained verbatim for review as requested. No 
 | `running.showcase.media` | الجري · Apple Watch / ساعتي Apple Watch (تصدير Apple Health)… / كل أسبوع / السرعة مقابل النبض and the two captions | New dashboard title, source, view labels and captions. |
 | `running` body | Stat labels, section title "اللوحة" and lead, closing note "المنشور هنا: …" | New case-study copy. "وما نشرت" is light dialect; check. |
 | `running.meta[0].value` | ساعة Apple Watch (تصدير Apple Health) | Starts with an Arabic word so the line reads cleanly right to left. |
+
+| `running.showcase.media.views[0].notes[1]` | أكثر وقت في مناطق النبض: أسبوع ٧ ديسمبر | Stage C callout on the tallest weekly stack (sum of Z1–Z5); derived from the data, owner language review pending. |

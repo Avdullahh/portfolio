@@ -2,10 +2,12 @@
 import ScreenRecording from '../ScreenRecording.astro';
 import VideoFrame from '../VideoFrame.astro';
 import VideoPlayback from '../VideoPlayback.astro';
+import ShowcaseCallouts from '../ShowcaseCallouts.astro';
+import type { ShowcaseNote } from '../../lib/showcase-media';
 import { useTranslations, type Locale } from '../../i18n/ui';
 import type { ShowcaseMedia } from '../../lib/showcase-media';
-interface Props { locale: Locale; media: Extract<ShowcaseMedia, { kind: 'video' }>; panelId: string }
-const { locale, media, panelId } = Astro.props;
+interface Props { locale: Locale; media: Extract<ShowcaseMedia, { kind: 'video' }>; panelId: string; notes?: ShowcaseNote[] }
+const { locale, media, panelId, notes } = Astro.props;
 const t = useTranslations(locale);
 const languages = ['en', 'ar'] as const;
 ---
@@ -28,6 +30,7 @@ const languages = ['en', 'ar'] as const;
         <ScreenRecording {...media.recordings[language]} label={t(media.recordings[language].labelKey)} />
       </div>
     ))}
+    <ShowcaseCallouts notes={notes} locale={locale} idPrefix={panelId} />
   </VideoFrame>
 </div>
 <noscript><style is:inline>
@@ -36,6 +39,7 @@ const languages = ['en', 'ar'] as const;
   .showcase-video .language-panel { block-size: auto !important; }
   .showcase-video video { aspect-ratio: var(--stage-ratio) !important; block-size: auto !important; }
   .showcase-video .language-label { display: block !important; }
+  @media (max-width: 560px) { .showcase-video video { aspect-ratio: var(--stage-ratio-phone) !important; } }
 </style></noscript>
 
 <style>

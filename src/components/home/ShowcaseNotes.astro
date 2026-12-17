@@ -1,0 +1,27 @@
+---
+import type { ShowcaseNote } from '../../lib/showcase-media';
+import { formatNumber } from '../../lib/chart';
+import { useTranslations, type Locale } from '../../i18n/ui';
+interface Props { notes: ShowcaseNote[]; locale: Locale; idPrefix: string; viewId?: string; hidden?: boolean }
+const { notes, locale, idPrefix, viewId, hidden } = Astro.props;
+const t = useTranslations(locale);
+---
+<div class="notes-group" data-notes-view={viewId} hidden={hidden}>
+  <span class="sk">{t('work.notes')}</span>
+  <ol class="showcase-notes" role="list">
+    {notes.map((note, i) => <li id={`${idPrefix}-note-${i}`} tabindex={typeof note === 'string' ? undefined : '0'} data-callout-note={typeof note === 'string' ? undefined : `${idPrefix}-${i}`}>
+      <b aria-hidden="true">{formatNumber(locale, i + 1)}</b><span>{typeof note === 'string' ? note : note.text}</span>
+    </li>)}
+  </ol>
+</div>
+<style>
+  .notes-group { display: flex; flex-direction: column; gap: var(--space-4); min-inline-size: 0; }
+  .notes-group[hidden] { display: none; }
+  .sk { font-family: var(--font-mono); font-size: calc(var(--fs-xs) * var(--script-scale)); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--text-muted); }
+  .showcase-notes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--work-size-14); }
+  li { display: grid; grid-template-columns: var(--space-5) minmax(0,1fr); gap: var(--work-size-10); font-size: calc(var(--fs-sm) * var(--script-scale)); line-height: 1.45; border-radius: var(--radius-paper-4); }
+  b { display: inline-grid; place-items: center; inline-size: var(--space-5); block-size: var(--space-5); border-radius: var(--radius-circle); background: var(--accent); color: var(--on-dark); font-family: var(--font-mono); font-size: calc(var(--fs-11-5) * var(--script-scale)); font-weight: 600; }
+  li:focus-visible { outline: var(--work-size-2) solid var(--accent); outline-offset: var(--space-1); }
+  li[data-active] { background: var(--rule); }
+  :lang(ar) .sk { letter-spacing: 0; font-style: normal; }
+</style>

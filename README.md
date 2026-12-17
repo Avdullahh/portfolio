@@ -100,6 +100,11 @@ meta:
    Required: `title`, `summary`, `section`, `featured`, `order`, `cover.src`, `cover.alt`, `tags`, `date`.
    Optional: `links`, `kicker`, `tagline`, `meta`, `notes`, `artifact`, `showcase.media`.
    Omit `showcase.media` (or set `kind: image`) to use the cover in the shared home frame.
+   Notes keep three entries: plain strings or `{ text, at: { x, y } }` for numbered
+   callouts. Coordinates are percentages of the media box, measured from its logical
+   start (mirror x in Arabic). Account for the image's `object-fit: contain` mat.
+   Dashboards put their notes on each `views[]` entry; see `running.mdx` and
+   `src/lib/dashboard-callouts.ts` for data-derived coordinates and plot geometry.
    For video, use `kind: video`, `title` (host or project name), and `recordings.en` plus
    `recordings.ar`, each with `webm`, `mp4` (public paths), `poster` (relative to `src/assets/`)
    and `labelKey` (an existing translated key in `src/i18n/ui.ts`). See Amwaj for a full example.

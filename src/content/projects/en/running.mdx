@@ -42,10 +42,20 @@ showcase:
         series: running-weekly
         label: 'Weekly volume'
         caption: 'Minutes in each heart-rate zone, week by week.'
+        # Coordinates computed by dashboardCallout; percentages of the fixed media box.
+        notes:
+          - '37 runs over 14 weeks, from an Apple Health export'
+          - { text: 'Most time in heart-rate zones: week of 7 Dec', at: { x: 88.39285714285714, y: 18.152000000000005 } }
+          - 'Weekly distance ranged from 8.0 to 44.1 km'
       - chart: pace-hr
         series: running-runs
         label: 'Pace vs heart rate'
         caption: 'One dot per run: pace (min/km) against average heart rate (bpm).'
+        # Coordinates computed by dashboardCallout; percentages of the fixed media box.
+        notes:
+          - '37 runs over 14 weeks, from an Apple Health export'
+          - 'Weekly distance ranged from 8.0 to 44.1 km'
+          - { text: 'Longest run: 18.01 km', at: { x: 51.82222222222222, y: 29.942857142857143 } }
 ---
 
 <Section space="tight">

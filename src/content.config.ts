@@ -2,7 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { sectionIds } from './lib/sections';
-import { showcaseMedia } from './lib/showcase-media';
+import { showcaseMedia, showcaseNote } from './lib/showcase-media';
 
 const text = z.string().min(1);
 const artifactRow = z.object({ label: text, value: text });
@@ -58,7 +58,7 @@ const projects = defineCollection({
       date: z.coerce.date(),
       links: z.array(z.object({ label: z.string().min(1), href: z.url() })).optional(),
       // Home showcase extras. A new project can omit both.
-      notes: z.array(text).length(3).optional(),
+      notes: z.array(showcaseNote).length(3).optional(),
       artifact: artifact.optional(),
       showcase: z.object({ media: showcaseMedia.optional() }).optional(),
       // Optional case-study header details (see docs/case-study-blocks.md); a project without them still renders
