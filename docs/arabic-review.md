@@ -412,3 +412,24 @@ Owner-authored prototype wording, retained verbatim for review as requested. No 
 | `ui.video.play` / `ui.video.pause` | شغّل الفيديو / أوقف الفيديو | Prototype copy, 17 Dec 2026 (Amwaj video). |
 | `ui.video.language` | لغة الموقع | Prototype copy, 17 Dec 2026. |
 | `ui.video.amwaj.en` / `ui.video.amwaj.ar`, `amwaj.mdx` Video labels | تصفح موقع أمواج الخليج بالإنجليزي / بالعربي | Prototype copy, 17 Dec 2026. |
+| `ui.dashboard.views` | طريقة العرض | New (Stage B, 17 Dec 2026): label of the dashboard view switch. |
+| `ui.dashboard.source` | المصدر: {source} | New: dashboard source line. |
+| `ui.dashboard.stamp.*` | بيانات تجريبية / بيانات عامة / بيانات شخصية / القيم مخفية | New: data stamps on the dashboard and model card. |
+| `ui.dashboard.table` | بيانات الرسم | New: caption of the screen-reader data table. |
+| `ui.dashboard.hiddenNote` | القيم مخفية، والرسم يبيّن الشكل فقط. | New: screen-reader note for hidden dashboards. |
+| `ui.chart.zone` | المنطقة {n} | New: heart-rate zone legend. |
+| `ui.chart.unit.min` / `.bpm` / `.pace` | {n} دقيقة / {n} نبضة/دقيقة / {n} لكل كم | New: chart tick units. Is "نبضة/دقيقة" the right short form? |
+| `ui.chart.zones.aria` / `.ariaHidden` | أعمدة متراكبة، عمود لكل أسبوع … | New: screen-reader description of the weekly zones chart. |
+| `ui.chart.paceHr.aria` / `.ariaHidden` | رسم نقطي، نقطة لكل جرية … | New: screen-reader description of the pace chart. "جرية" (one run) is light dialect; check. |
+| `ui.chart.col.*` | بداية الأسبوع / المنطقة {n} (دقيقة) / التاريخ / المسافة (كم) / سرعة الجري (دقيقة/كم) / متوسط النبض (نبضة/دقيقة) | New: data table headers. "سرعة الجري" is used for pace (min/km) throughout; "الوتيرة" is the stricter term. |
+| `ui.modelcard.*` | بطاقة النموذج / النموذج / البيانات / المهمة / الاستخدام المقصود / تحفّظات | New: model card title and row labels. |
+| `running.title` | سرعة الجري ونبض القلب | New project title (EN "Pace vs heart rate"). |
+| `running.summary` | لوحة بيانات من جرياتي المسجّلة على Apple Watch: … | New project summary. |
+| `running.cover.alt` | غلاف مؤقت للوحة سرعة الجري ونبض القلب | Placeholder cover alt. |
+| `running.kicker` / `running.tagline` | تحليل · بيانات شخصية / ثلاثة أشهر من جرياتي، في رسمين. | New. |
+| `running.meta` | البيانات / الفترة / عدد الجريات / السنة and values | New. |
+| `running.notes` | ٣٧ جرية خلال ١٤ أسبوعًا، من تصدير Apple Health / تراوحت المسافة الأسبوعية بين ٨٫٠ و٤٤٫١ كم / أطول جرية: ١٨٫٠١ كم | New. |
+| `running.artifact.*` | بدون نموذج: إحصاءات وصفية فقط / … / عدّاء واحد، ومتوسط النبض لكل جرية يخفي تغيّره أثناء الجري | New model card values. |
+| `running.showcase.media` | الجري · Apple Watch / ساعتي Apple Watch (تصدير Apple Health)… / كل أسبوع / السرعة مقابل النبض and the two captions | New dashboard title, source, view labels and captions. |
+| `running` body | Stat labels, section title "اللوحة" and lead, closing note "المنشور هنا: …" | New case-study copy. "وما نشرت" is light dialect; check. |
+| `running.meta[0].value` | ساعة Apple Watch (تصدير Apple Health) | Starts with an Arabic word so the line reads cleanly right to left. |

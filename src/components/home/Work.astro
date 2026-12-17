@@ -160,8 +160,10 @@ const arrow = t('arrow.forward');
   </div>
 </section>
 
-{/* !important: the scoped .fseg rule below is more specific than a bare attribute selector */}
-<noscript><style is:inline>[data-filters]{display:none !important}</style></noscript>
+{/* !important: the scoped .fseg rule below is more specific than a bare attribute selector.
+    Without JS nothing switches panels, so hidden panels need not reserve their height
+    (a dashboard stacks all its views without JS). */}
+<noscript><style is:inline>[data-filters]{display:none !important}[data-showcase-item][hidden]{display:none !important}</style></noscript>
 
 <style>
 

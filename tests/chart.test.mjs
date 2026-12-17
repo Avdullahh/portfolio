@@ -5,7 +5,7 @@ import {
   niceDomain, rectPath, rowTotals, scatterPath, stackedBarPaths,
 } from '../src/lib/chart.ts';
 import { getSeries, runsSeries, seriesIds, weeklySeries } from '../src/lib/series.ts';
-import { dashboardMedia, showcaseMedia, assertMatchingMedia } from '../src/lib/showcase-media.ts';
+import { dashboardMedia, showcaseMedia, assertMatchingMedia, assertHiddenModelCard } from '../src/lib/showcase-media.ts';
 
 const size = { width: 100, height: 50 };
 
@@ -127,4 +127,11 @@ test('a hidden dashboard keeps the shape but serialises no values', async () => 
       assert.ok(model.layers.every((layer) => layer.d.length > 0));
     }
   }
+});
+
+test('a hidden dashboard also keeps numbers off its model card', () => {
+  const hidden = { ...dashboard, dataKind: 'hidden' };
+  assert.throws(() => assertHiddenModelCard('running', hidden, ['Apple Watch, 37 runs']), /model card cannot carry numbers/);
+  assert.doesNotThrow(() => assertHiddenModelCard('running', hidden, ['Apple Watch runs']));
+  assert.doesNotThrow(() => assertHiddenModelCard('running', dashboard, ['Apple Watch, 37 runs']));
 });

@@ -78,3 +78,10 @@ export function assertMatchingMedia(slug: string, media: (ShowcaseMedia | undefi
     throw new Error(`Project "${slug}" must use the same dashboard dataKind, charts and series in both languages.`);
   }
 }
+
+/** The model card shares the dashboard's dataKind, so a hidden dashboard's card must be number-free too. */
+export function assertHiddenModelCard(slug: string, media: ShowcaseMedia | undefined, cardTexts: string[]): void {
+  if (media?.kind === 'dashboard' && media.dataKind === 'hidden' && cardTexts.some(hasDigits)) {
+    throw new Error(`Project "${slug}" hides its dashboard values, so its model card cannot carry numbers either.`);
+  }
+}

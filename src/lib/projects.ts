@@ -2,7 +2,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import { sectionIds, type Section } from './sections';
 import { isLocale } from '../i18n/utils';
 import { locales, type Locale } from '../i18n/ui';
-import { assertMatchingMedia } from './showcase-media';
+import { assertHiddenModelCard, assertMatchingMedia } from './showcase-media';
 
 export type { Section };
 /** Home-page section order: Build first, then Strategy, then Toolkit. */
@@ -50,6 +50,12 @@ function loadAll(): Promise<Project[]> {
       // The model card's stamp reads the dashboard's dataKind: no dashboard, no card.
       if (pair.some((p) => p.data.artifact?.kind === 'modelcard' && p.data.showcase?.media?.kind !== 'dashboard')) {
         throw new Error(`Project "${slug}" uses a modelcard artifact, which needs showcase.media of kind "dashboard".`);
+      }
+      for (const p of pair) {
+        const card = p.data.artifact;
+        if (card?.kind === 'modelcard') {
+          assertHiddenModelCard(slug, p.data.showcase?.media, [card.ariaLabel, card.model, card.data, card.task, card.intendedUse, card.caveats]);
+        }
       }
     }
     return all;

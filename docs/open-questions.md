@@ -244,3 +244,13 @@ as history; this prototype supersedes the old package presentation.
 - Receipt shown without price per owner decision, 17 Dec: retain item and quantity; omit both SAR amounts and the entire Item subtotal row.
 - Envelope uses “50 years” / “٥٠ سنة” instead of 2076 per owner decision, 17 Dec; row labels are “Keep secret for” / “يبقى سرًا”.
 - Amwaj videos (home showcase and case study) start paused per owner decision, 17 Dec; they replace the two homepage screenshots on the Amwaj case study (owner decision). Video files are the prototype's recordings, served from `public/media/amwaj/`.
+
+## Running dashboard pilot (`running`), Stage B — 17 Dec 2026
+
+- TODO(owner): the case study has no paragraph on why you built the dashboard or what it showed you. Only facts from `src/data/series/` are published (37 runs, 14 weeks, weekly distance 8.0–44.1 km, longest run 18.01 km, pace and average heart rate ranges); add your own sentence if you want one.
+- TODO(owner): cover image is the placeholder `src/assets/placeholders/project-cover.svg` (used for Open Graph and as the cover field; the home showcase draws the dashboard). Replace with a real image or a screenshot of the dashboard.
+- TODO(owner): confirm the model card's "Intended use" wording ("Showing my own training data" / "عرض بيانات تدريبي الشخصية") and add a "Tools" meta row (what the original dashboard was built with).
+- Source line reads "My Apple Watch (Apple Health export), 37 runs, 17 Sep – 17 Dec 2026", first person to match the rest of the site, instead of "Owner's Apple Watch". The date range is the export window; the first run in the data is on 19 Sep.
+- Heart-rate zone boundaries (bpm) are deliberately not shown: they are usually derived from maximum heart rate, which is not published.
+- Chart dates are formatted at build time ("14 Sep", "١٤ سبتمبر"); weekly bars are labelled by the Monday that starts each week.
+- On phones (560px and below) the dashboard's frame grows taller than the fixed 16:10 box, because the plot, legend, caption, source and stamp cannot fit legibly in it. That makes the home showcase about 160px taller on phones for every project while the running project is in the list (the showcase reserves the tallest panel). Desktop and tablet keep the fixed box.
