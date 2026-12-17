@@ -50,9 +50,8 @@ const projects = defineCollection({
       tags: z.array(z.string().min(1)),
       date: z.coerce.date(),
       links: z.array(z.object({ label: z.string().min(1), href: z.url() })).optional(),
-      // Home catalogue/showcase extras. A new project can omit all three.
+      // Home showcase extras. A new project can omit both.
       notes: z.array(text).length(3).optional(),
-      catalogue: z.object({ call: text, title: text, imprint: text, collation: text, subjects: text }).optional(),
       artifact: artifact.optional(),
       // Optional case-study header details (see docs/case-study-blocks.md); a project without them still renders
       kicker: z.string().min(1).optional(),

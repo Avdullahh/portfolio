@@ -36,7 +36,7 @@ function loadAll(): Promise<Project[]> {
         throw new Error(`Project "${slug}" has no ${missing.join(', ')} version; add src/content/projects/<locale>/${slug}.mdx`);
       }
       const pair = all.filter((p) => p.slug === slug);
-      for (const field of ['notes', 'catalogue', 'artifact'] as const) {
+      for (const field of ['notes', 'artifact'] as const) {
         const present = pair.filter((p) => p.data[field] !== undefined);
         if (present.length && present.length !== pair.length) {
           throw new Error(`Project "${slug}" must supply "${field}" in both languages or neither.`);

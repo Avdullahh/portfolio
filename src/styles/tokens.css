@@ -148,13 +148,10 @@
   --dur-med: 0.3s;
   --dur-slow: 0.45s;
 
-  /* Catalogue and paper objects: exact prototype palette and fixed geometry. */
+  /* Paper objects: exact prototype palette and fixed geometry. */
   --artifact-paper: #fbf6ec;
   --seal-light: #8a4a52;
   --seal-dark: #4e262c;
-  --catalogue-rule: color-mix(in srgb, var(--accent) 50%, transparent);
-  --catalogue-lines: color-mix(in srgb, var(--color-tobacco) 14%, transparent);
-  --catalogue-edge: color-mix(in srgb, var(--color-tobacco) 25%, transparent);
   --paper-shade: color-mix(in srgb, var(--text) 30%, transparent);
   --paper-shadow: color-mix(in srgb, var(--text) 16%, transparent);
   --receipt-edge: color-mix(in srgb, var(--rule) 60%, transparent);
@@ -162,7 +159,6 @@
   --envelope-fold: color-mix(in srgb, var(--color-tobacco) 35%, transparent);
   --fs-10-5: 0.65625rem;
   --fs-11-5: 0.71875rem;
-  --fs-12-5: 0.78125rem;
   --fs-20: 1.25rem;
   --fs-26: 1.625rem;
   --work-head-space: clamp(72px, 9vw, 112px);
@@ -170,14 +166,8 @@
   --tracking-stamp: .12em;
   --tracking-paper: .1em;
   --tracking-paper-wide: .14em;
-  --dur-card-shadow: .25s;
-  --dur-paper-delay: .12s;
   --dur-image: .5s;
   --dur-open: .18s;
-  --catalogue-indent: 3ch;
-  --shadow-catalogue: inset 0 0 0 1px var(--catalogue-edge);
-  --shadow-catalogue-active: inset 0 0 0 1px var(--color-tobacco);
-  --shadow-catalogue-hole: inset 0 2px 3px var(--paper-shade);
   --work-size-140: 140px;
   --work-size-1-5: 1.5px;
   --work-size-640: 640px;
@@ -190,15 +180,9 @@
   --work-size-560: 560px;
   --work-size-20: 20px;
   --work-size-320: 320px;
-  --catalogue-head-size: 76px;
-  --work-size-75: 75px;
-  --work-size-25: 25px;
   --work-size-26: 26px;
-  --work-size-82: 82px;
-  --catalogue-expanded-size: 282px;
   --work-size-22: 22px;
   --work-size-3: 3px;
-  --work-size-92: 92px;
   --showcase-aside-size: 240px;
   --showcase-aside-stacked-size: 220px;
   --shadow-receipt: 0 14px 26px var(--paper-shadow),inset 0 0 0 1px var(--receipt-edge);
