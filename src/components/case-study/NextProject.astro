@@ -17,7 +17,7 @@ const next = all[(all.findIndex((p) => p.slug === project.slug) + 1) % all.lengt
   <section class="next container" aria-labelledby="next-heading">
     <span class="cs-kicker" id="next-heading">{t('project.next')}</span>
     <a class="row halo" href={localeUrl(locale, `/projects/${next.slug}/`)}>
-      <span class="name">{next.data.title}</span>
+      <span class="name" data-vt-title={next.slug}>{next.data.title}</span>
       <span class="cs-tag">{next.data.tags[0] ?? next.data.section}</span>
       <span class="arr" aria-hidden="true">{t('arrow.forward')}</span>
     </a>

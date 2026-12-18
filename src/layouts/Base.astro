@@ -86,6 +86,46 @@ const preload = locale === 'ar' ? [plexArabic, markaziArabic] : [plexSansLatin, 
     <meta name="twitter:image:alt" content={ogImageAlt} />
     {preload.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
     <slot name="head" />
+    <script is:inline>
+      // Page morphs (global.css @view-transition). Names are given only to what should morph on this navigation:
+      // the island, and a project's title from the home showcase or "next project" into the case-study header.
+      // A language switch only cross-fades. Must run before first render, so it is inline in the head.
+      (() => {
+        if (!('onpagereveal' in window)) return;
+        const path = (u) => new URL(u, location.href).pathname;
+        const lang = (u) => (path(u).startsWith('/en/') ? 'en' : 'ar');
+        const slugOf = (u) => (/\/projects\/([^/]+)\/$/.exec(path(u)) || [])[1];
+        const named = [];
+        const name = (el, n) => {
+          if (!el) return;
+          el.style.viewTransitionName = n;
+          named.push(el);
+        };
+        const clear = () => named.splice(0).forEach((el) => el.style.removeProperty('view-transition-name'));
+        const onScreen = (el) => {
+          const r = el.getBoundingClientRect();
+          return r.width > 0 && r.bottom > 0 && r.top < innerHeight && !el.closest('.panel-copy, [hidden], [inert]');
+        };
+        addEventListener('pageswap', (e) => {
+          const to = e.activation && e.activation.entry && e.activation.entry.url;
+          if (!e.viewTransition || !to || lang(to) !== lang(location.href)) return;
+          name(document.querySelector('[data-island]'), 'island');
+          const slug = slugOf(to);
+          if (slug) name([...document.querySelectorAll('[data-vt-title="' + slug + '"]')].find(onScreen), 'project-title');
+          e.viewTransition.finished.finally(clear);
+        });
+        addEventListener('pagereveal', (e) => {
+          const from = window.navigation && navigation.activation && navigation.activation.from && navigation.activation.from.url;
+          if (!e.viewTransition || !from || lang(from) !== lang(location.href)) return;
+          name(document.querySelector('[data-island]'), 'island');
+          const own = slugOf(location.href);
+          if (own) name(document.querySelector('.cs-title[data-vt-title="' + own + '"]'), 'project-title');
+          e.viewTransition.finished.finally(clear);
+        });
+        // Back from the cache: never keep a name a showcase swap would duplicate
+        addEventListener('pageshow', (e) => { if (e.persisted) clear(); });
+      })();
+    </script>
   </head>
   <body>
     <a class="skip sr-only" href="#main">{t('a11y.skip')}</a>

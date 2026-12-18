@@ -126,6 +126,22 @@ a { color: var(--text); }
   to { mask-position: calc(50% - 50% * var(--dir)) 0; }
 }
 
+/* Page-to-page transitions (same-origin navigations, where supported; others navigate normally). The root
+   cross-fades; the project title and the island get names only for the navigations that should morph them
+   (set by the inline script in Base.astro), so they never take part in the showcase's own transitions. */
+@view-transition { navigation: auto; }
+::view-transition-group(root),
+::view-transition-group(project-title),
+::view-transition-group(island) {
+  animation-duration: var(--dur-page);
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: var(--dur-page); }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+
 /* Every animation must respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

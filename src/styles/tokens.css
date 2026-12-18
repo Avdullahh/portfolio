@@ -127,6 +127,8 @@
   /* Loading shimmer in a media box, and how long one pass takes; the reveal itself uses --dur-image */
   --shimmer: var(--rule);
   --dur-shimmer: 1.4s;
+  /* Page-to-page transition (cross-document view transition) */
+  --dur-page: 0.35s;
 
   /* Hero animation control and local name fade */
   --control-target: 44px;
