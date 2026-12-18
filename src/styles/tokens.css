@@ -121,6 +121,9 @@
   /* Popovers grow from their trigger: starting scale and duration */
   --pop-scale: 0.94;
   --dur-pop: 0.2s;
+  /* Send button while the form posts: bar thickness and one sweep of the running segment */
+  --send-bar-h: 3px;
+  --dur-send-run: 1.1s;
 
   /* Hero animation control and local name fade */
   --control-target: 44px;
