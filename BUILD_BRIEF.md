@@ -11,7 +11,7 @@ Turn my finished design into a production Astro site deployed on Netlify. The fo
 - Keep the output fully static (no server adapter).
 
 ## Design source
-- `design-reference/` holds my exported design. The `.dc.html` files use a design-tool format with a missing `support.js`, so they won't render directly. Read them for layout, copy, CSS, colours, fonts and interactions, and rebuild them faithfully as Astro components.
+- `design-reference/` holds my exported design (local only, git-ignored; it is not in the repository). The `.dc.html` files use a design-tool format with a missing `support.js`, so they won't render directly. Read them for layout, copy, CSS, colours, fonts and interactions, and rebuild them faithfully as Astro components.
 - Build from: Main (home), Amwaj, MindVault, JeddahLastMile, PostQuantum, FlightPunctuality, StarChart (background component).
 - Ignore: CaseStudy.dc.html (Echo, parked) and TypeOptions.dc.html (reference only).
 - Preserve the look: light old-library palette (walnut, oxblood, tobacco, parchment), Newsreader headings, IBM Plex Sans and Mono for text, Markazi Text and IBM Plex Sans Arabic for Arabic, the scroll-tied star chart background, ambient hero with typewriter line, morphing pill nav, featured project plus numbered project rows, playful micro-interactions.

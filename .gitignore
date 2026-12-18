@@ -12,3 +12,12 @@ Thumbs.db
 
 # Unprocessed originals supplied by the owner (the optimised copies live in src/assets)
 portfolio-images/
+
+# Working notes and design-tool exports stay local; they swamp PR diffs.
+/AGENTS.md
+/documents/
+/design-export/
+/design-reference/
+/docs/plans/
+/docs/showcase-ideas.md
+/docs/design-audit.md

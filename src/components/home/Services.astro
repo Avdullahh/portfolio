@@ -9,9 +9,8 @@ import { packages, notSureFormValue } from '../../data/packages';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = useTranslations(locale);
-const { nudge, steps, inclusions, addons } = home[locale].services;
+const { nudge, flow, inclusions, addons } = home[locale].services;
 const arrow = t('arrow.forward');
-const stepNo = new Intl.NumberFormat(locale === 'ar' ? 'ar-u-nu-arab' : 'en', { minimumIntegerDigits: 2, useGrouping: false });
 ---
 <section id="services" class="services container">
   <div class="svc-head">
@@ -22,6 +21,7 @@ const stepNo = new Intl.NumberFormat(locale === 'ar' ? 'ar-u-nu-arab' : 'en', { 
     <a class="btn btn-ink" href="#contact">{t('cta.start')} <span aria-hidden="true">{arrow}</span></a>
   </div>
 
+  <p class="pk-hint">{t('services.hint')}</p>
   <ul class="svc halo">
     {packages.map((p) => {
       const c = p[locale];
@@ -56,32 +56,45 @@ const stepNo = new Intl.NumberFormat(locale === 'ar' ? 'ar-u-nu-arab' : 'en', { 
     })}
   </ul>
 
-  <p class="pk-hint">{t('services.hint')}</p>
-  <div class="incl halo">
-    <span class="incl-label">{t('services.includes')}</span>
-    {inclusions.map((item) => <span class="incl-chip">{item}</span>)}
-  </div>
-  <div class="extras halo">
-    <div class="addons">
-      <h3>{t('services.addons')}</h3>
-      <ul>{addons.map((item) => <li><span>{item.label && <b>{item.label} </b>}{item.text}</span></li>)}</ul>
+  <div class="svc-extra svc-recede">
+    <div class="extra-head">
+      <h3 class="incl-label">{t('services.includes')}</h3>
+      <details class="addon">
+        <summary>{t('services.addons')}</summary>
+        <ul class="addon-pop" role="list">{addons.map((item) => (
+          <li><b>{item.name}:</b> {item.text}</li>
+        ))}</ul>
+      </details>
     </div>
-    <div class="nudge">
-      <h3>{nudge.title}</h3>
-      <p>{nudge.text}</p>
-      <a class="pick" href="#contact" data-package={notSureFormValue}>{t('services.ask')}</a>
+    <ul class="perks" role="list">
+      {inclusions.map((perk, i) => (
+        <li class="perk">
+          <span class="perk-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              {i === 0 && <><circle cx="12" cy="12" r="9" pathLength="1" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" pathLength="1" /></>}
+              {i === 1 && <><rect x="7" y="3" width="10" height="18" rx="2" pathLength="1" /><path d="M11 18h2" pathLength="1" /></>}
+              {i === 2 && <path d="M7 19a4 4 0 0 1-.6-7.96A6 6 0 0 1 17.9 10 4.5 4.5 0 0 1 17.5 19H7z" pathLength="1" />}
+              {i === 3 && <path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4" pathLength="1" />}
+            </svg>
+          </span>
+          <strong>{perk.title}</strong>
+          <span class="perk-text">{perk.text}</span>
+        </li>
+      ))}
+    </ul>
+    <div class="svc-foot halo">
+      <div class="flow-line">
+        <span class="incl-label">{t('services.flow')}</span>
+        <ol class="flow" role="list">{flow.map((step, i) => (
+          <li>{i > 0 && <span class="flow-arrow" aria-hidden="true">{arrow}</span>}{step}</li>
+        ))}</ol>
+      </div>
+      <p class="nudge">
+        {nudge.title}{' '}
+        <a class="ask-link" href="#contact" data-package={notSureFormValue}>{t('services.ask')} <span aria-hidden="true">{arrow}</span></a>
+      </p>
     </div>
   </div>
-
-  <ol class="steps halo">
-    {steps.map((s, i) => (
-      <li>
-        <span class="no-n">{stepNo.format(i + 1)}</span>
-        <strong>{s.title}</strong>
-        <span class="txt">{s.text}</span>
-      </li>
-    ))}
-  </ol>
 </section>
 
 <style>
@@ -104,11 +117,11 @@ const stepNo = new Intl.NumberFormat(locale === 'ar' ? 'ar-u-nu-arab' : 'en', { 
   .pk-more { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--dur-slow) var(--ease-out), visibility var(--dur-slow); }
   .pk-details { overflow: hidden; min-block-size: 0; display: flex; flex-direction: column; gap: var(--space-3); }
   .features { list-style: none; margin: 0; padding-block-start: var(--space-3); padding-inline: 0; border-block-start: 1px solid var(--ring-on-dark-faint); display: flex; flex-direction: column; gap: var(--space-2); font-size: calc(var(--fs-15) * var(--script-scale)); line-height: var(--lh-body); }
-  .features li, .addons li { display: grid; grid-template-columns: var(--space-4) minmax(0, 1fr); gap: var(--space-2); }
+  .features li { display: grid; grid-template-columns: var(--space-4) minmax(0, 1fr); gap: var(--space-2); }
   .features li::before { content: '✦'; content: '✦' / ''; color: var(--on-dark-muted); font-size: calc(var(--fs-11) * var(--script-scale)); line-height: 1.9; }
   .terms { display: flex; flex-direction: column; gap: var(--space-1); padding-block-start: var(--space-3); border-block-start: 1px solid var(--ring-on-dark-faint); font-family: var(--font-mono); font-size: calc(var(--fs-13) * var(--script-scale)); line-height: var(--lh-body); color: var(--on-dark-muted); }
   .no { font-size: calc(var(--fs-13) * var(--script-scale)); line-height: var(--lh-body); color: var(--on-dark-muted); }
-  .no b, .addons b { font-weight: 600; }
+  .no b { font-weight: 600; }
   :global(:lang(ar)) :is(.tier, .incl-label, .terms) { font-family: var(--font-body); text-transform: none; letter-spacing: 0; }
   .pick { align-self: flex-start; display: inline-flex; align-items: center; gap: var(--space-2); min-block-size: var(--tap-target); padding-inline: var(--space-4); border-radius: var(--radius-pill); background: transparent; color: var(--text); box-shadow: var(--inset-rule); font-size: calc(var(--fs-15) * var(--script-scale)); font-weight: 600; text-decoration: none; transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
   .pk .pick { margin-block-start: auto; }
@@ -128,29 +141,69 @@ const stepNo = new Intl.NumberFormat(locale === 'ar' ? 'ar-u-nu-arab' : 'en', { 
     .pk:not(.is-dismissed):hover .pick:hover, .pk.is-open .pick:hover { background: var(--on-dark); color: var(--text); }
   }
 
-  .pk-hint { margin-block-start: var(--space-3); font-size: calc(var(--fs-13) * var(--script-scale)); color: var(--text-faint); }
-  .incl { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
-  .incl { margin-block-start: var(--space-4); }
-  .incl-label { margin-inline-end: var(--space-1); }
-  .incl-chip { display: inline-flex; align-items: center; gap: var(--space-1); padding-block: var(--space-1); padding-inline: var(--space-3); border-radius: var(--radius-pill); background: var(--surface); box-shadow: var(--inset-rule); font-size: calc(var(--fs-sm) * var(--script-scale)); }
-  .incl-chip::before { content: '✦'; content: '✦' / ''; font-size: calc(var(--fs-11) * var(--script-scale)); color: var(--color-tobacco); }
-  .extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin-block-start: var(--space-5); }
-  .addons, .nudge { padding-block: var(--space-5); padding-inline: var(--space-5); border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--inset-rule); }
-  .extras h3 { font-size: calc(var(--fs-lg) * var(--script-scale)); line-height: var(--lh-display); }
-  .addons ul { display: flex; flex-direction: column; gap: var(--space-2); margin-block: var(--space-3) 0; padding: 0; list-style: none; font-size: calc(var(--fs-15) * var(--script-scale)); line-height: var(--lh-body); color: var(--text-muted); }
-  .addons li::before { content: '+'; content: '+' / ''; color: var(--color-tobacco); font-weight: 600; }
-  .addons b { color: var(--text); }
-  .nudge { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); }
-  .nudge p { color: var(--text-muted); }
-  .nudge .pick { margin-block-start: auto; }
-  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--service-step-min)), 1fr)); gap: var(--space-5); margin-block: var(--space-7) 0; padding: 0; list-style: none; }
-  .steps li { display: flex; flex-direction: column; gap: var(--space-1); padding-block-start: var(--space-5); border-block-start: 1px solid var(--rule); }
-  .no-n { font-family: var(--font-mono); font-size: calc(var(--fs-13) * var(--script-scale)); color: var(--text-muted); }
-  .steps strong { font-size: calc(var(--fs-md) * var(--script-scale)); font-weight: 600; }
-  .txt { color: var(--text-muted); line-height: var(--lh-body); }
+  .pk-hint { margin-block: calc(var(--space-4) * -1) var(--space-3); font-size: calc(var(--fs-xs) * var(--script-scale)); color: var(--text-muted); }
+
+  /* Included tiles: small paper cards in one row; hover lifts the tile and redraws its icon. */
+  .svc-extra { display: flex; flex-direction: column; gap: var(--space-3); margin-block-start: var(--space-6); }
+  .svc-extra h3.incl-label { margin: 0; font-weight: 400; }
+  .perks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+  .perk { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); min-inline-size: 0; padding: var(--space-4); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--inset-rule); overflow-wrap: break-word; transition: transform var(--dur-med) var(--ease-out), box-shadow var(--dur-med) var(--ease-out); }
+  .perk-icon { display: inline-grid; place-items: center; inline-size: var(--perk-icon); block-size: var(--perk-icon); margin-block-end: var(--space-2); border-radius: var(--radius-sm); color: var(--color-tobacco); box-shadow: var(--inset-rule); transition: background var(--dur-med) var(--ease-out), color var(--dur-med) var(--ease-out), box-shadow var(--dur-med) var(--ease-out); }
+  .perk-icon svg { inline-size: var(--service-glyph); block-size: var(--service-glyph); }
+  .perk-icon svg > * { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .perk strong { font-size: calc(var(--fs-15) * var(--script-scale)); font-weight: 600; line-height: var(--lh-snug); }
+  .perk-text { font-size: calc(var(--fs-sm) * var(--script-scale)); line-height: var(--lh-body); color: var(--text-muted); }
+  @keyframes perk-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @media (hover: hover) {
+    .perk:hover { transform: translateY(calc(var(--space-1) * -1)); box-shadow: var(--inset-rule), var(--shadow-float); }
+    .perk:hover .perk-icon { background: var(--color-walnut); color: var(--on-dark); box-shadow: none; }
+    .perk:hover .perk-icon svg > * { animation-name: perk-draw; animation-duration: var(--dur-slow); animation-timing-function: var(--ease-out); }
+  }
+
+  .svc-foot { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); padding-block-start: var(--space-2); font-size: calc(var(--fs-sm) * var(--script-scale)); line-height: var(--lh-body); color: var(--text-muted); }
+  .flow-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); min-inline-size: 0; }
+  .flow { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); margin: 0; padding: 0; list-style: none; }
+  .flow li { color: var(--text); }
+  .flow-arrow { margin-inline-end: var(--space-2); color: var(--color-tobacco); }
+  .extra-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); }
+  .nudge { margin: 0; color: var(--text); }
+  .ask-link { position: relative; color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: var(--space-1); }
+  /* A taller invisible hit area keeps the 44px target without stretching the line. */
+  .ask-link::after { content: ''; position: absolute; inset-block: calc((var(--tap-target) - 100%) / -2); inset-inline: calc(var(--space-1) * -1); }
+  .addon { position: relative; }
+  .addon summary { display: inline-flex; align-items: center; gap: var(--space-1); min-block-size: var(--tap-target); font-size: calc(var(--fs-sm) * var(--script-scale)); padding-inline: var(--space-4); border-radius: var(--radius-pill); box-shadow: var(--inset-rule); color: var(--text); font-weight: 600; list-style: none; cursor: pointer; }
+  .addon summary::-webkit-details-marker { display: none; }
+  .addon summary::before { content: '+'; content: '+' / ''; color: var(--color-tobacco); }
+  .addon[open] summary::before { content: '−'; content: '−' / ''; }
+  .addon summary:focus-visible, .ask-link:focus-visible { outline: 2px solid var(--accent); outline-offset: var(--space-1); }
+  .addon-pop { position: absolute; inset-block-start: calc(100% + var(--space-2)); inset-inline-end: 0; z-index: 2; display: flex; flex-direction: column; gap: var(--space-2); inline-size: max-content; max-inline-size: min(var(--addon-pop-max), calc(100vw - 2 * var(--space-4))); margin: 0; padding: var(--space-4); border-radius: var(--radius-sm); background: var(--surface); box-shadow: var(--inset-rule), var(--shadow-float); list-style: none; font-size: calc(var(--fs-13) * var(--script-scale)); color: var(--text); }
+  /* Bridges the gap so a hovering pointer can reach the panel. */
+  .addon-pop::before { content: ''; position: absolute; inset-block-end: 100%; inset-inline: 0; block-size: var(--space-2); }
+  .addon-pop li + li { padding-block-start: var(--space-2); border-block-start: 1px solid var(--rule); }
+  .addon-pop b { font-weight: 600; }
+  @media (hover: hover) {
+    .addon summary:hover { background: var(--color-walnut); color: var(--on-dark); }
+    .addon summary:hover::before { color: var(--on-dark); }
+    .ask-link:hover { color: var(--text); }
+  }
+  @media (max-width: 900px) {
+    .perks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .svc-extra { margin-block-start: var(--space-5); }
+  }
+  @media (max-width: 420px) {
+    .perk { padding: var(--space-3); }
+  }
+
+  /* Separate stacking contexts keep the open card (z-index 5) above the tiles. */
+  .svc-recede { position: relative; z-index: 0; }
+  @media (min-width: 901px) and (hover: hover) {
+    :where(.services.is-enhanced .svc-recede) { transition: opacity var(--dur-med) var(--ease-out), filter var(--dur-med) var(--ease-out); }
+    :where(.services.is-enhanced:has(.pk.is-open) .svc-recede) { opacity: var(--recede-opacity); filter: blur(var(--recede-blur)); }
+    .svc-recede:focus-within { opacity: 1; filter: none; }
+  }
 
   @media (max-width: 900px), (hover: none) {
-    .svc, .extras { grid-template-columns: minmax(0, 1fr); }
+    .svc { grid-template-columns: minmax(0, 1fr); }
     .pk { min-block-size: 0; }
     .pk-in, .services.is-enhanced .pk-in { position: relative; }
     /* Keep Choose above the expanding region; it remains the next keyboard stop. */
@@ -166,8 +219,13 @@ const stepNo = new Intl.NumberFormat(locale === 'ar' ? 'ar-u-nu-arab' : 'en', { 
   }
   @media (prefers-reduced-motion: reduce) {
     .pk-in, .pk-more, .pick { transition: none; }
+    .svc-recede { transition: none; filter: none; }
+    .perk, .perk-icon { transition: none; }
+    .perk:hover { transform: none; }
+    .perk:hover .perk-icon svg > * { animation: none; }
   }
   @media print {
+    .svc-recede { opacity: 1; filter: none; transition: none; }
     .svc { grid-template-columns: minmax(0, 1fr); }
     .pk { min-block-size: 0; }
     .pk-in, .services.is-enhanced .pk-in { position: relative; }
@@ -286,6 +344,31 @@ const stepNo = new Intl.NumberFormat(locale === 'ar' ? 'ar-u-nu-arab' : 'en', { 
         render(entry);
       });
     });
+    // Native details stay usable without JS; this adds hover-open, outside click and Escape.
+    const addon = section.querySelector<HTMLDetailsElement>('.addon');
+    if (addon) {
+      let pinned = false;
+      addon.addEventListener('pointerenter', (event) => {
+        if (hover.matches && event.pointerType !== 'touch') addon.open = true;
+      });
+      addon.addEventListener('pointerleave', () => { if (!pinned) addon.open = false; });
+      addon.querySelector('summary')?.addEventListener('click', (event) => {
+        event.preventDefault();
+        pinned = !(pinned && addon.open);
+        addon.open = pinned;
+      });
+      document.addEventListener('click', (event) => {
+        if (event.target instanceof Node && !addon.contains(event.target)) { pinned = false; addon.open = false; }
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || !addon.open) return;
+        const focused = addon.contains(document.activeElement);
+        pinned = false;
+        addon.open = false;
+        if (focused) { event.preventDefault(); addon.querySelector('summary')?.focus({ preventScroll: true }); }
+      });
+      hover.addEventListener('change', () => { pinned = false; addon.open = false; });
+    }
     section.classList.add('is-enhanced');
   }
 </script>

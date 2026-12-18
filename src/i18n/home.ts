@@ -12,7 +12,7 @@ export interface Job {
   text: string;
 }
 
-export interface Step {
+export interface Perk {
   title: string;
   text: string;
 }
@@ -21,13 +21,14 @@ export interface HomeContent {
   /** Typewriter lines. The first one is also rendered into the HTML. */
   phrases: readonly string[];
   services: {
-    /** The "not sure which package?" strip under the cards */
-    nudge: { title: string; text: string };
-    /** Owner-authored shared scope; confirm commitments in docs/open-questions.md. */
-    inclusions: readonly string[];
-    addons: readonly { label?: string; text: string }[];
-    /** How a project runs, in order */
-    steps: readonly Step[];
+    /** The "not sure which package?" question, on its own line before the ask link */
+    nudge: { title: string };
+    /** Owner-authored shared scope, one tile each; confirm commitments in docs/open-questions.md. */
+    inclusions: readonly Perk[];
+    /** Shown in the Add-ons panel as "name: text". */
+    addons: readonly { name: string; text: string }[];
+    /** How a project runs, in order: one short phrase per step */
+    flow: readonly string[];
   };
   about: {
     /** Heading in two tones: `a` is ink, `b` is the muted continuation. */
@@ -48,38 +49,21 @@ const en: HomeContent = {
     'I turn ideas into working products.',
   ],
   services: {
-    nudge: {
-      title: 'Not sure which fits?',
-      text: 'I can look into your market and competitors first, then recommend what to build.',
-    },
+    nudge: { title: 'Not sure which package is right for you?' },
     // TODO(owner): Confirm the shared scope and add-ons in the review log.
     inclusions: [
-      'Arabic and English, right to left',
-      'Designed for phones first',
-      '2 revision rounds',
-      'Free hosting in your name',
-      'Your current domain and email stay'
+      { title: 'Two languages', text: 'Arabic right to left, English left to right.' },
+      { title: 'Phone and desktop', text: 'Works well on both, with phones as the priority.' },
+      { title: 'Free hosting', text: 'In your name. Your current domain and email stay.' },
+      { title: 'Two rounds of changes', text: 'You review the site and tell me what to change, twice.' }
     ],
     addons: [
-      {
-        label: 'Care plan:',
-        text: 'up to 4 content updates a month, plus regular checks that the site and form work. Cancel anytime.'
-      },
-      {
-        text: 'Extra pages, beyond what your package covers'
-      },
-      {
-        text: '10 more products for your store'
-      },
-      {
-        text: 'Google listing on its own, set up or fixed'
-      }
+      { name: 'Care plan', text: 'Up to 4 content updates a month, plus regular checks that the site and contact form work. Cancel anytime.' },
+      { name: 'Extra pages', text: 'More pages than your package includes.' },
+      { name: 'More products', text: '10 more products in your store.' },
+      { name: 'Google listing', text: 'Your Google business listing set up or fixed, without a package.' }
     ],
-    steps: [
-      { title: 'First email', text: 'Tell me what you need. I reply with a few questions to check I’m the right fit.' },
-      { title: 'Proposal', text: 'Scope, price and timeline in writing before any work starts.' },
-      { title: 'Build and handover', text: 'Regular check-ins, then everything handed over and explained.' },
-    ],
+    flow: ['You email me', 'I send a written proposal with the price', 'I build the site and hand it over'],
   },
   about: {
     heading: { a: 'I build software', b: 'and shape strategy.' },
@@ -119,38 +103,21 @@ const ar: HomeContent = {
     'أحوّل فكرتك لمنتج يشتغل.',
   ],
   services: {
-    nudge: {
-      title: 'محتار أي باقة تناسبك؟',
-      text: 'أقدر أدرس سوقك ومنافسيك أول، وبعدها أقترح عليك إيش نبني.',
-    },
+    nudge: { title: 'محتار أي باقة تناسبك؟' },
     // TODO(owner): Confirm the shared scope and add-ons in the review log.
     inclusions: [
-      'عربي وإنجليزي، من اليمين لليسار',
-      'تصميم للجوال أولًا',
-      'جولتين تعديل',
-      'استضافة مجانية باسمك',
-      'دومينك وبريدك الحالي يبقون مثل ما هم'
+      { title: 'لغتين', text: 'العربي من اليمين لليسار، والإنجليزي من اليسار لليمين.' },
+      { title: 'للجوال والكمبيوتر', text: 'يشتغل زين على الاثنين، والأولوية للجوال.' },
+      { title: 'استضافة مجانية', text: 'باسمك، ودومينك وبريدك الحالي يبقون مثل ما هم.' },
+      { title: 'جولتين تعديل', text: 'تراجع الموقع وتقول لي إيش أعدل، مرتين.' }
     ],
     addons: [
-      {
-        label: 'باقة المتابعة الشهرية:',
-        text: 'حتى ٤ تحديثات للمحتوى في الشهر، وأتأكد إن الموقع والنموذج شغالين. توقفها متى ما تبغى.'
-      },
-      {
-        text: 'صفحات إضافية فوق اللي في باقتك'
-      },
-      {
-        text: '١٠ منتجات إضافية لمتجرك'
-      },
-      {
-        text: 'ملف Google لحاله، أجهزه أو أصححه'
-      }
+      { name: 'المتابعة الشهرية', text: 'حتى ٤ تحديثات للمحتوى في الشهر، وأتأكد بانتظام إن الموقع ونموذج التواصل شغالين. توقفها متى ما تبغى.' },
+      { name: 'صفحات إضافية', text: 'صفحات أكثر من اللي في باقتك.' },
+      { name: 'منتجات إضافية', text: '١٠ منتجات إضافية في متجرك.' },
+      { name: 'ملف Google', text: 'أجهز ملف نشاطك في Google أو أصححه، بدون باقة.' }
     ],
-    steps: [
-      { title: 'أول رسالة', text: 'قل لي إيش تحتاج. أرد عليك بكم سؤال عشان نتأكد إني الشخص المناسب.' },
-      { title: 'العرض', text: 'قبل ما نبدأ، يوصلك نطاق العمل والسعر والمدة كتابة.' },
-      { title: 'التنفيذ والتسليم', text: 'نتابع مع بعض بانتظام، وبالأخير أسلمك كل شيء وأشرحه لك.' },
-    ],
+    flow: ['ترسل لي', 'أرسل لك عرض مكتوب فيه السعر', 'أبني الموقع وأسلمك إياه'],
   },
   about: {
     heading: { a: 'أبني البرمجيات،', b: 'وأشتغل على الاستراتيجية.' },
