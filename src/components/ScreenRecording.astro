@@ -13,7 +13,7 @@ interface Props {
 const { webm, mp4, poster, label, width = 1280, height = 726 } = Astro.props;
 const image = await getImage({ src: resolveAsset(poster), width, format: 'webp' });
 ---
-<video data-recording controls muted loop playsinline preload="metadata" poster={image.src}
+<video data-recording data-reveal controls muted loop playsinline preload="metadata" poster={image.src}
   width={width} height={height} aria-label={label} style={`aspect-ratio: ${width} / ${height}`}>
   <source src={webm} type="video/webm" />
   <source src={mp4} type="video/mp4" />
@@ -28,3 +28,8 @@ const image = await getImage({ src: resolveAsset(poster), width, format: 'webp' 
     object-fit: contain;
   }
 </style>
+
+<script>
+  import { revealMedia } from '../scripts/media-reveal';
+  revealMedia();
+</script>

@@ -92,6 +92,40 @@ a { color: var(--text); }
 .glide-pill.is-instant { transition: none; }
 .glide-pill[hidden] { display: none; }
 
+/* Skeleton handoff for media ([data-reveal], src/scripts/media-reveal.ts). While waiting, the element's own
+   picture is pushed out of its box and a soft band sweeps over its background; once the picture is decoded,
+   a soft-edged mask sweeps the same way (the reading direction) and uncovers it. The box never changes size. */
+.media-wait {
+  object-position: -300vw 0 !important;
+  background-color: var(--surface);
+  background-image: linear-gradient(var(--shimmer-dir), transparent 35%, var(--shimmer) 50%, transparent 65%);
+  background-size: 300% 100%;
+  background-repeat: no-repeat;
+  animation-name: media-shimmer;
+  animation-duration: var(--dur-shimmer);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+.media-in {
+  mask-image: linear-gradient(var(--shimmer-dir), var(--text) 40%, transparent 60%);
+  mask-size: 300% 100%;
+  mask-repeat: no-repeat;
+  animation-name: media-uncover;
+  animation-duration: var(--dur-image);
+  animation-timing-function: var(--ease-out);
+  animation-fill-mode: both;
+}
+:root { --shimmer-dir: to right; }
+[dir='rtl'] { --shimmer-dir: to left; }
+@keyframes media-shimmer {
+  from { background-position: calc(50% + 50% * var(--dir)) 0; }
+  to { background-position: calc(50% - 50% * var(--dir)) 0; }
+}
+@keyframes media-uncover {
+  from { mask-position: calc(50% + 50% * var(--dir)) 0; }
+  to { mask-position: calc(50% - 50% * var(--dir)) 0; }
+}
+
 /* Every animation must respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
