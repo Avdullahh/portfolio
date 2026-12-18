@@ -116,8 +116,7 @@
   --service-glyph: 22px;
   --service-card-min: 340px;
   --measure-heading: 780px;
-  --timeline-dot: 1.75rem;
-  --timeline-active-ring: 0 0 0 2px var(--accent);
+  --perk-icon: 2.5rem;
   --addon-pop-max: 18rem;
 
   /* Hero animation control and local name fade */

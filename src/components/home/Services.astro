@@ -9,9 +9,8 @@ import { packages, notSureFormValue } from '../../data/packages';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = useTranslations(locale);
-const { nudge, steps, inclusions, addons } = home[locale].services;
+const { nudge, flow, inclusions, addons } = home[locale].services;
 const arrow = t('arrow.forward');
-const stepNo = new Intl.NumberFormat(locale === 'ar' ? 'ar-u-nu-arab' : 'en', { minimumIntegerDigits: 2, useGrouping: false });
 ---
 <section id="services" class="services container">
   <div class="svc-head">
@@ -57,36 +56,45 @@ const stepNo = new Intl.NumberFormat(locale === 'ar' ? 'ar-u-nu-arab' : 'en', { 
   </ul>
 
   <p class="pk-hint">{t('services.hint')}</p>
-  <div class="svc-fineprint halo svc-recede">
-    <div class="fineprint-line">
-      <span class="incl-label">{t('services.includes')}</span>{' '}
-      <ul class="fineprint-inclusions" role="list">{inclusions.map((item) => <li>{item}</li>)}</ul>
-    </div>
-    <div class="fineprint-row">
-      <div class="fineprint-line">
-        <span class="incl-label">{t('services.addons')}</span>{' '}
-        <ul class="fineprint-addons" role="list">{addons.map((item) => (
-          <li><details class="addon" name="svc-addon"><summary>{item.name}</summary><span class="addon-pop">{item.label && <b>{item.label} </b>}{item.text}</span></details></li>
+  <div class="svc-extra svc-recede">
+    <div class="extra-head">
+      <h3 class="incl-label">{t('services.includes')}</h3>
+      <details class="addon">
+        <summary>{t('services.addons')}</summary>
+        <ul class="addon-pop" role="list">{addons.map((item) => (
+          <li>{item.label ? <><b>{item.label}</b> {item.text}</> : item.text}</li>
         ))}</ul>
+      </details>
+    </div>
+    <ul class="perks" role="list">
+      {inclusions.map((perk, i) => (
+        <li class="perk">
+          <span class="perk-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              {i === 0 && <><circle cx="12" cy="12" r="9" pathLength="1" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" pathLength="1" /></>}
+              {i === 1 && <><rect x="7" y="3" width="10" height="18" rx="2" pathLength="1" /><path d="M11 18h2" pathLength="1" /></>}
+              {i === 2 && <path d="M7 19a4 4 0 0 1-.6-7.96A6 6 0 0 1 17.9 10 4.5 4.5 0 0 1 17.5 19H7z" pathLength="1" />}
+              {i === 3 && <path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4" pathLength="1" />}
+            </svg>
+          </span>
+          <strong>{perk.title}</strong>
+          <span class="perk-text">{perk.text}</span>
+        </li>
+      ))}
+    </ul>
+    <div class="svc-foot halo">
+      <div class="flow-line">
+        <span class="incl-label">{t('services.flow')}</span>
+        <ol class="flow" role="list">{flow.map((step, i) => (
+          <li>{i > 0 && <span class="flow-arrow" aria-hidden="true">{arrow}</span>}{step}</li>
+        ))}</ol>
       </div>
-      <p class="fineprint-nudge">
-        <b>{nudge.title}</b>{' '}
-        <a class="fineprint-link" href="#contact" data-package={notSureFormValue}>{t('services.ask')} <span aria-hidden="true">{arrow}</span></a>
+      <p class="nudge">
+        {nudge.title}{' '}
+        <a class="ask-link" href="#contact" data-package={notSureFormValue}>{t('services.ask')} <span aria-hidden="true">{arrow}</span></a>
       </p>
     </div>
   </div>
-
-  <ol class="steps halo svc-recede">
-    {steps.map((s, i) => (
-      <li>
-        <div class="step-head">
-          <span class="no-n">{stepNo.format(i + 1)}</span>
-          <strong>{s.title}</strong>
-        </div>
-        <span class="txt" id={`step-txt-${i}`}>{s.text}</span>
-      </li>
-    ))}
-  </ol>
 </section>
 
 <style>
@@ -134,77 +142,60 @@ const stepNo = new Intl.NumberFormat(locale === 'ar' ? 'ar-u-nu-arab' : 'en', { 
   }
 
   .pk-hint { margin-block: var(--space-3); font-size: calc(var(--fs-11) * var(--script-scale)); color: var(--text-faint); }
-  .svc-fineprint { display: flex; flex-direction: column; gap: var(--space-2); padding-block: var(--space-4); border-block: 1px solid var(--rule); font-size: calc(var(--fs-xs) * var(--script-scale)); line-height: var(--lh-body); color: var(--text-muted); overflow-wrap: break-word; }
-  .fineprint-line { min-inline-size: 0; }
-  /* Plain bold labels: the mono caps label is too wide to keep each line to one row. */
-  .svc-fineprint .incl-label { margin-inline-end: var(--space-2); font-family: var(--font-body); font-size: inherit; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--text); }
-  .fineprint-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2) var(--space-4); }
-  .fineprint-inclusions, .fineprint-addons { display: inline; margin: 0; padding: 0; list-style: none; }
-  .fineprint-inclusions li, .fineprint-addons li { display: inline; }
-  .fineprint-inclusions li + li::before { content: '·'; content: '·' / ''; margin-inline: var(--space-2); color: var(--color-tobacco); }
-  .fineprint-addons li + li { margin-inline-start: var(--space-3); }
-  .addon { display: inline-block; position: relative; }
-  .addon summary { list-style: none; white-space: nowrap; cursor: pointer; text-decoration-line: underline; text-decoration-style: dotted; text-underline-offset: var(--space-1); }
-  .addon summary::-webkit-details-marker { display: none; }
-  .addon summary::before { content: '+'; content: '+' / ''; margin-inline-end: var(--space-1); color: var(--color-tobacco); font-weight: 600; }
-  .addon summary:focus-visible, .step-head:focus-visible { outline: 2px solid var(--accent); outline-offset: var(--space-1); }
-  .addon-pop { position: absolute; inset-block-end: calc(100% + var(--space-2)); inset-inline-start: 0; inline-size: max-content; max-inline-size: var(--addon-pop-max); padding: var(--space-3); border-radius: var(--radius-xs); background: var(--surface); box-shadow: var(--shadow-float); font-size: calc(var(--fs-13) * var(--script-scale)); color: var(--text); z-index: 2; }
-  /* Later add-ons sit near the line end: open their bubble towards the line start (also without JS). */
-  .fineprint-addons li:nth-last-child(-n + 2) .addon-pop, .addon.is-flipped .addon-pop { inset-inline: auto 0; }
-  /* Bridge the visual gap so a pointer can move into the bubble. */
-  .addon-pop::after { content: ''; position: absolute; inset-block-start: 100%; inset-inline: 0; block-size: var(--space-2); }
-  .fineprint-addons b, .fineprint-nudge b { color: var(--text); font-weight: 600; }
-  .fineprint-nudge { min-inline-size: 0; margin: 0; }
-  .fineprint-link { position: relative; color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: var(--space-1); }
-  /* A taller invisible hit area keeps the tap target without stretching the line. */
-  .fineprint-link::after { content: ''; position: absolute; inset-block: calc(var(--space-3) * -1); inset-inline: calc(var(--space-1) * -1); }
-  .fineprint-link:focus-visible { outline: 2px solid var(--accent); outline-offset: var(--space-1); }
+
+  /* Included tiles: small paper cards in one row; hover lifts the tile and redraws its icon. */
+  .svc-extra { display: flex; flex-direction: column; gap: var(--space-3); margin-block-start: var(--space-6); }
+  .svc-extra h3.incl-label { margin: 0; font-weight: 400; }
+  .perks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+  .perk { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); min-inline-size: 0; padding: var(--space-4); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--inset-rule); overflow-wrap: break-word; transition: transform var(--dur-med) var(--ease-out), box-shadow var(--dur-med) var(--ease-out); }
+  .perk-icon { display: inline-grid; place-items: center; inline-size: var(--perk-icon); block-size: var(--perk-icon); margin-block-end: var(--space-2); border-radius: var(--radius-sm); color: var(--color-tobacco); box-shadow: var(--inset-rule); transition: background var(--dur-med) var(--ease-out), color var(--dur-med) var(--ease-out), box-shadow var(--dur-med) var(--ease-out); }
+  .perk-icon svg { inline-size: var(--service-glyph); block-size: var(--service-glyph); }
+  .perk-icon svg > * { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .perk strong { font-size: calc(var(--fs-15) * var(--script-scale)); font-weight: 600; line-height: var(--lh-snug); }
+  .perk-text { font-size: calc(var(--fs-sm) * var(--script-scale)); line-height: var(--lh-body); color: var(--text-muted); }
+  @keyframes perk-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
   @media (hover: hover) {
-    .fineprint-link:hover { color: var(--text); }
-  }
-  @media (max-width: 900px) {
-    .addon { position: static; }
-    .addon-pop, .fineprint-addons li:nth-last-child(-n + 2) .addon-pop, .addon.is-flipped .addon-pop { inset-inline: 0; inline-size: auto; max-inline-size: none; }
+    .perk:hover { transform: translateY(calc(var(--space-1) * -1)); box-shadow: var(--inset-rule), var(--shadow-float); }
+    .perk:hover .perk-icon { background: var(--color-walnut); color: var(--on-dark); box-shadow: none; }
+    .perk:hover .perk-icon svg > * { animation-name: perk-draw; animation-duration: var(--dur-slow); animation-timing-function: var(--ease-out); }
   }
 
-  /* Separate stacking contexts keep the open card (z-index 5) above the
-     fine print and timeline, including the timeline's halo decoration. */
+  .svc-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-5); padding-block-start: var(--space-2); font-size: calc(var(--fs-sm) * var(--script-scale)); line-height: var(--lh-body); color: var(--text-muted); }
+  .flow-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); min-inline-size: 0; }
+  .flow { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); margin: 0; padding: 0; list-style: none; }
+  .flow li { color: var(--text); }
+  .flow-arrow { margin-inline-end: var(--space-2); color: var(--color-tobacco); }
+  .extra-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); }
+  .nudge { margin: 0; }
+  .ask-link { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: var(--space-1); }
+  .addon { position: relative; }
+  .addon summary { display: inline-flex; align-items: center; gap: var(--space-1); min-block-size: var(--tap-target); font-size: calc(var(--fs-sm) * var(--script-scale)); padding-inline: var(--space-4); border-radius: var(--radius-pill); box-shadow: var(--inset-rule); color: var(--text); font-weight: 600; list-style: none; cursor: pointer; }
+  .addon summary::-webkit-details-marker { display: none; }
+  .addon summary::before { content: '+'; content: '+' / ''; color: var(--color-tobacco); }
+  .addon[open] summary::before { content: '−'; content: '−' / ''; }
+  .addon summary:focus-visible, .ask-link:focus-visible { outline: 2px solid var(--accent); outline-offset: var(--space-1); }
+  .addon-pop { position: absolute; inset-block-start: calc(100% + var(--space-2)); inset-inline-end: 0; z-index: 2; display: flex; flex-direction: column; gap: var(--space-2); inline-size: max-content; max-inline-size: min(var(--addon-pop-max), calc(100vw - 2 * var(--space-4))); margin: 0; padding: var(--space-4); border-radius: var(--radius-sm); background: var(--surface); box-shadow: var(--inset-rule), var(--shadow-float); list-style: none; font-size: calc(var(--fs-13) * var(--script-scale)); color: var(--text); }
+  .addon-pop li + li { padding-block-start: var(--space-2); border-block-start: 1px solid var(--rule); }
+  .addon-pop b { font-weight: 600; }
+  @media (hover: hover) {
+    .addon summary:hover { background: var(--color-walnut); color: var(--on-dark); }
+    .addon summary:hover::before { color: var(--on-dark); }
+    .ask-link:hover { color: var(--text); }
+  }
+  @media (max-width: 900px) {
+    .perks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .svc-extra { margin-block-start: var(--space-5); }
+  }
+  @media (max-width: 420px) {
+    .perk { padding: var(--space-3); }
+  }
+
+  /* Separate stacking contexts keep the open card (z-index 5) above the tiles. */
   .svc-recede { position: relative; z-index: 0; }
   @media (min-width: 901px) and (hover: hover) {
     :where(.services.is-enhanced .svc-recede) { transition: opacity var(--dur-med) var(--ease-out), filter var(--dur-med) var(--ease-out); }
     :where(.services.is-enhanced:has(.pk.is-open) .svc-recede) { opacity: var(--recede-opacity); filter: blur(var(--recede-blur)); }
     .svc-recede:focus-within { opacity: 1; filter: none; }
-  }
-  .svc-fineprint { z-index: 1; }
-  .step-head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); }
-  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); margin-block: var(--space-5) 0; padding: 0; list-style: none; }
-  .steps li { position: relative; min-inline-size: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); overflow-wrap: break-word; }
-  /* Each empty connector spans only the space between adjacent dot rings. */
-  .steps li:not(:last-child)::after { content: ''; position: absolute; inset-block-start: calc(var(--timeline-dot) / 2); inset-inline-start: var(--timeline-dot); inline-size: calc(100% + var(--space-5) - var(--timeline-dot)); block-size: 1px; background: var(--rule); }
-  .steps .no-n { display: grid; place-items: center; flex-shrink: 0; inline-size: var(--timeline-dot); block-size: var(--timeline-dot); margin-block-end: var(--space-2); border: 1px solid var(--rule); border-radius: var(--radius-circle); font-family: var(--font-mono); font-size: calc(var(--fs-11) * var(--script-scale)); line-height: var(--lh-tight); color: var(--text-muted); }
-  :global(:lang(ar)) .steps .no-n { font-family: var(--font-body); font-size: calc(var(--fs-13) * var(--script-scale)); }
-  .steps strong { font-size: calc(var(--fs-15) * var(--script-scale)); font-weight: 600; line-height: var(--lh-snug); }
-  .steps .txt { font-size: calc(var(--fs-sm) * var(--script-scale)); color: var(--text-muted); line-height: var(--lh-body); }
-  @media (max-width: 900px) {
-    .steps { grid-template-columns: minmax(0, 1fr); }
-    .steps li { display: grid; grid-template-columns: var(--timeline-dot) minmax(0, 1fr); grid-template-rows: minmax(var(--timeline-dot), auto) auto; column-gap: var(--space-3); align-items: start; }
-    .steps li:not(:last-child)::after { inset-block-start: var(--timeline-dot); inset-inline-start: calc(var(--timeline-dot) / 2); inline-size: 1px; block-size: calc(100% + var(--space-5) - var(--timeline-dot)); }
-    .step-head { display: contents; }
-    .steps .no-n { grid-column: 1; grid-row: 1 / 3; margin-block-end: 0; }
-    .steps strong { grid-column: 2; align-self: center; }
-    .steps .txt { grid-column: 2; }
-    .services.is-enhanced .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .services.is-enhanced .steps li { display: contents; }
-    .services.is-enhanced .steps li::after { content: none; }
-    .services.is-enhanced .step-head { position: relative; display: flex; grid-row: 1; min-inline-size: 0; min-block-size: var(--tap-target); cursor: pointer; }
-    .services.is-enhanced .steps li:nth-child(1) .step-head { grid-column: 1; }
-    .services.is-enhanced .steps li:nth-child(2) .step-head { grid-column: 2; }
-    .services.is-enhanced .steps li:nth-child(3) .step-head { grid-column: 3; }
-    .services.is-enhanced .steps li:not(:last-child) .step-head::after { content: ''; position: absolute; inset-block-start: calc(var(--timeline-dot) / 2); inset-inline-start: var(--timeline-dot); inline-size: calc(100% + var(--space-5) - var(--timeline-dot)); block-size: 1px; background: var(--rule); }
-    .services.is-enhanced .steps strong { align-self: auto; font-size: calc(var(--fs-13) * var(--script-scale)); }
-    .services.is-enhanced .steps .txt { grid-row: 2; grid-column: 1 / -1; }
-    .services.is-enhanced .step-head[aria-expanded="true"] .no-n { border-color: var(--accent); box-shadow: var(--timeline-active-ring); background: var(--surface); }
-
   }
 
   @media (max-width: 900px), (hover: none) {
@@ -225,6 +216,9 @@ const stepNo = new Intl.NumberFormat(locale === 'ar' ? 'ar-u-nu-arab' : 'en', { 
   @media (prefers-reduced-motion: reduce) {
     .pk-in, .pk-more, .pick { transition: none; }
     .svc-recede { transition: none; filter: none; }
+    .perk, .perk-icon { transition: none; }
+    .perk:hover { transform: none; }
+    .perk:hover .perk-icon svg > * { animation: none; }
   }
   @media print {
     .svc-recede { opacity: 1; filter: none; transition: none; }
@@ -346,98 +340,31 @@ const stepNo = new Intl.NumberFormat(locale === 'ar' ? 'ar-u-nu-arab' : 'en', { 
         render(entry);
       });
     });
-    // Native details remain usable without this hover/click enhancement.
-    const addons = Array.from(section.querySelectorAll<HTMLDetailsElement>('.addon'));
-    const pinnedAddons = new Set<HTMLDetailsElement>();
-    const closeAddon = (addon: HTMLDetailsElement) => {
-      pinnedAddons.delete(addon);
-      addon.open = false;
-    };
-    const openAddon = (addon: HTMLDetailsElement) => {
-      addons.forEach((other) => { if (other !== addon) closeAddon(other); });
-      addon.open = true;
-    };
-    addons.forEach((addon) => {
-      const summary = addon.querySelector('summary');
+    // Native details stay usable without JS; this adds hover-open, outside click and Escape.
+    const addon = section.querySelector<HTMLDetailsElement>('.addon');
+    if (addon) {
+      let pinned = false;
       addon.addEventListener('pointerenter', (event) => {
-        if (hover.matches && event.pointerType !== 'touch') openAddon(addon);
+        if (hover.matches && event.pointerType !== 'touch') addon.open = true;
       });
-      addon.addEventListener('pointerleave', () => {
-        if (!pinnedAddons.has(addon)) closeAddon(addon);
-      });
-      summary?.addEventListener('click', (event) => {
+      addon.addEventListener('pointerleave', () => { if (!pinned) addon.open = false; });
+      addon.querySelector('summary')?.addEventListener('click', (event) => {
         event.preventDefault();
-        if (pinnedAddons.has(addon)) closeAddon(addon);
-        else {
-          openAddon(addon);
-          pinnedAddons.add(addon);
-        }
+        pinned = !(pinned && addon.open);
+        addon.open = pinned;
       });
-      addon.addEventListener('toggle', () => {
-        if (addon.open) {
-          // Keep the bubble on screen when enlarged text pushes its trigger to an edge.
-          addon.classList.remove('is-flipped');
-          const pop = addon.querySelector<HTMLElement>('.addon-pop');
-          const box = pop?.getBoundingClientRect();
-          if (box && (box.left < 0 || box.right > document.documentElement.clientWidth)) addon.classList.add('is-flipped');
-        }
-        if (addon.open) addons.forEach((other) => { if (other !== addon) closeAddon(other); });
-        else pinnedAddons.delete(addon);
+      document.addEventListener('click', (event) => {
+        if (event.target instanceof Node && !addon.contains(event.target)) { pinned = false; addon.open = false; }
       });
-    });
-    document.addEventListener('click', (event) => {
-      if (!(event.target instanceof Node)) return;
-      addons.forEach((addon) => { if (!addon.contains(event.target as Node)) closeAddon(addon); });
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape') return;
-      addons.filter((addon) => addon.open).forEach((addon) => {
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || !addon.open) return;
         const focused = addon.contains(document.activeElement);
-        closeAddon(addon);
-        if (focused) {
-          event.preventDefault();
-          addon.querySelector('summary')?.focus({ preventScroll: true });
-        }
+        pinned = false;
+        addon.open = false;
+        if (focused) { event.preventDefault(); addon.querySelector('summary')?.focus({ preventScroll: true }); }
       });
-    });
-    hover.addEventListener('change', () => addons.forEach(closeAddon));
-
-    const phone = window.matchMedia('(max-width: 900px)');
-    const stepEntries = Array.from(section.querySelectorAll<HTMLElement>('.steps li')).flatMap((step) => {
-      const head = step.querySelector<HTMLElement>('.step-head');
-      const text = step.querySelector<HTMLElement>('.txt');
-      return head && text ? [{ head, text }] : [];
-    });
-    let activeStep = 0;
-    const renderSteps = () => {
-      stepEntries.forEach(({ head, text }, i) => {
-        if (phone.matches) {
-          head.setAttribute('role', 'button');
-          head.tabIndex = 0;
-          head.setAttribute('aria-expanded', String(i === activeStep));
-          head.setAttribute('aria-controls', text.id);
-          text.hidden = i !== activeStep;
-        } else {
-          ['role', 'tabindex', 'aria-expanded', 'aria-controls'].forEach((attr) => head.removeAttribute(attr));
-          text.hidden = false;
-        }
-      });
-    };
-    stepEntries.forEach(({ head }, i) => {
-      const activate = () => {
-        if (!phone.matches) return;
-        activeStep = i;
-        renderSteps();
-      };
-      head.addEventListener('click', activate);
-      head.addEventListener('keydown', (event) => {
-        if (!phone.matches || (event.key !== 'Enter' && event.key !== ' ')) return;
-        event.preventDefault();
-        activate();
-      });
-    });
-    phone.addEventListener('change', renderSteps);
-    renderSteps();
+      hover.addEventListener('change', () => { pinned = false; addon.open = false; });
+    }
     section.classList.add('is-enhanced');
   }
 </script>

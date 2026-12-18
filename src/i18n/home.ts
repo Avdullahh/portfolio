@@ -12,7 +12,7 @@ export interface Job {
   text: string;
 }
 
-export interface Step {
+export interface Perk {
   title: string;
   text: string;
 }
@@ -21,14 +21,14 @@ export interface HomeContent {
   /** Typewriter lines. The first one is also rendered into the HTML. */
   phrases: readonly string[];
   services: {
-    /** The "not sure which package?" strip under the cards */
-    nudge: { title: string; text: string };
-    /** Owner-authored shared scope; confirm commitments in docs/open-questions.md. */
-    inclusions: readonly string[];
+    /** The "not sure which package?" question before the ask link */
+    nudge: { title: string };
+    /** Owner-authored shared scope, one tile each; confirm commitments in docs/open-questions.md. */
+    inclusions: readonly Perk[];
     /** `name` is the short form shown inline; `label` + `text` is the full description in its popover. */
     addons: readonly { name: string; label?: string; text: string }[];
-    /** How a project runs, in order */
-    steps: readonly Step[];
+    /** How a project runs, in order: one short phrase per step */
+    flow: readonly string[];
   };
   about: {
     /** Heading in two tones: `a` is ink, `b` is the muted continuation. */
@@ -49,17 +49,13 @@ const en: HomeContent = {
     'I turn ideas into working products.',
   ],
   services: {
-    nudge: {
-      title: 'Not sure which fits?',
-      text: 'I can look into your market and competitors first, then recommend what to build.',
-    },
+    nudge: { title: 'Not sure which fits?' },
     // TODO(owner): Confirm the shared scope and add-ons in the review log.
     inclusions: [
-      'Arabic and English, right to left',
-      'Designed for phones first',
-      '2 revision rounds',
-      'Free hosting in your name',
-      'Your current domain and email stay'
+      { title: 'Arabic and English', text: 'Both languages, laid out right to left.' },
+      { title: 'Phones first', text: 'Designed for the phone, then wider screens.' },
+      { title: 'Hosting in your name', text: 'Free hosting; your domain and email stay.' },
+      { title: '2 revision rounds', text: 'Two rounds of changes to get it right.' }
     ],
     addons: [
       {
@@ -80,11 +76,7 @@ const en: HomeContent = {
         text: 'Google listing on its own, set up or fixed'
       }
     ],
-    steps: [
-      { title: 'First email', text: 'Tell me what you need. I reply with a few questions to check I’m the right fit.' },
-      { title: 'Proposal', text: 'Scope, price and timeline in writing before any work starts.' },
-      { title: 'Build and handover', text: 'Regular check-ins, then everything handed over and explained.' },
-    ],
+    flow: ['Email me', 'Get a written proposal with the price', 'I build it and hand it over'],
   },
   about: {
     heading: { a: 'I build software', b: 'and shape strategy.' },
@@ -124,17 +116,13 @@ const ar: HomeContent = {
     'أحوّل فكرتك لمنتج يشتغل.',
   ],
   services: {
-    nudge: {
-      title: 'محتار أي باقة تناسبك؟',
-      text: 'أقدر أدرس سوقك ومنافسيك أول، وبعدها أقترح عليك إيش نبني.',
-    },
+    nudge: { title: 'محتار أي باقة تناسبك؟' },
     // TODO(owner): Confirm the shared scope and add-ons in the review log.
     inclusions: [
-      'عربي وإنجليزي، من اليمين لليسار',
-      'تصميم للجوال أولًا',
-      'جولتين تعديل',
-      'استضافة مجانية باسمك',
-      'دومينك وبريدك الحالي يبقون مثل ما هم'
+      { title: 'عربي وإنجليزي', text: 'اللغتين، وباتجاه صحيح من اليمين لليسار.' },
+      { title: 'الجوال أولًا', text: 'أصمم للجوال أول، وبعدها الشاشات الأكبر.' },
+      { title: 'استضافة باسمك', text: 'استضافة مجانية، ودومينك وبريدك يبقون مثل ما هم.' },
+      { title: 'جولتين تعديل', text: 'جولتين تعديل عشان يطلع مثل ما تبغاه.' }
     ],
     addons: [
       {
@@ -155,11 +143,7 @@ const ar: HomeContent = {
         text: 'ملف Google لحاله، أجهزه أو أصححه'
       }
     ],
-    steps: [
-      { title: 'أول رسالة', text: 'قل لي إيش تحتاج. أرد عليك بكم سؤال عشان نتأكد إني الشخص المناسب.' },
-      { title: 'العرض', text: 'قبل ما نبدأ، يوصلك نطاق العمل والسعر والمدة كتابة.' },
-      { title: 'التنفيذ والتسليم', text: 'نتابع مع بعض بانتظام، وبالأخير أسلمك كل شيء وأشرحه لك.' },
-    ],
+    flow: ['راسلني', 'يوصلك عرض مكتوب فيه السعر', 'أبنيه وأسلمك كل شيء'],
   },
   about: {
     heading: { a: 'أبني البرمجيات،', b: 'وأشتغل على الاستراتيجية.' },
