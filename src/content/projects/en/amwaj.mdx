@@ -19,21 +19,50 @@ meta:
   - { label: 'Business', value: 'Retail and wholesale sanitary ware' }
   - { label: 'Stack', value: 'Astro, Tailwind, Netlify, Cloudflare, Microsoft 365, Amazon.sa' }
   - { label: 'Year', value: '2026' }
+showcase:
+  media:
+    kind: video
+    title: www.amwajk.com
+    recordings:
+      en:
+        webm: /media/amwaj/scroll-en.webm
+        mp4: /media/amwaj/scroll-en.mp4
+        poster: amwaj/video-poster-en.jpg
+        labelKey: video.amwaj.en
+      ar:
+        webm: /media/amwaj/scroll-ar.webm
+        mp4: /media/amwaj/scroll-ar.mp4
+        poster: amwaj/video-poster-ar.jpg
+        labelKey: video.amwaj.ar
+notes:
+  - "Arabic first, right to left, with English alongside"
+  - "Domain and email secured with SPF, DKIM and DMARC"
+  - "Amazon.sa store, live and selling"
+artifact:
+  kind: "receipt"
+  ariaLabel: "Receipt for the first Amazon.sa sale"
+  header: "AMAZON.SA"
+  subtitle: "First sale"
+  date: "11 Nov 2026"
+  time: "4:20 PM"
+  item: "Tredex basin mixer tap, single lever, chrome"
+  quantity: "Qty 1"
+  footer: "Fulfilled by Amazon · Next-day delivery"
 ---
 
 <Section space="tight">
 
-<Tabs id="site-language" label="Site language" title="One site, two languages" initial={0}>
+<Tabs id="site-language" label="Site language" title="One site, two languages" initial={0} videoControls locale="en">
 
 <Tab label="English">
 
-<Figure variant="browser" url="www.amwajk.com" src="amwaj/home-en.png" width={1907} height={1078} alt="Amwaj Alkhaleej homepage in English" />
+<Video url="www.amwajk.com" webm="/media/amwaj/scroll-en.webm" mp4="/media/amwaj/scroll-en.mp4" poster="amwaj/video-poster-en.jpg" label="Scrolling through the English Amwaj Alkhaleej site" />
 
 </Tab>
 
 <Tab label="العربية">
 
-<Figure variant="browser" url="www.amwajk.com" src="amwaj/home-ar.png" width={1903} height={1078} alt="الصفحة الرئيسية لمؤسسة أمواج الخليج بالعربية" altLang="ar" />
+<Video url="www.amwajk.com" webm="/media/amwaj/scroll-ar.webm" mp4="/media/amwaj/scroll-ar.mp4" poster="amwaj/video-poster-ar.jpg" label="Scrolling through the Arabic Amwaj Alkhaleej site" />
 
 </Tab>
 

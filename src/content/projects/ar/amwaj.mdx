@@ -19,21 +19,50 @@ meta:
   - { label: 'النشاط', value: 'أدوات صحية، تجزئة وجملة' }
   - { label: 'التقنيات', value: 'Astro, Tailwind, Netlify, Cloudflare, Microsoft 365, Amazon.sa' }
   - { label: 'السنة', value: '٢٠٢٦' }
+showcase:
+  media:
+    kind: video
+    title: www.amwajk.com
+    recordings:
+      en:
+        webm: /media/amwaj/scroll-en.webm
+        mp4: /media/amwaj/scroll-en.mp4
+        poster: amwaj/video-poster-en.jpg
+        labelKey: video.amwaj.en
+      ar:
+        webm: /media/amwaj/scroll-ar.webm
+        mp4: /media/amwaj/scroll-ar.mp4
+        poster: amwaj/video-poster-ar.jpg
+        labelKey: video.amwaj.ar
+notes:
+  - "العربي أولًا من اليمين لليسار، والإنجليزي معه"
+  - "دومين وبريد محميين بـ SPF، DKIM، DMARC"
+  - "متجر على أمازون السعودية، شغال ويبيع"
+artifact:
+  kind: "receipt"
+  ariaLabel: "إيصال أول عملية بيع على أمازون السعودية"
+  header: "أمازون السعودية"
+  subtitle: "أول عملية بيع"
+  date: "١١ نوفمبر ٢٠٢٦"
+  time: "٤:٢٠ م"
+  item: "خلاط مغسلة Tredex بذراع واحد، كروم"
+  quantity: "الكمية ١"
+  footer: "الشحن من أمازون · توصيل في اليوم التالي"
 ---
 
 <Section space="tight">
 
-<Tabs id="site-language" label="لغة الموقع" title="موقع واحد بلغتين" initial={1}>
+<Tabs id="site-language" label="لغة الموقع" title="موقع واحد بلغتين" initial={1} videoControls locale="ar">
 
 <Tab label="English">
 
-<Figure variant="browser" url="www.amwajk.com" src="amwaj/home-en.png" width={1907} height={1078} alt="الصفحة الرئيسية لموقع أمواج الخليج بالإنجليزية" />
+<Video url="www.amwajk.com" webm="/media/amwaj/scroll-en.webm" mp4="/media/amwaj/scroll-en.mp4" poster="amwaj/video-poster-en.jpg" label="تصفح موقع أمواج الخليج بالإنجليزي" />
 
 </Tab>
 
 <Tab label="العربية">
 
-<Figure variant="browser" url="www.amwajk.com" src="amwaj/home-ar.png" width={1903} height={1078} alt="الصفحة الرئيسية لمؤسسة أمواج الخليج بالعربية" altLang="ar" />
+<Video url="www.amwajk.com" webm="/media/amwaj/scroll-ar.webm" mp4="/media/amwaj/scroll-ar.mp4" poster="amwaj/video-poster-ar.jpg" label="تصفح موقع أمواج الخليج بالعربي" />
 
 </Tab>
 

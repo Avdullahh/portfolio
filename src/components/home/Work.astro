@@ -1,7 +1,7 @@
 ---
 /**
  * Work section: the hero, then "Showcase": heading and count, filter,
- * the showcase frame (featured project by default) and numbered project rows.
+ * the showcase frame (featured project by default) and a simple project list.
  *
  * Everything is rendered from the projects collection. Without JS every row is
  * a plain link to its project page and the featured project is shown. With JS:
@@ -14,6 +14,12 @@
  */
 import { Image } from 'astro:assets';
 import Hero from './Hero.astro';
+import ShowcaseArtifact from './ShowcaseArtifact.astro';
+import ShowcaseNotes from './ShowcaseNotes.astro';
+import ShowcaseCallouts from '../ShowcaseCallouts.astro';
+import ShowcaseVideo from './ShowcaseVideo.astro';
+import DashboardFrame from '../DashboardFrame.astro';
+import VideoFrame from '../VideoFrame.astro';
 import { fmt, useTranslations, type Locale } from '../../i18n/ui';
 import { localeUrl } from '../../i18n/utils';
 import { getFeatured, getProjects, sections, type Section } from '../../lib/projects';
@@ -88,37 +94,50 @@ const arrow = t('arrow.forward');
 
   <div id="showcase" class="showcase">
     {rows.map((r) => {
-      const { title, summary, cover, links, featured } = r.project.data;
+      const { title, summary, cover, links, featured, notes, artifact, showcase } = r.project.data;
+      const numberNotes = !(showcase?.media?.kind === 'dashboard' && showcase.media.dataKind === 'hidden');
       const host = featured && links?.[0] ? new URL(links[0].href).hostname : undefined;
       return (
-        <a class="feat halo" href={r.href} aria-description={r.openLabel} data-showcase-item={r.slug} hidden={!r.isSelected}>
-          <span class="frame" style={`--w:${cover.src.width};--h:${cover.src.height}`}>
-            <span class="shot">
-              {host && <span class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">{host}</span></span>}
-              <Image class="sc-img" src={cover.src} alt={cover.alt} widths={[640, 960, 1280]} sizes="(max-width: 1040px) 94vw, 976px" loading={r.isSelected ? 'eager' : 'lazy'} fetchpriority={r.isSelected ? 'high' : undefined} />
-            </span>
-          </span>
-          <span class="info">
+        <article class="feat halo" data-showcase-item={r.slug} hidden={!r.isSelected}>
+          <div class="info">
             <span class="info-text">
               <span class="sk" data-kicker>{r.kicker}</span>
               <span class="pname">{title}</span>
               <span class="pline">{summary}</span>
             </span>
-            <span class="open">{t('work.open')} <span aria-hidden="true">{arrow}</span></span>
-          </span>
-        </a>
+            <a class="open" href={r.href} aria-label={r.openLabel}>{t('work.open')} <span aria-hidden="true">{arrow}</span></a>
+          </div>
+          <div class="showcase-grid">
+          {showcase?.media?.kind === 'video' ? <ShowcaseVideo locale={locale} media={showcase.media} panelId={`showcase-${locale}-${r.slug}`} notes={notes} /> :
+            showcase?.media?.kind === 'dashboard' ? <DashboardFrame locale={locale} media={showcase.media} idPrefix={`showcase-${locale}-${r.slug}`} showcase /> :
+            <VideoFrame url={host ?? title} compact showcase ratio={`${cover.src.width} / ${cover.src.height}`}>
+              <a class="image-link" href={r.href} aria-label={r.openLabel}>
+                <Image src={cover.src} alt={cover.alt} widths={[640, 960, 1280]} sizes="(max-width: 900px) 94vw, 680px" loading={r.isSelected ? 'eager' : 'lazy'} fetchpriority={r.isSelected ? 'high' : undefined} />
+              </a>
+              <ShowcaseCallouts notes={notes} locale={locale} idPrefix={`showcase-${locale}-${r.slug}`} />
+            </VideoFrame>}
+          {(notes || artifact) && <aside class="showcase-side">
+            {showcase?.media?.kind === 'dashboard' && showcase.media.views.some((view) => view.notes) ?
+              showcase.media.views.map((view, i) => <ShowcaseNotes notes={view.notes ?? notes ?? []} locale={locale} idPrefix={`showcase-${locale}-${r.slug}-view-${i}`} viewId={`showcase-${locale}-${r.slug}-view-${i}`} hidden={i > 0} numbered={numberNotes} />) :
+              notes && <ShowcaseNotes notes={notes} locale={locale} idPrefix={`showcase-${locale}-${r.slug}`} numbered={numberNotes} />}
+            {artifact && <div class="paper-entry"><ShowcaseArtifact artifact={artifact} links={links} locale={locale} descriptionId={`${r.slug}-artifact-description`} dataKind={showcase?.media?.kind === 'dashboard' ? showcase.media.dataKind : undefined} /></div>}
+          </aside>}
+          </div>
+        </article>
       );
     })}
   </div>
 
-  <div class="rows halo" data-rows>
+  <div class="drawer halo">
+    <div class="drawer-in" data-rows>
     {rows.map((r) => {
       const { title, summary, tags, section } = r.project.data;
       return (
         <a
-          class:list={['row', { on: r.isSelected }]}
+          class:list={['ccard', { on: r.isSelected }]}
           href={r.href}
-          aria-description={r.openLabel}
+          aria-label={r.openLabel}
+          data-href={r.href}
           data-project-row
           data-slug={r.slug}
           data-section={section}
@@ -129,22 +148,27 @@ const arrow = t('arrow.forward');
           data-line={summary}
           data-tags={tags.join('|')}
         >
+          <span class="cc-head">
           <span class="num">{r.num}</span>
           <span class="rname">{title}</span>
           <span class="tags">{tags.map((tag) => <span class="tag">{tag}</span>)}</span>
-          <span class="yr">{r.year}</span>
           <span class="arr" aria-hidden="true"><span class="a-open">{arrow}</span><span class="a-show">↑</span></span>
+          </span>
         </a>
       );
     })}
+    </div>
   </div>
 </section>
 
-{/* !important: the scoped .fseg rule below is more specific than a bare attribute selector */}
-<noscript><style is:inline>[data-filters]{display:none !important}</style></noscript>
+{/* !important: the scoped .fseg rule below is more specific than a bare attribute selector.
+    Without JS nothing switches panels, so hidden panels need not reserve their height
+    (a dashboard stacks all its views without JS). */}
+<noscript><style is:inline>[data-filters]{display:none !important}[data-showcase-item][hidden]{display:none !important}[data-notes-view][hidden]{display:flex !important}</style></noscript>
 
 <style>
-  .work { padding-block-start: 140px; }
+
+  .work { padding-block-start: var(--work-size-140); }
 
   .head {
     scroll-margin-block-start: var(--nav-offset);
@@ -152,9 +176,9 @@ const arrow = t('arrow.forward');
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 16px;
-    margin-block: clamp(72px, 9vw, 112px) 24px;
-    padding-inline: 8px;
+    gap: var(--space-4);
+    margin-block: var(--work-head-space) var(--space-5);
+    padding-inline: var(--space-2);
   }
   /* A full-bleed horizon grounds Showcase; the page clips the viewport bleed.
      The ellipse is centred in both directions and its veil fades back to the chart. */
@@ -168,8 +192,8 @@ const arrow = t('arrow.forward');
     block-size: var(--horizon-depth);
     background: radial-gradient(
       ellipse var(--horizon-span) var(--horizon-rise) at 50% var(--horizon-rise),
-      var(--horizon-ground) calc(100% - 4px),
-      var(--horizon-rim) calc(100% - 1.5px),
+      var(--horizon-ground) calc(100% - var(--space-1)),
+      var(--horizon-rim) calc(100% - var(--work-size-1-5)),
       var(--horizon-clear) 100%
     );
     /* Gradient coordinates are physical: the ground always fades downward. */
@@ -178,14 +202,14 @@ const arrow = t('arrow.forward');
   @media (max-width: 640px) {
     .head {
       --horizon-span: 160vw;
-      --horizon-depth: 720px;
-      --horizon-offset: -32px;
+      --horizon-depth: var(--work-size-720);
+      --horizon-offset: calc(-1 * var(--space-6));
     }
   }
   h2 {
-    font-size: calc(var(--fs-h2) * var(--script-scale-display));
+    font-size: calc(var(--fs-h2) * var(--script-scale));
     line-height: var(--lh-display);
-    letter-spacing: -0.02em;
+    letter-spacing: var(--tracking-work-heading);
   }
   .count {
     font-family: var(--font-mono);
@@ -197,15 +221,15 @@ const arrow = t('arrow.forward');
   .fseg {
     display: inline-flex;
     flex-wrap: wrap;
-    gap: 4px;
-    padding: 4px;
-    margin-block-end: 32px;
+    gap: var(--space-1);
+    padding: var(--space-1);
+    margin-block-end: var(--space-6);
     border-radius: var(--radius-pill);
     background: var(--rule);
   }
   .fseg button {
-    min-height: 44px;
-    padding-inline: 18px;
+    min-block-size: var(--control-target);
+    padding-inline: var(--work-size-18);
     border: 0;
     border-radius: var(--radius-pill);
     background: none;
@@ -219,54 +243,49 @@ const arrow = t('arrow.forward');
   .fseg button.on { background: var(--color-walnut); color: var(--on-dark); }
 
   /* Showcase */
-  .showcase { margin-block-end: 40px; scroll-margin-block-start: var(--nav-offset); }
-  .feat { display: block; color: var(--text); text-decoration: none; }
+  .showcase { position: relative; display: grid; margin-block-end: var(--work-size-40); scroll-margin-block-start: var(--nav-offset); }
+  .feat { grid-area: 1 / 1; display: flex; flex-direction: column; color: var(--text); text-decoration: none; }
+  /* Only the selected panel takes space, so each project is as tall as its own
+     content. The outgoing copy floats over it while it fades and adds no height. */
   .feat[hidden] { display: none; }
-  @media (hover: hover) { .feat:hover { color: var(--text); } }
-  /* Frame width comes from the cover's intrinsic size (--w/--h, set inline): the image is capped at its
-     natural width and at the max height, so nothing moves while it loads. */
-  .frame {
-    display: block;
-    width: min(100%, calc(var(--w) * 1px + 24px), calc(min(620px, 70vh) * var(--w) / var(--h) + 24px));
-    margin-inline: auto;
-    padding: 12px;
-    border-radius: var(--radius-xl);
-    background: var(--rule);
-    transition: background var(--dur-med);
+  .showcase :global(.panel-copy) { position: absolute; inset-block-start: 0; inset-inline: 0; pointer-events: none; z-index: 2; }
+  .showcase :global(.panel-pending) { visibility: hidden; }
+  @media (prefers-reduced-motion: no-preference) {
+    .showcase :global(.panel-enter) { animation: showcase-enter var(--dur-showcase) var(--ease-out) both; }
+    .showcase :global(.panel-leave) { animation: showcase-leave var(--dur-showcase) var(--ease-out) both; }
+    .paper-settle .paper-entry { animation: showcase-paper var(--dur-showcase) var(--ease-out) var(--delay-showcase-paper) both; }
+    @supports (animation-timeline: view()) {
+      .showcase:not([data-revealed]) {
+        animation-name: showcase-reveal;
+        animation-duration: auto;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 100%;
+      }
+    }
   }
-  @media (hover: hover) { .feat:hover .frame { background: var(--color-tobacco); } }
-  .shot {
-    display: block;
-    border-radius: var(--radius-md);
-    background: var(--surface);
-    box-shadow: var(--inset-rule);
-    overflow: hidden;
-    transition: transform 0.5s var(--ease-out);
+  @keyframes showcase-enter { from { opacity: 0; transform: translateY(var(--showcase-lift)); } to { opacity: 1; transform: none; } }
+  @keyframes showcase-leave { to { opacity: 0; } }
+  @keyframes showcase-paper { from { opacity: 0; transform: translateY(var(--showcase-lift)) rotate(calc(var(--showcase-paper-turn) * var(--dir))); } to { opacity: 1; transform: none; } }
+  @keyframes showcase-reveal { from { opacity: 0.65; transform: translateY(var(--showcase-lift)); } to { opacity: 1; transform: none; } }
+  :global(::view-transition-old(showcase-panel)), :global(::view-transition-new(showcase-panel)) { animation-duration: var(--dur-showcase); animation-timing-function: var(--ease-out); }
+  :global(::view-transition-new(showcase-panel)) { animation-name: showcase-enter; }
+  :global(::view-transition-old(root)), :global(::view-transition-new(root)) { animation: none; }
+  @media (prefers-reduced-motion: reduce) {
+    :global(::view-transition-group(*)), :global(::view-transition-old(*)), :global(::view-transition-new(*)) { animation: none; }
   }
-  @media (hover: hover) { .feat:hover .shot { transform: scale(1.012); } }
-  .bar { display: flex; gap: var(--gap-tight); padding: 14px 16px; border-block-end: 1px solid var(--rule); }
-  .bar i { width: 10px; height: 10px; border-radius: var(--radius-circle); background: var(--rule); }
-  .url {
-    margin-inline-start: 10px;
-    font-family: var(--font-mono);
-    font-size: calc(var(--fs-xs) * var(--script-scale));
-    color: var(--text-muted);
-  }
-  .showcase :global(.sc-img) {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: var(--w) / var(--h);
-  }
+  @media (hover: hover) { .feat:hover{ color: var(--text); } }
   .info {
+    order: 1;
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 16px;
-    padding: 20px 8px 0;
+    gap: var(--space-4);
+    padding: var(--work-size-20) var(--space-2) 0;
   }
-  .info-text { display: flex; flex-direction: column; gap: var(--gap-tight); flex: 1; min-width: min(100%, 320px); }
+  .info-text { display: flex; flex-direction: column; gap: var(--gap-tight); flex: 1; min-inline-size: min(100%, var(--work-size-320)); }
   .sk {
     font-family: var(--font-mono);
     font-size: calc(var(--fs-xs) * var(--script-scale));
@@ -276,107 +295,164 @@ const arrow = t('arrow.forward');
   }
   .pname {
     font-family: var(--font-display);
-    font-size: calc(var(--fs-30) * var(--script-scale-display));
+    font-size: calc(var(--fs-30) * var(--script-scale));
     font-weight: 500;
     letter-spacing: var(--tracking-display);
     line-height: var(--lh-display);
   }
-  .pline { color: var(--text-muted); line-height: 1.5; max-width: 640px; }
+  .pline { color: var(--text-muted); line-height: 1.5; max-inline-size: var(--work-size-640); }
   .open {
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
-    min-height: 44px;
-    padding-inline: 18px;
+    min-block-size: var(--control-target);
+    padding-inline: var(--work-size-18);
     border-radius: var(--radius-pill);
     background: var(--color-walnut);
     color: var(--on-dark);
     font-size: calc(var(--fs-15) * var(--script-scale));
     font-weight: 600;
-    white-space: nowrap;
-    transition: transform 0.18s var(--ease-out);
-  }
-  @media (hover: hover) { .feat:hover .open { transform: translateX(calc(4px * var(--dir))); } }
-
-  /* Numbered rows */
-  .rows { display: flex; flex-direction: column; border-block-end: 1px solid var(--rule); }
-  .row {
-    display: grid;
-    grid-template-columns: 44px minmax(0, 1fr) auto auto 22px;
-    align-items: center;
-    gap: 16px;
-    padding: 22px 16px;
-    border-block-start: 1px solid var(--rule);
-    border-radius: var(--radius-sm);
-    color: var(--text);
     text-decoration: none;
-    transition: background var(--dur-med);
+    white-space: nowrap;
+    transition: transform var(--dur-open) var(--ease-out);
   }
-  .row[hidden] { display: none; }
-  @media (hover: hover) { .row:hover { background: var(--surface); color: var(--text); } }
-  .row:focus-visible, .row.on { background: var(--surface); color: var(--text); }
-  .num, .yr {
+  @media (hover: hover) { .open:hover{ color: var(--on-dark); transform: translateX(calc(var(--space-1) * var(--dir))); } }
+
+  .num {
     font-family: var(--font-mono);
     font-size: calc(var(--fs-13) * var(--script-scale));
     color: var(--text-muted);
   }
-  .row.on .num {
-    color: var(--surface);
-    background: var(--color-walnut);
-    border-radius: var(--radius-pill);
-    text-align: center;
-    padding-block: 3px;
-  }
+
   .rname {
     font-family: var(--font-display);
-    font-size: calc(var(--fs-row) * var(--script-scale-display));
+    font-size: calc(var(--fs-row) * var(--script-scale));
     font-weight: 500;
     letter-spacing: var(--tracking-display);
     line-height: var(--lh-display);
     transition: transform var(--dur-med) var(--ease-out);
   }
-  @media (hover: hover) { .row:hover .rname { transform: translateX(calc(8px * var(--dir))); } }
-  .row:focus-visible .rname { transform: translateX(calc(8px * var(--dir))); }
+  @media (hover: hover) { .ccard:hover .rname{ transform: translateX(calc(var(--space-2) * var(--dir))); } }
+  .ccard:focus-visible .rname { transform: translateX(calc(var(--space-2) * var(--dir))); }
   .tags { display: flex; flex-wrap: wrap; gap: var(--gap-tight); justify-content: flex-end; }
   .tag {
     font-family: var(--font-mono);
     font-size: calc(var(--fs-xs) * var(--script-scale));
-    border: 1px solid var(--rule);
+    border: var(--work-size-1) solid var(--rule);
     border-radius: var(--radius-pill);
-    padding: 4px 10px;
+    padding: var(--space-1) var(--work-size-10);
     color: var(--text-muted);
     background: var(--surface);
   }
   .arr {
     opacity: 0;
-    transform: translateX(calc(-6px * var(--dir)));
+    transform: translateX(calc(-1 * var(--gap-tight) * var(--dir)));
     transition: opacity var(--dur-fast), transform var(--dur-fast);
-    font-size: 18px;
+    font-size: calc(var(--fs-md) * var(--script-scale));
   }
-  @media (hover: hover) { .row:hover .arr { opacity: 1; transform: none; } }
-  .row:focus-visible .arr, .row.on .arr { opacity: 1; transform: none; }
+  @media (hover: hover) { .ccard:hover .arr{ opacity: 1; transform: none; } }
+  .ccard:focus-visible .arr, .ccard.on .arr { opacity: 1; transform: none; }
   /* Without JS every row opens its page; with JS a row outside the showcase shows an up arrow */
   .a-show { display: none; }
-  .is-live .row:not(.on) .a-open { display: none; }
-  .is-live .row:not(.on) .a-show { display: inline; }
+  .is-live .ccard:not(.on) .a-open { display: none; }
+  .is-live .ccard:not(.on) .a-show { display: inline; }
 
-  @media (max-width: 640px) {
-    .row { grid-template-columns: 32px minmax(0, 1fr) 20px; }
-    .row .tags, .row .yr { display: none; }
+
+  /* Simple project rows; selection never changes the row's height. */
+  .drawer { border-block-start: var(--work-size-1) solid var(--rule); }
+  .drawer-in { display: flex; flex-direction: column; }
+  .ccard {
+    display: block;
+    inline-size: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-block-end: var(--work-size-1) solid var(--rule);
+    background: none;
+    font: inherit;
+    text-align: start;
+    color: var(--text);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background var(--dur-fast);
   }
+  @media (hover: hover) {
+    .ccard:hover { color: var(--text); background: var(--surface); }
+  }
+  .ccard:focus-visible, .ccard.on { color: var(--text); background: var(--surface); }
+  .cc-head {
+    display: grid;
+    grid-template-columns: var(--control-target) minmax(0, 1fr) auto var(--work-size-22);
+    align-items: center;
+    gap: var(--space-4);
+    min-block-size: var(--control-target);
+    padding: var(--space-5) var(--space-4);
+  }
+  .ccard .rname { min-inline-size: 0; overflow-wrap: anywhere; }
+  .ccard.on .num { color: var(--accent); font-weight: 600; }
+  @media (max-width: 640px) {
+    .cc-head {
+      grid-template-columns: var(--space-6) minmax(0, 1fr) var(--work-size-20);
+      gap: var(--space-3);
+      padding-inline: var(--space-2);
+    }
+    .cc-head .tags { display: none; }
+  }
+
+  .showcase-grid { display: grid; grid-template-columns: minmax(0,1fr) var(--showcase-aside-size); gap: var(--space-6); align-items: start; }
+  .showcase-side { display: flex; flex-direction: column; gap: var(--space-4); padding-block-start: 0; min-inline-size: 0; }
+  .ccard[hidden] { display: none; }
+  @media(max-width: 900px) {
+    .showcase-grid { grid-template-columns: minmax(0,1fr); }
+    .showcase-side { display: grid; grid-template-columns: minmax(0,1fr) var(--showcase-aside-stacked-size); gap: var(--space-4); align-items: start; }
+  }
+  @media(max-width: 560px) {
+    .showcase-side { grid-template-columns: minmax(0,1fr); }
+    .info { order: 0; padding-block: 0 var(--space-5); }
+  }
+  @media(prefers-reduced-motion: reduce) {
+    .ccard, .rname, .arr, .open { transition: none; }
+  }
+
 </style>
 
 <script>
+  import { showcaseMotion } from '../../scripts/showcase-motion';
   const root = document.querySelector<HTMLElement>('[data-work]');
 
   if (root) {
-    const rows = Array.from(root.querySelectorAll<HTMLAnchorElement>('[data-project-row]'));
+    const rows = Array.from(root.querySelectorAll<HTMLElement>('[data-project-row]'));
     const panels = new Map(
       Array.from(root.querySelectorAll<HTMLElement>('[data-showcase-item]')).map((el) => [el.dataset.showcaseItem ?? '', el]),
     );
     const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter]'));
-    const countEl = root.querySelector<HTMLElement>('[data-count]');
+    const countEls = root.querySelectorAll<HTMLElement>('[data-count]');
     const showcase = root.querySelector<HTMLElement>('#showcase');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const animate = showcase ? showcaseMotion(showcase, reduced) : (update: () => void) => update();
+    showcase?.addEventListener('animationend', (event) => {
+      if (event.target === showcase && event.animationName === 'showcase-reveal') showcase.dataset.revealed = '';
+    });
+    // Focusable positioned notes do something real: focus/hover identifies the
+    // corresponding marker. Plain notes never add keyboard stops.
+    root.querySelectorAll<HTMLElement>('[data-callout-note]').forEach((note) => {
+      let hovered = false;
+      let markerHovered = false;
+      const markers = Array.from(root.querySelectorAll<HTMLElement>('[data-callout-marker]')).filter((marker) => marker.dataset.calloutMarker === note.dataset.calloutNote);
+      const sync = () => {
+        const active = hovered || markerHovered || document.activeElement === note;
+        note.toggleAttribute('data-active', active);
+        markers.forEach((marker) => marker.toggleAttribute('data-active', active));
+      };
+      note.addEventListener('pointerenter', (event) => { hovered = event.pointerType === 'mouse' && matchMedia('(hover: hover)').matches; sync(); });
+      note.addEventListener('pointerleave', () => { hovered = false; sync(); });
+      note.addEventListener('focus', sync);
+      note.addEventListener('blur', sync);
+      markers.forEach((marker) => {
+        marker.addEventListener('pointerenter', (event) => { markerHovered = event.pointerType === 'mouse' && matchMedia('(hover: hover)').matches; sync(); });
+        marker.addEventListener('pointerleave', () => { markerHovered = false; sync(); });
+      });
+    });
 
     // Numerals and the kicker format come from the server-rendered data-* so both sides agree
     const numerals = root.dataset.numerals ?? '0123456789';
@@ -394,15 +470,41 @@ const arrow = t('arrow.forward');
       rows.forEach((r) => {
         r.hidden = !visible.includes(r);
       });
-      visible.forEach((r, i) => {
+      visible.forEach((card, i) => {
+        let r = card;
         const on = r.dataset.slug === selected;
+        let restoreFocus = false;
         const n = digits(String(i + 1).padStart(2, '0'));
         const kicker = fill(template('kickerFormat'), { n, section: r.dataset.sectionLabel ?? '', year: r.dataset.year ?? '' });
         const num = r.querySelector('.num');
         if (num) num.textContent = n;
         r.dataset.kicker = kicker;
         r.classList.toggle('on', on);
-        r.setAttribute('aria-description', fill(template(on ? 'openLabel' : 'showLabel'), { name: r.dataset.name ?? '' }));
+        // Real native controls: no-JS anchors become selection buttons, and the
+        // selected card remains a link. Transfer focus without scrolling on swap.
+        const tag = on ? 'A' : 'BUTTON';
+        if (r.tagName !== tag) {
+          const next = document.createElement(on ? 'a' : 'button');
+          for (const attr of r.attributes) next.setAttribute(attr.name, attr.value);
+          restoreFocus = r === document.activeElement;
+          next.append(...r.childNodes);
+          r.replaceWith(next);
+          rows[rows.indexOf(r)] = next;
+          r = next;
+        }
+        if (r instanceof HTMLAnchorElement) {
+          r.href = r.dataset.href ?? '';
+          r.removeAttribute('type');
+          r.removeAttribute('aria-controls');
+          r.setAttribute('aria-current', 'true');
+        } else {
+          r.removeAttribute('href');
+          r.removeAttribute('aria-current');
+          r.setAttribute('type', 'button');
+          r.setAttribute('aria-controls', 'showcase');
+        }
+        r.setAttribute('aria-label', fill(template(on ? 'openLabel' : 'showLabel'), { name: r.dataset.name ?? '' }));
+        if (restoreFocus) r.focus({ preventScroll: true });
         const panelKicker = panels.get(r.dataset.slug ?? '')?.querySelector('[data-kicker]');
         if (panelKicker) panelKicker.textContent = kicker;
       });
@@ -414,35 +516,29 @@ const arrow = t('arrow.forward');
         b.classList.toggle('on', on);
         b.setAttribute('aria-pressed', String(on));
       });
-      if (countEl) {
+      countEls.forEach((countEl) => {
         const n = visible.length;
         countEl.textContent = fill(template(n === 1 ? 'countOne' : n === 2 ? 'countTwo' : 'countOther'), { n: digits(String(n)) });
-      }
+      });
     };
 
     buttons.forEach((b) =>
       b.addEventListener('click', () => {
         filter = b.dataset.filter ?? 'all';
-        render();
-        document.dispatchEvent(new CustomEvent('work:change'));
+        animate(() => { render(); document.dispatchEvent(new CustomEvent('work:change')); });
       }),
     );
 
-    // A row outside the showcase puts its project there; the current one follows its link
-    rows.forEach((row) =>
-      row.addEventListener('click', (e) => {
-        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        if (row.classList.contains('on')) return;
-        e.preventDefault();
-        selected = row.dataset.slug;
-        render();
-        document.dispatchEvent(new CustomEvent('work:change'));
-        if (showcase && showcase.getBoundingClientRect().top < 0) {
-          const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          showcase.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
-        }
-      }),
-    );
+    // Delegation survives replacing a selection button with its project link.
+    root.addEventListener('click', (e) => {
+      const row = e.target instanceof Element ? e.target.closest<HTMLElement>('[data-project-row]') : null;
+      if (!row || row.tagName !== 'BUTTON') return;
+      selected = row.dataset.slug;
+      animate(() => { render(); document.dispatchEvent(new CustomEvent('work:change')); });
+      if (showcase && showcase.getBoundingClientRect().top < 0) {
+        showcase.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
+      }
+    });
 
     root.classList.add('is-live');
     render();

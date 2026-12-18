@@ -2,6 +2,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import { sectionIds, type Section } from './sections';
 import { isLocale } from '../i18n/utils';
 import { locales, type Locale } from '../i18n/ui';
+import { assertHiddenModelCard, assertHiddenNotes, assertMatchingMedia } from './showcase-media';
 
 export type { Section };
 /** Home-page section order: Build first, then Strategy, then Toolkit. */
@@ -34,6 +35,28 @@ function loadAll(): Promise<Project[]> {
       const missing = locales.filter((l) => !have.has(l));
       if (missing.length) {
         throw new Error(`Project "${slug}" has no ${missing.join(', ')} version; add src/content/projects/<locale>/${slug}.mdx`);
+      }
+      const pair = all.filter((p) => p.slug === slug);
+      assertMatchingMedia(slug, pair.map((p) => p.data.showcase?.media));
+      for (const field of ['notes', 'artifact'] as const) {
+        const present = pair.filter((p) => p.data[field] !== undefined);
+        if (present.length && present.length !== pair.length) {
+          throw new Error(`Project "${slug}" must supply "${field}" in both languages or neither.`);
+        }
+      }
+      if (new Set(pair.map((p) => p.data.artifact?.kind)).size > 1) {
+        throw new Error(`Project "${slug}" must use the same artifact kind in both languages.`);
+      }
+      // The model card's stamp reads the dashboard's dataKind: no dashboard, no card.
+      if (pair.some((p) => p.data.artifact?.kind === 'modelcard' && p.data.showcase?.media?.kind !== 'dashboard')) {
+        throw new Error(`Project "${slug}" uses a modelcard artifact, which needs showcase.media of kind "dashboard".`);
+      }
+      for (const p of pair) {
+        assertHiddenNotes(p.id, p.data.showcase?.media, p.data.notes);
+        const card = p.data.artifact;
+        if (card?.kind === 'modelcard') {
+          assertHiddenModelCard(slug, p.data.showcase?.media, [card.ariaLabel, card.model, card.data, card.task, card.intendedUse, card.caveats]);
+        }
       }
     }
     return all;

@@ -18,13 +18,18 @@
  * when the script runs. Without JavaScript ProjectPage's <noscript> style shows
  * every panel under its own label and hides the buttons.
  */
+import VideoPlayback from '../VideoPlayback.astro';
+import type { Locale } from '../../i18n/ui';
+
 interface Props {
   id: string;
   label: string;
   title?: string;
   initial?: number;
+  videoControls?: boolean;
+  locale?: Locale;
 }
-const { id, label, title, initial = 0 } = Astro.props;
+const { id, label, title, initial = 0, videoControls = false, locale = 'ar' } = Astro.props;
 
 // Render the panels first so the buttons can be built from their labels
 // (the Tab component writes data-tab-label on each panel's root).
@@ -37,9 +42,10 @@ const panels = rendered.replace(/data-tab-label="([^"]*)"/g, (_m, raw: string) =
   return `data-tab-label="${raw}" id="${id}-panel-${i}" aria-labelledby="${id}-tab-${i}" tabindex="0"${i === initial ? '' : ' hidden'}`;
 });
 ---
-<div class="tabs" data-tabs>
+<div class="tabs" data-tabs data-video-player={videoControls ? '' : undefined}>
   <div class:list={['head', { titled: !!title }]}>
     {title && <h2 class="cs-h2 halo rise">{title}</h2>}
+    <div class="tab-controls">
     <div class="tablist" role="tablist" aria-label={label}>
       {labels.map((text, i) => (
         <button
@@ -52,12 +58,15 @@ const panels = rendered.replace(/data-tab-label="([^"]*)"/g, (_m, raw: string) =
         >{text}</button>
       ))}
     </div>
+    {videoControls && <VideoPlayback locale={locale} />}
+    </div>
   </div>
   <div class="panels" set:html={panels} />
 </div>
 
 <style>
   .tabs { display: flex; flex-direction: column; gap: calc(var(--space-4) + var(--space-1)); }
+  .tab-controls { display: flex; align-items: center; gap: var(--space-2); min-inline-size: 0; }
   .head.titled { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
   .tablist {
     display: inline-flex;
@@ -71,7 +80,7 @@ const panels = rendered.replace(/data-tab-label="([^"]*)"/g, (_m, raw: string) =
     width: fit-content;
     max-width: 100%;
   }
-  button {
+  .tablist button {
     min-height: 44px;
     padding-inline: 18px;
     border: 0;
@@ -83,7 +92,7 @@ const panels = rendered.replace(/data-tab-label="([^"]*)"/g, (_m, raw: string) =
     font-weight: 500;
     cursor: pointer;
   }
-  button[aria-selected='true'] { background: var(--color-walnut); color: var(--on-dark); }
+  .tablist button[aria-selected='true'] { background: var(--color-walnut); color: var(--on-dark); }
 </style>
 
 <script>
@@ -100,6 +109,7 @@ const panels = rendered.replace(/data-tab-label="([^"]*)"/g, (_m, raw: string) =
         if (panels[i]) panels[i].hidden = !on;
       });
       if (focus) tabs[index]?.focus();
+      root.dispatchEvent(new CustomEvent('tabs:change'));
     };
 
     tabs.forEach((tab, i) => tab.addEventListener('click', () => select(i)));

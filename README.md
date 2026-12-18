@@ -98,7 +98,31 @@ meta:
 ```
 
    Required: `title`, `summary`, `section`, `featured`, `order`, `cover.src`, `cover.alt`, `tags`, `date`.
-   Optional: `links`, `kicker`, `tagline`, `meta`. Write both files in their own language (title,
+   Optional: `links`, `kicker`, `tagline`, `meta`, `notes`, `artifact`, `showcase.media`.
+   Omit `showcase.media` (or set `kind: image`) to use the cover in the shared home frame.
+   Notes keep three entries: plain strings or `{ text, at: { x, y } }` for numbered
+   callouts. Coordinates are percentages of the media box, measured from its logical
+   start (mirror x in Arabic). The media box takes the image's or video's own aspect
+   ratio, so there is no mat to account for.
+   Dashboards put their notes on each `views[]` entry; see the `running` pilot in
+   commit 019940a (removed from the site for now) and
+   `src/lib/dashboard-callouts.ts` for data-derived coordinates and plot geometry.
+   For video, use `kind: video`, `title` (host or project name), and `recordings.en` plus
+   `recordings.ar`, each with `webm`, `mp4` (public paths), `poster` (relative to `src/assets/`)
+   and `labelKey` (an existing translated key in `src/i18n/ui.ts`). See Amwaj for a full example.
+   The page locale selects the initial recording; native controls and both recordings remain
+   available without JS. Both languages must use the same effective media kind (omission means
+   image). For a dashboard, use `kind: dashboard` with `title`, `dataKind`
+   (`sample | public | personal | hidden`), `source.label` (plus `source.href`, required for
+   public data) and 1 to 4 `views`, each `{ chart, series, label, caption }`. Charts: `zones`
+   (stacked weekly heart-rate-zone minutes, needs a weekly series) and `pace-hr` (one dot per run,
+   needs a runs series). Series are JSON files in `src/data/series/`, validated and registered in
+   `src/lib/series.ts`; a missing series, a chart/series mismatch, a `dataKind` that differs from
+   the series (other than `hidden`) or numbers in a hidden dashboard's text fail the build. Both
+   languages must use the same `dataKind`, charts and series. A `modelcard` artifact needs a
+   dashboard (its stamp reads `dataKind`). The `running` pilot in commit 019940a is a full
+   example; its series stay in `src/data/series/` for the chart tests.
+   Write both files in their own language (title,
    summary, alt, tags, body); `section`, `featured`, `order`, `date` and the slug should match.
 4. Write the body below the frontmatter: Markdown prose plus the blocks in
    [docs/case-study-blocks.md](docs/case-study-blocks.md). They need no imports; wrap everything in

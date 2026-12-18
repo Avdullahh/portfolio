@@ -42,7 +42,8 @@ Without `tagline` the summary is shown under the title instead.
 | `<Callout label? title? muted?>` | | Dark takeaway band |
 | `<Figure>` | `src alt width height variant url caption redactTop redactHeight altLang backdrop sizes` | Framed image. `variant`: `browser` (URL bar, at most 540px tall), `phone`, `tablet`, `plain`. `sizes` only for a figure narrower than the column (a Split) |
 | `<FigureGrid min?>` | | Figures side by side (phones) |
-| `<Tabs id label title? initial?>` + `<Tab label title? line?>` | | Switch between panels. `initial` = index shown first (Amwaj's Arabic page starts on the Arabic screenshot) |
+| `<Tabs id label title? initial? videoControls? locale?>` + `<Tab label title? line?>` | | Switch between panels. `initial` = index shown first (Amwaj's Arabic page starts on the Arabic screenshot). `videoControls` adds one play/pause button beside the switch for the `Video` panels (pass the page `locale`) |
+| `<Video url? webm mp4 poster label>` | | Screen recording in the browser frame, full 1280×726 frame (no crop). `webm`/`mp4` are paths under `public/`, `poster` is a path inside `src/assets/`. Starts paused; without JS it shows native controls |
 
 Icons for `Card`/`Chips` are in `icons.ts` (globe, shield, box, check, walk, car, download, code).
 Shared primitives for building new blocks are global classes in `src/styles/case-study.css`
@@ -78,6 +79,7 @@ counter, button labels, "Before:/After:") live in `src/i18n/ui.ts`.
 | `<Tags items>` | | Row of outlined pills |
 | `<Finding kicker title>` | body = a `<Checklist>` | Kicker and big sentence beside the supporting points |
 | `<Note>` | body = Markdown paragraph | Small muted closing note with a halo |
+| `<Dashboard media id?>` | `media` = a dashboard descriptor, normally `{frontmatter.showcase.media}` | The home showcase dashboard in its window frame: build-time SVG charts from `src/data/series/`, `role=img` + `aria-label`, a visually hidden data table, an always-visible caption, source line and data stamp (`sample \| public \| personal \| hidden`). Views switch with `aria-pressed` buttons; no JS: every view stacked with its label. Plot area is always left to right; `hidden` draws shape only (no tick values, no table). Re-validated with the `showcase.media` schema, so a bad descriptor fails the build. `id` prefixes the view ids (default `case-dashboard`) |
 
 Changes to older blocks (all optional props, nothing existing changed): `Section space="snug"`;
 `Card variant="feature\|roomy"` and `strong`; `Checklist rule small` (and bold lead-ins render);

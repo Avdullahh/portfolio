@@ -1,0 +1,267 @@
+---
+/**
+ * A dashboard inside the shared window frame: build-time SVG charts from the
+ * series in src/data/series/ (see src/lib/dashboard.ts), never a screenshot.
+ *
+ * - Each view is a <figure>: the SVG (role=img + aria-label), its caption and a
+ *   visually hidden table of the same data. Ticks are the domain ends only,
+ *   printed as HTML at the plot corners; the plot is always left to right.
+ * - The source line and the data stamp (from `dataKind`) are always visible.
+ *   `hidden` draws the shape only: no tick values, no table, no numbers.
+ * - Views switch with aria-pressed buttons (the Amwaj language-switch pattern).
+ *   Without JS the buttons stay hidden and every view is shown, stacked.
+ * - `showcase` puts it in the fixed-aspect stage of the home showcase; without it
+ *   (case studies) each plot keeps its own aspect ratio.
+ */
+import VideoFrame from './VideoFrame.astro';
+import ShowcaseCallouts from './ShowcaseCallouts.astro';
+import { dashboardPlot } from '../lib/dashboard-callouts';
+import { useTranslations, type Locale } from '../i18n/ui';
+import { buildChart } from '../lib/dashboard';
+import type { DashboardMedia } from '../lib/showcase-media';
+
+interface Props { locale: Locale; media: DashboardMedia; idPrefix: string; showcase?: boolean }
+const { locale, media, idPrefix, showcase = false } = Astro.props;
+const t = useTranslations(locale);
+const views = media.views.map((view, i) => ({
+  ...view,
+  id: `${idPrefix}-view-${i}`,
+  model: buildChart(view.chart, view.series, locale, media.dataKind),
+}));
+const source = media.source;
+const [sourceBefore, sourceAfter] = t('dashboard.source').split('{source}');
+---
+<div class:list={['dash', { fill: showcase }]} data-dashboard style={`--plot-x:${dashboardPlot.x}%;--plot-y:${dashboardPlot.y}%;--plot-width:${dashboardPlot.width}%;--plot-height:${dashboardPlot.height}%`}>
+  <VideoFrame url={media.title} compact showcase={showcase}>
+    {views.length > 1 && <div slot="controls" class="controls">
+      <div class="switch" data-dash-switch hidden role="group" aria-label={t('dashboard.views')}>
+        {views.map((view, i) => (
+          <button type="button" data-dash-select aria-controls={view.id} aria-pressed={i === 0 ? 'true' : 'false'}>{view.label}</button>
+        ))}
+      </div>
+    </div>}
+    <div class="board" data-dashboard-board>
+      {views.map(({ id, label, caption, model, notes }, i) => (
+        <figure class="view" id={id} hidden={i > 0}>
+          <p class="view-label">{label}</p>
+          <div class="chart-area">
+          {model.legend.length > 0 && <ul class="legend" role="list">
+            {model.legend.map((item) => <li><i class={`key ${item.tone}`} aria-hidden="true"></i>{item.label}</li>)}
+          </ul>}
+          <div class:list={['plot', { ticked: model.ticks }]} dir="ltr">
+            {model.ticks && <span class="y-ticks" aria-hidden="true"><span>{model.ticks.yEnd}</span><span>{model.ticks.yStart}</span></span>}
+            <div class="canvas">
+              <svg viewBox="0 0 1000 600" preserveAspectRatio="none" role="img" aria-label={model.aria} focusable="false">
+                <path class="grid" d="M0 0H1000M0 600H1000" />
+                {model.layers.map((layer) => <path class:list={['mark', layer.tone]} d={layer.d} />)}
+              </svg>
+            </div>
+            {model.ticks && <span class="x-ticks" aria-hidden="true"><span>{model.ticks.xStart}</span><span>{model.ticks.xEnd}</span></span>}
+          </div>
+          {showcase && <ShowcaseCallouts notes={notes} locale={locale} idPrefix={id} />}
+          </div>
+          <figcaption>{caption}</figcaption>
+          {model.table ? <div class="sr-only">
+            <table>
+              <caption>{t('dashboard.table')}: {label}</caption>
+              <thead><tr>{model.table.head.map((cell) => <th scope="col">{cell}</th>)}</tr></thead>
+              <tbody>{model.table.rows.map(([first, ...rest]) => <tr><th scope="row">{first}</th>{rest.map((cell) => <td>{cell}</td>)}</tr>)}</tbody>
+            </table>
+          </div> : <p class="sr-only">{t('dashboard.hiddenNote')}</p>}
+        </figure>
+      ))}
+      <p class="foot">
+        <span class="source">{sourceBefore}{source.href ? <a href={source.href} rel="noopener" target="_blank">{source.label}</a> : source.label}{sourceAfter}</span>
+        <span class="stamp">{t(`dashboard.stamp.${media.dataKind}`)}</span>
+      </p>
+    </div>
+  </VideoFrame>
+</div>
+<noscript><style is:inline>
+  [data-dashboard] [data-frame-stage] { aspect-ratio: auto; }
+  [data-dashboard] .view[hidden] { display: flex !important; }
+  [data-dashboard] .view { flex: none !important; }
+  [data-dashboard] .canvas { aspect-ratio: var(--chart-ratio) !important; }
+  [data-dashboard] .view-label { display: block !important; }
+  [data-dashboard].fill .board, [data-dashboard].fill .foot { position: static !important; block-size: auto !important; }
+  [data-dashboard].fill .view { display: block !important; position: relative; aspect-ratio: var(--stage-ratio); }
+  [data-dashboard].fill .view-label { display: none !important; }
+  [data-dashboard].fill .canvas { aspect-ratio: auto !important; }
+  @media (max-width: 560px) { [data-dashboard].fill .view { aspect-ratio: var(--stage-ratio-phone); } }
+</style></noscript>
+
+<style>
+  .dash { min-inline-size: 0; }
+  .controls { display: flex; align-items: center; margin-inline-start: auto; min-inline-size: 0; }
+  .switch {
+    display: inline-flex;
+    padding: var(--work-size-3);
+    border-radius: var(--radius-pill);
+    background: var(--bg);
+    box-shadow: var(--inset-rule);
+  }
+  .switch[hidden] { display: none; }
+  .switch button {
+    min-block-size: var(--work-size-30);
+    padding-block: 0;
+    padding-inline: var(--space-3);
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: calc(var(--fs-13) * var(--script-scale));
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background var(--dur-fast), color var(--dur-fast);
+  }
+  .switch button[aria-pressed='true'] { background: var(--text); color: var(--on-dark); }
+  @media (hover: hover) { .switch button[aria-pressed='false']:hover { color: var(--text); } }
+
+  .board {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    padding-block-end: var(--space-3);
+  }
+  .fill .board { block-size: 100%; }
+  .view { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; min-block-size: 0; }
+  .view[hidden] { display: none; }
+  .fill .view { flex: 1; }
+  .view-label { display: none; margin: 0; font-weight: 600; font-size: calc(var(--fs-sm) * var(--script-scale)); }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: calc(var(--fs-xs) * var(--script-scale));
+    color: var(--text-muted);
+  }
+  .legend li { display: inline-flex; align-items: center; gap: var(--space-1); }
+  .key { display: inline-block; inline-size: var(--work-size-10); block-size: var(--work-size-10); border-radius: var(--radius-paper-4); }
+  .key.z1 { background: var(--chart-z1); }
+  .key.z2 { background: var(--chart-z2); }
+  .key.z3 { background: var(--chart-z3); }
+  .key.z4 { background: var(--chart-z4); }
+  .key.z5 { background: var(--chart-z5); }
+
+  /* Ticks sit at the plot corners, so the plot is a two-by-two grid. */
+  .plot { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); min-block-size: 0; }
+  .plot.ticked { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; column-gap: var(--space-2); row-gap: var(--space-1); }
+  .fill .plot { flex: 1; }
+  .canvas { position: relative; min-block-size: 0; aspect-ratio: var(--chart-ratio); }
+  .fill .canvas { aspect-ratio: auto; }
+  /* Fixed media-box geometry shared with dashboard-callouts.ts. The plot stays
+     LTR even when the caption and source follow the page direction. Reserving
+     caption/source space keeps their wrapping independent of data coordinates. */
+  .fill .board { position: relative; }
+  .fill .view { display: contents; }
+  .chart-area { display: contents; }
+  .fill .view[hidden] { display: none; }
+  .fill .legend { position: absolute; inset-block-start: var(--dashboard-edge); inset-inline: var(--dashboard-edge); }
+  .fill .plot { display: contents; }
+  .fill .canvas { position: absolute; inset-inline-start: var(--plot-x); inset-block-start: var(--plot-y); inline-size: var(--plot-width); block-size: var(--plot-height); }
+  .fill .y-ticks { position: absolute; inset-inline-start: var(--dashboard-edge); inset-block-start: var(--plot-y); block-size: var(--plot-height); margin: 0; }
+  .fill .x-ticks { position: absolute; inset-inline-start: var(--plot-x); inset-inline-end: var(--dashboard-edge); inset-block-start: calc(var(--plot-y) + var(--plot-height) + var(--dashboard-tick-gap)); }
+  .fill figcaption { position: absolute; inset-inline: var(--dashboard-edge); inset-block-start: var(--dashboard-caption-start); margin: 0; }
+  .fill .foot { position: absolute; inset-inline: var(--dashboard-edge); inset-block-end: var(--dashboard-edge); }
+  .canvas svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }
+  .y-ticks, .x-ticks {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: calc(var(--fs-xs) * var(--script-scale));
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .y-ticks { flex-direction: column; align-items: flex-end; margin-block: calc(-1 * var(--space-2)); }
+  .x-ticks { grid-column: 2; }
+  .y-ticks:lang(ar), .x-ticks:lang(ar) { font-family: var(--font-body); }
+
+  .grid { fill: none; stroke: var(--chart-grid); stroke-width: var(--work-size-1); vector-effect: non-scaling-stroke; }
+  .mark.z1 { fill: var(--chart-z1); }
+  .mark.z2 { fill: var(--chart-z2); }
+  .mark.z3 { fill: var(--chart-z3); }
+  .mark.z4 { fill: var(--chart-z4); }
+  .mark.z5 { fill: var(--chart-z5); }
+  .mark.dot {
+    fill: none;
+    stroke: var(--chart-dot);
+    stroke-width: var(--chart-dot-size);
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  figcaption { font-size: calc(var(--fs-sm) * var(--script-scale)); line-height: var(--lh-snug); color: var(--text); }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-3);
+    margin: 0;
+    padding-block-start: var(--space-2);
+    border-block-start: var(--work-size-1) dashed var(--rule);
+    font-size: calc(var(--fs-xs) * var(--script-scale));
+    color: var(--text-muted);
+  }
+  .source a { color: inherit; }
+  .stamp {
+    padding: var(--work-size-2) var(--space-2);
+    border: var(--work-size-2) solid var(--text-muted);
+    border-radius: var(--radius-paper-4);
+    font-family: var(--font-mono);
+    font-weight: 600;
+    letter-spacing: var(--tracking-stamp);
+    text-transform: uppercase;
+    transform: rotate(-2deg);
+  }
+  .stamp:lang(ar) { font-family: var(--font-body); letter-spacing: 0; transform: rotate(2deg); }
+  @media (min-width: 561px) {
+    .fill .foot { flex-wrap: nowrap; }
+    .fill .source { flex: 1; min-inline-size: 0; }
+    .fill .stamp { flex-shrink: 0; }
+  }
+
+  @media (max-width: 560px) {
+    .board { padding: var(--space-3); gap: var(--space-2); }
+    .switch button { padding-inline: var(--space-2); }
+    /* Keep plot and marker percentages relative to the media box; prose flows
+       below it inside the same window, independently of caption/source length. */
+    .fill .board { block-size: auto; padding: 0; }
+    .fill .view { display: block; }
+    .fill .view[hidden] { display: none; }
+    .fill .chart-area { display: block; position: relative; aspect-ratio: var(--stage-ratio-phone); }
+    .fill .canvas, .fill .y-ticks { block-size: calc(var(--plot-height) * var(--dashboard-phone-plot-scale)); }
+    .fill .x-ticks { inset-block-start: calc(var(--plot-y) + var(--plot-height) * var(--dashboard-phone-plot-scale) + var(--dashboard-tick-gap)); }
+    .fill .chart-area :global(.marker) { inset-block-start: calc(var(--plot-y) + (var(--callout-y) - var(--plot-y)) * var(--dashboard-phone-plot-scale)); }
+    .fill figcaption { position: static; padding-inline: var(--space-3); margin-block: var(--space-3); }
+    .fill .foot { position: static; margin: var(--space-3); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .switch button { transition: none; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-dashboard]').forEach((root) => {
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-dash-select]'));
+    buttons.forEach((button) => button.addEventListener('click', () => {
+      buttons.forEach((item) => {
+        const selected = item === button;
+        item.setAttribute('aria-pressed', String(selected));
+        const view = document.getElementById(item.getAttribute('aria-controls') ?? '');
+        if (view) view.hidden = !selected;
+        document.querySelectorAll<HTMLElement>('[data-notes-view]').forEach((notes) => {
+          if (notes.dataset.notesView === item.getAttribute('aria-controls')) notes.hidden = !selected;
+        });
+      });
+    }));
+    root.querySelectorAll<HTMLElement>('[data-dash-switch]').forEach((group) => { group.hidden = false; });
+  });
+</script>

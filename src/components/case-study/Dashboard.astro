@@ -1,0 +1,26 @@
+---
+/**
+ * The home showcase dashboard as a case-study block. Pass the project's own
+ * descriptor so the views are written once:
+ *
+ *   <Dashboard media={frontmatter.showcase.media} />
+ *
+ * The descriptor is validated again here (same schema as showcase.media), so a
+ * missing series, a chart/series mismatch or a hidden dashboard with numbers
+ * in its text fails the build. See DashboardFrame for the rendering rules.
+ */
+import DashboardFrame from '../DashboardFrame.astro';
+import { dashboardMedia } from '../../lib/showcase-media';
+import type { Locale } from '../../i18n/ui';
+
+interface Props { media: unknown; id?: string }
+const { media, id = 'case-dashboard' } = Astro.props;
+const locale = (Astro.currentLocale ?? 'ar') as Locale;
+const parsed = dashboardMedia.safeParse(media);
+if (!parsed.success) throw new Error(`<Dashboard> needs a dashboard descriptor: ${parsed.error.message}`);
+---
+<div class="cs-dashboard"><DashboardFrame locale={locale} media={parsed.data} idPrefix={`${id}-${locale}`} /></div>
+
+<style>
+  .cs-dashboard { min-inline-size: 0; }
+</style>

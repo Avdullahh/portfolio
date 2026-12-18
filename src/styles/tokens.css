@@ -120,6 +120,8 @@
 
   /* Hero animation control and local name fade */
   --control-target: 44px;
+  --video-control-size: 36px;
+  --video-control-hover: inset 0 0 0 1px var(--text);
   --hero-name-halo: radial-gradient(ellipse, var(--bg) 55%, transparent 75%);
 
   /* Radii */
@@ -145,6 +147,88 @@
   --dur-fast: 0.2s;
   --dur-med: 0.3s;
   --dur-slow: 0.45s;
+
+  /* Paper objects: exact prototype palette and fixed geometry. */
+  --artifact-paper: #fbf6ec;
+  --seal-light: #8a4a52;
+  --seal-dark: #4e262c;
+  --paper-shade: color-mix(in srgb, var(--text) 30%, transparent);
+  --paper-shadow: color-mix(in srgb, var(--text) 16%, transparent);
+  --receipt-edge: color-mix(in srgb, var(--rule) 60%, transparent);
+  --artifact-edge: color-mix(in srgb, var(--rule) 70%, transparent);
+  --envelope-fold: color-mix(in srgb, var(--color-tobacco) 35%, transparent);
+  /* Charts (DashboardFrame): a sand → oxblood → walnut ramp for heart-rate zones,
+     mixed from the palette so the charts sit with the paper objects. */
+  --chart-grid: color-mix(in srgb, var(--color-sand) 80%, transparent);
+  --chart-axis: var(--color-tobacco);
+  --chart-dot: color-mix(in srgb, var(--color-oxblood) 70%, transparent);
+  --chart-z1: color-mix(in srgb, var(--color-sand), var(--color-tobacco) 30%);
+  --chart-z2: color-mix(in srgb, var(--color-sand), var(--color-tobacco) 75%);
+  --chart-z3: color-mix(in srgb, var(--color-tobacco), var(--color-oxblood) 45%);
+  --chart-z4: var(--color-oxblood);
+  --chart-z5: color-mix(in srgb, var(--color-oxblood), var(--color-walnut) 60%);
+  --chart-dot-size: 10px;    /* dot diameter (a non-scaling round-capped stroke) */
+  --chart-ratio: 16 / 9;     /* plot box outside the fixed showcase stage */
+  --fs-10-5: 0.65625rem;
+  --fs-11-5: 0.71875rem;
+  --fs-20: 1.25rem;
+  --fs-26: 1.625rem;
+  --work-head-space: clamp(72px, 9vw, 112px);
+  --tracking-work-heading: -0.02em;
+  --tracking-stamp: .12em;
+  --tracking-paper: .1em;
+  --tracking-paper-wide: .14em;
+  --dur-image: .5s;
+  --dur-open: .18s;
+  --work-size-140: 140px;
+  --work-size-1-5: 1.5px;
+  --work-size-640: 640px;
+  --work-size-720: 720px;
+  --work-size-18: 18px;
+  --work-size-40: 40px;
+  --work-size-14: 14px;
+  --work-size-1: 1px;
+  --work-size-10: 10px;
+  --work-size-560: 560px;
+  --work-size-20: 20px;
+  --work-size-320: 320px;
+  --work-size-26: 26px;
+  --work-size-22: 22px;
+  --work-size-3: 3px;
+  --showcase-aside-size: 280px;
+  --stage-ratio: 16 / 10;
+  --stage-ratio-phone: 4 / 3;
+  --dashboard-edge: 4%;
+  --dashboard-tick-gap: 2%;
+  --dashboard-caption-start: 65%;
+  --dashboard-phone-plot-scale: 1.7;
+  --callout-ring: 0 0 0 2px var(--surface);
+  --dur-showcase: 250ms;
+  --delay-showcase-paper: 80ms;
+  --showcase-lift: 8px;
+  --showcase-paper-turn: 1deg;
+  --showcase-bar-size: 56px;
+  --fs-paper-min: 0.75rem; /* 12px floor before script scaling */
+  --shadow-stage: 0 14px 26px var(--paper-shadow), var(--inset-rule);
+  --showcase-aside-stacked-size: 280px;
+  --shadow-receipt: 0 14px 26px var(--paper-shadow),inset 0 0 0 1px var(--receipt-edge);
+  --shadow-artifact: 0 14px 26px var(--paper-shadow),inset 0 0 0 1px var(--artifact-edge);
+  --shadow-seal: 0 4px 10px var(--paper-shade);
+  --radius-paper-6: 6px;
+  --radius-paper-4: 4px;
+  --radius-paper-10: 10px;
+  --work-size-260: 260px;
+  --work-size-2: 2px;
+  --work-size-58: 58px;
+  --work-size-30: 30px;
+  --work-size-5: 5px;
+  --work-size-11: 11px;
+  --work-size-13: 13px;
+  --work-size-46: 46px;
+  --work-size-280: 280px;
+  --work-size-70: 70px;
+  --work-size-60: 60px;
+  --work-size-7: 7px;
 
   /* Layers */
   --z-bg: -1;

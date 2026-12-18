@@ -306,3 +306,132 @@ Owner-authored prototype wording, retained verbatim for review as requested. No 
 | `src/data/packages.ts:72` starter feature | ربط الدومين، واستضافة مجانية باسمك | Owner asked for دومين instead of النطاق |
 | `src/data/packages.ts:160` store notIncluded | اشتراك سلة، والدومين، ورسوم الدفع، وتصوير المنتجات. وملف Google، لأن المتاجر اللي تبيع أونلاين بس ما تتأهل له. | Owner asked for دومين instead of النطاق |
 | `src/i18n/home.ts:89` typewriter phrase 3 | موقعك ودومينك وبريدك، أضبطها لك مرة وحدة. | Owner asked for دومين instead of النطاق |
+
+
+## Catalogue and showcase objects — 17 Dec 2026
+
+| Key | Arabic | Why unsure |
+|---|---|---|
+| `work.catalogue` | فهرس الأعمال | Exact prototype label; owner to review. |
+| `work.notes` | ملاحظات | Exact prototype label; owner to review. |
+| `amwaj.notes[0]` | العربي أولًا من اليمين لليسار، والإنجليزي معه | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `amwaj.notes[1]` | دومين وبريد محميين بـ SPF، DKIM، DMARC | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `amwaj.notes[2]` | متجر على أمازون السعودية، شغال ويبيع | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `amwaj.catalogue.call` | ٣٨١٫١٤٢ | Exact prototype copy; owner to review wording and mixed Arabic/Latin text. |
+| `amwaj.catalogue.title` | أمواج الخليج : متجر صار على الإنترنت. | Exact prototype copy; owner to review wording and mixed Arabic/Latin text. |
+| `amwaj.catalogue.imprint` | جدة : مؤسسة عائلية، ٢٠٢٦. | Exact prototype copy; owner to review wording and mixed Arabic/Latin text. |
+| `amwaj.catalogue.collation` | موقع واحد (عربي وإنجليزي) ؛ متجر على أمازون السعودية. | Exact prototype copy; owner to review wording and mixed Arabic/Latin text. |
+| `amwaj.catalogue.subjects` | ١. التجارة الإلكترونية. ٢. مواقع ثنائية اللغة. ٣. الأدوات الصحية. | Exact prototype copy; owner to review wording and mixed Arabic/Latin text. |
+| `amwaj.artifact.ariaLabel` | إيصال أول عملية بيع على أمازون السعودية | Exact prototype copy; owner to review wording and mixed Arabic/Latin text. |
+| `amwaj.artifact.header` | أمازون السعودية | Exact prototype copy; owner to review wording and mixed Arabic/Latin text. |
+| `amwaj.artifact.subtitle` | أول عملية بيع | Exact prototype copy; owner to review wording and mixed Arabic/Latin text. |
+| `amwaj.artifact.date` | ١١ نوفمبر ٢٠٢٦ | Exact prototype copy; owner to review wording and mixed Arabic/Latin text. |
+| `amwaj.artifact.time` | ٤:٢٠ م | Exact prototype copy; owner to review wording and mixed Arabic/Latin text. |
+| `amwaj.artifact.item` | خلاط مغسلة Tredex بذراع واحد، كروم | Exact prototype copy; owner to review wording and mixed Arabic/Latin text. |
+| `amwaj.artifact.quantity` | الكمية ١ | Exact prototype copy; owner to review wording and mixed Arabic/Latin text. |
+| `amwaj.artifact.footer` | الشحن من أمازون · توصيل في اليوم التالي | Exact prototype copy; owner to review wording and mixed Arabic/Latin text. |
+| `mindvault.notes[0]` | يقرأ أفكارك وأهدافك ومشاريعك، ويختار لك خطوة وحدة تستاهل التنفيذ | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `mindvault.notes[1]` | حماية على مستوى الصفوف: كل مستخدم يوصل لبياناته بس | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `mindvault.notes[2]` | تسجيل دخول بـ Apple وGoogle، أو بالبريد وكلمة المرور | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `mindvault.catalogue.call` | ٠٠٥٫٣ | Exact prototype copy; owner to review wording and mixed Arabic/Latin text. |
+| `mindvault.catalogue.title` | مايند فولت : تطبيق تصير فيه الأفكار خطط. | Exact prototype copy; owner to review wording and mixed Arabic/Latin text. |
+| `mindvault.catalogue.imprint` | App Store : عمل فردي، ٢٠٢٦. | Exact prototype copy; owner to review wording and mixed Arabic/Latin text. |
+| `mindvault.catalogue.collation` | تطبيق آيباد واحد ؛ React Native وSupabase. | Exact prototype copy; owner to review wording and mixed Arabic/Latin text. |
+| `mindvault.catalogue.subjects` | ١. تطبيقات الإنتاجية. ٢. الذكاء الاصطناعي. ٣. التخطيط. | Exact prototype copy; owner to review wording and mixed Arabic/Latin text. |
+| `mindvault.artifact.ariaLabel` | ملصق شحن: مايند فولت وصل App Store في ٢٠٢٦ | Exact prototype copy; owner to review wording and mixed Arabic/Latin text. |
+| `mindvault.artifact.stamp` | تم الشحن | Exact prototype copy; owner to review wording and mixed Arabic/Latin text. |
+| `mindvault.artifact.year` | ٢٠٢٦ | Exact prototype copy; owner to review wording and mixed Arabic/Latin text. |
+| `mindvault.artifact.rows[0].label` | إلى | Exact prototype copy; owner to review wording and mixed Arabic/Latin text. |
+| `mindvault.artifact.rows[0].value` | App Store · للآيباد أولًا | Exact prototype copy; owner to review wording and mixed Arabic/Latin text. |
+| `mindvault.artifact.rows[1].label` | من | Exact prototype copy; owner to review wording and mixed Arabic/Latin text. |
+| `mindvault.artifact.rows[1].value` | عمل فردي، من قاعدة البيانات إلى الإطلاق | Exact prototype copy; owner to review wording and mixed Arabic/Latin text. |
+| `mindvault.artifact.rows[2].label` | المحتوى | Exact prototype copy; owner to review wording and mixed Arabic/Latin text. |
+| `mindvault.artifact.rows[2].value` | ١٧ جدول بيانات، وبدون خوادم منفصلة | Exact prototype copy; owner to review wording and mixed Arabic/Latin text. |
+| `mindvault.artifact.linkLabel` | شوفه على App Store | Exact prototype copy; owner to review wording and mixed Arabic/Latin text. |
+| `jeddah-last-mile.notes[0]` | جميع المشاركين الـ٥٠ يتنقلون بالسيارة، و٣٤ منهم يريدون تقليل اعتمادهم عليها | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `jeddah-last-mile.notes[1]` | حلّان في مشروع تجريبي واحد: حافلة عند الطلب وروبوت لصف السيارات | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `jeddah-last-mile.notes[2]` | الإطلاق ضمن اتفاقية مجموعة هيونداي القائمة مع الهيئة العامة للنقل | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `jeddah-last-mile.catalogue.call` | ٣٨٨٫٤ | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `jeddah-last-mile.catalogue.title` | الميل الأخير في جدة : مقترح مشروع تجريبي للتنقل الذكي. | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `jeddah-last-mile.catalogue.imprint` | سيول : مسك × مجموعة هيونداي موتور، ٢٠٢٦. | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `jeddah-last-mile.catalogue.collation` | عرض تقديمي ؛ استبيان شمل ٥٠ مشاركًا ؛ ٣ مقابلات. | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `jeddah-last-mile.catalogue.subjects` | ١. المدن الذكية. ٢. التنقل الحضري. ٣. جدة. | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `jeddah-last-mile.artifact.ariaLabel` | تذكرة المشروع التجريبي: الميل الأخير في جدة، عُرض في سيول في ٢٣ أغسطس ٢٠٢٦ | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `jeddah-last-mile.artifact.kicker` | تذكرة المشروع التجريبي | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `jeddah-last-mile.artifact.title` | الميل الأخير في جدة | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `jeddah-last-mile.artifact.rows[0].label` | المسار | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `jeddah-last-mile.artifact.rows[0].value` | وسط جدة ← كامل المدينة | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `jeddah-last-mile.artifact.rows[1].label` | الحافلة | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `jeddah-last-mile.artifact.rows[1].value` | عند الطلب | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `jeddah-last-mile.artifact.rows[2].label` | المواقف | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `jeddah-last-mile.artifact.rows[2].value` | روبوت | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `jeddah-last-mile.artifact.stats[0].value` | ٥٠ | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `jeddah-last-mile.artifact.stats[0].label` | مشاركًا | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `jeddah-last-mile.artifact.stats[1].value` | ٣٤ | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `jeddah-last-mile.artifact.stats[1].label` | يريدون تقليل القيادة | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `jeddah-last-mile.artifact.footer` | سيول · ٢٣ أغسطس ٢٠٢٦ | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `post-quantum.notes[0]` | نظام هجين: يبقى آمنًا ما دام أحد النصفين، التقليدي أو ما بعد الكم، صامدًا | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `post-quantum.notes[1]` | تأخير الشبكة هو العامل الأكبر: حتى ٩٩٪ من زمن المصافحة | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `post-quantum.notes[2]` | ١٦٥ ألف جنيه مقدمًا، نحو ٨٪ من ميزانية المليوني جنيه | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `post-quantum.catalogue.call` | ٠٠٥٫٨٢ | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `post-quantum.catalogue.title` | تبادل المفاتيح ما بعد الكم : لأسرار يجب أن تبقى آمنة ٥٠ عامًا. | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `post-quantum.catalogue.imprint` | لندن : جامعة كينغستون، ٢٠٢٦. | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `post-quantum.catalogue.collation` | تقرير توصيات ؛ محاكاة بلغة Python. | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `post-quantum.catalogue.subjects` | ١. التشفير. ٢. الحوسبة الكمية. ٣. أمن الشبكات. | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `post-quantum.artifact.ariaLabel` | ظرف مختوم: توصية سرية للجهة X | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `post-quantum.artifact.kicker` | سري · الجهة X | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `post-quantum.artifact.recommendation.label` | التوصية | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `post-quantum.artifact.recommendation.value` | تبادل هجين X25519MLKEM768 على وحدات Thales Luna A790 | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `post-quantum.artifact.score.label` | التقييم | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `post-quantum.artifact.score.value` | ٤٫٥٠ من ٥ | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `post-quantum.artifact.cost.label` | التكلفة | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `post-quantum.artifact.cost.value` | ١٦٥ ألف جنيه مقدمًا · ٩٦ ألفًا سنويًا | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `flight-punctuality.notes[0]` | عالجت ستة أنواع من مشكلات البيانات قبل النمذجة | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `flight-punctuality.notes[1]` | مخطط نجمي: جدول حقائق واحد وأربعة أبعاد | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `flight-punctuality.notes[2]` | يبلغ التأخير ذروته في يوليو كل عام، وتنخفض الذروة كل مرة: ٢٨ ثم ٢٧ ثم ٢٢ دقيقة | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `flight-punctuality.catalogue.call` | ٣٨٧٫٧ | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `flight-punctuality.catalogue.title` | انضباط مواعيد الرحلات في بريطانيا : ثلاث سنوات من التأخيرات، في نموذج بيانات ولوحات تحليلية. | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `flight-punctuality.catalogue.imprint` | لندن : جامعة كينغستون، ٢٠٢٦. | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `flight-punctuality.catalogue.collation` | ٣٦ ملف CSV ؛ مستودع بيانات على Oracle ؛ ٤ لوحات في Tableau. | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `flight-punctuality.catalogue.subjects` | ١. السفر الجوي. ٢. مستودعات البيانات. ٣. تصوير البيانات. | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `flight-punctuality.artifact.ariaLabel` | بطاقة صعود: انضباط مواعيد الرحلات في بريطانيا، من ٣٦ ملف CSV إلى مستودع بيانات على Oracle | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `flight-punctuality.artifact.kicker` | بطاقة صعود | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `flight-punctuality.artifact.route[0].label` | ٣٦ ملفًا | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `flight-punctuality.artifact.stats[0].label` | الصفوف | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `flight-punctuality.artifact.stats[0].value` | ١٢٠٬٥٥٩ | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `flight-punctuality.artifact.stats[1].label` | البوابة | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `flight-punctuality.artifact.stats[2].label` | شركات الطيران | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `flight-punctuality.artifact.stats[2].value` | ٣٧٥ | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `flight-punctuality.artifact.stats[3].label` | المطارات | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `flight-punctuality.artifact.stats[3].value` | ٦٧٨ | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `flight-punctuality.artifact.delay.label` | ذروة التأخير في يوليو | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `flight-punctuality.artifact.delay.value` | ٢٨ ← ٢٧ ← ٢٢ دقيقة | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `flight-punctuality.artifact.years` | ٢٠٢٣ · ٢٠٢٤ · ٢٠٢٥ | Exact prototype copy; review soft Saudi voice, especially MSA wording (e.g. يريدون / يبلغ / آمنًا). |
+| `post-quantum.artifact.duration.label` | يبقى سرًا | Owner decision, 17 Dec 2026: 50-year duration instead of 2076; review wording. |
+| `post-quantum.artifact.duration.value` | ٥٠ سنة | Owner decision, 17 Dec 2026: 50-year duration instead of 2076; review wording. |
+| `ui.video.play` / `ui.video.pause` | شغّل الفيديو / أوقف الفيديو | Prototype copy, 17 Dec 2026 (Amwaj video). |
+| `ui.video.language` | لغة الموقع | Prototype copy, 17 Dec 2026. |
+| `ui.video.amwaj.en` / `ui.video.amwaj.ar`, `amwaj.mdx` Video labels | تصفح موقع أمواج الخليج بالإنجليزي / بالعربي | Prototype copy, 17 Dec 2026. |
+| `ui.dashboard.views` | طريقة العرض | New (Stage B, 17 Dec 2026): label of the dashboard view switch. |
+| `ui.dashboard.source` | المصدر: {source} | New: dashboard source line. |
+| `ui.dashboard.stamp.*` | بيانات تجريبية / بيانات عامة / بيانات شخصية / القيم مخفية | New: data stamps on the dashboard and model card. |
+| `ui.dashboard.table` | بيانات الرسم | New: caption of the screen-reader data table. |
+| `ui.dashboard.hiddenNote` | القيم مخفية، والرسم يبيّن الشكل فقط. | New: screen-reader note for hidden dashboards. |
+| `ui.chart.zone` | المنطقة {n} | New: heart-rate zone legend. |
+| `ui.chart.unit.min` / `.bpm` / `.pace` | {n} دقيقة / {n} نبضة/دقيقة / {n} لكل كم | New: chart tick units. Is "نبضة/دقيقة" the right short form? |
+| `ui.chart.zones.aria` / `.ariaHidden` | أعمدة متراكبة، عمود لكل أسبوع … | New: screen-reader description of the weekly zones chart. |
+| `ui.chart.paceHr.aria` / `.ariaHidden` | رسم نقطي، نقطة لكل جرية … | New: screen-reader description of the pace chart. "جرية" (one run) is light dialect; check. |
+| `ui.chart.col.*` | بداية الأسبوع / المنطقة {n} (دقيقة) / التاريخ / المسافة (كم) / سرعة الجري (دقيقة/كم) / متوسط النبض (نبضة/دقيقة) | New: data table headers. "سرعة الجري" is used for pace (min/km) throughout; "الوتيرة" is the stricter term. |
+| `ui.modelcard.*` | بطاقة النموذج / النموذج / البيانات / المهمة / الاستخدام المقصود / تحفّظات | New: model card title and row labels. |
+| `running.title` | سرعة الجري ونبض القلب | New project title (EN "Pace vs heart rate"). |
+| `running.summary` | لوحة بيانات من جرياتي المسجّلة على Apple Watch: … | New project summary. |
+| `running.cover.alt` | غلاف مؤقت للوحة سرعة الجري ونبض القلب | Placeholder cover alt. |
+| `running.kicker` / `running.tagline` | تحليل · بيانات شخصية / ثلاثة أشهر من جرياتي، في رسمين. | New. |
+| `running.meta` | البيانات / الفترة / عدد الجريات / السنة and values | New. |
+| `running.notes` | ٣٧ جرية خلال ١٤ أسبوعًا، من تصدير Apple Health / تراوحت المسافة الأسبوعية بين ٨٫٠ و٤٤٫١ كم / أطول جرية: ١٨٫٠١ كم | New. |
+| `running.artifact.*` | بدون نموذج: إحصاءات وصفية فقط / … / عدّاء واحد، ومتوسط النبض لكل جرية يخفي تغيّره أثناء الجري | New model card values. |
+| `running.showcase.media` | الجري · Apple Watch / ساعتي Apple Watch (تصدير Apple Health)… / كل أسبوع / السرعة مقابل النبض and the two captions | New dashboard title, source, view labels and captions. |
+| `running` body | Stat labels, section title "اللوحة" and lead, closing note "المنشور هنا: …" | New case-study copy. "وما نشرت" is light dialect; check. |
+| `running.meta[0].value` | ساعة Apple Watch (تصدير Apple Health) | Starts with an Arabic word so the line reads cleanly right to left. |
+
+| `running.showcase.media.views[0].notes[1]` | أكثر وقت في مناطق النبض: أسبوع ٧ ديسمبر | Stage C callout on the tallest weekly stack (sum of Z1–Z5); derived from the data, owner language review pending. |

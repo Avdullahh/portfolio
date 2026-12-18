@@ -1,0 +1,73 @@
+---
+import ScreenRecording from '../ScreenRecording.astro';
+import VideoFrame from '../VideoFrame.astro';
+import VideoPlayback from '../VideoPlayback.astro';
+import ShowcaseCallouts from '../ShowcaseCallouts.astro';
+import type { ShowcaseNote } from '../../lib/showcase-media';
+import { useTranslations, type Locale } from '../../i18n/ui';
+import { resolveAsset } from '../../lib/assets';
+import type { ShowcaseMedia } from '../../lib/showcase-media';
+interface Props { locale: Locale; media: Extract<ShowcaseMedia, { kind: 'video' }>; panelId: string; notes?: ShowcaseNote[] }
+const { locale, media, panelId, notes } = Astro.props;
+const t = useTranslations(locale);
+const languages = ['en', 'ar'] as const;
+const poster = resolveAsset(media.recordings[locale].poster);
+---
+<div data-video-player class="showcase-video">
+  <VideoFrame url={media.title} compact showcase ratio={`${poster.width} / ${poster.height}`}>
+    <div slot="controls" class="controls">
+      <div class="switch" data-video-switch hidden role="group" aria-label={t('video.language')}>
+        {languages.map((language) => (
+          <button type="button" data-video-select aria-controls={`${panelId}-${language}`}
+            aria-pressed={locale === language ? 'true' : 'false'} lang={language}>
+            {t(`video.language.${language}`)}
+          </button>
+        ))}
+      </div>
+      <VideoPlayback locale={locale} compact />
+    </div>
+    {languages.map((language) => (
+      <div class="language-panel" id={`${panelId}-${language}`} hidden={locale !== language}>
+        <p class="language-label" lang={language}>{t(`video.language.${language}`)}</p>
+        <ScreenRecording {...media.recordings[language]} label={t(media.recordings[language].labelKey)} />
+      </div>
+    ))}
+    <ShowcaseCallouts notes={notes} locale={locale} idPrefix={panelId} />
+  </VideoFrame>
+</div>
+<noscript><style is:inline>
+  .showcase-video [data-frame-stage] { aspect-ratio: auto; }
+  .showcase-video .language-panel[hidden] { display: block !important; }
+  .showcase-video .language-panel { block-size: auto !important; }
+  .showcase-video video { aspect-ratio: var(--media-ratio) !important; block-size: auto !important; }
+  .showcase-video .language-label { display: block !important; }
+</style></noscript>
+
+<style>
+  .showcase-video { min-inline-size: 0; }
+  .controls { display: flex; align-items: center; gap: var(--space-2); margin-inline-start: auto; }
+  .switch {
+    display: inline-flex;
+    padding: var(--work-size-3);
+    border-radius: var(--radius-pill);
+    background: var(--bg);
+    box-shadow: var(--inset-rule);
+  }
+  .switch[hidden], .language-panel[hidden], .language-label { display: none; }
+  .switch button {
+    min-block-size: var(--work-size-30);
+    padding-block: 0;
+    padding-inline: var(--space-3);
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: calc(var(--fs-13) * var(--script-scale));
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .switch button[aria-pressed='true'] { background: var(--text); color: var(--on-dark); }
+  .switch button:lang(ar) { letter-spacing: 0; font-style: normal; }
+  .language-label { margin: 0; padding: var(--space-3); font-size: calc(var(--fs-sm) * var(--script-scale)); }
+</style>

@@ -1,0 +1,12 @@
+---
+import type { ShowcaseNote } from '../lib/showcase-media';
+import { formatNumber } from '../lib/chart';
+import type { Locale } from '../i18n/ui';
+interface Props { notes?: ShowcaseNote[]; locale: Locale; idPrefix: string }
+const { notes = [], locale, idPrefix } = Astro.props;
+---
+{notes.map((note, i) => typeof note !== 'string' && <span class="marker" aria-hidden="true" data-callout-marker={`${idPrefix}-${i}`} style={`--callout-x:${note.at.x}%;--callout-y:${note.at.y}%`}>{formatNumber(locale, i + 1)}</span>)}
+<style>
+  .marker { position: absolute; z-index: 1; inset-inline-start: var(--callout-x); inset-block-start: var(--callout-y); transform: translate(calc(-50% * var(--dir)), -50%); display: grid; place-items: center; inline-size: var(--space-5); block-size: var(--space-5); border-radius: var(--radius-circle); background: var(--accent); color: var(--on-dark); font-family: var(--font-mono); font-size: calc(var(--fs-11-5) * var(--script-scale)); font-weight: 600; pointer-events: auto; box-shadow: var(--callout-ring); }
+  .marker[data-active] { outline: var(--work-size-3) solid var(--accent); outline-offset: var(--space-1); background: var(--text); }
+</style>
