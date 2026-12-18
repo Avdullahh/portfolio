@@ -241,6 +241,8 @@ const arrow = t('arrow.forward');
     transition: background var(--dur-fast), color var(--dur-fast);
   }
   .fseg button.on { background: var(--color-walnut); color: var(--on-dark); }
+  /* With JS a single pill glides behind the active filter (pill-glide.ts) */
+  .fseg.has-glide button.on { background: none; }
 
   /* Showcase */
   .showcase { position: relative; display: grid; margin-block-end: var(--work-size-40); scroll-margin-block-start: var(--nav-offset); }
@@ -418,6 +420,11 @@ const arrow = t('arrow.forward');
 
 <script>
   import { showcaseMotion } from '../../scripts/showcase-motion';
+  import { pillGlide } from '../../scripts/pill-glide';
+
+  document.querySelectorAll<HTMLElement>('[data-filters]').forEach((group) =>
+    pillGlide(group, '[data-filter]', (b) => b.classList.contains('on')),
+  );
   const root = document.querySelector<HTMLElement>('[data-work]');
 
   if (root) {

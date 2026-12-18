@@ -93,10 +93,16 @@ const panels = rendered.replace(/data-tab-label="([^"]*)"/g, (_m, raw: string) =
     cursor: pointer;
   }
   .tablist button[aria-selected='true'] { background: var(--color-walnut); color: var(--on-dark); }
+  /* With JS a single pill glides behind the selected tab (pill-glide.ts) */
+  .tablist.has-glide button[aria-selected='true'] { background: none; }
 </style>
 
 <script>
+  import { pillGlide } from '../../scripts/pill-glide';
+
   document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((root) => {
+    const list = root.querySelector<HTMLElement>('[role="tablist"]');
+    if (list) pillGlide(list, '[role="tab"]', (tab) => tab.getAttribute('aria-selected') === 'true');
     const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
     const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls') ?? ''));
     const rtl = getComputedStyle(root).direction === 'rtl';

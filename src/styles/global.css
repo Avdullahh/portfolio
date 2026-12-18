@@ -66,6 +66,32 @@ a { color: var(--text); }
 :lang(ar) :is(em, i) { font-style: normal !important; }
 :lang(ar) :is(input[type='email'], code, pre) { direction: ltr; text-align: start; }
 
+/* Gliding pill behind the active item of a segmented group (src/scripts/pill-glide.ts).
+   Each clip inset is a registered property so the leading and trailing edges can move at different times. */
+@property --gp-t { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --gp-r { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --gp-b { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --gp-l { syntax: '<length>'; inherits: false; initial-value: 0px; }
+.has-glide { position: relative; }
+/* Items paint above the pill (a positioned element would otherwise cover in-flow items) */
+.has-glide > :not(.glide-pill) { position: relative; }
+.glide-pill {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--glide-bg, var(--color-walnut));
+  clip-path: inset(var(--gp-t) var(--gp-r) var(--gp-b) var(--gp-l) round var(--gp-radius, var(--radius-pill)));
+  transition-property: --gp-t, --gp-r, --gp-b, --gp-l;
+  transition-duration: var(--dur-glide);
+  transition-timing-function: var(--ease-out);
+  transition-delay: 0s;
+}
+/* Delays in the order of transition-property: top, right, bottom, left. The trailing edge waits. */
+.glide-pill[data-lead='right'] { transition-delay: 0s, 0s, 0s, var(--glide-lag); }
+.glide-pill[data-lead='left'] { transition-delay: 0s, var(--glide-lag), 0s, 0s; }
+.glide-pill.is-instant { transition: none; }
+.glide-pill[hidden] { display: none; }
+
 /* Every animation must respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -210,6 +210,9 @@
      morph to --radius-xl never passes through a huge clamped radius that clips the nav row. */
   --island-h: 54px;
   --island-radius: calc(var(--island-h) / 2);
+  /* Gliding active pill (segmented groups): the trailing edge starts --glide-lag after the leading one */
+  --dur-glide: 0.32s;
+  --glide-lag: 70ms;
   --dur-showcase: 250ms;
   --delay-showcase-paper: 80ms;
   --showcase-lift: 8px;

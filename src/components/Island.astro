@@ -113,6 +113,9 @@ const items = [
   @media (hover: hover) { .seg a:hover { background: var(--accent); color: var(--on-dark); } }
   .seg a.on { background: var(--surface); color: var(--text); }
   @media (hover: hover) { .seg a.on:hover { background: var(--surface); color: var(--text); } }
+  /* With JS a single light pill glides behind the current item (pill-glide.ts) */
+  .seg { --glide-bg: var(--surface); }
+  .seg.has-glide a.on, .seg.has-glide a.on:hover { background: none; }
 
   /* The default oxblood ring vanishes on walnut and would be clipped by overflow:hidden:
      draw it inside the item, in the on-dark colour (walnut on the light active item). */
@@ -202,8 +205,12 @@ const items = [
 </style>
 
 <script>
+  import { pillGlide } from '../scripts/pill-glide';
+
   const island = document.querySelector<HTMLElement>('[data-island]');
   const nav = island?.querySelector<HTMLElement>('[data-island-nav]');
+  // Every page, including case studies (where the rest of this script does nothing)
+  if (nav) pillGlide(nav, 'a[data-nav]', (a) => a.classList.contains('on'));
   const preview = island?.querySelector<HTMLElement>('[data-island-preview]');
 
   if (island && nav && preview) {
