@@ -32,7 +32,7 @@ Node 24 (`.nvmrc`). Install with `npm ci`.
 
 ## Gotchas
 
-- `design-export/` (and `design-reference/`) are reference material from the design tool (`.dc.html`, not renderable). Don't build from, edit or import them; Echo (`CaseStudy.dc.html`) and `TypeOptions.dc.html` are intentionally ignored.
+- `design-export/` (and `design-reference/`) are local-only, git-ignored reference material from the design tool (`.dc.html`, not renderable). Don't build from, edit or import them; Echo (`CaseStudy.dc.html`) and `TypeOptions.dc.html` are intentionally ignored.
 - Scroll-driven animation must use `animation-*` longhands with `animation-timeline: view()`; the `animation:` shorthand containing `view()` is dropped by Chromium after build minification.
 - A noindex page needs three things together: `noindex` on `Base`, an exclusion in the sitemap `filter` in `astro.config.mjs`, and `Disallow` lines in `public/robots.txt` (`verify:seo` enforces it).
 - No Content-Security-Policy on purpose (inline scripts and styles); headers live in `netlify.toml`.

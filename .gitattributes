@@ -1,3 +1,6 @@
 * text=auto eol=lf
 design-export/** -text
 design-reference/** -text
+# Append-only review logs: tracked, but collapsed by default in GitHub PR diffs.
+docs/open-questions.md linguist-generated=true
+docs/arabic-review.md linguist-generated=true
