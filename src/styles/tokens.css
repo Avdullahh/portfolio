@@ -118,6 +118,9 @@
   --measure-heading: 780px;
   --perk-icon: 2.5rem;
   --addon-pop-max: 18rem;
+  /* Popovers grow from their trigger: starting scale and duration */
+  --pop-scale: 0.94;
+  --dur-pop: 0.2s;
 
   /* Hero animation control and local name fade */
   --control-target: 44px;
