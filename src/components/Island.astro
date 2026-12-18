@@ -293,8 +293,11 @@ const items = [
     let pointerX = 0;
     let pointerY = 0;
     let dismissed: HTMLElement | null = null;
+    // Work swaps a row's button for its link when it's picked, so "the same row" means the same project
+    const sameRow = (a: HTMLElement | null, b: HTMLElement | null) =>
+      !!a && !!b && (a === b || (!!a.dataset.slug && a.dataset.slug === b.dataset.slug));
     const openPreview = (row: HTMLElement) => {
-      if (row === dismissed) {
+      if (sameRow(row, dismissed)) {
         closePreview();
         return;
       }
@@ -356,7 +359,7 @@ const items = [
       pointerX = e.clientX;
       pointerY = e.clientY;
       const row = rowOf(e.target);
-      if (dismissed && row !== dismissed) dismissed = null;
+      if (dismissed && !sameRow(row, dismissed)) dismissed = null;
       if (!hoverPaused) return;
       hoverPaused = false;
       if (canHover.matches && row) openPreview(row);
@@ -385,7 +388,7 @@ const items = [
     });
     document.addEventListener('focusout', (e) => {
       const row = rowOf(e.target);
-      if (dismissed && row === dismissed && row !== rowOf(e.relatedTarget) && !dismissed.matches(':hover')) dismissed = null;
+      if (row && sameRow(row, dismissed) && row !== rowOf(e.relatedTarget) && !row.matches(':hover')) dismissed = null;
       if (rowOf(e.target) === current) scheduleClose();
     });
     document.addEventListener('keydown', (e) => {
@@ -406,10 +409,18 @@ const items = [
     island.addEventListener('mouseleave', () => {
       if (!preview.hidden) scheduleClose();
     });
-    // Picking a row or changing the filter dismisses the preview at once
+    // Picking a row or changing the filter dismisses the preview at once. Hover stays paused until the pointer
+    // really moves: the picked row is swapped for a new element (and the page may scroll) under a still pointer,
+    // which fires mouseover again and used to reopen the preview for a split second.
+    const dismissForPick = (row: HTMLElement | null) => {
+      if (row) dismissed = row;
+      hoverPaused = true;
+      closePreview();
+    };
     document.addEventListener('click', (e) => {
-      if (rowOf(e.target)) closePreview();
+      const row = rowOf(e.target);
+      if (row) dismissForPick(row);
     });
-    document.addEventListener('work:change', closePreview);
+    document.addEventListener('work:change', () => dismissForPick(current));
   }
 </script>
