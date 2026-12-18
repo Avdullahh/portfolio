@@ -16,7 +16,7 @@ const next = all[(all.findIndex((p) => p.slug === project.slug) + 1) % all.lengt
 {next && next.slug !== project.slug && (
   <section class="next container" aria-labelledby="next-heading">
     <span class="cs-kicker" id="next-heading">{t('project.next')}</span>
-    <a class="row halo" href={localeUrl(locale, `/projects/${next.slug}/`)}>
+    <a class="row halo" data-tap href={localeUrl(locale, `/projects/${next.slug}/`)}>
       <span class="name" data-vt-title={next.slug}>{next.data.title}</span>
       <span class="cs-tag">{next.data.tags[0] ?? next.data.section}</span>
       <span class="arr" aria-hidden="true">{t('arrow.forward')}</span>
@@ -50,7 +50,8 @@ const next = all[(all.findIndex((p) => p.slug === project.slug) + 1) % all.lengt
     transition: transform var(--dur-med) var(--ease-out);
   }
   @media (hover: hover) { .row:hover .name { transform: translateX(calc(8px * var(--dir))); } }
-  .row:focus-visible .name { transform: translateX(calc(8px * var(--dir))); }
+  .row:focus-visible .name, .row.is-tapped .name { transform: translateX(calc(8px * var(--dir))); }
+  .row.is-tapped { background: var(--surface); color: var(--text); }
   .arr {
     font-size: calc(var(--fs-md) * var(--script-scale));
     opacity: 0;
@@ -58,5 +59,5 @@ const next = all[(all.findIndex((p) => p.slug === project.slug) + 1) % all.lengt
     transition: opacity var(--dur-fast), transform var(--dur-fast);
   }
   @media (hover: hover) { .row:hover .arr { opacity: 1; transform: none; } }
-  .row:focus-visible .arr { opacity: 1; transform: none; }
+  .row:focus-visible .arr, .row.is-tapped .arr { opacity: 1; transform: none; }
 </style>

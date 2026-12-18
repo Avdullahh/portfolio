@@ -6,5 +6,7 @@ interface Props {
   size?: number;
 }
 const { name, size = 20 } = Astro.props;
+// pathLength="1" on every shape lets the global .icon-draw animation draw any icon in with one rule
+const drawable = icons[name].replace(/<(path|circle|rect|line|polyline|ellipse)\b/g, '<$1 pathLength="1"');
 ---
-<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" set:html={icons[name]} />
+<svg class="icon-draw" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" set:html={drawable} />

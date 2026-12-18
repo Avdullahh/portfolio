@@ -86,6 +86,9 @@ const preload = locale === 'ar' ? [plexArabic, markaziArabic] : [plexSansLatin, 
     <meta name="twitter:image:alt" content={ogImageAlt} />
     {preload.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
     <slot name="head" />
+    <script>
+      import '../scripts/icon-tap';
+    </script>
     <script is:inline>
       // Page morphs (global.css @view-transition). Names are given only to what should morph on this navigation:
       // the island, and a project's title from the home showcase or "next project" into the case-study header.

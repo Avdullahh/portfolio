@@ -68,7 +68,7 @@ const arrow = t('arrow.forward');
     </div>
     <ul class="perks" role="list">
       {inclusions.map((perk, i) => (
-        <li class="perk">
+        <li class="perk" data-tap>
           <span class="perk-icon" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
               {i === 0 && <><circle cx="12" cy="12" r="9" pathLength="1" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" pathLength="1" /></>}
@@ -159,6 +159,10 @@ const arrow = t('arrow.forward');
     .perk:hover .perk-icon { background: var(--color-walnut); color: var(--on-dark); box-shadow: none; }
     .perk:hover .perk-icon svg > * { animation-name: perk-draw; animation-duration: var(--dur-slow); animation-timing-function: var(--ease-out); }
   }
+  /* Touch: a tap plays the same lift, fill and draw once, then settles back (icon-tap.ts) */
+  .perk.is-tapped { transform: translateY(calc(var(--space-1) * -1)); box-shadow: var(--inset-rule), var(--shadow-float); }
+  .perk.is-tapped .perk-icon { background: var(--color-walnut); color: var(--on-dark); box-shadow: none; }
+  .perk.is-tapped .perk-icon svg > * { animation-name: perk-draw; animation-duration: var(--dur-slow); animation-timing-function: var(--ease-out); }
 
   .svc-foot { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); padding-block-start: var(--space-2); font-size: calc(var(--fs-sm) * var(--script-scale)); line-height: var(--lh-body); color: var(--text-muted); }
   .flow-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); min-inline-size: 0; }
@@ -235,8 +239,8 @@ const arrow = t('arrow.forward');
     .pk-in, .pk-more, .pick { transition: none; }
     .svc-recede { transition: none; filter: none; }
     .perk, .perk-icon { transition: none; }
-    .perk:hover { transform: none; }
-    .perk:hover .perk-icon svg > * { animation: none; }
+    .perk:hover, .perk.is-tapped { transform: none; }
+    .perk:hover .perk-icon svg > *, .perk.is-tapped .perk-icon svg > * { animation: none; }
   }
   @media print {
     .svc-recede { opacity: 1; filter: none; transition: none; }

@@ -45,11 +45,11 @@ const arrow = t('arrow.forward');
     </span>
     <span class="meta-availability">
       <span class="avail"><i></i>{t('availability.label')}</span>
-      <button class="tw-control" type="button" hidden data-tw-control
+      <button class="tw-control" type="button" hidden data-tw-control data-tap
         aria-label={t('hero.pause')} data-pause={t('hero.pause')} data-resume={t('hero.resume')}>
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path class="pause-icon" d="M8 6v12M16 6v12" fill="none" stroke="currentColor" stroke-width="2"></path>
-          <path class="resume-icon" d="m8 5 11 7-11 7Z" fill="currentColor"></path>
+        <svg class="icon-draw" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path class="pause-icon" d="M8 6v12M16 6v12" fill="none" stroke="currentColor" stroke-width="2" pathLength="1"></path>
+          <path class="resume-icon icon-pop" d="m8 5 11 7-11 7Z" fill="currentColor"></path>
         </svg>
       </button>
     </span>

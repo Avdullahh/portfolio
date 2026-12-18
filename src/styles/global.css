@@ -142,6 +142,39 @@ a { color: var(--text); }
   @view-transition { navigation: none; }
 }
 
+/* Icon motion: line icons draw themselves in (.icon-draw, shapes carry pathLength="1"); solid glyphs pop
+   (.icon-pop). Desktop plays it on hover or keyboard focus of the [data-tap] host; a touch screen plays it on
+   tap (.is-tapped, src/scripts/icon-tap.ts). One shot, then back to rest. */
+.icon-draw :is(path, circle, rect, line, polyline, ellipse) { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.icon-pop { transform-box: fill-box; transform-origin: center; }
+@keyframes icon-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes icon-pop { 40% { transform: scale(0.8); } }
+@media (hover: hover) {
+  [data-tap]:hover .icon-draw :is(path, circle, rect, line, polyline, ellipse) {
+    animation-name: icon-draw;
+    animation-duration: var(--dur-slow);
+    animation-timing-function: var(--ease-out);
+  }
+  [data-tap]:hover .icon-pop {
+    animation-name: icon-pop;
+    animation-duration: var(--dur-med);
+    animation-timing-function: var(--ease-out);
+  }
+}
+:is([data-tap]:focus-visible, [data-tap].is-tapped) .icon-draw :is(path, circle, rect, line, polyline, ellipse) {
+  animation-name: icon-draw;
+  animation-duration: var(--dur-slow);
+  animation-timing-function: var(--ease-out);
+}
+:is([data-tap]:focus-visible, [data-tap].is-tapped) .icon-pop {
+  animation-name: icon-pop;
+  animation-duration: var(--dur-med);
+  animation-timing-function: var(--ease-out);
+}
+/* Segmented items press in like buttons (the gliding pill stays put behind them) */
+.has-glide > :is(a, button) { transition-property: background, color, transform; transition-duration: var(--dur-fast); }
+.has-glide > :is(a, button):active { transform: scale(0.97); }
+
 /* Every animation must respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

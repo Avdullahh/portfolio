@@ -129,6 +129,8 @@
   --dur-shimmer: 1.4s;
   /* Page-to-page transition (cross-document view transition) */
   --dur-page: 0.35s;
+  /* How long a tap plays a hover effect on touch screens before it settles back (icon-tap.ts) */
+  --dur-tap: 0.6s;
 
   /* Hero animation control and local name fade */
   --control-target: 44px;
