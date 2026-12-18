@@ -159,7 +159,7 @@ const stepNo = new Intl.NumberFormat(locale === 'ar' ? 'ar-u-nu-arab' : 'en', { 
   .steps li { position: relative; min-inline-size: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); overflow-wrap: break-word; }
   /* Each empty connector spans only the space between adjacent dot rings. */
   .steps li:not(:last-child)::after { content: ''; position: absolute; inset-block-start: calc(var(--timeline-dot) / 2); inset-inline-start: var(--timeline-dot); inline-size: calc(100% + var(--space-5) - var(--timeline-dot)); block-size: 1px; background: var(--rule); }
-  .steps .no-n { display: grid; place-items: center; flex-shrink: 0; inline-size: var(--timeline-dot); block-size: var(--timeline-dot); margin-block-end: var(--space-2); border: 1px solid var(--rule); border-radius: var(--radius-circle); font-family: var(--font-mono); font-size: calc(var(--fs-11) * var(--script-scale)); line-height: var(--lh-tight); color: var(--color-tobacco); }
+  .steps .no-n { display: grid; place-items: center; flex-shrink: 0; inline-size: var(--timeline-dot); block-size: var(--timeline-dot); margin-block-end: var(--space-2); border: 1px solid var(--rule); border-radius: var(--radius-circle); font-family: var(--font-mono); font-size: calc(var(--fs-11) * var(--script-scale)); line-height: var(--lh-tight); color: var(--text-muted); }
   :global(:lang(ar)) .steps .no-n { font-family: var(--font-body); font-size: calc(var(--fs-13) * var(--script-scale)); }
   .steps strong { font-size: calc(var(--fs-15) * var(--script-scale)); font-weight: 600; line-height: var(--lh-snug); }
   .steps .txt { font-size: calc(var(--fs-sm) * var(--script-scale)); color: var(--text-muted); line-height: var(--lh-body); }
