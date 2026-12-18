@@ -102,8 +102,10 @@ meta:
    Omit `showcase.media` (or set `kind: image`) to use the cover in the shared home frame.
    Notes keep three entries: plain strings or `{ text, at: { x, y } }` for numbered
    callouts. Coordinates are percentages of the media box, measured from its logical
-   start (mirror x in Arabic). Account for the image's `object-fit: contain` mat.
-   Dashboards put their notes on each `views[]` entry; see `running.mdx` and
+   start (mirror x in Arabic). The media box takes the image's or video's own aspect
+   ratio, so there is no mat to account for.
+   Dashboards put their notes on each `views[]` entry; see the `running` pilot in
+   commit 019940a (removed from the site for now) and
    `src/lib/dashboard-callouts.ts` for data-derived coordinates and plot geometry.
    For video, use `kind: video`, `title` (host or project name), and `recordings.en` plus
    `recordings.ar`, each with `webm`, `mp4` (public paths), `poster` (relative to `src/assets/`)
@@ -118,7 +120,8 @@ meta:
    `src/lib/series.ts`; a missing series, a chart/series mismatch, a `dataKind` that differs from
    the series (other than `hidden`) or numbers in a hidden dashboard's text fail the build. Both
    languages must use the same `dataKind`, charts and series. A `modelcard` artifact needs a
-   dashboard (its stamp reads `dataKind`). See `running` for a full example.
+   dashboard (its stamp reads `dataKind`). The `running` pilot in commit 019940a is a full
+   example; its series stay in `src/data/series/` for the chart tests.
    Write both files in their own language (title,
    summary, alt, tags, body); `section`, `featured`, `order`, `date` and the slug should match.
 4. Write the body below the frontmatter: Markdown prose plus the blocks in

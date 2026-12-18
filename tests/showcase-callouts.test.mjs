@@ -2,7 +2,6 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { showcaseNote, showcaseMedia, assertHiddenNotes } from '../src/lib/showcase-media.ts';
 import { dashboardCallout } from '../src/lib/dashboard-callouts.ts';
-import { readFileSync } from 'node:fs';
 
 test('notes preserve strings and validate coordinates in the media box', () => {
   assert.equal(showcaseNote.parse('Plain note'), 'Plain note');
@@ -33,14 +32,6 @@ test('hidden dashboards reject digits and positioned project or view notes at bu
   }
   assert.doesNotThrow(() => assertHiddenNotes('private-project', hidden, ['Shape only']));
   assert.doesNotThrow(() => assertHiddenNotes('running', { ...hidden, dataKind: 'personal' }, ['37 runs']));
-});
-
-test('authored callout positions still match the series and the shared plot geometry', () => {
-  for (const locale of ['en', 'ar']) {
-    const content = readFileSync(new URL(`../src/content/projects/${locale}/running.mdx`, import.meta.url), 'utf8');
-    const coords = [...content.matchAll(/at: \{ x: ([\d.]+), y: ([\d.]+) \}/g)].map((m) => ({ x: Number(m[1]), y: Number(m[2]) }));
-    assert.deepEqual(coords, [dashboardCallout('zones', 'running-weekly', locale), dashboardCallout('pace-hr', 'running-runs', locale)]);
-  }
 });
 
 test('running callouts derive from the tallest stack and longest run, with RTL box coordinates', () => {

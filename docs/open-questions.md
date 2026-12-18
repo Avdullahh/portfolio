@@ -254,3 +254,9 @@ as history; this prototype supersedes the old package presentation.
 - Heart-rate zone boundaries (bpm) are deliberately not shown: they are usually derived from maximum heart rate, which is not published.
 - Chart dates are formatted at build time ("14 Sep", "١٤ سبتمبر"); weekly bars are labelled by the Monday that starts each week.
 - On phones (560px and below) the dashboard's frame grows taller than the fixed 16:10 box, because the plot, legend, caption, source and stamp cannot fit legibly in it. That makes the home showcase about 160px taller on phones for every project while the running project is in the list (the showcase reserves the tallest panel). Desktop and tablet keep the fixed box.
+
+## Showcase fixes after review — 18 Dec 2026
+
+- The `running` dashboard entry is removed from the site for now (owner's request). Its MDX is in commit 019940a; the series JSON in `src/data/series/` and the dashboard components stay because the chart tests use them. The TODO(owner) items above for `running` are on hold until it returns.
+- The showcase no longer reserves the tallest project's height: each project's panel is as tall as its own content, so the list below moves when you switch projects.
+- The media box now takes each image's or video's own aspect ratio (no blank bands). Screenshots with tall ratios (for example Post-quantum, 679×569) make a taller panel than wide ones.

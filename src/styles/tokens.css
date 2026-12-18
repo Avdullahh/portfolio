@@ -208,7 +208,6 @@
   --showcase-lift: 8px;
   --showcase-paper-turn: 1deg;
   --showcase-bar-size: 56px;
-  --showcase-info-min: 140px;
   --fs-paper-min: 0.75rem; /* 12px floor before script scaling */
   --shadow-stage: 0 14px 26px var(--paper-shadow), var(--inset-rule);
   --showcase-aside-stacked-size: 280px;

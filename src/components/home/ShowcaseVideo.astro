@@ -5,14 +5,16 @@ import VideoPlayback from '../VideoPlayback.astro';
 import ShowcaseCallouts from '../ShowcaseCallouts.astro';
 import type { ShowcaseNote } from '../../lib/showcase-media';
 import { useTranslations, type Locale } from '../../i18n/ui';
+import { resolveAsset } from '../../lib/assets';
 import type { ShowcaseMedia } from '../../lib/showcase-media';
 interface Props { locale: Locale; media: Extract<ShowcaseMedia, { kind: 'video' }>; panelId: string; notes?: ShowcaseNote[] }
 const { locale, media, panelId, notes } = Astro.props;
 const t = useTranslations(locale);
 const languages = ['en', 'ar'] as const;
+const poster = resolveAsset(media.recordings[locale].poster);
 ---
 <div data-video-player class="showcase-video">
-  <VideoFrame url={media.title} compact showcase>
+  <VideoFrame url={media.title} compact showcase ratio={`${poster.width} / ${poster.height}`}>
     <div slot="controls" class="controls">
       <div class="switch" data-video-switch hidden role="group" aria-label={t('video.language')}>
         {languages.map((language) => (
@@ -37,9 +39,8 @@ const languages = ['en', 'ar'] as const;
   .showcase-video [data-frame-stage] { aspect-ratio: auto; }
   .showcase-video .language-panel[hidden] { display: block !important; }
   .showcase-video .language-panel { block-size: auto !important; }
-  .showcase-video video { aspect-ratio: var(--stage-ratio) !important; block-size: auto !important; }
+  .showcase-video video { aspect-ratio: var(--media-ratio) !important; block-size: auto !important; }
   .showcase-video .language-label { display: block !important; }
-  @media (max-width: 560px) { .showcase-video video { aspect-ratio: var(--stage-ratio-phone) !important; } }
 </style></noscript>
 
 <style>

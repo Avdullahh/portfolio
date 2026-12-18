@@ -1,6 +1,8 @@
 ---
-interface Props { url?: string; compact?: boolean; showcase?: boolean }
-const { url, compact = false, showcase = false } = Astro.props;
+/** `ratio` (width / height) sizes the showcase stage to the media itself, so it
+ * fills the frame with no bands; without it the stage uses --stage-ratio. */
+interface Props { url?: string; compact?: boolean; showcase?: boolean; ratio?: string }
+const { url, compact = false, showcase = false, ratio } = Astro.props;
 ---
 <div class:list={['video-frame', { compact, showcase }]}>
   <div class="video-shot">
@@ -10,7 +12,7 @@ const { url, compact = false, showcase = false } = Astro.props;
       <slot name="title" />
       <slot name="controls" />
     </div>
-    {showcase ? <div class="stage" data-frame-stage><slot /></div> : <slot />}
+    {showcase ? <div class="stage" data-frame-stage style={ratio ? `--media-ratio: ${ratio}` : undefined}><slot /></div> : <slot />}
   </div>
 </div>
 
@@ -31,7 +33,7 @@ const { url, compact = false, showcase = false } = Astro.props;
   .showcase .video-shot { box-shadow: var(--shadow-stage); }
   .showcase .bar { min-block-size: var(--showcase-bar-size); }
   .showcase .url { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-inline-size: 0; }
-  .stage { position: relative; aspect-ratio: var(--stage-ratio); background: var(--surface); }
+  .stage { position: relative; aspect-ratio: var(--media-ratio, var(--stage-ratio)); background: var(--surface); }
   .stage :global(.image-link), .stage :global(.language-panel) { display: block; inline-size: 100%; block-size: 100%; }
   .stage :global(.language-panel[hidden]) { display: none; }
   .stage :global(img), .stage :global(video) { display: block; inline-size: 100%; block-size: 100%; object-fit: contain; }
@@ -61,7 +63,7 @@ const { url, compact = false, showcase = false } = Astro.props;
     color: var(--text-muted);
   }
   @media (max-width: 560px) {
-    .stage { aspect-ratio: var(--stage-ratio-phone); }
+    .stage { aspect-ratio: var(--media-ratio, var(--stage-ratio-phone)); }
     .stage:has(> [data-dashboard-board]) { aspect-ratio: auto; }
     .compact .url { display: none; }
   }
