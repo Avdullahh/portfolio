@@ -206,6 +206,10 @@
   --dashboard-caption-start: 65%;
   --dashboard-phone-plot-scale: 1.7;
   --callout-ring: 0 0 0 2px var(--surface);
+  /* Island nav: 44px items inside 5px padding. The closed radius is half the real height (not 999px), so the open
+     morph to --radius-xl never passes through a huge clamped radius that clips the nav row. */
+  --island-h: 54px;
+  --island-radius: calc(var(--island-h) / 2);
   --dur-showcase: 250ms;
   --delay-showcase-paper: 80ms;
   --showcase-lift: 8px;
