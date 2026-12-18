@@ -52,11 +52,11 @@ try {
       await first.scrollIntoViewIfNeeded();
       const firstBox = await first.boundingBox();
       const secondBox = await second.boundingBox();
-      const hintBox = await page.locator('#services .pk-hint').boundingBox();
+      const hintBox = await page.locator('#services .svc-extra').boundingBox();
       if (hintBox) {
         for (const inner of await cards.locator('.pk-in').all()) {
           const box = await inner.boundingBox();
-          assert.ok(box.y + box.height <= hintBox.y, 'closed cards must reserve enough space above the hint at enlarged text sizes');
+          assert.ok(box.y + box.height <= hintBox.y, 'closed cards must reserve enough space above the included tiles at enlarged text sizes');
         }
       }
       if (mode.touch || mode.width <= 900) {
