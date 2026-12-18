@@ -133,7 +133,9 @@ const stepNo = new Intl.NumberFormat(locale === 'ar' ? 'ar-u-nu-arab' : 'en', { 
   .fineprint-addons li::before { content: '+'; content: '+' / ''; margin-inline-end: var(--space-1); color: var(--color-tobacco); font-weight: 600; }
   .fineprint-addons b, .fineprint-title { color: var(--text); font-weight: 600; }
   .fineprint-nudge { min-inline-size: 0; margin: 0; }
-  .fineprint-link { display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--space-1); min-block-size: var(--tap-target); color: var(--accent); text-decoration: underline; text-underline-offset: var(--space-1); }
+  .fineprint-link { position: relative; color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: var(--space-1); }
+  /* A taller invisible hit area keeps the tap target without stretching the line. */
+  .fineprint-link::after { content: ''; position: absolute; inset-block: calc(var(--space-3) * -1); inset-inline: calc(var(--space-1) * -1); }
   .fineprint-link:focus-visible { outline: 2px solid var(--accent); outline-offset: var(--space-1); }
   @media (hover: hover) {
     .fineprint-link:hover { color: var(--text); }
@@ -141,6 +143,8 @@ const stepNo = new Intl.NumberFormat(locale === 'ar' ? 'ar-u-nu-arab' : 'en', { 
   @media (max-width: 900px) {
     .svc-fineprint { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2); }
     .svc-fineprint > .incl-label, .fineprint-title { margin-block-start: var(--space-2); }
+    .fineprint-addons { display: flex; flex-direction: column; gap: var(--space-1); }
+    .fineprint-addons li { margin-inline-end: 0; }
   }
 
   /* Separate stacking contexts keep the open card (z-index 5) above the
@@ -151,11 +155,22 @@ const stepNo = new Intl.NumberFormat(locale === 'ar' ? 'ar-u-nu-arab' : 'en', { 
     :where(.services.is-enhanced:has(.pk.is-open) .svc-recede) { opacity: var(--recede-opacity); filter: blur(var(--recede-blur)); }
     .svc-recede:focus-within { opacity: 1; filter: none; }
   }
-  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--service-step-min)), 1fr)); gap: var(--space-5); margin-block: var(--space-7) 0; padding: 0; list-style: none; }
-  .steps li { display: flex; flex-direction: column; gap: var(--space-1); padding-block-start: var(--space-5); border-block-start: 1px solid var(--rule); }
-  .no-n { font-family: var(--font-mono); font-size: calc(var(--fs-13) * var(--script-scale)); color: var(--text-muted); }
-  .steps strong { font-size: calc(var(--fs-md) * var(--script-scale)); font-weight: 600; }
-  .txt { color: var(--text-muted); line-height: var(--lh-body); }
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); margin-block: var(--space-5) 0; padding: 0; list-style: none; }
+  .steps li { position: relative; min-inline-size: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); overflow-wrap: break-word; }
+  /* Each empty connector spans only the space between adjacent dot rings. */
+  .steps li:not(:last-child)::after { content: ''; position: absolute; inset-block-start: calc(var(--timeline-dot) / 2); inset-inline-start: var(--timeline-dot); inline-size: calc(100% + var(--space-5) - var(--timeline-dot)); block-size: 1px; background: var(--rule); }
+  .steps .no-n { display: grid; place-items: center; flex-shrink: 0; inline-size: var(--timeline-dot); block-size: var(--timeline-dot); margin-block-end: var(--space-2); border: 1px solid var(--rule); border-radius: var(--radius-circle); font-family: var(--font-mono); font-size: calc(var(--fs-11) * var(--script-scale)); line-height: var(--lh-tight); color: var(--color-tobacco); }
+  :global(:lang(ar)) .steps .no-n { font-family: var(--font-body); font-size: calc(var(--fs-13) * var(--script-scale)); }
+  .steps strong { font-size: calc(var(--fs-15) * var(--script-scale)); font-weight: 600; line-height: var(--lh-snug); }
+  .steps .txt { font-size: calc(var(--fs-sm) * var(--script-scale)); color: var(--text-muted); line-height: var(--lh-body); }
+  @media (max-width: 900px) {
+    .steps { grid-template-columns: minmax(0, 1fr); }
+    .steps li { display: grid; grid-template-columns: var(--timeline-dot) minmax(0, 1fr); grid-template-rows: minmax(var(--timeline-dot), auto) auto; column-gap: var(--space-3); align-items: start; }
+    .steps li:not(:last-child)::after { inset-block-start: var(--timeline-dot); inset-inline-start: calc(var(--timeline-dot) / 2); inline-size: 1px; block-size: calc(100% + var(--space-5) - var(--timeline-dot)); }
+    .steps .no-n { grid-column: 1; grid-row: 1 / 3; margin-block-end: 0; }
+    .steps strong { grid-column: 2; align-self: center; }
+    .steps .txt { grid-column: 2; }
+  }
 
   @media (max-width: 900px), (hover: none) {
     .svc { grid-template-columns: minmax(0, 1fr); }

@@ -116,7 +116,7 @@
   --service-glyph: 22px;
   --service-card-min: 340px;
   --measure-heading: 780px;
-  --service-step-min: 240px;
+  --timeline-dot: 1.75rem;
 
   /* Hero animation control and local name fade */
   --control-target: 44px;
