@@ -167,7 +167,9 @@ const arrow = t('arrow.forward');
   .flow-arrow { margin-inline-end: var(--space-2); color: var(--color-tobacco); }
   .extra-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); }
   .nudge { margin: 0; }
-  .ask-link { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: var(--space-1); }
+  .ask-link { position: relative; color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: var(--space-1); }
+  /* A taller invisible hit area keeps the 44px target without stretching the line. */
+  .ask-link::after { content: ''; position: absolute; inset-block: calc((var(--tap-target) - 100%) / -2); inset-inline: calc(var(--space-1) * -1); }
   .addon { position: relative; }
   .addon summary { display: inline-flex; align-items: center; gap: var(--space-1); min-block-size: var(--tap-target); font-size: calc(var(--fs-sm) * var(--script-scale)); padding-inline: var(--space-4); border-radius: var(--radius-pill); box-shadow: var(--inset-rule); color: var(--text); font-weight: 600; list-style: none; cursor: pointer; }
   .addon summary::-webkit-details-marker { display: none; }
@@ -175,6 +177,8 @@ const arrow = t('arrow.forward');
   .addon[open] summary::before { content: '−'; content: '−' / ''; }
   .addon summary:focus-visible, .ask-link:focus-visible { outline: 2px solid var(--accent); outline-offset: var(--space-1); }
   .addon-pop { position: absolute; inset-block-start: calc(100% + var(--space-2)); inset-inline-end: 0; z-index: 2; display: flex; flex-direction: column; gap: var(--space-2); inline-size: max-content; max-inline-size: min(var(--addon-pop-max), calc(100vw - 2 * var(--space-4))); margin: 0; padding: var(--space-4); border-radius: var(--radius-sm); background: var(--surface); box-shadow: var(--inset-rule), var(--shadow-float); list-style: none; font-size: calc(var(--fs-13) * var(--script-scale)); color: var(--text); }
+  /* Bridges the gap so a hovering pointer can reach the panel. */
+  .addon-pop::before { content: ''; position: absolute; inset-block-end: 100%; inset-inline: 0; block-size: var(--space-2); }
   .addon-pop li + li { padding-block-start: var(--space-2); border-block-start: 1px solid var(--rule); }
   .addon-pop b { font-weight: 600; }
   @media (hover: hover) {
