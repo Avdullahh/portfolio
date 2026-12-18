@@ -53,7 +53,7 @@ const en: HomeContent = {
     // TODO(owner): Confirm the shared scope and add-ons in the review log.
     inclusions: [
       { title: 'Two languages', text: 'Arabic right to left, English left to right.' },
-      { title: 'Built for phones', text: 'Designed for phones first, then larger screens.' },
+      { title: 'Phone and desktop', text: 'Works well on both, with phones as the priority.' },
       { title: 'Free hosting', text: 'In your name. Your current domain and email stay.' },
       { title: 'Two rounds of changes', text: 'You review the site and tell me what to change, twice.' }
     ],
@@ -107,7 +107,7 @@ const ar: HomeContent = {
     // TODO(owner): Confirm the shared scope and add-ons in the review log.
     inclusions: [
       { title: 'لغتين', text: 'العربي من اليمين لليسار، والإنجليزي من اليسار لليمين.' },
-      { title: 'مصمم للجوال', text: 'أصممه للجوال أول، وبعدها للشاشات الأكبر.' },
+      { title: 'للجوال والكمبيوتر', text: 'يشتغل زين على الاثنين، والأولوية للجوال.' },
       { title: 'استضافة مجانية', text: 'باسمك، ودومينك وبريدك الحالي يبقون مثل ما هم.' },
       { title: 'جولتين تعديل', text: 'تراجع الموقع وتقول لي إيش أعدل، مرتين.' }
     ],
