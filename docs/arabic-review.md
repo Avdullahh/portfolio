@@ -435,3 +435,4 @@ Owner-authored prototype wording, retained verbatim for review as requested. No 
 | `running.meta[0].value` | ساعة Apple Watch (تصدير Apple Health) | Starts with an Arabic word so the line reads cleanly right to left. |
 
 | `running.showcase.media.views[0].notes[1]` | أكثر وقت في مناطق النبض: أسبوع ٧ ديسمبر | Stage C callout on the tallest weekly stack (sum of Z1–Z5); derived from the data, owner language review pending. |
+| `home.services.addons[].name` | المتابعة الشهرية / صفحات إضافية / منتجات إضافية / ملف Google | New short add-on names (EN Care plan / Extra pages / More products / Google listing) shown inline in the Services fine print; the full existing text appears in a popover. Owner asked for the band to fit two lines (18 Dec 2026). |

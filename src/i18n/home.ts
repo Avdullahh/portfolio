@@ -25,7 +25,8 @@ export interface HomeContent {
     nudge: { title: string; text: string };
     /** Owner-authored shared scope; confirm commitments in docs/open-questions.md. */
     inclusions: readonly string[];
-    addons: readonly { label?: string; text: string }[];
+    /** `name` is the short form shown inline; `label` + `text` is the full description in its popover. */
+    addons: readonly { name: string; label?: string; text: string }[];
     /** How a project runs, in order */
     steps: readonly Step[];
   };
@@ -62,16 +63,20 @@ const en: HomeContent = {
     ],
     addons: [
       {
+        name: 'Care plan',
         label: 'Care plan:',
         text: 'up to 4 content updates a month, plus regular checks that the site and form work. Cancel anytime.'
       },
       {
+        name: 'Extra pages',
         text: 'Extra pages, beyond what your package covers'
       },
       {
+        name: 'More products',
         text: '10 more products for your store'
       },
       {
+        name: 'Google listing',
         text: 'Google listing on its own, set up or fixed'
       }
     ],
@@ -133,16 +138,20 @@ const ar: HomeContent = {
     ],
     addons: [
       {
+        name: 'المتابعة الشهرية',
         label: 'باقة المتابعة الشهرية:',
         text: 'حتى ٤ تحديثات للمحتوى في الشهر، وأتأكد إن الموقع والنموذج شغالين. توقفها متى ما تبغى.'
       },
       {
+        name: 'صفحات إضافية',
         text: 'صفحات إضافية فوق اللي في باقتك'
       },
       {
+        name: 'منتجات إضافية',
         text: '١٠ منتجات إضافية لمتجرك'
       },
       {
+        name: 'ملف Google',
         text: 'ملف Google لحاله، أجهزه أو أصححه'
       }
     ],
