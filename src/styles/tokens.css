@@ -147,6 +147,8 @@
   --dur-fast: 0.2s;
   --dur-med: 0.3s;
   --dur-slow: 0.45s;
+  --recede-opacity: 0.35;
+  --recede-blur: 2px;
 
   /* Paper objects: exact prototype palette and fixed geometry. */
   --artifact-paper: #fbf6ec;

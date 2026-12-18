@@ -56,24 +56,20 @@ const stepNo = new Intl.NumberFormat(locale === 'ar' ? 'ar-u-nu-arab' : 'en', { 
     })}
   </ul>
 
-  <p class="pk-hint">{t('services.hint')}</p>
-  <div class="incl halo">
+  <div class="svc-fineprint svc-recede">
+    <p class="pk-hint">{t('services.hint')}</p>
     <span class="incl-label">{t('services.includes')}</span>
-    {inclusions.map((item) => <span class="incl-chip">{item}</span>)}
-  </div>
-  <div class="extras halo">
-    <div class="addons">
-      <h3>{t('services.addons')}</h3>
-      <ul>{addons.map((item) => <li><span>{item.label && <b>{item.label} </b>}{item.text}</span></li>)}</ul>
-    </div>
-    <div class="nudge">
-      <h3>{nudge.title}</h3>
-      <p>{nudge.text}</p>
-      <a class="pick" href="#contact" data-package={notSureFormValue}>{t('services.ask')}</a>
-    </div>
+    <ul class="fineprint-inclusions" role="list">{inclusions.map((item) => <li>{item}</li>)}</ul>
+    <span class="incl-label">{t('services.addons')}</span>
+    <ul class="fineprint-addons" role="list">{addons.map((item) => <li>{item.label && <b>{item.label} </b>}{item.text}</li>)}</ul>
+    <strong class="fineprint-title">{nudge.title}</strong>
+    <p class="fineprint-nudge">
+      {nudge.text}{' '}
+      <a class="fineprint-link" href="#contact" data-package={notSureFormValue}>{t('services.ask')} <span aria-hidden="true">{arrow}</span></a>
+    </p>
   </div>
 
-  <ol class="steps halo">
+  <ol class="steps halo svc-recede">
     {steps.map((s, i) => (
       <li>
         <span class="no-n">{stepNo.format(i + 1)}</span>
@@ -104,11 +100,11 @@ const stepNo = new Intl.NumberFormat(locale === 'ar' ? 'ar-u-nu-arab' : 'en', { 
   .pk-more { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--dur-slow) var(--ease-out), visibility var(--dur-slow); }
   .pk-details { overflow: hidden; min-block-size: 0; display: flex; flex-direction: column; gap: var(--space-3); }
   .features { list-style: none; margin: 0; padding-block-start: var(--space-3); padding-inline: 0; border-block-start: 1px solid var(--ring-on-dark-faint); display: flex; flex-direction: column; gap: var(--space-2); font-size: calc(var(--fs-15) * var(--script-scale)); line-height: var(--lh-body); }
-  .features li, .addons li { display: grid; grid-template-columns: var(--space-4) minmax(0, 1fr); gap: var(--space-2); }
+  .features li { display: grid; grid-template-columns: var(--space-4) minmax(0, 1fr); gap: var(--space-2); }
   .features li::before { content: '✦'; content: '✦' / ''; color: var(--on-dark-muted); font-size: calc(var(--fs-11) * var(--script-scale)); line-height: 1.9; }
   .terms { display: flex; flex-direction: column; gap: var(--space-1); padding-block-start: var(--space-3); border-block-start: 1px solid var(--ring-on-dark-faint); font-family: var(--font-mono); font-size: calc(var(--fs-13) * var(--script-scale)); line-height: var(--lh-body); color: var(--on-dark-muted); }
   .no { font-size: calc(var(--fs-13) * var(--script-scale)); line-height: var(--lh-body); color: var(--on-dark-muted); }
-  .no b, .addons b { font-weight: 600; }
+  .no b { font-weight: 600; }
   :global(:lang(ar)) :is(.tier, .incl-label, .terms) { font-family: var(--font-body); text-transform: none; letter-spacing: 0; }
   .pick { align-self: flex-start; display: inline-flex; align-items: center; gap: var(--space-2); min-block-size: var(--tap-target); padding-inline: var(--space-4); border-radius: var(--radius-pill); background: transparent; color: var(--text); box-shadow: var(--inset-rule); font-size: calc(var(--fs-15) * var(--script-scale)); font-weight: 600; text-decoration: none; transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
   .pk .pick { margin-block-start: auto; }
@@ -128,21 +124,33 @@ const stepNo = new Intl.NumberFormat(locale === 'ar' ? 'ar-u-nu-arab' : 'en', { 
     .pk:not(.is-dismissed):hover .pick:hover, .pk.is-open .pick:hover { background: var(--on-dark); color: var(--text); }
   }
 
-  .pk-hint { margin-block-start: var(--space-3); font-size: calc(var(--fs-13) * var(--script-scale)); color: var(--text-faint); }
-  .incl { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
-  .incl { margin-block-start: var(--space-4); }
-  .incl-label { margin-inline-end: var(--space-1); }
-  .incl-chip { display: inline-flex; align-items: center; gap: var(--space-1); padding-block: var(--space-1); padding-inline: var(--space-3); border-radius: var(--radius-pill); background: var(--surface); box-shadow: var(--inset-rule); font-size: calc(var(--fs-sm) * var(--script-scale)); }
-  .incl-chip::before { content: '✦'; content: '✦' / ''; font-size: calc(var(--fs-11) * var(--script-scale)); color: var(--color-tobacco); }
-  .extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin-block-start: var(--space-5); }
-  .addons, .nudge { padding-block: var(--space-5); padding-inline: var(--space-5); border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--inset-rule); }
-  .extras h3 { font-size: calc(var(--fs-lg) * var(--script-scale)); line-height: var(--lh-display); }
-  .addons ul { display: flex; flex-direction: column; gap: var(--space-2); margin-block: var(--space-3) 0; padding: 0; list-style: none; font-size: calc(var(--fs-15) * var(--script-scale)); line-height: var(--lh-body); color: var(--text-muted); }
-  .addons li::before { content: '+'; content: '+' / ''; color: var(--color-tobacco); font-weight: 600; }
-  .addons b { color: var(--text); }
-  .nudge { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); }
-  .nudge p { color: var(--text-muted); }
-  .nudge .pick { margin-block-start: auto; }
+  .svc-fineprint { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: var(--space-3) var(--space-5); margin-block-start: var(--space-3); padding-block: var(--space-4); border-block: 1px solid var(--rule); font-size: calc(var(--fs-sm) * var(--script-scale)); line-height: var(--lh-body); color: var(--text-muted); overflow-wrap: break-word; }
+  .pk-hint { grid-column: 1 / -1; margin: 0; font-size: calc(var(--fs-13) * var(--script-scale)); color: var(--text-faint); }
+  .fineprint-inclusions, .fineprint-addons { min-inline-size: 0; margin: 0; padding: 0; list-style: none; }
+  .fineprint-inclusions li, .fineprint-addons li { display: inline; }
+  .fineprint-inclusions li + li::before { content: '·'; content: '·' / ''; margin-inline: var(--space-2); color: var(--color-tobacco); }
+  .fineprint-addons li { margin-inline-end: var(--space-3); }
+  .fineprint-addons li::before { content: '+'; content: '+' / ''; margin-inline-end: var(--space-1); color: var(--color-tobacco); font-weight: 600; }
+  .fineprint-addons b, .fineprint-title { color: var(--text); font-weight: 600; }
+  .fineprint-nudge { min-inline-size: 0; margin: 0; }
+  .fineprint-link { display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--space-1); min-block-size: var(--tap-target); color: var(--accent); text-decoration: underline; text-underline-offset: var(--space-1); }
+  .fineprint-link:focus-visible { outline: 2px solid var(--accent); outline-offset: var(--space-1); }
+  @media (hover: hover) {
+    .fineprint-link:hover { color: var(--text); }
+  }
+  @media (max-width: 900px) {
+    .svc-fineprint { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2); }
+    .svc-fineprint > .incl-label, .fineprint-title { margin-block-start: var(--space-2); }
+  }
+
+  /* Separate stacking contexts keep the open card (z-index 5) above the
+     fine print and timeline, including the timeline's halo decoration. */
+  .svc-recede { position: relative; z-index: 0; }
+  @media (min-width: 901px) and (hover: hover) {
+    :where(.services.is-enhanced .svc-recede) { transition: opacity var(--dur-med) var(--ease-out), filter var(--dur-med) var(--ease-out); }
+    :where(.services.is-enhanced:has(.pk.is-open) .svc-recede) { opacity: var(--recede-opacity); filter: blur(var(--recede-blur)); }
+    .svc-recede:focus-within { opacity: 1; filter: none; }
+  }
   .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--service-step-min)), 1fr)); gap: var(--space-5); margin-block: var(--space-7) 0; padding: 0; list-style: none; }
   .steps li { display: flex; flex-direction: column; gap: var(--space-1); padding-block-start: var(--space-5); border-block-start: 1px solid var(--rule); }
   .no-n { font-family: var(--font-mono); font-size: calc(var(--fs-13) * var(--script-scale)); color: var(--text-muted); }
@@ -150,7 +158,7 @@ const stepNo = new Intl.NumberFormat(locale === 'ar' ? 'ar-u-nu-arab' : 'en', { 
   .txt { color: var(--text-muted); line-height: var(--lh-body); }
 
   @media (max-width: 900px), (hover: none) {
-    .svc, .extras { grid-template-columns: minmax(0, 1fr); }
+    .svc { grid-template-columns: minmax(0, 1fr); }
     .pk { min-block-size: 0; }
     .pk-in, .services.is-enhanced .pk-in { position: relative; }
     /* Keep Choose above the expanding region; it remains the next keyboard stop. */
@@ -166,8 +174,10 @@ const stepNo = new Intl.NumberFormat(locale === 'ar' ? 'ar-u-nu-arab' : 'en', { 
   }
   @media (prefers-reduced-motion: reduce) {
     .pk-in, .pk-more, .pick { transition: none; }
+    .svc-recede { transition: none; filter: none; }
   }
   @media print {
+    .svc-recede { opacity: 1; filter: none; transition: none; }
     .svc { grid-template-columns: minmax(0, 1fr); }
     .pk { min-block-size: 0; }
     .pk-in, .services.is-enhanced .pk-in { position: relative; }
