@@ -21,6 +21,7 @@ const arrow = t('arrow.forward');
     <a class="btn btn-ink" href="#contact">{t('cta.start')} <span aria-hidden="true">{arrow}</span></a>
   </div>
 
+  <p class="pk-hint">{t('services.hint')}</p>
   <ul class="svc halo">
     {packages.map((p) => {
       const c = p[locale];
@@ -55,14 +56,13 @@ const arrow = t('arrow.forward');
     })}
   </ul>
 
-  <p class="pk-hint">{t('services.hint')}</p>
   <div class="svc-extra svc-recede">
     <div class="extra-head">
       <h3 class="incl-label">{t('services.includes')}</h3>
       <details class="addon">
         <summary>{t('services.addons')}</summary>
         <ul class="addon-pop" role="list">{addons.map((item) => (
-          <li>{item.label ? <><b>{item.label}</b> {item.text}</> : item.text}</li>
+          <li><b>{item.name}:</b> {item.text}</li>
         ))}</ul>
       </details>
     </div>
@@ -141,7 +141,7 @@ const arrow = t('arrow.forward');
     .pk:not(.is-dismissed):hover .pick:hover, .pk.is-open .pick:hover { background: var(--on-dark); color: var(--text); }
   }
 
-  .pk-hint { margin-block: var(--space-3); font-size: calc(var(--fs-11) * var(--script-scale)); color: var(--text-faint); }
+  .pk-hint { margin-block: calc(var(--space-4) * -1) var(--space-3); font-size: calc(var(--fs-xs) * var(--script-scale)); color: var(--text-muted); }
 
   /* Included tiles: small paper cards in one row; hover lifts the tile and redraws its icon. */
   .svc-extra { display: flex; flex-direction: column; gap: var(--space-3); margin-block-start: var(--space-6); }
@@ -160,13 +160,13 @@ const arrow = t('arrow.forward');
     .perk:hover .perk-icon svg > * { animation-name: perk-draw; animation-duration: var(--dur-slow); animation-timing-function: var(--ease-out); }
   }
 
-  .svc-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-5); padding-block-start: var(--space-2); font-size: calc(var(--fs-sm) * var(--script-scale)); line-height: var(--lh-body); color: var(--text-muted); }
+  .svc-foot { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); padding-block-start: var(--space-2); font-size: calc(var(--fs-sm) * var(--script-scale)); line-height: var(--lh-body); color: var(--text-muted); }
   .flow-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); min-inline-size: 0; }
   .flow { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); margin: 0; padding: 0; list-style: none; }
   .flow li { color: var(--text); }
   .flow-arrow { margin-inline-end: var(--space-2); color: var(--color-tobacco); }
   .extra-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); }
-  .nudge { margin: 0; }
+  .nudge { margin: 0; color: var(--text); }
   .ask-link { position: relative; color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: var(--space-1); }
   /* A taller invisible hit area keeps the 44px target without stretching the line. */
   .ask-link::after { content: ''; position: absolute; inset-block: calc((var(--tap-target) - 100%) / -2); inset-inline: calc(var(--space-1) * -1); }

@@ -18,11 +18,11 @@ test('every package has two support terms; revisions are shared in both language
     for (const perk of home[locale].services.inclusions) assert.ok(perk.title && perk.text);
     assert.equal(home[locale].services.addons.length, 4);
   }
-  assert.ok(home.en.services.inclusions.some((perk) => perk.title === '2 revision rounds'));
+  assert.ok(home.en.services.inclusions.some((perk) => perk.title === 'Two rounds of changes'));
   assert.ok(home.ar.services.inclusions.some((perk) => perk.title === 'جولتين تعديل'));
 });
 
 test('the process is three short steps, and the proposal names the price, in both languages', () => {
-  assert.deepEqual(home.en.services.flow, ['Email me', 'Get a written proposal with the price', 'I build it and hand it over']);
-  assert.deepEqual(home.ar.services.flow, ['راسلني', 'يوصلك عرض مكتوب فيه السعر', 'أبنيه وأسلمك كل شيء']);
+  assert.deepEqual(home.en.services.flow, ['You email me', 'I send a written proposal with the price', 'I build the site and hand it over']);
+  assert.deepEqual(home.ar.services.flow, ['ترسل لي', 'أرسل لك عرض مكتوب فيه السعر', 'أبني الموقع وأسلمك إياه']);
 });
