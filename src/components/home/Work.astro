@@ -243,12 +243,12 @@ const arrow = t('arrow.forward');
   .fseg button.on { background: var(--color-walnut); color: var(--on-dark); }
 
   /* Showcase */
-  .showcase { display: grid; margin-block-end: var(--work-size-40); scroll-margin-block-start: var(--nav-offset); }
+  .showcase { position: relative; display: grid; margin-block-end: var(--work-size-40); scroll-margin-block-start: var(--nav-offset); }
   .feat { grid-area: 1 / 1; display: flex; flex-direction: column; color: var(--text); text-decoration: none; }
   /* Only the selected panel takes space, so each project is as tall as its own
-     content. The outgoing copy shares the cell only while it fades. */
+     content. The outgoing copy floats over it while it fades and adds no height. */
   .feat[hidden] { display: none; }
-  .showcase :global(.panel-copy) { pointer-events: none; z-index: 2; }
+  .showcase :global(.panel-copy) { position: absolute; inset-block-start: 0; inset-inline: 0; pointer-events: none; z-index: 2; }
   .showcase :global(.panel-pending) { visibility: hidden; }
   @media (prefers-reduced-motion: no-preference) {
     .showcase :global(.panel-enter) { animation: showcase-enter var(--dur-showcase) var(--ease-out) both; }
