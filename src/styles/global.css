@@ -140,6 +140,7 @@ a { color: var(--text); }
 ::view-transition-new(root) { animation-duration: var(--dur-page); }
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
+  .media-in { mask-image: none; }
 }
 
 /* Icon motion: line icons draw themselves in (.icon-draw, shapes carry pathLength="1"); solid glyphs pop

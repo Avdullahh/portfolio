@@ -11,6 +11,10 @@
  * so this adds no layout shift.
  */
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+// Turning reduced motion on mid-reveal: show everything now rather than leave a mask in place
+reduced.addEventListener('change', () => {
+  if (reduced.matches) document.querySelectorAll('.media-in').forEach((el) => el.classList.remove('media-in'));
+});
 
 function show(el: HTMLElement) {
   el.classList.remove('media-wait');
@@ -36,13 +40,20 @@ function giveUp(el: HTMLElement) {
 }
 
 function watch(el: HTMLElement, img: HTMLImageElement) {
-  if (img.complete && img.naturalWidth > 0) return;
+  // Already there, or already failed (its error event is gone): show as is
+  if (img.complete) return;
   el.classList.add('media-wait');
+  // Only while still waiting: a late load must not re-run the reveal after a play or an error
+  const stillWaiting = () => el.classList.contains('media-wait');
   img.addEventListener(
     'load',
     () => {
+      if (!stillWaiting()) return;
       const decoded = typeof img.decode === 'function' ? img.decode() : Promise.resolve();
-      decoded.then(() => show(el), () => giveUp(el));
+      decoded.then(
+        () => { if (stillWaiting()) show(el); },
+        () => giveUp(el),
+      );
     },
     { once: true },
   );
