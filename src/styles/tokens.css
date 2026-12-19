@@ -120,6 +120,9 @@
   --about-toggle-bar: 12px;
   --about-toggle-bar-h: 1.5px;
   --about-toggle-bar-radius: 1px; /* rounded ends on the cross bars */
+  --skill-pill-h-phone: 32px; /* skill pill height on phones */
+  --skill-icon-phone: 14px; /* skill pill icon on phones */
+  --about-lead-phone: 32px; /* logo / icon disc at the start of an About row, on phones (44px elsewhere) */
   --about-row-gap: 2px; /* gap between a row's title and sub line, and on phones between the two lines */
   --service-icon: 46px;
   --service-glyph: 22px;
