@@ -85,7 +85,7 @@ const { dir, htmlLang } = localeMeta[target];
     background: var(--surface);
     color: var(--text);
     border-radius: var(--radius-lg);
-    box-shadow: var(--inset-rule), var(--shadow-float);
+    box-shadow: var(--raise-md), var(--shadow-float);
     font-family: var(--font-body);
     font-size: calc(var(--fs-sm) * var(--script-scale));
     line-height: var(--lh-snug);
@@ -118,12 +118,12 @@ const { dir, htmlLang } = localeMeta[target];
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
-    transition: background var(--dur-fast), color var(--dur-fast);
+    transition: background var(--dur-fast), color var(--dur-fast), transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
   }
-  .lb-go { background: var(--color-walnut); color: var(--on-dark); }
-  @media (hover: hover) { .lb-go:hover { background: var(--accent); color: var(--on-dark); } }
-  .lb-stay { background: transparent; color: var(--text); box-shadow: var(--inset-rule); }
-  @media (hover: hover) { .lb-stay:hover { background: var(--rule); } }
+  .lb-go { background: var(--color-walnut); color: var(--on-dark); box-shadow: var(--raise-ink); }
+  @media (hover: hover) { .lb-go:hover { background: var(--accent); color: var(--on-dark); transform: translateY(var(--raise-lift)); box-shadow: var(--raise-ink-hover); } }
+  .lb-stay { background: var(--surface); color: var(--text); box-shadow: var(--raise-sm); }
+  @media (hover: hover) { .lb-stay:hover { transform: translateY(var(--raise-lift)); box-shadow: var(--raise-hover); } }
   .lb-close {
     display: inline-flex;
     align-items: center;

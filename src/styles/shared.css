@@ -21,11 +21,27 @@
     box-shadow 0.18s,
     background var(--dur-fast);
 }
-.btn-ink { background: var(--color-walnut); color: var(--on-dark); }
-@media (hover: hover) { .btn-ink:hover { color: var(--on-dark); transform: translateY(-2px); box-shadow: var(--shadow-lift); } }
-.btn-line { background: var(--surface); color: var(--text); box-shadow: var(--inset-rule); }
-@media (hover: hover) { .btn-line:hover { color: var(--text); transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--color-walnut); } }
-.btn:active { transform: scale(0.97); }
+/* Raised paper: buttons stand off the page and rise further on hover, light and dark alike. */
+.btn-ink { background: var(--color-walnut); color: var(--on-dark); box-shadow: var(--raise-ink); }
+@media (hover: hover) { .btn-ink:hover { color: var(--on-dark); transform: translateY(var(--raise-lift)); box-shadow: var(--raise-ink-hover); } }
+.btn-line { background: var(--surface); color: var(--text); box-shadow: var(--raise-sm); }
+@media (hover: hover) { .btn-line:hover { color: var(--text); transform: translateY(var(--raise-lift)); box-shadow: var(--raise-hover); } }
+.btn:active { transform: translateY(var(--btn-press-lift)) scale(var(--btn-press-scale)); }
+
+/* Primary call to action: the arrow sits in a round oxblood disc at the button's end. */
+.btn-disc { padding-inline: 22px 6px; gap: var(--space-3); }
+.btn-disc .disc {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--btn-disc);
+  block-size: var(--btn-disc);
+  flex-shrink: 0;
+  border-radius: var(--radius-circle);
+  background: var(--color-oxblood);
+  color: var(--on-dark);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+@media (hover: hover) { .btn-disc:hover .disc { transform: translateX(calc(var(--btn-disc-nudge) * var(--dir))); } }
 
 /* Availability pill with a pinging dot */
 .avail {
@@ -35,7 +51,7 @@
   padding: 6px 12px;
   border-radius: var(--radius-pill);
   background: var(--surface);
-  box-shadow: var(--inset-rule);
+  box-shadow: var(--raise-sm);
   font-size: calc(var(--fs-sm) * var(--script-scale));
   font-weight: 500;
   color: var(--text);

@@ -1,30 +1,83 @@
 ---
-/** About: heading, short bio and the experience list. Copy lives in src/i18n/home.ts. */
-import { useTranslations, type Locale } from '../../i18n/ui';
-import { home } from '../../i18n/home';
+/**
+ * About: heading, short bio and one paper panel with three parts: Experience, Skills
+ * (Build, Business, AI) and Education. Every row is a native <details> (AboutRow), closed by
+ * default and working without JS. Copy lives in src/i18n/home.ts and src/i18n/ui.ts.
+ * The panel is paper so small text stays readable over the star chart.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { useTranslations, skillCount, type Locale } from '../../i18n/ui';
+import { home, type Job } from '../../i18n/home';
+import AboutRow from './AboutRow.astro';
+import SkillIcon from './SkillIcon.astro';
+import amwaj from '../../assets/experience/amwaj.png';
+import miskHmg from '../../assets/experience/misk-hmg.png';
+import km from '../../assets/experience/km.png';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 const { about } = home[locale];
+
+// Decorative: the company name is right beside it. Misk x HMG is one combined image.
+const logos: Record<Job['id'], ImageMetadata> = { amwaj, misk: miskHmg, km };
 ---
 <section id="about" class="about container">
   <span class="eyebrow">{t('about.eyebrow')}</span>
   <h2 class="section-title halo">{about.heading.a} <span>{about.heading.b}</span></h2>
   <div class="body rise halo">
     <p class="intro">{about.intro}</p>
-    <ol class="jobs">
-      {about.jobs.map((job) => (
-        <li class="job">
-          <span class="when">{job.when}</span>
-          <div>
-            <strong>{job.title}</strong>
-            <span class="org">{job.org}</span>
-            <p>{job.text}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
+    <div class="panel">
+      <div class="part">
+        <h3 class="label">{t('about.experience')}</h3>
+        <ol class="rows">
+          {about.jobs.map((job) => (
+            <li>
+              <AboutRow title={job.title} sub={job.org} end={job.when}>
+                <Fragment slot="lead">
+                  <Image class="mark" src={logos[job.id]} alt="" width={44} height={44} densities={[1, 2, 3]} loading="lazy" />
+                </Fragment>
+                <ul class="points">
+                  {job.points.map((point) => <li>{point}</li>)}
+                </ul>
+              </AboutRow>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="part">
+        <h3 class="label">{t('about.skills')}</h3>
+        <ul class="rows">
+          {about.skills.map((group) => (
+            <li>
+              <AboutRow title={group.title} sub={group.desc} end={skillCount(locale, group.skills.length)}>
+                <span slot="lead" class="disc"><SkillIcon name={group.icon} /></span>
+                <ul class="chips">
+                  {group.skills.map((skill) => (
+                    <li class="skill" data-tap>
+                      <SkillIcon name={skill.icon} />
+                      <span>{skill.name}</span>
+                    </li>
+                  ))}
+                </ul>
+              </AboutRow>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="part">
+        <h3 class="label">{t('about.education')}</h3>
+        <ul class="rows">
+          <li>
+            <AboutRow title={about.education.degree} sub={about.education.school} end={about.education.when}>
+              <span slot="lead" class="disc"><SkillIcon name="cap" /></span>
+              <p class="edu"><b>{about.education.honours}</b> {about.education.modules}</p>
+            </AboutRow>
+          </li>
+        </ul>
+      </div>
+    </div>
   </div>
   <div class="shelf" aria-hidden="true"></div>
 </section>
@@ -33,46 +86,100 @@ const { about } = home[locale];
   .about { position: relative; min-height: 359px; padding-block-start: 140px; scroll-margin-block-start: var(--nav-offset); }
   .eyebrow { display: block; margin-block-end: 16px; }
   .section-title { margin-block-end: 28px; }
-  .body { display: flex; flex-direction: column; gap: 32px; max-width: 820px; }
+  .body { display: flex; flex-direction: column; gap: 32px; }
   .intro {
+    max-width: 820px;
     color: var(--text-muted);
     line-height: 1.7;
     font-size: calc(var(--fs-md) * var(--script-scale));
   }
-  .jobs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-  .job {
-    display: grid;
-    grid-template-columns: 170px minmax(0, 1fr);
-    gap: var(--gap-tight) 24px;
-    padding-block: 20px;
-    border-block-start: 1px solid var(--rule);
+
+  /* One paper panel holds all three parts; the star chart stays outside, so small text reads cleanly.
+     Centred on the page; the heading and intro stay start-aligned. */
+  .panel {
+    align-self: center;
+    inline-size: min(100%, 820px);
+    padding: var(--space-1) var(--space-5);
+    border-radius: var(--radius-xl);
+    background: var(--surface);
+    box-shadow: var(--raise-md);
   }
-  .job:last-child { border-block-end: 1px solid var(--rule); }
-  .when {
-    padding-block-start: 4px;
+  .part + .part { margin-block-start: var(--space-1); }
+  /* Mono label that opens each part */
+  .label {
+    margin: 0;
+    padding-block: var(--space-3) 0;
     font-family: var(--font-mono);
-    font-size: calc(var(--fs-13) * var(--script-scale));
-    color: var(--text-muted);
-  }
-  strong {
-    display: block;
-    font-family: var(--font-display);
-    font-size: calc(var(--fs-lg) * var(--script-scale-display));
-    font-weight: 500;
-    line-height: var(--lh-display);
-  }
-  .org {
-    display: block;
-    margin-block-start: 2px;
-    font-size: calc(var(--fs-15) * var(--script-scale));
+    font-weight: 400;
+    font-size: calc(var(--fs-xs) * var(--script-scale));
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
     color: var(--text-faint);
   }
-  .job p {
-    margin-block-start: 8px;
+  :global(:lang(ar)) .label { font-family: var(--font-body); text-transform: none; }
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .rows > li + li { border-block-start: 1px solid var(--rule); }
+
+  /* Lead marks: company logos straight on the panel; a round disc for group and education icons */
+  .mark { inline-size: var(--about-lead, var(--tap-target)); block-size: var(--about-lead, var(--tap-target)); object-fit: contain; }
+  .disc {
+    --icon-size: var(--about-disc-icon);
+    inline-size: var(--about-lead, var(--tap-target));
+    block-size: var(--about-lead, var(--tap-target));
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius-circle);
+    background: var(--bg);
+    box-shadow: var(--inset-rule);
+    color: var(--text-muted);
+  }
+
+  /* Open content: experience points, skill pills, education text */
+  .points {
+    list-style: disc;
+    margin: 0;
+    padding-inline-start: 1.1em;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
     color: var(--text-muted);
     font-size: calc(var(--fs-base) * var(--script-scale));
-    line-height: 1.55;
+    line-height: 1.6;
   }
+  .points li::marker { color: var(--color-tobacco); }
+  .edu {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: calc(var(--fs-base) * var(--script-scale));
+    line-height: 1.6;
+  }
+  .edu b { color: var(--text); font-weight: 500; }
+
+  /* Skill pills: shaded, icon and name. Hover (desktop) or tap (touch) grows and brightens one; not focusable. */
+  .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+  .skill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-block-size: var(--skill-pill-h);
+    padding-inline: var(--space-3) var(--space-4);
+    border-radius: var(--radius-pill);
+    background: var(--skill-fill);
+    box-shadow: var(--inset-rule);
+    font-size: calc(var(--fs-sm) * var(--script-scale));
+    color: var(--text);
+    transition: scale var(--dur-fast) var(--ease-spring), background-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .skill :global(svg) { color: var(--text-muted); }
+  .skill.is-tapped { scale: var(--skill-hover-scale); background: var(--color-paper); box-shadow: var(--inset-rule), var(--raise-sm); }
+  @media (hover: hover) {
+    .skill:hover { scale: var(--skill-hover-scale); background: var(--color-paper); box-shadow: var(--inset-rule), var(--raise-sm); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .skill { transition: none; }
+  }
+
   /* The decorative shelf line at the top of the section */
   .shelf {
     position: absolute;
@@ -84,7 +191,19 @@ const { about } = home[locale];
     opacity: 0.75;
     box-shadow: 0 2px 8px var(--shade-3);
   }
+  /* Phone: a wider reading area (less panel padding), smaller row marks, and tighter pills so
+     short names share a line instead of stacking one per row. */
   @media (max-width: 640px) {
-    .job { grid-template-columns: minmax(0, 1fr); }
+    .panel { --about-lead: var(--about-lead-phone); padding-inline: var(--space-3); }
+    .disc { --icon-size: var(--skill-icon); }
+    .points, .edu { font-size: calc(var(--fs-15) * var(--script-scale)); }
+    .chips { gap: var(--space-1); }
+    .skill {
+      gap: var(--space-1);
+      min-block-size: var(--skill-pill-h-phone);
+      padding-inline: var(--space-2) var(--space-3);
+      font-size: calc(var(--fs-13) * var(--script-scale));
+    }
+    .skill :global(svg) { --icon-size: var(--skill-icon-phone); }
   }
 </style>

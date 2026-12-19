@@ -77,7 +77,7 @@ const items = [
     flex-direction: column;
     max-block-size: calc(100dvh - var(--space-6));
     max-width: calc(100vw - 32px);
-    box-shadow: var(--shadow-float);
+    box-shadow: var(--raise-ink);
     transition:
       width var(--dur-slow) var(--ease-spring),
       /* No overshoot on height: a spring would flash an empty band below the preview before settling */
@@ -178,8 +178,10 @@ const items = [
     font-size: calc(var(--fs-sm) * var(--script-scale));
     font-weight: 600;
     text-decoration: none;
+    box-shadow: var(--raise-ink);
+    transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
   }
-  @media (hover: hover) { .pv-btn:hover { background: var(--rule); color: var(--text); } }
+  @media (hover: hover) { .pv-btn:hover { color: var(--text); transform: translateY(var(--raise-lift)); box-shadow: var(--raise-ink-hover); } }
   .pv-btn:focus-visible { outline-color: var(--on-dark); outline-offset: 2px; }
   .pv-tags { display: flex; flex-wrap: wrap; gap: var(--gap-tight); }
   .pv-tags :global(.ptag) {

@@ -87,8 +87,8 @@ const emailDir = locale === 'ar' ? 'ltr' : undefined;
   </div>
 
   <!-- While a valid submit posts, the label gives way to a running bar inside the same pill (script below) -->
-  <button type="submit" class="btn btn-ink send" data-send>
-    <span class="send-label"><span data-send-text>{t('contact.send')}</span> <span aria-hidden="true">{t('arrow.forward')}</span></span>
+  <button type="submit" class="btn btn-ink btn-disc send" data-send>
+    <span class="send-label"><span data-send-text>{t('contact.send')}</span> <span class="disc" aria-hidden="true">{t('arrow.forward')}</span></span>
     <span class="send-bar" aria-hidden="true"></span>
   </button>
   <p class="sr-only" role="status" aria-live="polite" data-send-status data-text={t('contact.sending')}></p>
@@ -105,7 +105,7 @@ const emailDir = locale === 'ar' ? 'ltr' : undefined;
     text-align: start;
     background: var(--surface);
     border-radius: var(--radius-lg);
-    box-shadow: var(--inset-rule), var(--shadow-card);
+    box-shadow: var(--raise-lg);
   }
   .field { display: flex; flex-direction: column; gap: 8px; scroll-margin-block-start: var(--nav-offset); }
   .hint { color: var(--text-muted); font-size: calc(var(--fs-sm) * var(--script-scale)); }
@@ -130,6 +130,7 @@ const emailDir = locale === 'ar' ? 'ltr' : undefined;
     border-radius: var(--radius-sm);
     padding: 12px 14px;
     min-height: 48px;
+    box-shadow: var(--raise-sm);
     transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
   }
   textarea { min-height: 140px; resize: vertical; line-height: 1.5; }

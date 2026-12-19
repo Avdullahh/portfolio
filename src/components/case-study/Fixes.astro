@@ -62,8 +62,8 @@ const t = useTranslations((Astro.currentLocale ?? 'ar') as Locale);
     max-width: 100%;
     overflow-wrap: anywhere;
   }
-  .bad { background: var(--bg); color: var(--text-muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--color-oxblood) 45%, transparent); }
-  .good { background: var(--color-walnut); color: var(--on-dark); }
+  .bad { background: var(--surface); box-shadow: var(--raise-sm); color: var(--text-muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--color-oxblood) 45%, transparent); }
+  .good { background: var(--color-walnut); color: var(--on-dark); box-shadow: var(--raise-ink); }
   /* The arrow follows the reading direction: scaleX(-1) in Arabic */
   .to { display: inline-block; color: var(--color-tobacco); transform: scaleX(var(--dir)); }
   @media (max-width: 640px) {

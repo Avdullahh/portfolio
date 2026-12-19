@@ -82,6 +82,12 @@ const en = {
   'services.ask': 'Ask me for a recommendation',
   'services.flow': 'How it works',
   'about.eyebrow': 'About',
+  'about.experience': 'Experience',
+  'about.skills': 'Skills',
+  'about.education': 'Education',
+  'about.skillCount.few': '{n} skills',
+  'about.skillCount.many': '{n} skills',
+  'about.skillCount.other': '{n} skills',
   'contact.title.a': 'Have an idea?',
   'contact.title.b': 'Let’s build something together.',
   'contact.intro': 'Tell me what you need and when. I reply within one business day.',
@@ -228,8 +234,14 @@ const ar: Record<UIKey, string> = {
   'services.ask': 'اسألني وأقترح عليك',
   'services.flow': 'كيف نشتغل',
   'about.eyebrow': 'نبذة',
+  'about.experience': 'الخبرات',
+  'about.skills': 'المهارات',
+  'about.education': 'التعليم',
+  'about.skillCount.few': '{n} مهارات',
+  'about.skillCount.many': '{n} مهارة',
+  'about.skillCount.other': '{n} مهارة',
   'contact.title.a': 'عندك فكرة؟',
-  'contact.title.b': 'نبنيها مع بعض؟',
+  'contact.title.b': 'خلينا نبنيها مع بعض.',
   'contact.intro': 'قل لي إيش تحتاج ومتى، وأرد عليك خلال يوم عمل واحد.',
   'contact.form.hint': 'كل الحقول مطلوبة عدا الباقة.',
   'contact.name': 'اسمك',
@@ -307,6 +319,15 @@ export const ui: Record<Locale, Record<UIKey, string>> = { en, ar };
 /** Fills "{name}"-style placeholders in a UI string. */
 export function fmt(template: string, vars: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m));
+}
+
+/** "10 skills" / "١٠ مهارات": plural form and digits follow the locale (Arabic uses Arabic-Indic digits). */
+export function skillCount(locale: Locale, n: number): string {
+  const category = new Intl.PluralRules(locale).select(n);
+  const key = `about.skillCount.${category}`;
+  const template = key in ui[locale] ? ui[locale][key as UIKey] : ui[locale]['about.skillCount.other'];
+  const digits = new Intl.NumberFormat(locale === 'ar' ? 'ar-u-nu-arab' : 'en', { useGrouping: false });
+  return fmt(template, { n: digits.format(n) });
 }
 
 /** Typed translation helper: `const t = useTranslations(locale); t('nav.work')`. */

@@ -14,21 +14,15 @@ const t = useTranslations(locale);
 ---
 <section id="contact" class="contact container">
   <div class="inner rise halo">
-    <h2 id="contact-title">{t('contact.title.a')}<br /><em>{t('contact.title.b')}</em></h2>
+    <h2 id="contact-title" class="section-title">{t('contact.title.a')}<br /><span>{t('contact.title.b')}</span></h2>
     <p class="intro">{t('contact.intro')}</p>
     <ContactForm locale={locale} />
   </div>
 </section>
 
 <style>
-  .contact { padding-block: 150px 110px; text-align: center; scroll-margin-block-start: var(--nav-offset); }
+  .contact { padding-block: 88px 110px; text-align: center; scroll-margin-block-start: var(--nav-offset); }
   .inner { display: flex; flex-direction: column; align-items: center; gap: 28px; }
-  h2 {
-    font-weight: 400;
-    font-size: calc(var(--fs-cta) * var(--script-scale-display));
-    line-height: var(--lh-display);
-  }
-  :global(:lang(ar)) h2 em { color: var(--text-muted); }
   .intro {
     max-width: 560px;
     color: var(--text-muted);

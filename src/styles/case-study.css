@@ -38,8 +38,8 @@
 /* Raised card */
 .cs-surface {
   background: var(--surface);
-  border: 1px solid var(--rule);
   border-radius: var(--radius-lg);
+  box-shadow: var(--raise-md);
   padding: 28px;
 }
 
@@ -50,6 +50,7 @@
   padding: 12px;
   background: var(--rule);
   border-radius: var(--radius-xl);
+  box-shadow: var(--raise-md);
 }
 .cs-shot {
   display: flex;
@@ -66,11 +67,11 @@
 .cs-tag {
   font-family: var(--font-mono);
   font-size: calc(var(--fs-xs) * var(--script-scale));
-  border: 1px solid var(--rule);
   border-radius: var(--radius-pill);
   padding: 4px 10px;
   color: var(--text-muted);
   background: var(--surface);
+  box-shadow: var(--raise-sm);
   white-space: nowrap;
 }
 
@@ -97,6 +98,7 @@
   background: var(--color-walnut);
   color: var(--on-dark);
   border-radius: var(--radius-lg);
+  box-shadow: var(--raise-ink);
   font-family: var(--font-mono);
   font-size: calc(var(--fs-sm) * var(--script-scale));
   line-height: 1.7;

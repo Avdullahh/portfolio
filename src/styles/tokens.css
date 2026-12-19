@@ -72,7 +72,6 @@
   --fs-h2: clamp(2.375rem, 4.4vw, 3.3125rem);
   --fs-lead: clamp(1.25rem, 2.2vw, 1.5rem);
   --fs-row: clamp(1.5625rem, 3vw, 2.125rem);
-  --fs-cta: clamp(2.5rem, 5.5vw, 4rem);
   --fs-2xl: clamp(2.125rem, 4.4vw, 3.25rem);
   /* Case-study scale (display sizes are multiplied by --script-scale-display) */
   --fs-cs-title: clamp(2.5rem, 5.6vw, 4.25rem);
@@ -112,6 +111,23 @@
   --container: 1040px;
   /* Services: compact cards and accessible icon/disclosure targets. */
   --tap-target: 44px;
+  /* About rows: skill pill height, pill icon, group/education disc icon, and the plus/cross toggle (button, bar length, bar thickness) */
+  --skill-pill-h: 38px;
+  --skill-icon: 18px;
+  --about-disc-icon: 20px;
+  --about-toggle: 32px;
+  --about-toggle-bar: 12px;
+  --about-toggle-bar-h: 1.5px;
+  --about-toggle-bar-radius: 1px; /* rounded ends on the cross bars */
+  --skill-pill-h-phone: 32px; /* skill pill height on phones */
+  --skill-icon-phone: 14px; /* skill pill icon on phones */
+  --about-lead-phone: 32px; /* logo / icon disc at the start of an About row, on phones (44px elsewhere) */
+  --about-row-gap: 2px; /* gap between a row's title and sub line, and on phones between the two lines */
+  --skill-fill: color-mix(in srgb, var(--bg), var(--color-sand) 35%);
+  --skill-hover-scale: 1.06;
+  --btn-press-lift: -1px;
+  --btn-press-scale: 0.98;
+  --btn-disc-nudge: 3px;
   --service-icon: 46px;
   --service-glyph: 22px;
   --service-card-min: 340px;
@@ -134,8 +150,6 @@
 
   /* Hero animation control and local name fade */
   --control-target: 44px;
-  --video-control-size: 36px;
-  --video-control-hover: inset 0 0 0 1px var(--text);
   --hero-name-halo: radial-gradient(ellipse, var(--bg) 55%, transparent 75%);
 
   /* Radii */
@@ -154,8 +168,20 @@
   /* Shadows and motion */
   --shadow-card: 0 18px 40px var(--shade-1);
   --shadow-float: 0 12px 32px var(--shade-2);
-  --shadow-lift: 0 8px 20px var(--shade-3);
   --inset-rule: inset 0 0 0 1px var(--rule);
+  /* Raised paper: everything stands off the page on a soft walnut shadow cast down and to the
+     inline-end, light and dark alike. No glow, nothing pressed in. Hover lifts it higher. */
+  --raise-lo: color-mix(in srgb, var(--color-walnut) 17%, transparent);
+  --raise-lo-ink: color-mix(in srgb, var(--color-walnut) 28%, transparent);
+  --raise-sm: calc(3px * var(--dir)) 5px 10px var(--raise-lo);
+  --raise-md: calc(6px * var(--dir)) 9px 18px var(--raise-lo);
+  --raise-lg: calc(9px * var(--dir)) 12px 26px var(--raise-lo);
+  --raise-hover: calc(8px * var(--dir)) 14px 24px var(--raise-lo);
+  --raise-ink: calc(5px * var(--dir)) 8px 16px var(--raise-lo-ink);
+  --raise-ink-hover: calc(8px * var(--dir)) 14px 24px var(--raise-lo-ink);
+  --raise-lift: -3px;  /* how far a raised thing rises on hover */
+  /* Round icon disc inside a primary button */
+  --btn-disc: 36px;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-spring: cubic-bezier(0.2, 0.9, 0.25, 1.08);
   --dur-fast: 0.2s;
@@ -269,4 +295,15 @@
   --dir: -1;
   --tracking-display: 0;
   --tracking-label: 0;
+}
+
+/* Disable interaction movement as well as transitions for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --raise-lift: 0px;
+    --skill-hover-scale: 1;
+    --btn-press-lift: 0px;
+    --btn-press-scale: 1;
+    --btn-disc-nudge: 0px;
+  }
 }

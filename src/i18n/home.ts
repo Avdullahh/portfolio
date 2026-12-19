@@ -6,10 +6,42 @@ import type { Locale } from './ui';
  * match it. Both languages are the owner's own wording from the design.
  */
 export interface Job {
+  /** Locale-neutral key; About.astro maps it to the company logo. */
+  id: 'amwaj' | 'misk' | 'km';
   when: string;
   title: string;
   org: string;
-  text: string;
+  /** Shown when the row is expanded, one short outcome each. */
+  points: readonly string[];
+}
+
+export type SkillIconName =
+  | 'code' | 'briefcase' | 'sparkles' | 'cap'
+  | 'braces' | 'terminal' | 'database' | 'atom' | 'smartphone' | 'server' | 'peak' | 'bolt' | 'leaf' | 'model'
+  | 'clipboard' | 'user' | 'flow' | 'search' | 'bars' | 'users' | 'enter' | 'coins' | 'tag' | 'trend' | 'presentation'
+  | 'bot' | 'chat' | 'book' | 'check';
+
+export interface Skill {
+  icon: SkillIconName;
+  name: string;
+}
+
+export interface SkillGroup {
+  /** Locale-neutral key. */
+  id: 'build' | 'business' | 'ai';
+  icon: SkillIconName;
+  title: string;
+  /** At most five words; stays visible when the row is open. */
+  desc: string;
+  skills: readonly Skill[];
+}
+
+export interface Education {
+  degree: string;
+  school: string;
+  when: string;
+  honours: string;
+  modules: string;
 }
 
 export interface Perk {
@@ -35,6 +67,8 @@ export interface HomeContent {
     heading: { a: string; b: string };
     intro: string;
     jobs: readonly Job[];
+    skills: readonly SkillGroup[];
+    education: Education;
   };
 }
 
@@ -71,24 +105,96 @@ const en: HomeContent = {
       'I research what a business needs, make the case for it, and build it myself, in Arabic and English. First Class Computer Science graduate, Kingston University, London.',
     jobs: [
       {
+        id: 'amwaj',
         when: 'Jun 2026 to now',
         title: 'Sales Representative, Digital and E-commerce',
         org: 'Amwaj Alkhaleej · Jeddah',
-        text: 'Built the bilingual website, fixed its search indexing, and opened the Amazon.sa store.',
+        points: [
+          'Built and launched the bilingual company website, amwajk.com, on Astro and Netlify.',
+          'Fixed Google Search Console indexing errors caused by conflicting redirects and canonical tags, and added analytics.',
+          'Compared Amazon.sa, Zid and Salla on fees and margins, then opened the Amazon.sa store with six products priced from break-even and margin bands.',
+        ],
       },
       {
+        id: 'misk',
         when: 'Jul to Aug 2026',
         title: 'Smart City Business Development Intern',
         org: 'Misk x Hyundai Motor Group · Seoul',
-        text: 'Ten projects in market research, regulation and solution design, each delivered on deadline and presented to Misk and HMG leadership.',
+        points: [
+          'Ten projects in market research, regulation and solution design for Saudi Arabia and the UAE, each delivered on deadline.',
+          'Built a Jeddah smart mobility pilot proposal from a 50-participant survey and three stakeholder interviews.',
+          'Mapped the UAE energy ecosystem, wrote a Saudi giga projects outlook, and presented the work to Misk and HMG leadership.',
+        ],
       },
       {
+        id: 'km',
         when: 'May to Jun 2025',
         title: 'Technical Content Translation',
         org: 'KM Factory · Jeddah',
-        text: 'Turned engineering documents into bilingual product pages for three product lines.',
+        points: [
+          'Wrote bilingual product pages and specifications for refrigerated truck bodies, cold rooms and insulated sandwich panels.',
+          'Turned engineering documents into sales copy buyers can read without an engineering background.',
+        ],
       },
     ],
+    skills: [
+      {
+        id: 'build',
+        icon: 'code',
+        title: 'Build',
+        desc: 'Web, mobile apps and data',
+        skills: [
+          { icon: 'braces', name: 'TypeScript' },
+          { icon: 'terminal', name: 'Python' },
+          { icon: 'database', name: 'SQL' },
+          { icon: 'atom', name: 'React' },
+          { icon: 'smartphone', name: 'React Native (Expo)' },
+          { icon: 'server', name: 'Node.js' },
+          { icon: 'peak', name: 'Astro' },
+          { icon: 'bolt', name: 'Supabase' },
+          { icon: 'leaf', name: 'MongoDB' },
+          { icon: 'model', name: 'Data modelling' },
+        ],
+      },
+      {
+        id: 'business',
+        icon: 'briefcase',
+        title: 'Business',
+        desc: 'From research to commercial case',
+        skills: [
+          { icon: 'clipboard', name: 'Requirements elicitation' },
+          { icon: 'user', name: 'User stories & journeys' },
+          { icon: 'flow', name: 'Process flows' },
+          { icon: 'search', name: 'Market & regulatory research' },
+          { icon: 'bars', name: 'Benchmarking' },
+          { icon: 'users', name: 'Stakeholder mapping' },
+          { icon: 'enter', name: 'Market entry analysis' },
+          { icon: 'coins', name: 'Cash flow modelling' },
+          { icon: 'tag', name: 'Pricing & margins' },
+          { icon: 'trend', name: 'SEO' },
+          { icon: 'presentation', name: 'Pitching' },
+        ],
+      },
+      {
+        id: 'ai',
+        icon: 'sparkles',
+        title: 'AI',
+        desc: 'AI in research and building',
+        skills: [
+          { icon: 'bot', name: 'Autonomous coding agents' },
+          { icon: 'chat', name: 'Prompt engineering' },
+          { icon: 'book', name: 'LLM-assisted research' },
+          { icon: 'check', name: 'AI use-case evaluation' },
+        ],
+      },
+    ],
+    education: {
+      degree: 'BSc (Hons) Computer Science',
+      school: 'Kingston University · London',
+      when: 'Jul 2026',
+      honours: 'First Class Honours.',
+      modules: 'Modules: Digital Entrepreneurship · Advanced Data Modelling · Network Security',
+    },
   },
 };
 
@@ -125,24 +231,97 @@ const ar: HomeContent = {
       'أدرس إيش يحتاج النشاط، وأبين ليش الحل يستاهل، وبعدها أنفذه بنفسي بالعربي والإنجليزي. خريج علوم الحاسب بمرتبة الشرف الأولى من جامعة كينغستون في لندن.',
     jobs: [
       {
+        id: 'amwaj',
         when: 'يونيو ٢٠٢٦ حتى الآن',
         title: 'مندوب مبيعات، القنوات الرقمية والتجارة الإلكترونية',
         org: 'مؤسسة أمواج الخليج · جدة',
-        text: 'بنيت الموقع باللغتين، وحليت مشاكل أرشفته في محركات البحث، وفتحت متجر المؤسسة على أمازون.',
+        points: [
+          'بنيت موقع المؤسسة باللغتين، amwajk.com، على Astro وNetlify وأطلقته.',
+          'حليت أخطاء الأرشفة في Google Search Console اللي سببها تعارض التحويلات والروابط الأساسية، وأضفت أدوات تحليل الزيارات.',
+          'قارنت أمازون وزد وسلة في الرسوم والهوامش، وبعدها فتحت متجر المؤسسة على أمازون بستة منتجات سعّرتها على نقطة التعادل وهامش الربح.',
+        ],
       },
       {
+        id: 'misk',
         when: 'يوليو إلى أغسطس ٢٠٢٦',
         title: 'متدرب تطوير أعمال، المدن الذكية',
         org: 'مسك × مجموعة هيونداي موتور · سيول',
-        text: 'اشتغلت على عشرة مشاريع في أبحاث السوق والتنظيمات وتصميم الحلول. سلمتها كلها في موعدها وعرضتها على قيادات مسك وهيونداي.',
+        points: [
+          'عشرة مشاريع في أبحاث السوق والتنظيمات وتصميم الحلول للسعودية والإمارات، سلمتها كلها في موعدها.',
+          'جهزت مقترح مشروع تجريبي للتنقل الذكي في جدة، مبني على استبيان شارك فيه ٥٠ مشارك وثلاث مقابلات مع جهات معنية.',
+          'رسمت خريطة قطاع الطاقة في الإمارات، وكتبت نظرة مستقبلية على المشاريع الكبرى في السعودية، وعرضت الشغل على قيادات مسك وهيونداي.',
+        ],
       },
       {
+        id: 'km',
         when: 'مايو إلى يونيو ٢٠٢٥',
         title: 'ترجمة المحتوى التقني',
         org: 'مصنع KM · جدة',
-        text: 'حوّلت الوثائق الهندسية إلى صفحات منتجات باللغتين لثلاثة خطوط منتجات.',
+        points: [
+          'كتبت صفحات المنتجات ومواصفاتها باللغتين لصناديق الشاحنات المبردة وغرف التبريد والألواح المعزولة.',
+          'حوّلت الوثائق الهندسية لمحتوى بيع يفهمه المشتري بدون خلفية هندسية.',
+        ],
       },
     ],
+    // Claude's Arabic draft, logged in docs/arabic-review.md. Tool names stay Latin.
+    skills: [
+      {
+        id: 'build',
+        icon: 'code',
+        title: 'البناء',
+        desc: 'مواقع وتطبيقات وبيانات',
+        skills: [
+          { icon: 'braces', name: 'TypeScript' },
+          { icon: 'terminal', name: 'Python' },
+          { icon: 'database', name: 'SQL' },
+          { icon: 'atom', name: 'React' },
+          { icon: 'smartphone', name: 'React Native (Expo)' },
+          { icon: 'server', name: 'Node.js' },
+          { icon: 'peak', name: 'Astro' },
+          { icon: 'bolt', name: 'Supabase' },
+          { icon: 'leaf', name: 'MongoDB' },
+          { icon: 'model', name: 'نمذجة البيانات' },
+        ],
+      },
+      {
+        id: 'business',
+        icon: 'briefcase',
+        title: 'الأعمال',
+        desc: 'من البحث إلى دراسة الجدوى',
+        skills: [
+          { icon: 'clipboard', name: 'جمع المتطلبات' },
+          { icon: 'user', name: 'قصص ورحلات المستخدم' },
+          { icon: 'flow', name: 'مخططات العمليات' },
+          { icon: 'search', name: 'أبحاث السوق والأنظمة' },
+          { icon: 'bars', name: 'المقارنة المرجعية' },
+          { icon: 'users', name: 'خرائط أصحاب المصلحة' },
+          { icon: 'enter', name: 'تحليل دخول السوق' },
+          { icon: 'coins', name: 'نمذجة التدفق النقدي' },
+          { icon: 'tag', name: 'التسعير والهوامش' },
+          { icon: 'trend', name: 'تحسين محركات البحث' },
+          { icon: 'presentation', name: 'العروض التقديمية' },
+        ],
+      },
+      {
+        id: 'ai',
+        icon: 'sparkles',
+        title: 'الذكاء الاصطناعي',
+        desc: 'في البحث والتنفيذ',
+        skills: [
+          { icon: 'bot', name: 'وكلاء البرمجة الذاتيين' },
+          { icon: 'chat', name: 'هندسة الأوامر' },
+          { icon: 'book', name: 'البحث بمساعدة النماذج اللغوية' },
+          { icon: 'check', name: 'تقييم حالات استخدام الذكاء الاصطناعي' },
+        ],
+      },
+    ],
+    education: {
+      degree: 'بكالوريوس علوم الحاسب (مع مرتبة الشرف)',
+      school: 'جامعة كينغستون · لندن',
+      when: 'يوليو ٢٠٢٦',
+      honours: 'مرتبة الشرف الأولى.',
+      modules: 'المواد: ريادة الأعمال الرقمية · نمذجة البيانات المتقدمة · أمن الشبكات',
+    },
   },
 };
 

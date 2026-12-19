@@ -11,6 +11,7 @@ document.addEventListener(
   'pointerdown',
   (e) => {
     if (e.pointerType !== 'touch' && e.pointerType !== 'pen') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const target = e.target instanceof Element ? e.target.closest<HTMLElement>('[data-tap]') : null;
     if (!target) return;
     window.clearTimeout(timers.get(target));
