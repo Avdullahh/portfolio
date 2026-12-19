@@ -47,7 +47,7 @@ const { url, compact = false, showcase = false, ratio } = Astro.props;
     border-block-end: var(--work-size-1) solid var(--rule);
   }
   .compact .bar {
-    padding-block: var(--work-size-10);
+    padding-block: calc((var(--showcase-bar-size) - var(--tap-target) - var(--work-size-1)) / 2);
     padding-inline-end: var(--space-3);
   }
   .dots { display: flex; flex-shrink: 0; gap: var(--gap-tight); }
