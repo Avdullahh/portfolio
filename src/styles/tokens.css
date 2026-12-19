@@ -119,6 +119,8 @@
   --about-toggle: 32px;
   --about-toggle-bar: 12px;
   --about-toggle-bar-h: 1.5px;
+  --about-toggle-bar-radius: 1px; /* rounded ends on the cross bars */
+  --about-row-gap: 2px; /* gap between a row's title and sub line, and on phones between the two lines */
   --service-icon: 46px;
   --service-glyph: 22px;
   --service-card-min: 340px;
