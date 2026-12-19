@@ -2,7 +2,7 @@
 /**
  * About: heading, short bio and the experience list. Copy lives in src/i18n/home.ts.
  * Each job is a native <details> row (works without JS): collapsed it shows the
- * company logo(s), role, company and dates; expanded it adds the points.
+ * company logo, role, company and dates; expanded it adds the points.
  * The newest job starts open. The list sits on a paper panel so small text
  * stays readable over the star chart.
  */
@@ -11,8 +11,7 @@ import type { ImageMetadata } from 'astro';
 import { useTranslations, type Locale } from '../../i18n/ui';
 import { home, type Job } from '../../i18n/home';
 import amwaj from '../../assets/experience/amwaj.png';
-import misk from '../../assets/experience/misk.png';
-import hyundai from '../../assets/experience/hyundai.png';
+import miskHmg from '../../assets/experience/misk-hmg.png';
 import km from '../../assets/experience/km.png';
 
 interface Props { locale: Locale }
@@ -20,8 +19,8 @@ const { locale } = Astro.props;
 const t = useTranslations(locale);
 const { about } = home[locale];
 
-// Decorative: the company name is right beside them. Misk x HMG shows both marks.
-const logos: Record<Job['id'], ImageMetadata[]> = { amwaj: [amwaj], misk: [misk, hyundai], km: [km] };
+// Decorative: the company name is right beside it. Misk x HMG is one combined image.
+const logos: Record<Job['id'], ImageMetadata> = { amwaj, misk: miskHmg, km };
 ---
 <section id="about" class="about container">
   <span class="eyebrow">{t('about.eyebrow')}</span>
@@ -33,11 +32,7 @@ const logos: Record<Job['id'], ImageMetadata[]> = { amwaj: [amwaj], misk: [misk,
         <li>
           <details class="job" open={i === 0}>
             <summary>
-              <span class="marks">
-                {logos[job.id].map((src) => (
-                  <Image class="mark" src={src} alt="" width={44} height={44} densities={[1, 2, 3]} loading="lazy" />
-                ))}
-              </span>
+              <Image class="mark" src={logos[job.id]} alt="" width={44} height={44} densities={[1, 2, 3]} loading="lazy" />
               <span class="head">
                 <strong>{job.title}</strong>
                 <span class="org">{job.org}</span>
@@ -82,10 +77,8 @@ const logos: Record<Job['id'], ImageMetadata[]> = { amwaj: [amwaj], misk: [misk,
   /* Collapsed row: logo(s) · role and company · dates · toggle */
   summary {
     --mark: var(--tap-target);
-    /* Wide enough for the Misk x HMG pair, so every role lines up */
-    --marks: calc(var(--mark) * 2 + var(--space-1));
     display: grid;
-    grid-template-columns: var(--marks) minmax(0, 1fr) auto auto;
+    grid-template-columns: var(--mark) minmax(0, 1fr) auto auto;
     grid-template-areas: 'mark head when toggle';
     align-items: center;
     column-gap: var(--space-4);
@@ -96,16 +89,8 @@ const logos: Record<Job['id'], ImageMetadata[]> = { amwaj: [amwaj], misk: [misk,
   }
   summary::-webkit-details-marker { display: none; }
   summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .marks { grid-area: mark; display: flex; gap: var(--space-1); }
-  .mark {
-    inline-size: var(--mark);
-    block-size: var(--mark);
-    padding: 4px;
-    border-radius: var(--radius-tile);
-    background: var(--bg);
-    box-shadow: var(--raise-sm);
-    object-fit: contain;
-  }
+  /* Transparent logos straight on the panel, centred in their square */
+  .mark { grid-area: mark; inline-size: var(--mark); block-size: var(--mark); object-fit: contain; }
   .head { grid-area: head; display: flex; flex-direction: column; gap: 2px; min-inline-size: 0; }
   strong {
     font-family: var(--font-display);
@@ -151,8 +136,11 @@ const logos: Record<Job['id'], ImageMetadata[]> = { amwaj: [amwaj], misk: [misk,
   /* Expanded: points line up under the role */
   .points {
     list-style: disc;
-    margin: 0 0 var(--space-5);
-    padding-inline-start: calc(var(--tap-target) * 2 + var(--space-1) + var(--space-4) + 1.1em);
+    /* Padding, not margin: a bottom margin collapses out of the animated box, so the
+       height eased to fell 24px short and snapped at the end. */
+    margin: 0;
+    padding-block-end: var(--space-5);
+    padding-inline-start: calc(var(--tap-target) + var(--space-4) + 1.1em);
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
