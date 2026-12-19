@@ -6,10 +6,13 @@ import type { Locale } from './ui';
  * match it. Both languages are the owner's own wording from the design.
  */
 export interface Job {
+  /** Locale-neutral key; About.astro maps it to the company logo. */
+  id: 'amwaj' | 'misk' | 'km';
   when: string;
   title: string;
   org: string;
-  text: string;
+  /** Shown when the row is expanded, one short outcome each. */
+  points: readonly string[];
 }
 
 export interface Perk {
@@ -71,22 +74,25 @@ const en: HomeContent = {
       'I research what a business needs, make the case for it, and build it myself, in Arabic and English. First Class Computer Science graduate, Kingston University, London.',
     jobs: [
       {
+        id: 'amwaj',
         when: 'Jun 2026 to now',
         title: 'Sales Representative, Digital and E-commerce',
         org: 'Amwaj Alkhaleej · Jeddah',
-        text: 'Built the bilingual website, fixed its search indexing, and opened the Amazon.sa store.',
+        points: ['Built the bilingual website, fixed its search indexing, and opened the Amazon.sa store.'],
       },
       {
+        id: 'misk',
         when: 'Jul to Aug 2026',
         title: 'Smart City Business Development Intern',
         org: 'Misk x Hyundai Motor Group · Seoul',
-        text: 'Ten projects in market research, regulation and solution design, each delivered on deadline and presented to Misk and HMG leadership.',
+        points: ['Ten projects in market research, regulation and solution design, each delivered on deadline and presented to Misk and HMG leadership.'],
       },
       {
+        id: 'km',
         when: 'May to Jun 2025',
         title: 'Technical Content Translation',
         org: 'KM Factory · Jeddah',
-        text: 'Turned engineering documents into bilingual product pages for three product lines.',
+        points: ['Turned engineering documents into bilingual product pages for three product lines.'],
       },
     ],
   },
@@ -125,22 +131,25 @@ const ar: HomeContent = {
       'أدرس إيش يحتاج النشاط، وأبين ليش الحل يستاهل، وبعدها أنفذه بنفسي بالعربي والإنجليزي. خريج علوم الحاسب بمرتبة الشرف الأولى من جامعة كينغستون في لندن.',
     jobs: [
       {
+        id: 'amwaj',
         when: 'يونيو ٢٠٢٦ حتى الآن',
         title: 'مندوب مبيعات، القنوات الرقمية والتجارة الإلكترونية',
         org: 'مؤسسة أمواج الخليج · جدة',
-        text: 'بنيت الموقع باللغتين، وحليت مشاكل أرشفته في محركات البحث، وفتحت متجر المؤسسة على أمازون.',
+        points: ['بنيت الموقع باللغتين، وحليت مشاكل أرشفته في محركات البحث، وفتحت متجر المؤسسة على أمازون.'],
       },
       {
+        id: 'misk',
         when: 'يوليو إلى أغسطس ٢٠٢٦',
         title: 'متدرب تطوير أعمال، المدن الذكية',
         org: 'مسك × مجموعة هيونداي موتور · سيول',
-        text: 'اشتغلت على عشرة مشاريع في أبحاث السوق والتنظيمات وتصميم الحلول. سلمتها كلها في موعدها وعرضتها على قيادات مسك وهيونداي.',
+        points: ['اشتغلت على عشرة مشاريع في أبحاث السوق والتنظيمات وتصميم الحلول. سلمتها كلها في موعدها وعرضتها على قيادات مسك وهيونداي.'],
       },
       {
+        id: 'km',
         when: 'مايو إلى يونيو ٢٠٢٥',
         title: 'ترجمة المحتوى التقني',
         org: 'مصنع KM · جدة',
-        text: 'حوّلت الوثائق الهندسية إلى صفحات منتجات باللغتين لثلاثة خطوط منتجات.',
+        points: ['حوّلت الوثائق الهندسية إلى صفحات منتجات باللغتين لثلاثة خطوط منتجات.'],
       },
     ],
   },
