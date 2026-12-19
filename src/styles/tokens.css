@@ -112,6 +112,13 @@
   --container: 1040px;
   /* Services: compact cards and accessible icon/disclosure targets. */
   --tap-target: 44px;
+  /* About rows: skill pill height, pill icon, group/education disc icon, and the plus/cross toggle (button, bar length, bar thickness) */
+  --skill-pill-h: 38px;
+  --skill-icon: 18px;
+  --about-disc-icon: 20px;
+  --about-toggle: 32px;
+  --about-toggle-bar: 12px;
+  --about-toggle-bar-h: 1.5px;
   --service-icon: 46px;
   --service-glyph: 22px;
   --service-card-min: 340px;
