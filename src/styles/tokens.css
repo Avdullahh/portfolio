@@ -169,12 +169,12 @@
      inline-end, light and dark alike. No glow, nothing pressed in. Hover lifts it higher. */
   --raise-lo: color-mix(in srgb, var(--color-walnut) 17%, transparent);
   --raise-lo-ink: color-mix(in srgb, var(--color-walnut) 28%, transparent);
-  --raise-sm: 3px 5px 10px var(--raise-lo);
-  --raise-md: 6px 9px 18px var(--raise-lo);
-  --raise-lg: 9px 12px 26px var(--raise-lo);
-  --raise-hover: 8px 14px 24px var(--raise-lo);
-  --raise-ink: 5px 8px 16px var(--raise-lo-ink);
-  --raise-ink-hover: 8px 14px 24px var(--raise-lo-ink);
+  --raise-sm: calc(3px * var(--dir)) 5px 10px var(--raise-lo);
+  --raise-md: calc(6px * var(--dir)) 9px 18px var(--raise-lo);
+  --raise-lg: calc(9px * var(--dir)) 12px 26px var(--raise-lo);
+  --raise-hover: calc(8px * var(--dir)) 14px 24px var(--raise-lo);
+  --raise-ink: calc(5px * var(--dir)) 8px 16px var(--raise-lo-ink);
+  --raise-ink-hover: calc(8px * var(--dir)) 14px 24px var(--raise-lo-ink);
   --raise-lift: -3px;  /* how far a raised thing rises on hover */
   /* Round icon disc inside a primary button */
   --btn-disc: 36px;
