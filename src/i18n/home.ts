@@ -15,6 +15,35 @@ export interface Job {
   points: readonly string[];
 }
 
+export type SkillIconName =
+  | 'code' | 'briefcase' | 'sparkles' | 'cap'
+  | 'braces' | 'terminal' | 'database' | 'atom' | 'smartphone' | 'server' | 'peak' | 'bolt' | 'leaf' | 'model'
+  | 'clipboard' | 'user' | 'flow' | 'search' | 'bars' | 'users' | 'enter' | 'coins' | 'tag' | 'trend' | 'presentation'
+  | 'bot' | 'chat' | 'book' | 'check';
+
+export interface Skill {
+  icon: SkillIconName;
+  name: string;
+}
+
+export interface SkillGroup {
+  /** Locale-neutral key. */
+  id: 'build' | 'business' | 'ai';
+  icon: SkillIconName;
+  title: string;
+  /** At most five words; stays visible when the row is open. */
+  desc: string;
+  skills: readonly Skill[];
+}
+
+export interface Education {
+  degree: string;
+  school: string;
+  when: string;
+  honours: string;
+  modules: string;
+}
+
 export interface Perk {
   title: string;
   text: string;
@@ -38,6 +67,8 @@ export interface HomeContent {
     heading: { a: string; b: string };
     intro: string;
     jobs: readonly Job[];
+    skills: readonly SkillGroup[];
+    education: Education;
   };
 }
 
@@ -106,6 +137,64 @@ const en: HomeContent = {
         ],
       },
     ],
+    skills: [
+      {
+        id: 'build',
+        icon: 'code',
+        title: 'Build',
+        desc: 'Web, mobile apps and data',
+        skills: [
+          { icon: 'braces', name: 'TypeScript' },
+          { icon: 'terminal', name: 'Python' },
+          { icon: 'database', name: 'SQL' },
+          { icon: 'atom', name: 'React' },
+          { icon: 'smartphone', name: 'React Native (Expo)' },
+          { icon: 'server', name: 'Node.js' },
+          { icon: 'peak', name: 'Astro' },
+          { icon: 'bolt', name: 'Supabase' },
+          { icon: 'leaf', name: 'MongoDB' },
+          { icon: 'model', name: 'Data modelling' },
+        ],
+      },
+      {
+        id: 'business',
+        icon: 'briefcase',
+        title: 'Business',
+        desc: 'From research to commercial case',
+        skills: [
+          { icon: 'clipboard', name: 'Requirements elicitation' },
+          { icon: 'user', name: 'User stories & journeys' },
+          { icon: 'flow', name: 'Process flows' },
+          { icon: 'search', name: 'Market & regulatory research' },
+          { icon: 'bars', name: 'Benchmarking' },
+          { icon: 'users', name: 'Stakeholder mapping' },
+          { icon: 'enter', name: 'Market entry analysis' },
+          { icon: 'coins', name: 'Cash flow modelling' },
+          { icon: 'tag', name: 'Pricing & margins' },
+          { icon: 'trend', name: 'SEO' },
+          { icon: 'presentation', name: 'Pitching' },
+        ],
+      },
+      {
+        id: 'ai',
+        icon: 'sparkles',
+        title: 'AI',
+        desc: 'AI in research and building',
+        skills: [
+          { icon: 'bot', name: 'Autonomous coding agents' },
+          { icon: 'chat', name: 'Prompt engineering' },
+          { icon: 'book', name: 'LLM-assisted research' },
+          { icon: 'check', name: 'AI use-case evaluation' },
+        ],
+      },
+    ],
+    education: {
+      degree: 'BSc (Hons) Computer Science',
+      school: 'Kingston University · London',
+      when: 'Jul 2026',
+      honours: 'First Class Honours.',
+      modules: 'Modules: Digital Entrepreneurship · Advanced Data Modelling · Network Security',
+    },
   },
 };
 
@@ -174,6 +263,65 @@ const ar: HomeContent = {
         ],
       },
     ],
+    // Claude's Arabic draft, logged in docs/arabic-review.md. Tool names stay Latin.
+    skills: [
+      {
+        id: 'build',
+        icon: 'code',
+        title: 'البناء',
+        desc: 'مواقع وتطبيقات وبيانات',
+        skills: [
+          { icon: 'braces', name: 'TypeScript' },
+          { icon: 'terminal', name: 'Python' },
+          { icon: 'database', name: 'SQL' },
+          { icon: 'atom', name: 'React' },
+          { icon: 'smartphone', name: 'React Native (Expo)' },
+          { icon: 'server', name: 'Node.js' },
+          { icon: 'peak', name: 'Astro' },
+          { icon: 'bolt', name: 'Supabase' },
+          { icon: 'leaf', name: 'MongoDB' },
+          { icon: 'model', name: 'نمذجة البيانات' },
+        ],
+      },
+      {
+        id: 'business',
+        icon: 'briefcase',
+        title: 'الأعمال',
+        desc: 'من البحث إلى دراسة الجدوى',
+        skills: [
+          { icon: 'clipboard', name: 'جمع المتطلبات' },
+          { icon: 'user', name: 'قصص ورحلات المستخدم' },
+          { icon: 'flow', name: 'مخططات العمليات' },
+          { icon: 'search', name: 'أبحاث السوق والأنظمة' },
+          { icon: 'bars', name: 'المقارنة المرجعية' },
+          { icon: 'users', name: 'خرائط أصحاب المصلحة' },
+          { icon: 'enter', name: 'تحليل دخول السوق' },
+          { icon: 'coins', name: 'نمذجة التدفق النقدي' },
+          { icon: 'tag', name: 'التسعير والهوامش' },
+          { icon: 'trend', name: 'تحسين محركات البحث' },
+          { icon: 'presentation', name: 'العروض التقديمية' },
+        ],
+      },
+      {
+        id: 'ai',
+        icon: 'sparkles',
+        title: 'الذكاء الاصطناعي',
+        desc: 'في البحث والتنفيذ',
+        skills: [
+          { icon: 'bot', name: 'وكلاء البرمجة الذاتيين' },
+          { icon: 'chat', name: 'هندسة الأوامر' },
+          { icon: 'book', name: 'البحث بمساعدة النماذج اللغوية' },
+          { icon: 'check', name: 'تقييم حالات استخدام الذكاء الاصطناعي' },
+        ],
+      },
+    ],
+    education: {
+      degree: 'بكالوريوس علوم الحاسب (مع مرتبة الشرف)',
+      school: 'جامعة كينغستون · لندن',
+      when: 'يوليو ٢٠٢٦',
+      honours: 'مرتبة الشرف الأولى.',
+      modules: 'المواد: ريادة الأعمال الرقمية · نمذجة البيانات المتقدمة · أمن الشبكات',
+    },
   },
 };
 
