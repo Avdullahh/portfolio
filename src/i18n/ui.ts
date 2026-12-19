@@ -241,7 +241,7 @@ const ar: Record<UIKey, string> = {
   'about.skillCount.many': '{n} مهارة',
   'about.skillCount.other': '{n} مهارة',
   'contact.title.a': 'عندك فكرة؟',
-  'contact.title.b': 'نبنيها مع بعض؟',
+  'contact.title.b': 'خلينا نبنيها مع بعض.',
   'contact.intro': 'قل لي إيش تحتاج ومتى، وأرد عليك خلال يوم عمل واحد.',
   'contact.form.hint': 'كل الحقول مطلوبة عدا الباقة.',
   'contact.name': 'اسمك',
