@@ -21,11 +21,28 @@
     box-shadow 0.18s,
     background var(--dur-fast);
 }
-.btn-ink { background: var(--color-walnut); color: var(--on-dark); }
-@media (hover: hover) { .btn-ink:hover { color: var(--on-dark); transform: translateY(-2px); box-shadow: var(--shadow-lift); } }
-.btn-line { background: var(--surface); color: var(--text); box-shadow: var(--inset-rule); }
-@media (hover: hover) { .btn-line:hover { color: var(--text); transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--color-walnut); } }
+/* Pressed paper: buttons sit raised off the page and press back into it when clicked. */
+.btn-ink { background: var(--color-walnut); color: var(--on-dark); box-shadow: var(--raise-ink); }
+@media (hover: hover) { .btn-ink:hover { color: var(--on-dark); transform: translateY(-2px); box-shadow: var(--raise-ink), var(--shadow-lift); } }
+.btn-line { background: var(--surface); color: var(--text); box-shadow: var(--raise-sm); }
+@media (hover: hover) { .btn-line:hover { color: var(--text); transform: translateY(-2px); box-shadow: var(--raise-md); } }
 .btn:active { transform: scale(0.97); }
+.btn-ink:active { box-shadow: inset 3px 3px 7px var(--raise-lo-ink); }
+.btn-line:active { box-shadow: var(--press-in); }
+
+/* Primary call to action: the arrow sits in a round oxblood disc at the button's end. */
+.btn-disc { padding-inline: 22px 6px; gap: var(--space-3); }
+.btn-disc .disc {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--btn-disc);
+  block-size: var(--btn-disc);
+  border-radius: var(--radius-circle);
+  background: var(--color-oxblood);
+  color: var(--on-dark);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+@media (hover: hover) { .btn-disc:hover .disc { transform: translateX(calc(3px * var(--dir))); } }
 
 /* Availability pill with a pinging dot */
 .avail {
@@ -35,7 +52,7 @@
   padding: 6px 12px;
   border-radius: var(--radius-pill);
   background: var(--surface);
-  box-shadow: var(--inset-rule);
+  box-shadow: var(--raise-sm);
   font-size: calc(var(--fs-sm) * var(--script-scale));
   font-weight: 500;
   color: var(--text);

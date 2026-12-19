@@ -156,6 +156,20 @@
   --shadow-float: 0 12px 32px var(--shade-2);
   --shadow-lift: 0 8px 20px var(--shade-3);
   --inset-rule: inset 0 0 0 1px var(--rule);
+  /* Pressed paper: surfaces lift off the page with a warm highlight up-left and a soft
+     walnut shadow down-right; wells and selected-state tracks are pressed into it. */
+  --raise-hi: color-mix(in srgb, var(--color-paper) 55%, var(--color-white));
+  --raise-lo: color-mix(in srgb, var(--color-walnut) 13%, transparent);
+  --raise-lo-ink: color-mix(in srgb, var(--color-walnut) 28%, transparent);
+  --press-lo: color-mix(in srgb, var(--color-walnut) 15%, transparent);
+  --raise-sm: -3px -3px 8px var(--raise-hi), 4px 5px 10px var(--raise-lo);
+  --raise-md: -6px -6px 14px var(--raise-hi), 9px 11px 22px var(--raise-lo);
+  --raise-lg: -8px -8px 18px var(--raise-hi), 12px 14px 28px var(--raise-lo);
+  --raise-ink: -3px -3px 8px var(--raise-hi), 6px 8px 16px var(--raise-lo-ink);
+  --press-in: inset 3px 3px 7px var(--press-lo), inset -3px -3px 7px var(--raise-hi);
+  --press-in-sm: inset 2px 2px 4px var(--press-lo), inset -2px -2px 4px var(--raise-hi);
+  /* Round icon disc inside a primary button */
+  --btn-disc: 36px;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-spring: cubic-bezier(0.2, 0.9, 0.25, 1.08);
   --dur-fast: 0.2s;
