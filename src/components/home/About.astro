@@ -164,7 +164,7 @@ const logos: Record<Job['id'], ImageMetadata> = { amwaj, misk: miskHmg, km };
     min-block-size: var(--skill-pill-h);
     padding-inline: var(--space-3) var(--space-4);
     border-radius: var(--radius-pill);
-    background: color-mix(in srgb, var(--bg), var(--color-sand) 35%);
+    background: var(--skill-fill);
     box-shadow: var(--inset-rule);
     font-size: calc(var(--fs-sm) * var(--script-scale));
     color: var(--text);
@@ -172,9 +172,9 @@ const logos: Record<Job['id'], ImageMetadata> = { amwaj, misk: miskHmg, km };
     -webkit-tap-highlight-color: transparent;
   }
   .skill :global(svg) { color: var(--text-muted); }
-  .skill.is-tapped { scale: 1.06; background: var(--color-paper); box-shadow: var(--inset-rule), var(--raise-sm); }
+  .skill.is-tapped { scale: var(--skill-hover-scale); background: var(--color-paper); box-shadow: var(--inset-rule), var(--raise-sm); }
   @media (hover: hover) {
-    .skill:hover { scale: 1.06; background: var(--color-paper); box-shadow: var(--inset-rule), var(--raise-sm); }
+    .skill:hover { scale: var(--skill-hover-scale); background: var(--color-paper); box-shadow: var(--inset-rule), var(--raise-sm); }
   }
   @media (prefers-reduced-motion: reduce) {
     .skill { transition: none; }

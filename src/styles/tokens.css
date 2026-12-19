@@ -72,7 +72,6 @@
   --fs-h2: clamp(2.375rem, 4.4vw, 3.3125rem);
   --fs-lead: clamp(1.25rem, 2.2vw, 1.5rem);
   --fs-row: clamp(1.5625rem, 3vw, 2.125rem);
-  --fs-cta: clamp(2.5rem, 5.5vw, 4rem);
   --fs-2xl: clamp(2.125rem, 4.4vw, 3.25rem);
   /* Case-study scale (display sizes are multiplied by --script-scale-display) */
   --fs-cs-title: clamp(2.5rem, 5.6vw, 4.25rem);
@@ -124,6 +123,11 @@
   --skill-icon-phone: 14px; /* skill pill icon on phones */
   --about-lead-phone: 32px; /* logo / icon disc at the start of an About row, on phones (44px elsewhere) */
   --about-row-gap: 2px; /* gap between a row's title and sub line, and on phones between the two lines */
+  --skill-fill: color-mix(in srgb, var(--bg), var(--color-sand) 35%);
+  --skill-hover-scale: 1.06;
+  --btn-press-lift: -1px;
+  --btn-press-scale: 0.98;
+  --btn-disc-nudge: 3px;
   --service-icon: 46px;
   --service-glyph: 22px;
   --service-card-min: 340px;
@@ -291,4 +295,15 @@
   --dir: -1;
   --tracking-display: 0;
   --tracking-label: 0;
+}
+
+/* Disable interaction movement as well as transitions for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --raise-lift: 0px;
+    --skill-hover-scale: 1;
+    --btn-press-lift: 0px;
+    --btn-press-scale: 1;
+    --btn-disc-nudge: 0px;
+  }
 }

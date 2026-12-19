@@ -26,7 +26,7 @@
 @media (hover: hover) { .btn-ink:hover { color: var(--on-dark); transform: translateY(var(--raise-lift)); box-shadow: var(--raise-ink-hover); } }
 .btn-line { background: var(--surface); color: var(--text); box-shadow: var(--raise-sm); }
 @media (hover: hover) { .btn-line:hover { color: var(--text); transform: translateY(var(--raise-lift)); box-shadow: var(--raise-hover); } }
-.btn:active { transform: translateY(-1px) scale(0.98); }
+.btn:active { transform: translateY(var(--btn-press-lift)) scale(var(--btn-press-scale)); }
 
 /* Primary call to action: the arrow sits in a round oxblood disc at the button's end. */
 .btn-disc { padding-inline: 22px 6px; gap: var(--space-3); }
@@ -35,12 +35,13 @@
   place-items: center;
   inline-size: var(--btn-disc);
   block-size: var(--btn-disc);
+  flex-shrink: 0;
   border-radius: var(--radius-circle);
   background: var(--color-oxblood);
   color: var(--on-dark);
   transition: transform var(--dur-fast) var(--ease-out);
 }
-@media (hover: hover) { .btn-disc:hover .disc { transform: translateX(calc(3px * var(--dir))); } }
+@media (hover: hover) { .btn-disc:hover .disc { transform: translateX(calc(var(--btn-disc-nudge) * var(--dir))); } }
 
 /* Availability pill with a pinging dot */
 .avail {
