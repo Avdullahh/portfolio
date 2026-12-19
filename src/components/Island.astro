@@ -67,10 +67,10 @@ const items = [
     pointer-events: auto;
     background: var(--color-walnut);
     color: var(--on-dark);
-    border-radius: var(--radius-pill);
+    border-radius: var(--island-radius);
     width: 440px;
     /* 44px items inside 5px padding: the nav links and language pill meet the 44px target size */
-    height: 54px;
+    height: var(--island-h);
     padding: 5px;
     overflow: hidden;
     display: flex;
@@ -80,7 +80,8 @@ const items = [
     box-shadow: var(--shadow-float);
     transition:
       width var(--dur-slow) var(--ease-spring),
-      height var(--dur-slow) var(--ease-spring),
+      /* No overshoot on height: a spring would flash an empty band below the preview before settling */
+      height var(--dur-slow) var(--ease-out),
       border-radius var(--dur-slow),
       padding var(--dur-slow);
   }
@@ -112,6 +113,9 @@ const items = [
   @media (hover: hover) { .seg a:hover { background: var(--accent); color: var(--on-dark); } }
   .seg a.on { background: var(--surface); color: var(--text); }
   @media (hover: hover) { .seg a.on:hover { background: var(--surface); color: var(--text); } }
+  /* With JS a single light pill glides behind the current item (pill-glide.ts) */
+  .seg { --glide-bg: var(--surface); }
+  .seg.has-glide a.on, .seg.has-glide a.on:hover { background: none; }
 
   /* The default oxblood ring vanishes on walnut and would be clipped by overflow:hidden:
      draw it inside the item, in the on-dark colour (walnut on the light active item). */
@@ -127,7 +131,9 @@ const items = [
     inline-size: 100%;
     min-inline-size: 0;
     min-block-size: 0;
-    overflow-y: auto;
+    /* Scrolls only once the island has finished growing (.settled): while it grows the box is shorter
+       than its content, which flashed a scrollbar on the inline-end edge */
+    overflow: hidden;
     overscroll-behavior: contain;
     margin-block-start: var(--space-2);
     padding: var(--space-4) var(--space-3);
@@ -135,6 +141,10 @@ const items = [
     animation: pv-fade var(--dur-med) 0.12s both;
   }
   .pv[hidden] { display: none; }
+  .island.settled .pv { overflow-y: auto; }
+  /* Closing: the content stays in place (inert) while the island shrinks over it, fading out */
+  /* (an exit animation, not a transition: the entry animation's fill holds opacity, so a transition never starts) */
+  .island:not(.open) .pv { animation: pv-out var(--dur-fast) var(--ease-out) both; }
   .pv, .pv * { white-space: normal; }
   .pv p { overflow-wrap: break-word; margin: 0; font-size: calc(var(--fs-sm) * var(--script-scale)); line-height: 1.45; color: var(--on-dark-muted); }
   .pv-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; min-width: 0; }
@@ -189,11 +199,18 @@ const items = [
     from { opacity: 0; transform: translateY(4px); }
     to { opacity: 1; transform: none; }
   }
+  @keyframes pv-out {
+    to { opacity: 0; }
+  }
 </style>
 
 <script>
+  import { pillGlide } from '../scripts/pill-glide';
+
   const island = document.querySelector<HTMLElement>('[data-island]');
   const nav = island?.querySelector<HTMLElement>('[data-island-nav]');
+  // Every page, including case studies (where the rest of this script does nothing)
+  if (nav) pillGlide(nav, 'a[data-nav]', (a) => a.classList.contains('on'));
   const preview = island?.querySelector<HTMLElement>('[data-island-preview]');
 
   if (island && nav && preview) {
@@ -250,13 +267,44 @@ const items = [
     };
     const part = (name: string) => preview.querySelector<HTMLElement>(`[data-pv="${name}"]`)!;
 
+    // Runs `done` once the island's height morph ends. transitionend alone is not enough (no transition under
+    // reduced motion, an unchanged height, a cancelled transition), so a timeout one frame past the duration backs it up.
+    let morphTimer = 0;
+    let morphEnd: ((e: TransitionEvent) => void) | null = null;
+    const clearMorph = () => {
+      window.clearTimeout(morphTimer);
+      morphTimer = 0;
+      if (morphEnd) island.removeEventListener('transitionend', morphEnd);
+      morphEnd = null;
+    };
+    const afterMorph = (done: () => void) => {
+      clearMorph();
+      if (reduced.matches) {
+        done();
+        return;
+      }
+      const finish = () => {
+        clearMorph();
+        done();
+      };
+      morphEnd = (e) => {
+        if (e.target === island && e.propertyName === 'height') finish();
+      };
+      island.addEventListener('transitionend', morphEnd);
+      const dur = getComputedStyle(island).getPropertyValue('--dur-slow').trim();
+      morphTimer = window.setTimeout(finish, (parseFloat(dur) || 0) * (dur.endsWith('ms') ? 1 : 1000) + 50);
+    };
+
     let current: HTMLElement | null = null; // the row the preview is showing
     let hoverPaused = false;
     let pointerX = 0;
     let pointerY = 0;
     let dismissed: HTMLElement | null = null;
+    // Work swaps a row's button for its link when it's picked, so "the same row" means the same project
+    const sameRow = (a: HTMLElement | null, b: HTMLElement | null) =>
+      !!a && !!b && (a === b || (!!a.dataset.slug && a.dataset.slug === b.dataset.slug));
     const openPreview = (row: HTMLElement) => {
-      if (row === dismissed) {
+      if (sameRow(row, dismissed)) {
         closePreview();
         return;
       }
@@ -277,14 +325,29 @@ const items = [
             return el;
           }),
       );
+      preview.scrollTop = 0;
+      clearMorph();
+      preview.inert = false;
+      const wasOpen = island.classList.contains('open');
       preview.hidden = false;
       island.classList.add('open');
+      // Switching rows while open keeps the scroll state; from closed, scrolling waits for the island to finish growing
+      if (wasOpen && island.classList.contains('settled')) return;
+      afterMorph(() => island.classList.add('settled'));
     };
     const closePreview = () => {
       cancelLeave();
       current = null;
-      island.classList.remove('open');
-      preview.hidden = true;
+      // Already closing (or closed): keep the pending cleanup that hides the content
+      if (!island.classList.contains('open')) return;
+      clearMorph();
+      island.classList.remove('open', 'settled');
+      // The content stays laid out (out of reach and out of the accessibility tree) while the island shrinks over it
+      preview.inert = true;
+      afterMorph(() => {
+        preview.hidden = true;
+        preview.inert = false;
+      });
     };
     const scheduleClose = () => {
       cancelLeave();
@@ -304,7 +367,7 @@ const items = [
       pointerX = e.clientX;
       pointerY = e.clientY;
       const row = rowOf(e.target);
-      if (dismissed && row !== dismissed) dismissed = null;
+      if (dismissed && !sameRow(row, dismissed)) dismissed = null;
       if (!hoverPaused) return;
       hoverPaused = false;
       if (canHover.matches && row) openPreview(row);
@@ -333,7 +396,7 @@ const items = [
     });
     document.addEventListener('focusout', (e) => {
       const row = rowOf(e.target);
-      if (dismissed && row === dismissed && row !== rowOf(e.relatedTarget) && !dismissed.matches(':hover')) dismissed = null;
+      if (row && sameRow(row, dismissed) && row !== rowOf(e.relatedTarget) && !row.matches(':hover')) dismissed = null;
       if (rowOf(e.target) === current) scheduleClose();
     });
     document.addEventListener('keydown', (e) => {
@@ -354,10 +417,18 @@ const items = [
     island.addEventListener('mouseleave', () => {
       if (!preview.hidden) scheduleClose();
     });
-    // Picking a row or changing the filter dismisses the preview at once
+    // Picking a row or changing the filter dismisses the preview at once. Hover stays paused until the pointer
+    // really moves: the picked row is swapped for a new element (and the page may scroll) under a still pointer,
+    // which fires mouseover again and used to reopen the preview for a split second.
+    const dismissForPick = (row: HTMLElement | null) => {
+      if (row) dismissed = row;
+      hoverPaused = true;
+      closePreview();
+    };
     document.addEventListener('click', (e) => {
-      if (rowOf(e.target)) closePreview();
+      const row = rowOf(e.target);
+      if (row) dismissForPick(row);
     });
-    document.addEventListener('work:change', closePreview);
+    document.addEventListener('work:change', () => dismissForPick(current));
   }
 </script>

@@ -62,8 +62,8 @@ const { dir, htmlLang } = localeMeta[target];
     <a class="lb-btn lb-go" href={localeUrl(target, path)} hreflang={htmlLang} data-lang-banner-go>{t(k.go)}</a>
     <button class="lb-btn lb-stay" type="button" data-lang-banner-stay>{t(k.stay)}</button>
   </div>
-  <button class="lb-close" type="button" aria-label={t(k.dismiss)} data-lang-banner-dismiss>
-    <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" /></svg>
+  <button class="lb-close" type="button" aria-label={t(k.dismiss)} data-lang-banner-dismiss data-tap>
+    <svg class="icon-draw" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16"><path pathLength="1" d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" /></svg>
   </button>
 </div>
 

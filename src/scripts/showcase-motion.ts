@@ -34,6 +34,8 @@ export function showcaseMotion(stage: HTMLElement, reduced: MediaQueryList) {
       copy.remove();
       incoming.classList.remove('panel-pending', 'panel-enter', 'paper-settle');
       stage.style.removeProperty('view-transition-name');
+      // (marks the transition as a showcase swap, so its root rules never touch page-to-page transitions)
+      document.documentElement?.classList.remove('vt-showcase');
     };
     cancel = () => { transition?.skipTransition(); finish(); };
     incoming.classList.add('paper-settle');
@@ -41,6 +43,7 @@ export function showcaseMotion(stage: HTMLElement, reduced: MediaQueryList) {
       // update() stays synchronous; the old snapshot contains only the copy.
       incoming.classList.add('panel-pending');
       stage.style.viewTransitionName = 'showcase-panel';
+      document.documentElement?.classList.add('vt-showcase');
       transition = document.startViewTransition(() => {
         copy.remove();
         incoming.classList.remove('panel-pending');

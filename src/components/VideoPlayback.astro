@@ -5,10 +5,10 @@ const { locale, compact = false } = Astro.props;
 const t = useTranslations(locale);
 ---
 <button class:list={['video-playback', { compact }]} data-video-toggle type="button" hidden
-  aria-label={t('video.play')} data-play-label={t('video.play')} data-pause-label={t('video.pause')}>
-  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-    <path class="play" d="m8 5 11 7-11 7Z" fill="currentColor" />
-    <path class="pause" d="M8 6v12M16 6v12" fill="none" stroke="currentColor" stroke-width="2.2" />
+  aria-label={t('video.play')} data-play-label={t('video.play')} data-pause-label={t('video.pause')} data-tap>
+  <svg class="icon-draw" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path class="play icon-pop" d="m8 5 11 7-11 7Z" fill="currentColor" />
+    <path class="pause" d="M8 6v12M16 6v12" fill="none" stroke="currentColor" stroke-width="2.2" pathLength="1" />
   </svg>
 </button>
 

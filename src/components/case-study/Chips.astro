@@ -10,7 +10,7 @@ interface Props {
 const { items, icon = 'check' } = Astro.props;
 ---
 <ul class="chips">
-  {items.map((item) => <li><Icon name={icon} />{item}</li>)}
+  {items.map((item) => <li data-tap><Icon name={icon} />{item}</li>)}
 </ul>
 
 <style>

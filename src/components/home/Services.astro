@@ -68,7 +68,7 @@ const arrow = t('arrow.forward');
     </div>
     <ul class="perks" role="list">
       {inclusions.map((perk, i) => (
-        <li class="perk">
+        <li class="perk" data-tap>
           <span class="perk-icon" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
               {i === 0 && <><circle cx="12" cy="12" r="9" pathLength="1" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" pathLength="1" /></>}
@@ -159,6 +159,10 @@ const arrow = t('arrow.forward');
     .perk:hover .perk-icon { background: var(--color-walnut); color: var(--on-dark); box-shadow: none; }
     .perk:hover .perk-icon svg > * { animation-name: perk-draw; animation-duration: var(--dur-slow); animation-timing-function: var(--ease-out); }
   }
+  /* Touch: a tap plays the same lift, fill and draw once, then settles back (icon-tap.ts) */
+  .perk.is-tapped { transform: translateY(calc(var(--space-1) * -1)); box-shadow: var(--inset-rule), var(--shadow-float); }
+  .perk.is-tapped .perk-icon { background: var(--color-walnut); color: var(--on-dark); box-shadow: none; }
+  .perk.is-tapped .perk-icon svg > * { animation-name: perk-draw; animation-duration: var(--dur-slow); animation-timing-function: var(--ease-out); }
 
   .svc-foot { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); padding-block-start: var(--space-2); font-size: calc(var(--fs-sm) * var(--script-scale)); line-height: var(--lh-body); color: var(--text-muted); }
   .flow-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); min-inline-size: 0; }
@@ -178,6 +182,20 @@ const arrow = t('arrow.forward');
   .addon summary:focus-visible, .ask-link:focus-visible { outline: 2px solid var(--accent); outline-offset: var(--space-1); }
   .addon-pop { position: absolute; inset-block-start: calc(100% + var(--space-2)); inset-inline-end: 0; z-index: 2; display: flex; flex-direction: column; gap: var(--space-2); inline-size: max-content; max-inline-size: min(var(--addon-pop-max), calc(100vw - 2 * var(--space-4))); margin: 0; padding: var(--space-4); border-radius: var(--radius-sm); background: var(--surface); box-shadow: var(--inset-rule), var(--shadow-float); list-style: none; font-size: calc(var(--fs-13) * var(--script-scale)); color: var(--text); }
   /* Bridges the gap so a hovering pointer can reach the panel. */
+  /* Grows from the button's corner (inline-end, top) and shrinks back into it. Opening uses @starting-style;
+     closing keeps the details content rendered for the fade where ::details-content is supported, and is
+     instant elsewhere. Same on hover (desktop) and tap (phone); instant under reduced motion. */
+  .addon-pop {
+    transform-origin: calc(50% + 50% * var(--dir)) 0;
+    transition-property: opacity, transform;
+    transition-duration: var(--dur-pop);
+    transition-timing-function: var(--ease-out);
+  }
+  .addon:not([open]) .addon-pop { opacity: 0; transform: scale(var(--pop-scale)) translateY(calc(var(--space-1) * -1)); }
+  @starting-style {
+    .addon[open] .addon-pop { opacity: 0; transform: scale(var(--pop-scale)) translateY(calc(var(--space-1) * -1)); }
+  }
+  .addon::details-content { transition: content-visibility var(--dur-pop) allow-discrete; }
   .addon-pop::before { content: ''; position: absolute; inset-block-end: 100%; inset-inline: 0; block-size: var(--space-2); }
   .addon-pop li + li { padding-block-start: var(--space-2); border-block-start: 1px solid var(--rule); }
   .addon-pop b { font-weight: 600; }
@@ -221,8 +239,8 @@ const arrow = t('arrow.forward');
     .pk-in, .pk-more, .pick { transition: none; }
     .svc-recede { transition: none; filter: none; }
     .perk, .perk-icon { transition: none; }
-    .perk:hover { transform: none; }
-    .perk:hover .perk-icon svg > * { animation: none; }
+    .perk:hover, .perk.is-tapped { transform: none; }
+    .perk:hover .perk-icon svg > *, .perk.is-tapped .perk-icon svg > * { animation: none; }
   }
   @media print {
     .svc-recede { opacity: 1; filter: none; transition: none; }

@@ -66,6 +66,116 @@ a { color: var(--text); }
 :lang(ar) :is(em, i) { font-style: normal !important; }
 :lang(ar) :is(input[type='email'], code, pre) { direction: ltr; text-align: start; }
 
+/* Gliding pill behind the active item of a segmented group (src/scripts/pill-glide.ts).
+   Each clip inset is a registered property so the leading and trailing edges can move at different times. */
+@property --gp-t { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --gp-r { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --gp-b { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --gp-l { syntax: '<length>'; inherits: false; initial-value: 0px; }
+.has-glide { position: relative; }
+/* Items paint above the pill (a positioned element would otherwise cover in-flow items) */
+.has-glide > :not(.glide-pill) { position: relative; }
+.glide-pill {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--glide-bg, var(--color-walnut));
+  clip-path: inset(var(--gp-t) var(--gp-r) var(--gp-b) var(--gp-l) round var(--gp-radius, var(--radius-pill)));
+  transition-property: --gp-t, --gp-r, --gp-b, --gp-l;
+  transition-duration: var(--dur-glide);
+  transition-timing-function: var(--ease-out);
+  transition-delay: 0s;
+}
+/* Delays in the order of transition-property: top, right, bottom, left. The trailing edge waits. */
+.glide-pill[data-lead='right'] { transition-delay: 0s, 0s, 0s, var(--glide-lag); }
+.glide-pill[data-lead='left'] { transition-delay: 0s, var(--glide-lag), 0s, 0s; }
+.glide-pill.is-instant { transition: none; }
+.glide-pill[hidden] { display: none; }
+
+/* Skeleton handoff for media ([data-reveal], src/scripts/media-reveal.ts). While waiting, the element's own
+   picture is pushed out of its box and a soft band sweeps over its background; once the picture is decoded,
+   a soft-edged mask sweeps the same way (the reading direction) and uncovers it. The box never changes size. */
+.media-wait {
+  object-position: -300vw 0 !important;
+  background-color: var(--surface);
+  background-image: linear-gradient(var(--shimmer-dir), transparent 35%, var(--shimmer) 50%, transparent 65%);
+  background-size: 300% 100%;
+  background-repeat: no-repeat;
+  animation-name: media-shimmer;
+  animation-duration: var(--dur-shimmer);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+.media-in {
+  mask-image: linear-gradient(var(--shimmer-dir), var(--text) 40%, transparent 60%);
+  mask-size: 300% 100%;
+  mask-repeat: no-repeat;
+  animation-name: media-uncover;
+  animation-duration: var(--dur-image);
+  animation-timing-function: var(--ease-out);
+  animation-fill-mode: both;
+}
+:root { --shimmer-dir: to right; }
+[dir='rtl'] { --shimmer-dir: to left; }
+@keyframes media-shimmer {
+  from { background-position: calc(50% + 50% * var(--dir)) 0; }
+  to { background-position: calc(50% - 50% * var(--dir)) 0; }
+}
+@keyframes media-uncover {
+  from { mask-position: calc(50% + 50% * var(--dir)) 0; }
+  to { mask-position: calc(50% - 50% * var(--dir)) 0; }
+}
+
+/* Page-to-page transitions (same-origin navigations, where supported; others navigate normally). The root
+   cross-fades; the project title and the island get names only for the navigations that should morph them
+   (set by the inline script in Base.astro), so they never take part in the showcase's own transitions. */
+@view-transition { navigation: auto; }
+::view-transition-group(root),
+::view-transition-group(project-title),
+::view-transition-group(island) {
+  animation-duration: var(--dur-page);
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: var(--dur-page); }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .media-in { mask-image: none; }
+}
+
+/* Icon motion: line icons draw themselves in (.icon-draw, shapes carry pathLength="1"); solid glyphs pop
+   (.icon-pop). Desktop plays it on hover or keyboard focus of the [data-tap] host; a touch screen plays it on
+   tap (.is-tapped, src/scripts/icon-tap.ts). One shot, then back to rest. */
+.icon-draw :is(path, circle, rect, line, polyline, ellipse) { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.icon-pop { transform-box: fill-box; transform-origin: center; }
+@keyframes icon-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes icon-pop { 40% { transform: scale(0.8); } }
+@media (hover: hover) {
+  [data-tap]:hover .icon-draw :is(path, circle, rect, line, polyline, ellipse) {
+    animation-name: icon-draw;
+    animation-duration: var(--dur-slow);
+    animation-timing-function: var(--ease-out);
+  }
+  [data-tap]:hover .icon-pop {
+    animation-name: icon-pop;
+    animation-duration: var(--dur-med);
+    animation-timing-function: var(--ease-out);
+  }
+}
+:is([data-tap]:focus-visible, [data-tap].is-tapped) .icon-draw :is(path, circle, rect, line, polyline, ellipse) {
+  animation-name: icon-draw;
+  animation-duration: var(--dur-slow);
+  animation-timing-function: var(--ease-out);
+}
+:is([data-tap]:focus-visible, [data-tap].is-tapped) .icon-pop {
+  animation-name: icon-pop;
+  animation-duration: var(--dur-med);
+  animation-timing-function: var(--ease-out);
+}
+/* Segmented items press in like buttons (the gliding pill stays put behind them) */
+.has-glide > :is(a, button) { transition-property: background, color, transform; transition-duration: var(--dur-fast); }
+.has-glide > :is(a, button):active { transform: scale(0.97); }
+
 /* Every animation must respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

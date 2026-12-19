@@ -19,7 +19,7 @@ const { title, tagline, summary, kicker, meta, links } = project.data;
 <header class="head container">
   <a class="back cs-kicker" href={`${localeUrl(locale, '/')}#work`}><span aria-hidden="true">{t('arrow.back')}</span> {t('project.back')}</a>
   {kicker && <span class="cs-kicker">{kicker}</span>}
-  <h1 class="halo">{title}{tagline && <> <span>{tagline}</span></>}</h1>
+  <h1 class="halo"><span class="cs-title" data-vt-title={project.slug}>{title}</span>{tagline && <> <span class="tagline">{tagline}</span></>}</h1>
   <p class="cs-lead halo">{summary}</p>
   {meta && meta.length > 0 && (
     <dl class="meta halo" style={`--meta-columns: ${meta.length}`}>
@@ -57,7 +57,9 @@ const { title, tagline, summary, kicker, meta, links } = project.data;
     line-height: var(--lh-display);
     letter-spacing: calc(var(--tracking-display) * 2);
   }
-  h1 span {
+  /* One box (never split across lines) so the page morph can carry it from the home page's showcase title */
+  .cs-title { display: inline-block; }
+  h1 .tagline {
     display: block;
     margin-block-start: var(--space-2);
     font-size: calc(var(--fs-lg) * var(--script-scale-display));

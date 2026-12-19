@@ -102,7 +102,7 @@ const arrow = t('arrow.forward');
           <div class="info">
             <span class="info-text">
               <span class="sk" data-kicker>{r.kicker}</span>
-              <span class="pname">{title}</span>
+              <span class="pname" data-vt-title={r.slug}>{title}</span>
               <span class="pline">{summary}</span>
             </span>
             <a class="open" href={r.href} aria-label={r.openLabel}>{t('work.open')} <span aria-hidden="true">{arrow}</span></a>
@@ -241,6 +241,8 @@ const arrow = t('arrow.forward');
     transition: background var(--dur-fast), color var(--dur-fast);
   }
   .fseg button.on { background: var(--color-walnut); color: var(--on-dark); }
+  /* With JS a single pill glides behind the active filter (pill-glide.ts) */
+  .fseg.has-glide button.on { background: none; }
 
   /* Showcase */
   .showcase { position: relative; display: grid; margin-block-end: var(--work-size-40); scroll-margin-block-start: var(--nav-offset); }
@@ -271,7 +273,8 @@ const arrow = t('arrow.forward');
   @keyframes showcase-reveal { from { opacity: 0.65; transform: translateY(var(--showcase-lift)); } to { opacity: 1; transform: none; } }
   :global(::view-transition-old(showcase-panel)), :global(::view-transition-new(showcase-panel)) { animation-duration: var(--dur-showcase); animation-timing-function: var(--ease-out); }
   :global(::view-transition-new(showcase-panel)) { animation-name: showcase-enter; }
-  :global(::view-transition-old(root)), :global(::view-transition-new(root)) { animation: none; }
+  /* Only for the showcase swap (showcase-motion.ts sets .vt-showcase): page-to-page transitions keep their root fade */
+  :global(html.vt-showcase::view-transition-old(root)), :global(html.vt-showcase::view-transition-new(root)) { animation: none; }
   @media (prefers-reduced-motion: reduce) {
     :global(::view-transition-group(*)), :global(::view-transition-old(*)), :global(::view-transition-new(*)) { animation: none; }
   }
@@ -418,6 +421,11 @@ const arrow = t('arrow.forward');
 
 <script>
   import { showcaseMotion } from '../../scripts/showcase-motion';
+  import { pillGlide } from '../../scripts/pill-glide';
+
+  document.querySelectorAll<HTMLElement>('[data-filters]').forEach((group) =>
+    pillGlide(group, '[data-filter]', (b) => b.classList.contains('on')),
+  );
   const root = document.querySelector<HTMLElement>('[data-work]');
 
   if (root) {

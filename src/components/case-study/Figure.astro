@@ -54,7 +54,7 @@ const widths = [480, 800, 1200, 1600];
         {url && <span class="url" dir="ltr">{url}</span>}
       </div>
     )}
-    <Image src={image} alt={alt} lang={altLang} width={width} height={height} widths={widths} sizes={sizes} class="pic" />
+    <Image src={image} alt={alt} lang={altLang} width={width} height={height} widths={widths} sizes={sizes} class="pic" data-reveal />
     {redactTop !== undefined && redactHeight !== undefined && (
       <span class="redact" aria-hidden="true" style={`inset-block-start:${redactTop}%;height:${redactHeight}%`}></span>
     )}
@@ -91,3 +91,8 @@ const widths = [480, 800, 1200, 1600];
   .redact { position: absolute; inset-inline: 0; background: var(--color-white); }
   figcaption { margin-block-start: var(--space-3); }
 </style>
+
+<script>
+  import { revealMedia } from '../../scripts/media-reveal';
+  revealMedia();
+</script>

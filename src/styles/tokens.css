@@ -118,6 +118,19 @@
   --measure-heading: 780px;
   --perk-icon: 2.5rem;
   --addon-pop-max: 18rem;
+  /* Popovers grow from their trigger: starting scale and duration */
+  --pop-scale: 0.94;
+  --dur-pop: 0.2s;
+  /* Send button while the form posts: bar thickness and one sweep of the running segment */
+  --send-bar-h: 3px;
+  --dur-send-run: 1.1s;
+  /* Loading shimmer in a media box, and how long one pass takes; the reveal itself uses --dur-image */
+  --shimmer: var(--rule);
+  --dur-shimmer: 1.4s;
+  /* Page-to-page transition (cross-document view transition) */
+  --dur-page: 0.35s;
+  /* How long a tap plays a hover effect on touch screens before it settles back (icon-tap.ts) */
+  --dur-tap: 0.6s;
 
   /* Hero animation control and local name fade */
   --control-target: 44px;
@@ -206,6 +219,13 @@
   --dashboard-caption-start: 65%;
   --dashboard-phone-plot-scale: 1.7;
   --callout-ring: 0 0 0 2px var(--surface);
+  /* Island nav: 44px items inside 5px padding. The closed radius is half the real height (not 999px), so the open
+     morph to --radius-xl never passes through a huge clamped radius that clips the nav row. */
+  --island-h: 54px;
+  --island-radius: calc(var(--island-h) / 2);
+  /* Gliding active pill (segmented groups): the trailing edge starts --glide-lag after the leading one */
+  --dur-glide: 0.32s;
+  --glide-lag: 70ms;
   --dur-showcase: 250ms;
   --delay-showcase-paper: 80ms;
   --showcase-lift: 8px;

@@ -24,7 +24,7 @@ interface Props {
 }
 const { title, icon, kicker, variant, strong = false } = Astro.props;
 ---
-<div class:list={['card', 'cs-surface', 'halo', variant, { strong: strong || variant === 'feature' }]}>
+<div class:list={['card', 'cs-surface', 'halo', variant, { strong: strong || variant === 'feature' }]} data-tap={icon ? '' : undefined}>
   {(icon || kicker) && (
     <div class="top">
       {icon && <span class="ic"><Icon name={icon} size={icon === 'walk' || icon === 'car' ? 22 : 20} /></span>}
