@@ -23,6 +23,6 @@ const t = useTranslations(locale);
   b { display: inline-grid; place-items: center; inline-size: var(--space-5); block-size: var(--space-5); border-radius: var(--radius-circle); background: var(--accent); color: var(--on-dark); font-family: var(--font-mono); font-size: calc(var(--fs-11-5) * var(--script-scale)); font-weight: 600; }
   li:focus-visible { outline: var(--work-size-2) solid var(--accent); outline-offset: var(--space-1); }
   .unnumbered li { grid-template-columns: minmax(0, 1fr); }
-  li[data-active] { background: var(--rule); }
+  li[data-active] { background: var(--surface); box-shadow: var(--raise-sm); }
   :lang(ar) .sk { letter-spacing: 0; font-style: normal; }
 </style>

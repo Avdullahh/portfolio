@@ -225,8 +225,8 @@ const arrow = t('arrow.forward');
     padding: var(--space-1);
     margin-block-end: var(--space-6);
     border-radius: var(--radius-pill);
-    background: var(--bg);
-    box-shadow: var(--press-in);
+    background: var(--surface);
+    box-shadow: var(--raise-sm);
   }
   .fseg button {
     min-block-size: var(--control-target);
@@ -318,9 +318,10 @@ const arrow = t('arrow.forward');
     font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
-    transition: transform var(--dur-open) var(--ease-out);
+    box-shadow: var(--raise-ink);
+    transition: transform var(--dur-open) var(--ease-out), box-shadow var(--dur-open) var(--ease-out);
   }
-  @media (hover: hover) { .open:hover{ color: var(--on-dark); transform: translateX(calc(var(--space-1) * var(--dir))); } }
+  @media (hover: hover) { .open:hover{ color: var(--on-dark); transform: translate(calc(var(--space-1) * var(--dir)), var(--raise-lift)); box-shadow: var(--raise-ink-hover); } }
 
   .num {
     font-family: var(--font-mono);
@@ -342,11 +343,11 @@ const arrow = t('arrow.forward');
   .tag {
     font-family: var(--font-mono);
     font-size: calc(var(--fs-xs) * var(--script-scale));
-    border: var(--work-size-1) solid var(--rule);
     border-radius: var(--radius-pill);
     padding: var(--space-1) var(--work-size-10);
     color: var(--text-muted);
     background: var(--surface);
+    box-shadow: var(--raise-sm);
   }
   .arr {
     opacity: 0;
@@ -378,12 +379,12 @@ const arrow = t('arrow.forward');
     color: var(--text);
     text-decoration: none;
     cursor: pointer;
-    transition: background var(--dur-fast);
+    transition: background var(--dur-fast), box-shadow var(--dur-fast);
   }
   @media (hover: hover) {
-    .ccard:hover { color: var(--text); background: var(--surface); }
+    .ccard:hover { color: var(--text); background: var(--surface); box-shadow: var(--raise-hover); }
   }
-  .ccard:focus-visible, .ccard.on { color: var(--text); background: var(--surface); }
+  .ccard:focus-visible, .ccard.on { color: var(--text); background: var(--surface); box-shadow: var(--raise-md); }
   .cc-head {
     display: grid;
     grid-template-columns: var(--control-target) minmax(0, 1fr) auto var(--work-size-22);

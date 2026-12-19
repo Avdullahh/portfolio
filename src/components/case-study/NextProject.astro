@@ -37,10 +37,10 @@ const next = all[(all.findIndex((p) => p.slug === project.slug) + 1) % all.lengt
     border-radius: var(--radius-sm);
     color: var(--text);
     text-decoration: none;
-    transition: background var(--dur-fast);
+    transition: background var(--dur-fast), box-shadow var(--dur-fast);
   }
-  @media (hover: hover) { .row:hover { background: var(--surface); color: var(--text); } }
-  .row:focus-visible { background: var(--surface); color: var(--text); }
+  @media (hover: hover) { .row:hover { background: var(--surface); color: var(--text); box-shadow: var(--raise-hover); } }
+  .row:focus-visible { background: var(--surface); color: var(--text); box-shadow: var(--raise-hover); }
   .name {
     font-family: var(--font-display);
     font-size: calc(var(--fs-row) * var(--script-scale-display));
@@ -51,7 +51,7 @@ const next = all[(all.findIndex((p) => p.slug === project.slug) + 1) % all.lengt
   }
   @media (hover: hover) { .row:hover .name { transform: translateX(calc(8px * var(--dir))); } }
   .row:focus-visible .name, .row.is-tapped .name { transform: translateX(calc(8px * var(--dir))); }
-  .row.is-tapped { background: var(--surface); color: var(--text); }
+  .row.is-tapped { background: var(--surface); color: var(--text); box-shadow: var(--raise-hover); }
   .arr {
     font-size: calc(var(--fs-md) * var(--script-scale));
     opacity: 0;

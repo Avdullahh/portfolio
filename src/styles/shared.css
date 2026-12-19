@@ -21,14 +21,12 @@
     box-shadow 0.18s,
     background var(--dur-fast);
 }
-/* Pressed paper: buttons sit raised off the page and press back into it when clicked. */
+/* Raised paper: buttons stand off the page and rise further on hover, light and dark alike. */
 .btn-ink { background: var(--color-walnut); color: var(--on-dark); box-shadow: var(--raise-ink); }
-@media (hover: hover) { .btn-ink:hover { color: var(--on-dark); transform: translateY(-2px); box-shadow: var(--raise-ink), var(--shadow-lift); } }
+@media (hover: hover) { .btn-ink:hover { color: var(--on-dark); transform: translateY(var(--raise-lift)); box-shadow: var(--raise-ink-hover); } }
 .btn-line { background: var(--surface); color: var(--text); box-shadow: var(--raise-sm); }
-@media (hover: hover) { .btn-line:hover { color: var(--text); transform: translateY(-2px); box-shadow: var(--raise-md); } }
-.btn:active { transform: scale(0.97); }
-.btn-ink:active { box-shadow: inset 3px 3px 7px var(--raise-lo-ink); }
-.btn-line:active { box-shadow: var(--press-in); }
+@media (hover: hover) { .btn-line:hover { color: var(--text); transform: translateY(var(--raise-lift)); box-shadow: var(--raise-hover); } }
+.btn:active { transform: translateY(-1px) scale(0.98); }
 
 /* Primary call to action: the arrow sits in a round oxblood disc at the button's end. */
 .btn-disc { padding-inline: 22px 6px; gap: var(--space-3); }

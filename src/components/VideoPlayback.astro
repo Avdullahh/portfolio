@@ -24,15 +24,16 @@ const t = useTranslations(locale);
     border-radius: var(--radius-circle);
     background: var(--surface);
     color: var(--text);
-    box-shadow: var(--inset-rule);
+    box-shadow: var(--raise-sm);
     cursor: pointer;
+    transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
   }
   .video-playback[hidden] { display: none; }
   .compact { inline-size: var(--video-control-size); block-size: var(--video-control-size); background: var(--bg); }
   svg { inline-size: var(--work-size-14); block-size: var(--work-size-14); }
   .pause, [data-playing] .play { display: none; }
   [data-playing] .pause { display: initial; }
-  @media (hover: hover) { .video-playback:hover { box-shadow: var(--video-control-hover); } }
+  @media (hover: hover) { .video-playback:hover { transform: translateY(var(--raise-lift)); box-shadow: var(--raise-hover); } }
 </style>
 
 <script>

@@ -109,7 +109,7 @@ const arrow = t('arrow.forward');
   .services.is-enhanced .pk-in { position: absolute; inset-block-start: 0; inset-inline: 0; }
   .pk-toggle { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); inline-size: 100%; min-block-size: var(--tap-target); padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: start; cursor: pointer; }
   .pk-toggle:disabled { cursor: default; opacity: 1; }
-  .pk-icon { display: inline-grid; place-items: center; inline-size: var(--service-icon); block-size: var(--service-icon); border-radius: var(--radius-sm); color: var(--color-tobacco); box-shadow: var(--press-in-sm); }
+  .pk-icon { display: inline-grid; place-items: center; inline-size: var(--service-icon); block-size: var(--service-icon); border-radius: var(--radius-sm); color: var(--color-tobacco); background: var(--surface); box-shadow: var(--raise-sm); }
   .pk-icon svg { inline-size: var(--service-glyph); block-size: var(--service-glyph); }
   .tier, .incl-label { font-family: var(--font-mono); font-size: calc(var(--fs-xs) * var(--script-scale)); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--text-muted); line-height: var(--lh-body); }
   .pk-name { font-size: calc(var(--fs-30) * var(--script-scale)); font-weight: 500; letter-spacing: var(--tracking-display); line-height: var(--lh-display); }
@@ -123,23 +123,23 @@ const arrow = t('arrow.forward');
   .no { font-size: calc(var(--fs-13) * var(--script-scale)); line-height: var(--lh-body); color: var(--on-dark-muted); }
   .no b { font-weight: 600; }
   :global(:lang(ar)) :is(.tier, .incl-label, .terms) { font-family: var(--font-body); text-transform: none; letter-spacing: 0; }
-  .pick { align-self: flex-start; display: inline-flex; align-items: center; gap: var(--space-2); min-block-size: var(--tap-target); padding-inline: var(--space-4); border-radius: var(--radius-pill); background: var(--surface); color: var(--text); box-shadow: var(--raise-sm); font-size: calc(var(--fs-15) * var(--script-scale)); font-weight: 600; text-decoration: none; transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+  .pick { align-self: flex-start; display: inline-flex; align-items: center; gap: var(--space-2); min-block-size: var(--tap-target); padding-inline: var(--space-4); border-radius: var(--radius-pill); background: var(--surface); color: var(--text); box-shadow: var(--raise-sm); font-size: calc(var(--fs-15) * var(--script-scale)); font-weight: 600; text-decoration: none; transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out); }
   .pk .pick { margin-block-start: auto; }
 
   /* State classes also work with a keyboard on a device whose primary input is touch. */
-  .pk.is-open .pk-in, .services:not(.is-enhanced) .pk:focus-within .pk-in { z-index: 5; background: var(--color-walnut); color: var(--on-dark); box-shadow: var(--shadow-float); }
+  .pk.is-open .pk-in, .services:not(.is-enhanced) .pk:focus-within .pk-in { z-index: 5; background: var(--color-walnut); color: var(--on-dark); box-shadow: var(--raise-ink-hover); }
   .pk.is-open .pk-more, .services:not(.is-enhanced) .pk:focus-within .pk-more { grid-template-rows: 1fr; visibility: visible; }
   .pk.is-open :is(.tier, .for), .services:not(.is-enhanced) .pk:focus-within :is(.tier, .for) { color: var(--on-dark-muted); }
   .pk.is-open :is(.pk-icon, .pick), .services:not(.is-enhanced) .pk:focus-within :is(.pk-icon, .pick) { color: var(--on-dark); box-shadow: inset 0 0 0 1px var(--ring-on-dark); }
-  .pk.is-open .pick, .services:not(.is-enhanced) .pk:focus-within .pick { background: transparent; }
+  .pk.is-open :is(.pk-icon, .pick), .services:not(.is-enhanced) .pk:focus-within :is(.pk-icon, .pick) { background: transparent; }
   .pk.is-open :is(.pk-toggle, .pick):focus-visible, .services:not(.is-enhanced) .pk:focus-within .pick:focus-visible { outline-color: var(--on-dark); }
   @media (hover: hover) {
-    .pk:not(.is-dismissed):hover .pk-in { z-index: 5; background: var(--color-walnut); color: var(--on-dark); box-shadow: var(--shadow-float); }
+    .pk:not(.is-dismissed):hover .pk-in { z-index: 5; background: var(--color-walnut); color: var(--on-dark); box-shadow: var(--raise-ink-hover); }
     .pk:not(.is-dismissed):hover .pk-more { grid-template-rows: 1fr; visibility: visible; }
     .pk:not(.is-dismissed):hover :is(.tier, .for) { color: var(--on-dark-muted); }
     .pk:not(.is-dismissed):hover :is(.pk-icon, .pick) { color: var(--on-dark); box-shadow: inset 0 0 0 1px var(--ring-on-dark); }
-    .pk:not(.is-dismissed):hover .pick { background: transparent; }
-    .pick:hover { background: var(--color-walnut); color: var(--on-dark); }
+    .pk:not(.is-dismissed):hover :is(.pk-icon, .pick) { background: transparent; }
+    .pick:hover { background: var(--color-walnut); color: var(--on-dark); transform: translateY(var(--raise-lift)); box-shadow: var(--raise-ink-hover); }
     .pk:not(.is-dismissed):hover .pick:hover, .pk.is-open .pick:hover { background: var(--on-dark); color: var(--text); }
   }
 
@@ -150,19 +150,19 @@ const arrow = t('arrow.forward');
   .svc-extra h3.incl-label { margin: 0; font-weight: 400; }
   .perks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
   .perk { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); min-inline-size: 0; padding: var(--space-4); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--raise-sm); overflow-wrap: break-word; transition: transform var(--dur-med) var(--ease-out), box-shadow var(--dur-med) var(--ease-out); }
-  .perk-icon { display: inline-grid; place-items: center; inline-size: var(--perk-icon); block-size: var(--perk-icon); margin-block-end: var(--space-2); border-radius: var(--radius-sm); color: var(--color-tobacco); box-shadow: var(--press-in-sm); transition: background var(--dur-med) var(--ease-out), color var(--dur-med) var(--ease-out), box-shadow var(--dur-med) var(--ease-out); }
+  .perk-icon { display: inline-grid; place-items: center; inline-size: var(--perk-icon); block-size: var(--perk-icon); margin-block-end: var(--space-2); border-radius: var(--radius-sm); color: var(--color-tobacco); background: var(--surface); box-shadow: var(--raise-sm); transition: background var(--dur-med) var(--ease-out), color var(--dur-med) var(--ease-out), box-shadow var(--dur-med) var(--ease-out); }
   .perk-icon svg { inline-size: var(--service-glyph); block-size: var(--service-glyph); }
   .perk-icon svg > * { stroke-dasharray: 1; stroke-dashoffset: 0; }
   .perk strong { font-size: calc(var(--fs-15) * var(--script-scale)); font-weight: 600; line-height: var(--lh-snug); }
   .perk-text { font-size: calc(var(--fs-sm) * var(--script-scale)); line-height: var(--lh-body); color: var(--text-muted); }
   @keyframes perk-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
   @media (hover: hover) {
-    .perk:hover { transform: translateY(calc(var(--space-1) * -1)); box-shadow: var(--raise-md); }
+    .perk:hover { transform: translateY(var(--raise-lift)); box-shadow: var(--raise-hover); }
     .perk:hover .perk-icon { background: var(--color-walnut); color: var(--on-dark); box-shadow: none; }
     .perk:hover .perk-icon svg > * { animation-name: perk-draw; animation-duration: var(--dur-slow); animation-timing-function: var(--ease-out); }
   }
   /* Touch: a tap plays the same lift, fill and draw once, then settles back (icon-tap.ts) */
-  .perk.is-tapped { transform: translateY(calc(var(--space-1) * -1)); box-shadow: var(--raise-md); }
+  .perk.is-tapped { transform: translateY(var(--raise-lift)); box-shadow: var(--raise-hover); }
   .perk.is-tapped .perk-icon { background: var(--color-walnut); color: var(--on-dark); box-shadow: none; }
   .perk.is-tapped .perk-icon svg > * { animation-name: perk-draw; animation-duration: var(--dur-slow); animation-timing-function: var(--ease-out); }
 
@@ -177,7 +177,7 @@ const arrow = t('arrow.forward');
   /* A taller invisible hit area keeps the 44px target without stretching the line. */
   .ask-link::after { content: ''; position: absolute; inset-block: calc((var(--tap-target) - 100%) / -2); inset-inline: calc(var(--space-1) * -1); }
   .addon { position: relative; }
-  .addon summary { display: inline-flex; align-items: center; gap: var(--space-1); min-block-size: var(--tap-target); font-size: calc(var(--fs-sm) * var(--script-scale)); padding-inline: var(--space-4); border-radius: var(--radius-pill); background: var(--surface); box-shadow: var(--raise-sm); color: var(--text); font-weight: 600; list-style: none; cursor: pointer; }
+  .addon summary { display: inline-flex; align-items: center; gap: var(--space-1); min-block-size: var(--tap-target); font-size: calc(var(--fs-sm) * var(--script-scale)); padding-inline: var(--space-4); border-radius: var(--radius-pill); background: var(--surface); box-shadow: var(--raise-sm); color: var(--text); font-weight: 600; list-style: none; cursor: pointer; transition: background var(--dur-fast), color var(--dur-fast), transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out); }
   .addon summary::-webkit-details-marker { display: none; }
   .addon summary::before { content: '+'; content: '+' / ''; color: var(--color-tobacco); }
   .addon[open] summary::before { content: '−'; content: '−' / ''; }
@@ -202,7 +202,7 @@ const arrow = t('arrow.forward');
   .addon-pop li + li { padding-block-start: var(--space-2); border-block-start: 1px solid var(--rule); }
   .addon-pop b { font-weight: 600; }
   @media (hover: hover) {
-    .addon summary:hover { background: var(--color-walnut); color: var(--on-dark); }
+    .addon summary:hover { background: var(--color-walnut); color: var(--on-dark); transform: translateY(var(--raise-lift)); box-shadow: var(--raise-ink-hover); }
     .addon summary:hover::before { color: var(--on-dark); }
     .ask-link:hover { color: var(--text); }
   }
