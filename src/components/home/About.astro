@@ -1,15 +1,16 @@
 ---
 /**
- * About: heading, short bio and the experience list. Copy lives in src/i18n/home.ts.
- * Each job is a native <details> row (works without JS): collapsed it shows the
- * company logo, role, company and dates; expanded it adds the points.
- * The newest job starts open. The list sits on a paper panel so small text
- * stays readable over the star chart.
+ * About: heading, short bio and one paper panel with three parts: Experience, Skills
+ * (Build, Business, AI) and Education. Every row is a native <details> (AboutRow), closed by
+ * default and working without JS. Copy lives in src/i18n/home.ts and src/i18n/ui.ts.
+ * The panel is paper so small text stays readable over the star chart.
  */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import { useTranslations, type Locale } from '../../i18n/ui';
+import { useTranslations, skillCount, type Locale } from '../../i18n/ui';
 import { home, type Job } from '../../i18n/home';
+import AboutRow from './AboutRow.astro';
+import SkillIcon from './SkillIcon.astro';
 import amwaj from '../../assets/experience/amwaj.png';
 import miskHmg from '../../assets/experience/misk-hmg.png';
 import km from '../../assets/experience/km.png';
@@ -27,26 +28,56 @@ const logos: Record<Job['id'], ImageMetadata> = { amwaj, misk: miskHmg, km };
   <h2 class="section-title halo">{about.heading.a} <span>{about.heading.b}</span></h2>
   <div class="body rise halo">
     <p class="intro">{about.intro}</p>
-    <ol class="jobs">
-      {about.jobs.map((job, i) => (
-        <li>
-          <details class="job" open={i === 0}>
-            <summary>
-              <Image class="mark" src={logos[job.id]} alt="" width={44} height={44} densities={[1, 2, 3]} loading="lazy" />
-              <span class="head">
-                <strong>{job.title}</strong>
-                <span class="org">{job.org}</span>
-              </span>
-              <span class="when">{job.when}</span>
-              <span class="toggle" aria-hidden="true"></span>
-            </summary>
-            <ul class="points">
-              {job.points.map((point) => <li>{point}</li>)}
-            </ul>
-          </details>
-        </li>
-      ))}
-    </ol>
+    <div class="panel">
+      <div class="part">
+        <h3 class="label">{t('about.experience')}</h3>
+        <ol class="rows">
+          {about.jobs.map((job) => (
+            <li>
+              <AboutRow title={job.title} sub={job.org} end={job.when}>
+                <Fragment slot="lead">
+                  <Image class="mark" src={logos[job.id]} alt="" width={44} height={44} densities={[1, 2, 3]} loading="lazy" />
+                </Fragment>
+                <ul class="points">
+                  {job.points.map((point) => <li>{point}</li>)}
+                </ul>
+              </AboutRow>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="part">
+        <h3 class="label">{t('about.skills')}</h3>
+        <ul class="rows">
+          {about.skills.map((group) => (
+            <li>
+              <AboutRow title={group.title} sub={group.desc} end={skillCount(locale, group.skills.length)}>
+                <span slot="lead" class="disc"><SkillIcon name={group.icon} /></span>
+                <ul class="chips">
+                  {group.skills.map((skill) => (
+                    <li class="skill" data-tap>
+                      <SkillIcon name={skill.icon} />
+                      <span>{skill.name}</span>
+                    </li>
+                  ))}
+                </ul>
+              </AboutRow>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="part">
+        <h3 class="label">{t('about.education')}</h3>
+        <ul class="rows">
+          <li>
+            <AboutRow title={about.education.degree} sub={about.education.school} end={about.education.when}>
+              <span slot="lead" class="disc"><SkillIcon name="cap" /></span>
+              <p class="edu"><b>{about.education.honours}</b> {about.education.modules}</p>
+            </AboutRow>
+          </li>
+        </ul>
+      </div>
+    </div>
   </div>
   <div class="shelf" aria-hidden="true"></div>
 </section>
@@ -62,89 +93,56 @@ const logos: Record<Job['id'], ImageMetadata> = { amwaj, misk: miskHmg, km };
     line-height: 1.7;
     font-size: calc(var(--fs-md) * var(--script-scale));
   }
-  /* Paper panel behind the list: the star chart stays outside, so small text reads cleanly. */
-  /* Centred on the page; the heading and intro stay start-aligned. */
-  .jobs {
+
+  /* One paper panel holds all three parts; the star chart stays outside, so small text reads cleanly.
+     Centred on the page; the heading and intro stay start-aligned. */
+  .panel {
     align-self: center;
     inline-size: min(100%, 820px);
-    list-style: none;
-    margin: 0;
-    padding: var(--space-2) var(--space-5);
-    display: flex;
-    flex-direction: column;
+    padding: var(--space-1) var(--space-5);
     border-radius: var(--radius-xl);
     background: var(--surface);
     box-shadow: var(--raise-md);
   }
-  .jobs > li + li { border-block-start: 1px solid var(--rule); }
-
-  /* Collapsed row: logo(s) · role and company · dates · toggle */
-  summary {
-    --mark: var(--tap-target);
-    display: grid;
-    grid-template-columns: var(--mark) minmax(0, 1fr) auto auto;
-    grid-template-areas: 'mark head when toggle';
+  .part + .part { margin-block-start: var(--space-1); }
+  /* Mono label that opens each part, with a hairline running to the end of the row */
+  .label {
+    display: flex;
     align-items: center;
-    column-gap: var(--space-4);
-    padding-block: var(--space-4);
-    list-style: none;
-    cursor: pointer;
-    border-radius: var(--radius-sm);
-  }
-  summary::-webkit-details-marker { display: none; }
-  summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  /* Transparent logos straight on the panel, centred in their square */
-  .mark { grid-area: mark; inline-size: var(--mark); block-size: var(--mark); object-fit: contain; }
-  .head { grid-area: head; display: flex; flex-direction: column; gap: 2px; min-inline-size: 0; }
-  strong {
-    font-family: var(--font-display);
-    font-size: calc(var(--fs-lg) * var(--script-scale-display));
-    font-weight: 500;
-    line-height: var(--lh-display);
-  }
-  .org {
-    font-size: calc(var(--fs-15) * var(--script-scale));
+    gap: var(--space-3);
+    margin: 0;
+    padding-block: var(--space-3) 0;
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: calc(var(--fs-xs) * var(--script-scale));
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
     color: var(--text-faint);
   }
-  .when {
-    grid-area: when;
-    font-family: var(--font-mono);
-    font-size: calc(var(--fs-13) * var(--script-scale));
-    color: var(--text-muted);
-    white-space: nowrap;
-  }
-  /* Plus that turns into a cross when open */
-  .toggle {
-    grid-area: toggle;
-    position: relative;
-    inline-size: 32px;
-    block-size: 32px;
-    border-radius: var(--radius-pill);
-    background: var(--surface);
-    box-shadow: var(--raise-sm);
-    transition: transform var(--dur-med) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
-  }
-  .toggle::before, .toggle::after {
-    content: '';
-    position: absolute;
-    inset: 50% auto auto 50%;
-    inline-size: 12px;
-    block-size: 1.5px;
-    border-radius: 1px;
-    background: var(--text);
-    translate: -50% -50%;
-  }
-  .toggle::after { rotate: 90deg; }
-  .job[open] .toggle { transform: rotate(45deg); }
+  .label::after { content: ''; flex: 1; border-block-start: 1px solid var(--rule); }
+  :global(:lang(ar)) .label { font-family: var(--font-body); text-transform: none; }
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .rows > li + li { border-block-start: 1px solid var(--rule); }
 
-  /* Expanded: points line up under the role */
+  /* Lead marks: company logos straight on the panel; a round disc for group and education icons */
+  .mark { inline-size: var(--tap-target); block-size: var(--tap-target); object-fit: contain; }
+  .disc {
+    --icon-size: var(--about-disc-icon);
+    inline-size: var(--tap-target);
+    block-size: var(--tap-target);
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius-circle);
+    background: var(--bg);
+    box-shadow: var(--inset-rule);
+    color: var(--text-muted);
+  }
+
+  /* Open content: experience points, skill pills, education text */
   .points {
     list-style: disc;
-    /* Padding, not margin: a bottom margin collapses out of the animated box, so the
-       height eased to fell 24px short and snapped at the end. */
     margin: 0;
-    padding-block-end: var(--space-5);
-    padding-inline-start: calc(var(--tap-target) + var(--space-4) + 1.1em);
+    padding-inline-start: 1.1em;
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
@@ -153,22 +151,37 @@ const logos: Record<Job['id'], ImageMetadata> = { amwaj, misk: miskHmg, km };
     line-height: 1.6;
   }
   .points li::marker { color: var(--color-tobacco); }
-
-  /* Height eases open and closed where the browser can animate to auto; instant elsewhere. */
-  .job { interpolate-size: allow-keywords; }
-  .job::details-content {
-    block-size: 0;
-    overflow: clip;
-    transition: block-size var(--dur-med) var(--ease-out), content-visibility var(--dur-med) allow-discrete;
+  .edu {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: calc(var(--fs-base) * var(--script-scale));
+    line-height: 1.6;
   }
-  .job[open]::details-content { block-size: auto; }
+  .edu b { color: var(--text); font-weight: 500; }
 
+  /* Skill pills: shaded, icon and name. Hover (desktop) or tap (touch) grows and brightens one; not focusable. */
+  .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+  .skill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-block-size: var(--skill-pill-h);
+    padding-inline: var(--space-3) var(--space-4);
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--bg), var(--color-sand) 35%);
+    box-shadow: var(--inset-rule);
+    font-size: calc(var(--fs-sm) * var(--script-scale));
+    color: var(--text);
+    transition: scale var(--dur-fast) var(--ease-spring), background-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .skill :global(svg) { color: var(--text-muted); }
+  .skill.is-tapped { scale: 1.06; background: var(--color-paper); box-shadow: var(--inset-rule), var(--raise-sm); }
   @media (hover: hover) {
-    summary:hover .toggle { box-shadow: var(--raise-hover); }
-    summary:hover strong { color: var(--accent); }
+    .skill:hover { scale: 1.06; background: var(--color-paper); box-shadow: var(--inset-rule), var(--raise-sm); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .toggle, .job::details-content { transition: none; }
+    .skill { transition: none; }
   }
 
   /* The decorative shelf line at the top of the section */
@@ -183,14 +196,6 @@ const logos: Record<Job['id'], ImageMetadata> = { amwaj, misk: miskHmg, km };
     box-shadow: 0 2px 8px var(--shade-3);
   }
   @media (max-width: 640px) {
-    .jobs { padding-inline: var(--space-4); }
-    summary {
-      grid-template-columns: minmax(0, 1fr) auto;
-      grid-template-areas: 'mark toggle' 'head toggle' 'when toggle';
-      row-gap: var(--space-2);
-      align-items: start;
-    }
-    .toggle { align-self: center; }
-    .points { padding-inline-start: 1.1em; }
+    .panel { padding-inline: var(--space-4); }
   }
 </style>
