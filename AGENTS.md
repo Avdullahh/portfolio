@@ -28,7 +28,7 @@ Node 24 (`.nvmrc`). Install with `npm ci`.
 
 **Language banner.** Never redirects. Suggests the other language only when the browser language says so (Arabic pages: no Arabic anywhere in `navigator.languages`; English pages: first language is Arabic), remembers any choice or toggle click in localStorage inside try/catch, and is rendered `hidden` so no-JS users see nothing. Details in `docs/language-banner.md`.
 
-**Contact form.** Static Netlify form `name="contact"` in `ContactForm.astro` (both languages, same field names, honeypot `bot-field`), posting to `/thanks/` or `/en/thanks/`. `public/__forms.html` is a hand-maintained detection copy: any change to the form must be mirrored there; `verify:forms` fails on drift.
+**Contact form.** Static Netlify form `name="contact"` in `ContactForm.astro` (both languages, same field names, honeypot `bot-field`), posting to `/thanks/` or `/en/thanks/` without JS. With JS it is sent in the background (`src/scripts/contact-submit.ts`, unit-tested) and only a 2xx from Netlify opens the receipt pop-up (`ReceiptDialog.astro`); anything else shows a line under Send. Keep both paths. `public/__forms.html` is a hand-maintained detection copy: any change to the form must be mirrored there; `verify:forms` fails on drift.
 
 ## Gotchas
 
