@@ -4,7 +4,6 @@ Step-by-step recipes, conventions and the deployment and launch checklists. For 
 
 ## How pages are wired
 
-
 Route files are thin: they pass `locale` to a component in `src/components/pages/`. Pages name
 themselves with a locale-neutral path (`/`, `/projects/amwaj/`); `localeUrl(locale, path)` turns that into
 the real URL (`/projects/amwaj/` or `/en/projects/amwaj/`).
@@ -205,8 +204,8 @@ Roughly:
   (`global.css`), and JS animations check it too.
 - **No hard-coded UI text.** Strings come from `ui.ts` via `useTranslations`.
 - **No prices displayed.** Packages show scope and terms only.
-- **Contact is the email only.** No phone, WhatsApp or booking. There is no email address
-  or `mailto:` link in the source; the contact form is the only way in.
+- **Contact is the form only.** No email address, `mailto:` link, phone, WhatsApp or booking link
+  in the source; the Netlify contact form is the only way in.
 - **The language banner never redirects.** It only suggests, and a stored choice stops it
   ([docs/language-banner.md](language-banner.md)).
 - **Never invent facts.** Missing data is a `TODO(owner)` comment plus an entry in `docs/open-questions.md`.
@@ -259,4 +258,3 @@ The full list, with reasoning, is "Before launch (owner checklist)" at the end o
 - [ ] Netlify: form detected, notification email set, a real test message in each language.
 - [ ] Domain, DNS and HTTPS; submit the sitemap; run Lighthouse on the live site.
 - [ ] Details left out rather than invented: Twitter/X handle, job title and employer for the structured data.
-
