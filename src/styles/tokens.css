@@ -140,6 +140,8 @@
   /* Send button while the form posts: bar thickness and one sweep of the running segment */
   --send-bar-h: 3px;
   --dur-send-run: 1.1s;
+  /* The receipt that confirms a sent message (ReceiptDialog): its width on wide screens */
+  --receipt-w: 24rem;
   /* Loading shimmer in a media box, and how long one pass takes; the reveal itself uses --dur-image */
   --shimmer: var(--rule);
   --dur-shimmer: 1.4s;
