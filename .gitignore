@@ -14,7 +14,6 @@ Thumbs.db
 portfolio-images/
 
 # Working notes and design-tool exports stay local; they swamp PR diffs.
-/AGENTS.md
 /documents/
 /design-export/
 /design-reference/
