@@ -2,7 +2,7 @@
 
 Project guidance for AI coding agents (Codex reads this file directly; Claude Code imports it from CLAUDE.md). Global preferences live in each tool's user-level file; this file holds only what is specific to this repo.
 
-aoalhazmi.com: a fully static Astro 7 portfolio (TypeScript strict, no UI framework), Arabic default at `/`, English at `/en/`, deployed on Netlify. `README.md` has the step-by-step recipes (add a project, a page, a UI string) and the deployment and launch checklists; `BUILD_BRIEF.md` is the original requirement set and still the authority when in doubt. Don't duplicate either here.
+aoalhazmi.com: a fully static Astro 7 portfolio (TypeScript strict, no UI framework), Arabic default at `/`, English at `/en/`, deployed on Netlify. `README.md` is the public overview; `docs/maintaining.md` has the step-by-step recipes (add a project, a page, a UI string) and the deployment and launch checklists; `docs/BUILD_BRIEF.md` is the original requirement set and still the authority when in doubt. Don't duplicate either here.
 
 ## Commands
 
