@@ -1,0 +1,278 @@
+---
+/**
+ * The confirmation after the contact form is sent: a modal shaped like a paper receipt.
+ *
+ * ContactForm opens it only once Netlify has confirmed the submission
+ * (src/scripts/contact-submit.ts), by dispatching `receipt:open` on the dialog with
+ * the visitor's name, business type and package label. This component owns the rest:
+ * dates in the page's language, the entrance (paper rises, rows print, stamp lands),
+ * closing (button, Esc, backdrop) and handing focus back.
+ *
+ * Native <dialog> + showModal(): focus stays inside, the page behind is inert.
+ */
+import { useTranslations, type Locale } from '../../i18n/ui';
+import { site } from '../../config/site';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+<dialog class="receipt" aria-labelledby="receipt-title" data-receipt>
+  <header class="receipt-header" tabindex="-1" data-r-start>
+    <p class="owner">{site.name[locale]}</p>
+    <h2 id="receipt-title">{t('receipt.title')}</h2>
+  </header>
+  <dl class="lines">
+    <div class="row" style="--line: 0"><dt>{t('receipt.date')}</dt><dd><time data-r-date></time></dd></div>
+    <div class="row" style="--line: 1"><dt>{t('receipt.status')}</dt><dd>{t('thanks.eyebrow')}</dd></div>
+  </dl>
+  <dl class="lines">
+    <div class="row" style="--line: 2"><dt>{t('contact.name')}</dt><dd><bdi data-r-name></bdi></dd></div>
+    <div class="row" style="--line: 3"><dt>{t('contact.business')}</dt><dd><bdi data-r-business></bdi></dd></div>
+    <div class="row" style="--line: 4" data-r-package-row><dt>{t('contact.package')}</dt><dd><bdi data-r-package></bdi></dd></div>
+  </dl>
+  <div class="stamp-area">
+    <!-- Label and date on separate lines: no middle dot, which in Arabic reads as the digit zero -->
+    <p class="stamp"><span>{t('thanks.eyebrow')}</span> <time data-r-stamp-date></time></p>
+  </div>
+  <footer class="message">
+    <p class="thanks">{t('thanks.title')}</p>
+    <div class="barcode" aria-hidden="true"></div>
+    <button type="button" class="btn btn-ink close" data-r-close>{t('receipt.close')}</button>
+  </footer>
+</dialog>
+
+<style>
+  .receipt {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    inline-size: min(var(--receipt-w), calc(100% - var(--space-6)));
+    max-inline-size: none;
+    max-block-size: calc(100dvb - var(--space-6));
+    padding-block: var(--space-5) var(--space-6);
+    padding-inline: var(--space-5);
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: 0;
+    background: var(--artifact-paper);
+    color: var(--text);
+    box-shadow: var(--shadow-receipt);
+    text-align: start;
+    font-family: var(--font-mono);
+    font-size: calc(var(--fs-sm) * var(--script-scale));
+    line-height: var(--lh-body);
+    /* Torn bottom edge: the same cut-paper mask as the receipt in the work showcase */
+    mask: conic-gradient(from -45deg at 50% 100%, transparent, var(--text) 1deg 89deg, transparent 90deg) 50% / var(--work-size-14) 100%;
+  }
+  /* Plex Mono's wide space makes Arabic gappy: the receipt uses the body face in Arabic */
+  .receipt:lang(ar) { font-family: var(--font-body); }
+  .receipt::backdrop { background: var(--paper-shade); }
+
+  .receipt-header { text-align: center; padding-block-end: var(--space-4); }
+  .receipt-header:focus { outline: none; }
+  .owner { font-weight: 600; letter-spacing: var(--tracking-paper); }
+  h2 {
+    margin-block-start: var(--space-1);
+    font-family: inherit;
+    font-size: calc(var(--fs-paper-min) * var(--script-scale));
+    font-weight: 400;
+    letter-spacing: var(--tracking-paper-wide);
+    text-transform: uppercase;
+    line-height: var(--lh-body);
+  }
+  .receipt:lang(ar) :is(.owner, h2, .stamp) { letter-spacing: 0; }
+
+  .lines { margin: 0; padding-block: var(--space-3); border-block-start: var(--work-size-1) dashed var(--control-border); }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); padding-block: var(--space-1); }
+  .row[hidden] { display: none; }
+  dt { flex: 1; color: var(--text-muted); }
+  dd { flex: 1.4; margin: 0; min-inline-size: 0; text-align: end; overflow-wrap: anywhere; }
+  time { font-variant-numeric: tabular-nums; }
+
+  .stamp-area {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-block-size: var(--work-size-70);
+    margin-block: var(--space-1) var(--space-3);
+  }
+  .stamp-area::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block: var(--space-2);
+    border-block: var(--work-size-1) dashed var(--receipt-edge);
+  }
+  .stamp {
+    position: relative;
+    max-inline-size: 100%;
+    padding-block: var(--space-2);
+    padding-inline: var(--space-3);
+    border: var(--work-size-2) solid var(--seal-light);
+    border-radius: var(--radius-paper-4);
+    background: var(--artifact-paper);
+    color: var(--seal-dark);
+    font-weight: 600;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-paper);
+    font-size: calc(var(--fs-paper-min) * var(--script-scale));
+    transform: rotate(calc(-3deg * var(--dir)));
+  }
+  .stamp > * { display: block; }
+
+  .message { padding-block-start: var(--space-4); border-block-start: var(--work-size-1) dashed var(--control-border); text-align: center; }
+  .thanks {
+    margin-block-end: var(--space-4);
+    font-family: var(--font-display);
+    font-size: calc(var(--fs-26) * var(--script-scale-display));
+    line-height: var(--lh-display);
+  }
+  .barcode {
+    inline-size: 65%;
+    block-size: var(--work-size-26);
+    margin-inline: auto;
+    margin-block-end: var(--space-4);
+    background: repeating-linear-gradient(90deg,
+      var(--text) 0 var(--work-size-1), transparent var(--work-size-1) var(--work-size-3),
+      var(--text) var(--work-size-3) var(--work-size-7), transparent var(--work-size-7) var(--work-size-10),
+      var(--text) var(--work-size-10) var(--work-size-11), transparent var(--work-size-11) var(--work-size-14));
+  }
+  .close { align-self: center; min-inline-size: var(--space-9); }
+
+  /* Entrance: paper rises, rows print in order, the stamp lands, then the footer settles.
+     Longhands, matching the rest of the site's motion. */
+  .receipt[open] { animation-name: receipt-in; animation-duration: var(--dur-slow); animation-timing-function: var(--ease-out); animation-fill-mode: both; }
+  .receipt[open]::backdrop { animation-name: fade-in; animation-duration: var(--dur-med); animation-fill-mode: both; }
+  .receipt[open] .row {
+    animation-name: line-in;
+    animation-duration: var(--dur-med);
+    animation-timing-function: var(--ease-out);
+    animation-delay: calc(var(--dur-med) + var(--line) * var(--glide-lag));
+    animation-fill-mode: both;
+  }
+  .receipt[open] .stamp {
+    animation-name: stamp-in;
+    animation-duration: var(--dur-med);
+    animation-timing-function: var(--ease-out);
+    animation-delay: calc(var(--dur-med) * 2 + 5 * var(--glide-lag));
+    animation-fill-mode: both;
+  }
+  .receipt[open] .message {
+    animation-name: line-in;
+    animation-duration: var(--dur-med);
+    animation-timing-function: var(--ease-out);
+    animation-delay: calc(var(--dur-med) * 3 + 5 * var(--glide-lag));
+    animation-fill-mode: both;
+  }
+  .receipt.closing { animation-name: receipt-out; animation-duration: var(--dur-pop); animation-timing-function: var(--ease-out); animation-fill-mode: both; }
+  .receipt.closing::backdrop { animation-name: fade-out; animation-duration: var(--dur-pop); animation-fill-mode: both; }
+
+  @keyframes fade-in { from { opacity: 0; } }
+  @keyframes fade-out { to { opacity: 0; } }
+  @keyframes receipt-in { from { opacity: 0; transform: translateY(var(--space-7)); } }
+  @keyframes receipt-out { to { opacity: 0; transform: translateY(var(--space-6)); } }
+  @keyframes line-in { from { opacity: 0; transform: translateY(var(--space-1)); } }
+  @keyframes stamp-in {
+    from { opacity: 0; transform: translateY(calc(var(--space-4) * -1)) rotate(calc(-6deg * var(--dir))) scale(calc(2 - var(--pop-scale))); }
+    65% { opacity: 1; transform: rotate(calc(-3deg * var(--dir))) scale(var(--btn-press-scale)); }
+    to { opacity: 1; transform: rotate(calc(-3deg * var(--dir))); }
+  }
+
+  /* Short screens: tighten so the whole receipt fits without scrolling where it can */
+  @media (max-height: 760px) {
+    .receipt { padding-block: var(--space-4) var(--space-5); }
+    .receipt-header { padding-block-end: var(--space-3); }
+    .lines { padding-block: var(--space-2); }
+    .row { padding-block: var(--work-size-2); }
+    .stamp-area { min-block-size: var(--work-size-58); }
+    .message { padding-block-start: var(--space-3); }
+    .thanks { margin-block-end: var(--space-3); }
+    .barcode { block-size: var(--work-size-20); margin-block-end: var(--space-3); }
+  }
+
+  /* Reduced motion: it simply appears and disappears */
+  @media (prefers-reduced-motion: reduce) {
+    .receipt[open], .receipt[open]::backdrop, .receipt[open] :is(.row, .stamp, .message), .receipt.closing, .receipt.closing::backdrop { animation-name: none; }
+  }
+</style>
+
+<script>
+  type ReceiptDetail = { name: string; business: string; pkg: string; returnFocus: HTMLElement | null };
+
+  const dialog = document.querySelector<HTMLDialogElement>('[data-receipt]');
+  if (dialog) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const start = dialog.querySelector<HTMLElement>('[data-r-start]');
+    const close = dialog.querySelector<HTMLButtonElement>('[data-r-close]');
+    const message = dialog.querySelector<HTMLElement>('.message');
+    const packageRow = dialog.querySelector<HTMLElement>('[data-r-package-row]');
+    const set = (sel: string, text: string) => {
+      const el = dialog.querySelector(sel);
+      if (el) el.textContent = text;
+    };
+    // Gregorian dates; Arabic pages use Arabic-Indic digits, like the rest of the site
+    const locale = document.documentElement.lang === 'ar' ? 'ar-SA-u-ca-gregory-nu-arab' : 'en-GB';
+    const rowDate = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' });
+    const stampDate = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' });
+    let returnFocus: HTMLElement | null = null;
+    let closeTimer = 0;
+
+    // Focus starts on the header (so the screen reader reads from the top) and moves to the
+    // button once the entrance ends, unless the visitor has already moved it themselves.
+    const focusClose = () => {
+      if (dialog.open && !dialog.classList.contains('closing') && document.activeElement === start) close?.focus();
+    };
+    const finishClose = () => {
+      if (dialog.open) dialog.close();
+    };
+    const dismiss = () => {
+      if (!dialog.open || dialog.classList.contains('closing')) return;
+      if (reducedMotion.matches) return finishClose();
+      dialog.classList.add('closing');
+      // Fallback in case animationend never fires (background tab)
+      closeTimer = window.setTimeout(finishClose, parseFloat(getComputedStyle(dialog).animationDuration) * 1000 + 100);
+    };
+
+    dialog.addEventListener('receipt:open', (e) => {
+      const { name, business, pkg, returnFocus: back } = (e as CustomEvent<ReceiptDetail>).detail;
+      const now = new Date();
+      dialog.querySelectorAll<HTMLTimeElement>('time').forEach((time) => {
+        time.dateTime = now.toISOString().slice(0, 10);
+        time.textContent = (time.hasAttribute('data-r-stamp-date') ? stampDate : rowDate).format(now);
+      });
+      set('[data-r-name]', name);
+      set('[data-r-business]', business);
+      set('[data-r-package]', pkg);
+      if (packageRow) packageRow.hidden = !pkg;
+      returnFocus = back;
+      dialog.showModal();
+      dialog.scrollTop = 0;
+      start?.focus();
+      if (reducedMotion.matches) focusClose();
+    });
+    dialog.addEventListener('animationend', (e) => {
+      if (e.target === dialog && dialog.classList.contains('closing')) finishClose();
+      if (e.target === message) focusClose();
+    });
+    dialog.addEventListener('close', () => {
+      window.clearTimeout(closeTimer);
+      dialog.classList.remove('closing');
+      returnFocus?.focus({ preventScroll: true });
+    });
+    // Esc: animate out instead of vanishing
+    dialog.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      dismiss();
+    });
+    close?.addEventListener('click', dismiss);
+    // A click on the backdrop lands on the dialog element itself, outside its content box
+    dialog.addEventListener('click', (e) => {
+      if (e.target !== dialog) return;
+      const r = dialog.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dismiss();
+    });
+  }
+</script>
