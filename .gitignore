@@ -1,14 +1,35 @@
+# Dependencies
 node_modules/
+
+# Build output and generated files
 dist/
 .astro/
 .netlify/
+
+# Caches
+.cache/
+.vite/
+*.tsbuildinfo
+
+# Environment variables (keep the example)
 .env
 .env.*
 !.env.example
+
+# Logs
 *.log
+
+# OS files
 .DS_Store
 Thumbs.db
+
+# Editor settings
+.vscode/
+.idea/
+
+# Local AI-tool settings and worktrees
 .claude/settings.local.json
+.claude/worktrees/
 
 # Unprocessed originals supplied by the owner (the optimised copies live in src/assets)
 portfolio-images/
